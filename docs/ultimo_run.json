@@ -1,0 +1,65 @@
+{
+ "eseguito_utc": "2026-12-04 17:25",
+ "annunci_totali": 57,
+ "annunci_con_power_bi": 13,
+ "per_azienda": {
+  "LEGO": {
+   "grezzi": 0,
+   "dopo_filtro": 0
+  },
+  "Mondelez": {
+   "grezzi": 160,
+   "dopo_filtro": 18
+  },
+  "Mars": {
+   "grezzi": 0,
+   "dopo_filtro": 0
+  },
+  "AbbVie": {
+   "grezzi": 690,
+   "dopo_filtro": 24
+  },
+  "Kiabi": {
+   "grezzi": 10,
+   "dopo_filtro": 2
+  },
+  "Accor": {
+   "grezzi": 24,
+   "dopo_filtro": 0
+  },
+  "Scalapay": {
+   "grezzi": 10,
+   "dopo_filtro": 2
+  },
+  "Deliveroo": {
+   "grezzi": 190,
+   "dopo_filtro": 1
+  },
+  "Satispay": {
+   "grezzi": 79,
+   "dopo_filtro": 6
+  },
+  "Qonto": {
+   "grezzi": 61,
+   "dopo_filtro": 1
+  },
+  "Docebo": {
+   "grezzi": 34,
+   "dopo_filtro": 3
+  },
+  "Serenis": {
+   "grezzi": 3,
+   "dopo_filtro": 0
+  },
+  "Alpinestars": {
+   "grezzi": 9,
+   "dopo_filtro": 0
+  }
+ },
+ "errori_feed": {
+  "Mars": "HTTP Error 429: Too Many Requests",
+  "LEGO": "HTTP Error 429: Too Many Requests"
+ },
+ "errori_dettaglio": [],
+ "errori_dettaglio_totali": 0
+}
