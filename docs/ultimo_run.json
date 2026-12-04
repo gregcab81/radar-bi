@@ -1,5 +1,5 @@
 {
- "eseguito_utc": "2026-12-04 17:29",
+ "eseguito_utc": "2026-12-04 17:36",
  "annunci_totali": 57,
  "annunci_con_power_bi": 13,
  "per_azienda": {
@@ -40,7 +40,7 @@
    "dopo_filtro": 6
   },
   "Qonto": {
-   "grezzi": 61,
+   "grezzi": 60,
    "dopo_filtro": 1
   },
   "Docebo": {
@@ -57,8 +57,8 @@
   }
  },
  "errori_feed": {
-  "Mars": "HTTP Error 429: Too Many Requests",
-  "LEGO": "HTTP Error 429: Too Many Requests"
+  "LEGO": "HTTP Error 429: Too Many Requests",
+  "Mars": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [],
  "errori_dettaglio_totali": 0
