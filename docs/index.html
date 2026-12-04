@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar BI - ruoli Business Intelligence nelle grandi aziende</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d1d1f}
+header{background:#1d3557;color:#fff;padding:20px 24px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;opacity:.8;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:14px}
+input{flex:1;min-width:220px}
+.card{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card a{color:#1d3557;font-weight:600;text-decoration:none}
+.meta{font-size:13px;color:#555;margin-top:3px}
+.tag{font-size:11px;background:#e7f1ea;color:#1b5e20;padding:2px 6px;border-radius:4px;margin-left:6px}
+.new{background:#fff3cd;color:#7a5b00}
+details{margin-top:24px;background:#fff;padding:12px 14px;border-radius:8px}
+details a{display:block;padding:3px 0;color:#1d3557}
+.empty{color:#777;padding:20px;text-align:center}
+</style></head><body>
+<header><h1>Radar BI - ruoli Business Intelligence nelle grandi aziende</h1><p>Aggiornato: 2026-12-04 14:30 (UTC) - 0 annunci</p></header>
+<main>
+<div class="bar">
+  <input id="q" placeholder="Filtra per titolo, azienda, localita...">
+  <select id="c"><option value="">Tutti i paesi</option></select>
+</div>
+<div id="list"></div>
+<details><summary>Aziende senza feed automatico: cerca sul loro sito carriere</summary><div id="links"></div></details>
+</main>
+<script>
+const JOBS = [];
+const LINKS = [{"name": "Campari", "url": "https://www.google.com/search?q=Campari%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "LEGO", "url": "https://www.google.com/search?q=LEGO%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Nestlé", "url": "https://www.google.com/search?q=Nestl%C3%A9%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Ferrero", "url": "https://www.google.com/search?q=Ferrero%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Barilla", "url": "https://www.google.com/search?q=Barilla%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Generali", "url": "https://www.google.com/search?q=Generali%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Enel", "url": "https://www.google.com/search?q=Enel%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Unilever", "url": "https://www.google.com/search?q=Unilever%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Heineken", "url": "https://www.google.com/search?q=Heineken%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Danone", "url": "https://www.google.com/search?q=Danone%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Philips", "url": "https://www.google.com/search?q=Philips%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Siemens", "url": "https://www.google.com/search?q=Siemens%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Bosch", "url": "https://www.google.com/search?q=Bosch%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Allianz", "url": "https://www.google.com/search?q=Allianz%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Carlsberg", "url": "https://www.google.com/search?q=Carlsberg%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Pirelli", "url": "https://www.google.com/search?q=Pirelli%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Moncler", "url": "https://www.google.com/search?q=Moncler%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Diageo", "url": "https://www.google.com/search?q=Diageo%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "L'Oréal", "url": "https://www.google.com/search?q=L%27Or%C3%A9al%20Business%20Intelligence%20remote%20jobs%20careers"}, {"name": "Henkel", "url": "https://www.google.com/search?q=Henkel%20Business%20Intelligence%20remote%20jobs%20careers"}];
+const q = document.getElementById("q"), c = document.getElementById("c"), list = document.getElementById("list");
+[...new Set(JOBS.map(j => j.country).filter(Boolean))].sort().forEach(x => c.add(new Option(x, x)));
+function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function render(){
+  const t = q.value.toLowerCase(), k = c.value;
+  const rows = JOBS.filter(j => (!k || j.country === k) &&
+    (!t || [j.title, j.company, j.location].join(" ").toLowerCase().includes(t)));
+  list.innerHTML = rows.length ? rows.map(j =>
+    '<div class="card"><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' +
+    '<span class="tag">' + esc(j.country) + '</span>' +
+    (j.isNew ? '<span class="tag new">nuovo</span>' : '') +
+    '<div class="meta">' + esc(j.company) + ' - ' + esc(j.location || 'località non indicata') + ' - ' + esc(j.updated) + '</div></div>'
+  ).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
+}
+q.oninput = render; c.onchange = render; render();
+document.getElementById("links").innerHTML = LINKS.map(l =>
+  '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + ' - ricerca carriere</a>').join("");
+</script></body></html>
