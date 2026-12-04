@@ -31,32 +31,40 @@ SEEN_FILE = OUT_DIR / "seen.json"
 # l'URL del board rivela ATS e slug.
 # ---------------------------------------------------------------------------
 COMPANIES = [
-    # Campari: sito su piattaforma senza feed pubblico noto -> solo link di ricerca.
-    {"name": "Campari", "country": "IT", "ats": "phenom", "token": None},
-    # LEGO: Workday. token = tenant, host e site ricavati dall'URL dell'annuncio.
-    # remote_required=False: il campo località di Workday non indica quasi mai "remote";
-    # mostra tutti i ruoli BI e verifica il lavoro da remoto a mano.
+    # --- Feed leggibili (token valorizzato) ---
+    # Workday: token = tenant; host e site dall'URL dell'annuncio. remote_required=False
+    # perche' la localita' Workday non dice quasi mai "remote".
     {"name": "LEGO", "country": "DK", "ats": "workday", "token": "lego",
-     "host": "lego.wd103.myworkdayjobs.com", "site": "LEGO_External",
-     "remote_required": False},
-    {"name": "Nestlé", "country": "CH", "ats": "greenhouse", "token": None},
-    {"name": "Ferrero", "country": "IT", "ats": "greenhouse", "token": None},
-    {"name": "Barilla", "country": "IT", "ats": "greenhouse", "token": None},
-    {"name": "Generali", "country": "IT", "ats": "greenhouse", "token": None},
-    {"name": "Enel", "country": "IT", "ats": "greenhouse", "token": None},
-    {"name": "Unilever", "country": "UK", "ats": "greenhouse", "token": None},
-    {"name": "Heineken", "country": "NL", "ats": "greenhouse", "token": None},
-    {"name": "Danone", "country": "FR", "ats": "greenhouse", "token": None},
-    {"name": "Philips", "country": "NL", "ats": "greenhouse", "token": None},
-    {"name": "Siemens", "country": "DE", "ats": "greenhouse", "token": None},
-    {"name": "Bosch", "country": "DE", "ats": "greenhouse", "token": None},
-    {"name": "Allianz", "country": "DE", "ats": "greenhouse", "token": None},
-    {"name": "Carlsberg", "country": "DK", "ats": "greenhouse", "token": None},
-    {"name": "Pirelli", "country": "IT", "ats": "greenhouse", "token": None},
-    {"name": "Moncler", "country": "IT", "ats": "greenhouse", "token": None},
-    {"name": "Diageo", "country": "UK", "ats": "greenhouse", "token": None},
-    {"name": "L'Oréal", "country": "FR", "ats": "greenhouse", "token": None},
-    {"name": "Henkel", "country": "DE", "ats": "greenhouse", "token": None},
+     "host": "lego.wd103.myworkdayjobs.com", "site": "LEGO_External", "remote_required": False},
+    {"name": "Mondelez", "country": "IT", "ats": "workday", "token": "mdlz",
+     "host": "wd3.myworkdaysite.com", "site": "External",
+     "job_base": "https://wd3.myworkdaysite.com/recruiting/mdlz/External", "remote_required": False},
+    {"name": "Mars", "country": "IT", "ats": "workday", "token": "mars",
+     "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False},
+    {"name": "AbbVie", "country": "IT", "ats": "smartrecruiters", "token": "abbvie", "remote_required": False},
+    {"name": "Kiabi", "country": "FR", "ats": "smartrecruiters", "token": "kiabi", "remote_required": False},
+    {"name": "Accor", "country": "FR", "ats": "smartrecruiters", "token": "accor", "remote_required": False},
+    {"name": "Scalapay", "country": "IT", "ats": "greenhouse", "token": "scalapaysrl", "remote_required": False},
+    {"name": "Deliveroo", "country": "UK", "ats": "greenhouse", "token": "deliveroo", "remote_required": False},
+    {"name": "Satispay", "country": "IT", "ats": "ashby", "token": "satispay", "remote_required": False},
+    {"name": "Qonto", "country": "FR", "ats": "ashby", "token": "qonto", "remote_required": False},
+    {"name": "Docebo", "country": "IT", "ats": "ashby", "token": "docebo", "remote_required": False},
+    {"name": "Serenis", "country": "IT", "ats": "ashby", "token": "serenis", "remote_required": False},
+    {"name": "Alpinestars", "country": "IT", "ats": "lever", "token": "alpinestars", "remote_required": False},
+    # --- Solo link di ricerca (nessun feed pubblico semplice) ---
+    {"name": "Campari", "country": "IT", "ats": "phenom", "token": None},
+    {"name": "Heineken", "country": "NL", "ats": "successfactors", "token": None},
+    {"name": "Carlsberg", "country": "DK", "ats": "successfactors", "token": None},
+    {"name": "Nestlé", "country": "CH", "ats": "successfactors", "token": None},
+    {"name": "Barilla", "country": "IT", "ats": "successfactors", "token": None},
+    {"name": "Peroni (Asahi)", "country": "IT", "ats": "successfactors", "token": None},
+    {"name": "Coca-Cola HBC", "country": "CH", "ats": "altro", "token": None},
+    {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
+    {"name": "Danone", "country": "FR", "ats": "icims", "token": None},
+    {"name": "Kraft Heinz", "country": "US", "ats": "eightfold", "token": None},
+    {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
 ]
 
 # Titoli BI / analytics / data (su titolo annuncio).
@@ -151,10 +159,30 @@ def fetch_company(company):
                     postings = data.get("jobPostings", [])
                     for j in postings:
                         loc = j.get("locationsText") or ""
-                        url = f"https://{host}/{site}{j.get('externalPath', '')}"
+                        url = company.get("job_base", f"https://{host}/{site}") + j.get("externalPath", "")
                         out.append(norm(company, j.get("title"), loc, url, "", REMOTE_RE.search(loc)))
                     offset += 20
                     if not postings or offset >= (data.get("total") or 0):
+                        break
+            return out
+
+        if company["ats"] == "smartrecruiters":
+            out = []
+            for query in ("business intelligence", "power bi", "analytics"):
+                offset = 0
+                while offset < 200:
+                    data = get_json(f"https://api.smartrecruiters.com/v1/companies/{token}/postings"
+                                    f"?q={urllib.parse.quote(query)}&limit=100&offset={offset}")
+                    postings = data.get("content", [])
+                    for j in postings:
+                        loc = j.get("location") or {}
+                        place = ", ".join(x for x in (loc.get("city"), (loc.get("country") or "").upper()) if x)
+                        remote = loc.get("remote") or REMOTE_RE.search(place)
+                        url = f"https://jobs.smartrecruiters.com/{token}/{j.get('id')}"
+                        out.append(norm(company, j.get("name"), place, url,
+                                        (j.get("releasedDate") or "")[:10], remote))
+                    offset += 100
+                    if not postings or offset >= (data.get("totalFound") or 0):
                         break
             return out
 
@@ -181,7 +209,7 @@ def career_search_links():
 
 HTML_TEMPLATE = r"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radar BI - ruoli Business Intelligence nelle grandi aziende</title>
+<title>BI full remote - grandi aziende</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d1d1f}
 header{background:#1d3557;color:#fff;padding:20px 24px}
@@ -200,7 +228,7 @@ details{margin-top:24px;background:#fff;padding:12px 14px;border-radius:8px}
 details a{display:block;padding:3px 0;color:#1d3557}
 .empty{color:#777;padding:20px;text-align:center}
 </style></head><body>
-<header><h1>Radar BI - ruoli Business Intelligence nelle grandi aziende</h1><p>Aggiornato: __UPDATED__ (UTC) - __COUNT__ annunci</p></header>
+<header><h1>BI - lavoro full remote in grandi aziende</h1><p>Aggiornato: __UPDATED__ (UTC) - __COUNT__ annunci</p></header>
 <main>
 <div class="bar">
   <input id="q" placeholder="Filtra per titolo, azienda, localita...">
