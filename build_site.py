@@ -13,6 +13,8 @@ import json
 import pathlib
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -122,9 +124,34 @@ def strip_html(s):
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 
+RETRY_STATUS = (429, 503)   # rate limit / servizio momentaneamente non disponibile
+MAX_ATTEMPTS = 4            # tentativi totali per richiesta
+BACKOFF_SECONDS = 5         # attesa iniziale; raddoppia a ogni tentativo
+WORKDAY_PAUSE = 1.5         # pausa tra due pagine Workday consecutive
+
+
+def open_with_retry(req):
+    """Apre la richiesta con retry su 429/503: rispetta Retry-After, altrimenti backoff esponenziale."""
+    delay = BACKOFF_SECONDS
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return urllib.request.urlopen(req, timeout=25)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in RETRY_STATUS or attempt == MAX_ATTEMPTS:
+                raise
+            wait = delay
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            if retry_after and retry_after.isdigit():
+                wait = max(wait, int(retry_after))
+            print(f"[retry] {req.full_url}: HTTP {exc.code}, nuovo tentativo tra {wait}s "
+                  f"({attempt}/{MAX_ATTEMPTS - 1})", file=sys.stderr)
+            time.sleep(wait)
+            delay *= 2
+
+
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "bi-job-board/1.0"})
-    with urllib.request.urlopen(req, timeout=25) as resp:
+    with open_with_retry(req) as resp:
         return json.load(resp)
 
 
@@ -202,8 +229,9 @@ def fetch_company(company):
                     req = urllib.request.Request(api + "/jobs", data=payload, headers={
                         "Content-Type": "application/json", "Accept": "application/json",
                         "User-Agent": "bi-job-board/1.0"})
-                    with urllib.request.urlopen(req, timeout=25) as resp:
+                    with open_with_retry(req) as resp:
                         data = json.load(resp)
+                    time.sleep(WORKDAY_PAUSE)  # pausa tra le pagine, per non farsi limitare da Workday
                     postings = data.get("jobPostings", [])
                     for j in postings:
                         loc = j.get("locationsText") or ""
