@@ -125,8 +125,8 @@ def strip_html(s):
 
 
 RETRY_STATUS = (429, 503)   # rate limit / servizio momentaneamente non disponibile
-MAX_ATTEMPTS = 4            # tentativi totali per richiesta
-BACKOFF_SECONDS = 5         # attesa iniziale; raddoppia a ogni tentativo
+MAX_ATTEMPTS = 5            # tentativi totali per richiesta
+BACKOFF_SECONDS = 10        # attesa iniziale; raddoppia a ogni tentativo (10, 20, 40, 80s)
 WORKDAY_PAUSE = 1.5         # pausa tra due pagine Workday consecutive
 
 
@@ -397,10 +397,15 @@ def main():
     cache = json.loads(CACHE_FILE.read_text()) if CACHE_FILE.exists() else {}
 
     active = [c for c in COMPANIES if c["token"]]
+    # Workday si scarica una azienda alla volta: il suo limite di richieste e' il piu' stretto.
+    workday = [c for c in active if c["ats"] == "workday"]
+    others = [c for c in active if c["ats"] != "workday"]
     raw = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        for res in pool.map(fetch_company, active):
+        for res in pool.map(fetch_company, others):
             raw.extend(res)
+    for c in workday:
+        raw.extend(fetch_company(c))
 
     if "--debug" in sys.argv:
         print(f"[debug] annunci grezzi ricevuti: {len(raw)}", file=sys.stderr)

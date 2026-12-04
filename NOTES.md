@@ -12,9 +12,11 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   Satispay, Qonto, Docebo, Serenis (Ashby); Alpinestars (Lever).
   Tutte con `remote_required=False`, perché il campo località non dice quasi mai "remote".
 - Le altre aziende hanno token `None`: restano solo come link di ricerca carriere.
-- Le richieste HTTP ritentano su 429 e 503 fino a 4 tentativi, con backoff
-  (5s, 10s, 20s) o `Retry-After` se presente. Tra le pagine Workday c'è una pausa di 1,5s.
+- Le richieste HTTP ritentano su 429 e 503 fino a 5 tentativi, con backoff
+  (10s, 20s, 40s, 80s) o `Retry-After` se più lungo. Tra le pagine Workday c'è una pausa di 1,5s.
+  Le aziende Workday (LEGO, Mars, Mondelez) si scaricano una alla volta, non in parallelo.
   Motivo: i run del 4 dicembre davano `HTTP Error 429` su LEGO e Mars, con 0 annunci grezzi.
+  Con 4 tentativi (5s–20s) il 429 non si risolveva: il run 47387237963 lo confermava.
 - `.github/workflows/jobs.yml` esegue lo script ogni giorno alle 06:00 UTC
   e committa `docs/` se cambia qualcosa.
 
