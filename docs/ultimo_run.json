@@ -1,5 +1,5 @@
 {
- "eseguito_utc": "2026-12-04 17:36",
+ "eseguito_utc": "2026-12-05 15:31",
  "annunci_totali": 57,
  "annunci_con_power_bi": 13,
  "per_azienda": {
@@ -16,7 +16,7 @@
    "dopo_filtro": 0
   },
   "AbbVie": {
-   "grezzi": 690,
+   "grezzi": 691,
    "dopo_filtro": 24
   },
   "Kiabi": {
@@ -32,7 +32,7 @@
    "dopo_filtro": 2
   },
   "Deliveroo": {
-   "grezzi": 190,
+   "grezzi": 192,
    "dopo_filtro": 1
   },
   "Satispay": {
