@@ -1,5 +1,5 @@
 {
- "eseguito_utc": "2026-12-07 19:02",
+ "eseguito_utc": "2026-12-08 18:02",
  "annunci_totali": 60,
  "annunci_con_power_bi": 13,
  "per_azienda": {
@@ -9,22 +9,22 @@
   },
   "Mondelez": {
    "grezzi": 160,
-   "dopo_filtro": 19
+   "dopo_filtro": 17
   },
   "Mars": {
    "grezzi": 0,
    "dopo_filtro": 0
   },
   "AbbVie": {
-   "grezzi": 689,
-   "dopo_filtro": 25
+   "grezzi": 690,
+   "dopo_filtro": 27
   },
   "Kiabi": {
    "grezzi": 10,
    "dopo_filtro": 2
   },
   "Accor": {
-   "grezzi": 23,
+   "grezzi": 20,
    "dopo_filtro": 0
   },
   "Scalapay": {
@@ -44,7 +44,7 @@
    "dopo_filtro": 2
   },
   "Docebo": {
-   "grezzi": 34,
+   "grezzi": 37,
    "dopo_filtro": 3
   },
   "Serenis": {
