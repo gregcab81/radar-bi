@@ -63,7 +63,8 @@ COMPANIES = [
     # --- Solo link di ricerca (nessun feed pubblico semplice) ---
     {"name": "Campari", "domain": "camparigroup.com", "country": "IT", "ats": "successfactors",
      "token": "careers.camparigroup.com", "remote_required": False},   # sitemap + pagine annuncio
-    {"name": "Heineken", "country": "NL", "ats": "successfactors", "token": None},
+    {"name": "Heineken", "domain": "theheinekencompany.com", "country": "NL", "ats": "listing",
+     "token": "careers.theheinekencompany.com", "remote_required": False},   # elenco HTML paginato, paese nell'indirizzo
     {"name": "Carlsberg", "domain": "carlsberggroup.com", "country": "DK", "ats": "successfactors",
      "token": "careers.carlsberg.com", "remote_required": False},   # sitemap + pagine annuncio
     {"name": "Nestlé", "domain": "nestle.com", "country": "CH", "ats": "successfactors",
@@ -92,7 +93,7 @@ TITLE_RE = re.compile(
 # Esclude consulenza, stage, freelance.
 EXCLUDE_RE = re.compile(
     r"(consult|consulenza|advisory|freelance|contractor|intern\b|stage\b|tirocin|working student|werkstudent"
-    r"|junior|\bjr\b|entry.level|graduate|trainee|apprentice|stagista)",
+    r"|junior|\bjr\b|entry.level|graduate|trainee|apprentice|stagista|internship|stagiaire|praktikum|praktikant)",
     re.IGNORECASE,
 )
 # Power BI e varianti, cercato nel corpo dell'annuncio (non DAX: e' anche un indice di borsa).
@@ -137,6 +138,19 @@ COUNTRY_HINTS = [
     ("BR", r"brazil|brasil|s.o paulo"),
     ("MX", r"mexico|m.xico"),
     ("AE", r"dubai|emirates"),
+    ("HR", r"croatia|hrvatska|zagreb"), ("RS", r"serbia|srbija|belgrade"), ("SK", r"slovakia|slovensko|bratislava"),
+    ("SI", r"slovenia|slovenija|ljubljana"), ("BG", r"bulgaria|sofia"), ("LT", r"lithuania|vilnius"),
+    ("LV", r"latvia|\briga\b"), ("EE", r"estonia|tallinn"), ("MT", r"\bmalta\b"), ("CY", r"cyprus"),
+    ("IS", r"iceland"), ("AL", r"albania"), ("BA", r"bosnia"), ("ME", r"montenegro"), ("MK", r"macedonia"),
+    ("MD", r"moldova"), ("UA", r"ukraine|kyiv|kiev|lviv"),
+    ("ZA", r"south africa"), ("NG", r"nigeria"), ("EG", r"egypt"), ("GH", r"ghana"), ("ET", r"ethiopia"),
+    ("RW", r"rwanda"), ("CD", r"congo"), ("MZ", r"mozambique"), ("KE", r"kenya"), ("TZ", r"tanzania"),
+    ("UG", r"uganda"), ("MA", r"morocco"), ("DZ", r"algeria"), ("TN", r"tunisia"), ("BI", r"burundi"),
+    ("JM", r"jamaica"), ("PA", r"panama"), ("HT", r"haiti"), ("DO", r"dominican"), ("CU", r"\bcuba\b"),
+    ("PY", r"paraguay"), ("CO", r"colombia"), ("AR", r"argentina"), ("CL", r"\bchile\b"), ("PE", r"\bperu\b"),
+    ("VN", r"vietnam|viet nam"), ("KH", r"cambodia"), ("MY", r"malaysia"), ("ID", r"indonesia"),
+    ("TH", r"thailand"), ("KR", r"korea"), ("NZ", r"new zealand"), ("LK", r"sri lanka"), ("TR", r"turkey|t.rkiye"),
+    ("RU", r"russia"), ("KZ", r"kazakhstan"),
 ]
 
 # Paesi europei: si tengono gli annunci con almeno una sede qui, o con paese non riconosciuto.
@@ -442,6 +456,54 @@ def fetch_successfactors(company):
     return out
 
 
+LISTING_JOB_RE = re.compile(r'href="(/job/([^"/?#]+)/([^"/?#]+)/([^"/?#]+))"')
+LISTING_MAX_PAGES = 200
+
+
+def fetch_listing(company):
+    """Elenco annunci in HTML con paginazione ?page=N; il paese e' nell'indirizzo (/job/<marchio>/<paese>/<titolo>).
+    Si aprono solo gli annunci il cui titolo (nell'indirizzo) passa il filtro BI."""
+    base = f"https://{company['token']}"
+    path = company.get("listing_path", "/job-listing")
+    found, seen_urls = [], set()
+    for n in range(company.get("listing_pages", LISTING_MAX_PAGES)):
+        page = get_text(f"{base}{path}?page={n}")
+        new = []
+        for m in LISTING_JOB_RE.findall(page):
+            if m[0] not in seen_urls:        # lo stesso annuncio compare piu' volte nella stessa pagina
+                seen_urls.add(m[0])
+                new.append(m)
+        if not new:
+            break
+        found.extend(new)
+        time.sleep(SF_PAGE_PAUSE)
+    else:
+        WARNINGS.append(f"{company['name']}: elenco letto solo fino a {n + 1} pagine (tetto)")
+    print(f"[listing] {company['name']}: {len(found)} annunci in elenco", file=sys.stderr)
+    out, opened = [], 0
+    limit = company.get("max_pages", SF_MAX_PAGES)
+    for rel, brand, country, slug in found:
+        title = html.unescape(urllib.parse.unquote(slug)).replace("-", " ")
+        location = html.unescape(urllib.parse.unquote(country)).replace("-", " ").title()
+        text, date = "", ""
+        if TITLE_RE.search(title) and not EXCLUDE_RE.search(title) and opened < limit:
+            opened += 1
+            try:
+                page = get_text(base + rel)
+                m = re.search(r"<title>(.*?)</title>", page, re.S)
+                if m and m.group(1).strip():
+                    title = html.unescape(m.group(1)).strip()
+                i = page.lower().find("<h1")
+                text = strip_html(page[i:i + 25000]) if i >= 0 else ""
+            except Exception as exc:
+                print(f"[detail] {company['name']} {title}: {exc}", file=sys.stderr)
+                DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            time.sleep(SF_PAGE_PAUSE)
+        out.append(norm(company, title, location, base + rel, date, REMOTE_RE.search(location),
+                        req_id=f"{brand}/{country}/{slug}", text=text, ats_id=slug))
+    return out
+
+
 def norm(company, title, location, url, updated, remote, req_id=None, text="", detail_url=None, ats_id=None,
          mode=None):
     return {
@@ -540,6 +602,9 @@ def fetch_company(company):
 
         if company["ats"] == "successfactors":
             return fetch_successfactors(company)
+
+        if company["ats"] == "listing":
+            return fetch_listing(company)
 
         if company["ats"] == "smartrecruiters":
             out = []
@@ -771,7 +836,7 @@ def main():
         body = fetch_text(job)
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
-        ok = bool(body) or not (job["detail_url"] or job["ats"] == "successfactors")
+        ok = bool(body) or not (job["detail_url"] or job["ats"] in ("successfactors", "listing"))
         mode, days, derived, src = decide_mode(job, body)
         return key, {"v": 3, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
                      "mode": mode, "days": days, "derived": derived, "src": src}, ok
