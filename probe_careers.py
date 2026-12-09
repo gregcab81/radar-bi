@@ -136,14 +136,25 @@ def probe_site(name, bases):
         its = re.findall(r"<item[ >].*?</item>", r2["text"], re.S)
         links = lambda xs: {m.group(1) for x in xs for m in [re.search(r"<link>\s*([^<\s]+)", x)] if m}
         pages[extra] = {"status": r2["status"], "item": len(its), "nuovi_rispetto_alla_prima": len(links(its) - links(items))}
-    out["rss_esempio"] = {"item_prima_pagina": len(items), "canale": rr["text"][:500],
-                          "primo_item": items[0][:1500] if items else "", "paginazione": pages}
+    first = items[0] if items else ""
+    no_desc = re.sub(r"<description>.*?</description>", "<description>...</description>", first, flags=re.S)
+    out["rss_esempio"] = {"item_prima_pagina": len(items), "paginazione": pages,
+                          "tag_item": sorted(set(re.findall(r"<([a-zA-Z:]+)[ >]", first))),
+                          "primo_item_senza_descrizione": no_desc[:900]}
     # una pagina di annuncio: dati strutturati
     sample = (job_urls or re.findall(r'href="([^"]*/job/[^"]+)"', sr["text"]))[:1]
     if sample:
         jp = fetch(urllib.parse.urljoin(origin + "/", sample[0]))
+        html_ = jp["text"]
+        body = re.sub(r"\s+", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_, flags=re.S | re.I))
+        text_only = re.sub(r"<[^>]+>", " ", body)
         out["pagina_annuncio"] = {"url": jp["url"], "status": jp["status"], "errore": jp.get("error"),
-                                  "jobposting": job_posting(jp["text"])}
+                                  "jobposting": job_posting(html_),
+                                  "title_tag": (re.search(r"<title>(.*?)</title>", html_, re.S) or [None, ""])[1].strip()[:200],
+                                  "meta": re.findall(r'<meta[^>]+(?:property|name)="((?:og:|twitter:)?(?:title|description|locale)[^"]*)"[^>]*content="([^"]{0,200})"', html_)[:6],
+                                  "itemprop": re.findall(r'itemprop="([^"]+)"(?:[^>]*content="([^"]{0,80})")?', html_)[:20],
+                                  "classi_utili": sorted(set(re.findall(r'class="([^"]*(?:job|location|date|description)[^"]*)"', html_)))[:25],
+                                  "testo_iniziale": re.sub(r"\s+", " ", text_only)[:1200]}
         out["ats"] = sorted(set(out["ats"]) | set(detect(jp["text"], jp["url"])))
     return out
 
