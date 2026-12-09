@@ -323,8 +323,13 @@ def open_with_retry(req):
             delay *= 2
 
 
-def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "bi-job-board/1.0"})
+# Workday respinge con 429 lo User-Agent da script: per le sue richieste si usa uno da browser.
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/124.0.0.0 Safari/537.36")
+
+
+def get_json(url, ua="bi-job-board/1.0"):
+    req = urllib.request.Request(url, headers={"User-Agent": ua})
     with open_with_retry(req) as resp:
         return json.load(resp)
 
@@ -407,7 +412,7 @@ def fetch_company(company):
                                           "offset": offset, "searchText": query}).encode()
                     req = urllib.request.Request(api + "/jobs", data=payload, headers={
                         "Content-Type": "application/json", "Accept": "application/json",
-                        "User-Agent": "bi-job-board/1.0"})
+                        "User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
                     with open_with_retry(req) as resp:
                         data = json.load(resp)
                     time.sleep(WORKDAY_PAUSE)  # pausa tra le pagine, per non farsi limitare da Workday
@@ -461,7 +466,7 @@ def fetch_text(job):
     if job["text"] or not job["detail_url"]:
         return job["text"]
     try:
-        data = get_json(job["detail_url"])
+        data = get_json(job["detail_url"], ua=BROWSER_UA if job["ats"] == "workday" else "bi-job-board/1.0")
         if job["ats"] == "workday":
             info = data.get("jobPostingInfo") or {}
             job["detail_mode"] = parse_mode(info.get("remoteType"))

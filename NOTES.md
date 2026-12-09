@@ -15,6 +15,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - Le richieste HTTP ritentano su 429 e 503 fino a 5 tentativi, con backoff
   (10s, 20s, 40s, 80s) o `Retry-After` se più lungo. Tra le pagine Workday c'è una pausa di 1,5s.
   Le aziende Workday (LEGO, Mars, Mondelez) si scaricano una alla volta, non in parallelo.
+  Le richieste Workday usano uno User-Agent da browser (`BROWSER_UA`): con `bi-job-board/1.0` LEGO e Mars davano 429
+  già alla prima richiesta (run 48338798813). Esito del cambio: vedi sotto "Cosa non è verificato".
   LEGO e Mars fanno solo 2 ricerche (`queries`: business intelligence, power bi) invece di 4: restano fuori i titoli
   trovati solo da "analytics" e "insights". Mondelez ne fa 4.
   Motivo: i run del 4 dicembre davano `HTTP Error 429` su LEGO e Mars, con 0 annunci grezzi.
@@ -47,6 +49,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - Logo e bandiere dipendono da servizi esterni (Google favicons, flagcdn): non verificati da qui.
 - RAL e giorni da remoto sono estratti con espressioni regolari, provate solo con testi finti.
 - I nomi dei campi di modalità di lavoro degli ATS (soprattutto Workday `remoteType` e Ashby `workplaceType`) non sono verificati: si vede da `modalita_fonte` nel report.
+
+- Se LEGO e Mars danno ancora 429 con lo User-Agent da browser, il blocco è sull'IP dei server GitHub.
 
 ## Prossimi passi
 - Aggiungere altre aziende, verificando prima il sito carriere (ATS e token reali).
