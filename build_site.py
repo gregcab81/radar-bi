@@ -40,23 +40,23 @@ COMPANIES = [
     # --- Feed leggibili (token valorizzato) ---
     # Workday: token = tenant; host e site dall'URL dell'annuncio. remote_required=False
     # perche' la localita' Workday non dice quasi mai "remote".
-    {"name": "LEGO", "country": "DK", "ats": "workday", "token": "lego",
+    {"name": "LEGO", "domain": "lego.com", "country": "DK", "ats": "workday", "token": "lego",
      "host": "lego.wd103.myworkdayjobs.com", "site": "LEGO_External", "remote_required": False},
-    {"name": "Mondelez", "country": "IT", "ats": "workday", "token": "mdlz",
+    {"name": "Mondelez", "domain": "mondelezinternational.com", "country": "IT", "ats": "workday", "token": "mdlz",
      "host": "wd3.myworkdaysite.com", "site": "External",
      "job_base": "https://wd3.myworkdaysite.com/recruiting/mdlz/External", "remote_required": False},
-    {"name": "Mars", "country": "IT", "ats": "workday", "token": "mars",
+    {"name": "Mars", "domain": "mars.com", "country": "IT", "ats": "workday", "token": "mars",
      "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False},
-    {"name": "AbbVie", "country": "IT", "ats": "smartrecruiters", "token": "abbvie", "remote_required": False},
-    {"name": "Kiabi", "country": "FR", "ats": "smartrecruiters", "token": "kiabi", "remote_required": False},
-    {"name": "Accor", "country": "FR", "ats": "smartrecruiters", "token": "accor", "remote_required": False},
-    {"name": "Scalapay", "country": "IT", "ats": "greenhouse", "token": "scalapaysrl", "remote_required": False},
-    {"name": "Deliveroo", "country": "UK", "ats": "greenhouse", "token": "deliveroo", "remote_required": False},
-    {"name": "Satispay", "country": "IT", "ats": "ashby", "token": "satispay", "remote_required": False},
-    {"name": "Qonto", "country": "FR", "ats": "ashby", "token": "qonto", "remote_required": False},
-    {"name": "Docebo", "country": "IT", "ats": "ashby", "token": "docebo", "remote_required": False},
-    {"name": "Serenis", "country": "IT", "ats": "ashby", "token": "serenis", "remote_required": False},
-    {"name": "Alpinestars", "country": "IT", "ats": "lever", "token": "alpinestars", "remote_required": False},
+    {"name": "AbbVie", "domain": "abbvie.com", "country": "IT", "ats": "smartrecruiters", "token": "abbvie", "remote_required": False},
+    {"name": "Kiabi", "domain": "kiabi.com", "country": "FR", "ats": "smartrecruiters", "token": "kiabi", "remote_required": False},
+    {"name": "Accor", "domain": "accor.com", "country": "FR", "ats": "smartrecruiters", "token": "accor", "remote_required": False},
+    {"name": "Scalapay", "domain": "scalapay.com", "country": "IT", "ats": "greenhouse", "token": "scalapaysrl", "remote_required": False},
+    {"name": "Deliveroo", "domain": "deliveroo.com", "country": "UK", "ats": "greenhouse", "token": "deliveroo", "remote_required": False},
+    {"name": "Satispay", "domain": "satispay.com", "country": "IT", "ats": "ashby", "token": "satispay", "remote_required": False},
+    {"name": "Qonto", "domain": "qonto.com", "country": "FR", "ats": "ashby", "token": "qonto", "remote_required": False},
+    {"name": "Docebo", "domain": "docebo.com", "country": "IT", "ats": "ashby", "token": "docebo", "remote_required": False},
+    {"name": "Serenis", "domain": "serenis.it", "country": "IT", "ats": "ashby", "token": "serenis", "remote_required": False},
+    {"name": "Alpinestars", "domain": "alpinestars.com", "country": "IT", "ats": "lever", "token": "alpinestars", "remote_required": False},
     # --- Solo link di ricerca (nessun feed pubblico semplice) ---
     {"name": "Campari", "country": "IT", "ats": "phenom", "token": None},
     {"name": "Heineken", "country": "NL", "ats": "successfactors", "token": None},
@@ -82,7 +82,8 @@ TITLE_RE = re.compile(
 )
 # Esclude consulenza, stage, freelance.
 EXCLUDE_RE = re.compile(
-    r"(consult|consulenza|advisory|freelance|contractor|intern\b|stage\b|tirocin|working student|werkstudent)",
+    r"(consult|consulenza|advisory|freelance|contractor|intern\b|stage\b|tirocin|working student|werkstudent"
+    r"|junior|\bjr\b|entry.level|graduate|trainee|apprentice|stagista)",
     re.IGNORECASE,
 )
 # Power BI e varianti, cercato nel corpo dell'annuncio (non DAX: e' anche un indice di borsa).
@@ -107,15 +108,116 @@ COUNTRY_HINTS = [
     ("PT", r"portugal|lisbon|porto\b"),
     ("IE", r"ireland|dublin"),
     ("UK", r"united kingdom|\buk\b|england|london|manchester"),
+    ("SE", r"sweden|sverige|stockholm"),
+    ("NO", r"norway|norge|oslo"),
+    ("FI", r"finland|helsinki"),
+    ("GR", r"greece|athens"),
+    ("CZ", r"czech|prague|praha"),
+    ("HU", r"hungary|budapest"),
+    ("RO", r"romania|bucharest"),
+    ("LU", r"luxembourg"),
     ("US", r"united states|\busa\b|\bu\.s\.|america"),
+    # fuori Europa: servono per riconoscerli ed escluderli
+    ("CN", r"china|shanghai|beijing"),
+    ("PH", r"philippines|manila"),
+    ("IN", r"india\b|bangalore|bengaluru|mumbai|hyderabad"),
+    ("JP", r"japan|tokyo"),
+    ("SG", r"singapore"),
+    ("AU", r"australia|sydney|melbourne"),
+    ("CA", r"canada|toronto|vancouver"),
+    ("BR", r"brazil|brasil|s.o paulo"),
+    ("MX", r"mexico|m.xico"),
+    ("AE", r"dubai|emirates"),
 ]
 
+# Paesi europei: si tengono gli annunci con almeno una sede qui, o con paese non riconosciuto.
+EUROPE = {"AL", "AD", "AT", "BA", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR",
+          "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT",
+          "RO", "RS", "SE", "SI", "SK", "SM", "UA", "UK"}
+# Codici ISO a due lettere accettati quando la localita' finisce con ", XX" (SmartRecruiters).
+ISO_COUNTRIES = EUROPE | {"GB", "US", "CA", "MX", "BR", "AR", "CL", "CO", "CN", "JP", "IN", "SG", "AU", "NZ", "AE",
+                          "SA", "IL", "ZA", "HK", "KR", "PH", "TH", "VN", "MY", "ID", "TR", "EG", "MA", "RU"}
 
-def guess_country(location, fallback=""):
+
+def guess_country(location, fallback="", iso=False):
+    """Paese dalla localita'. iso=True: accetta anche il codice a due lettere finale (", US", ", GB")."""
+    if iso:
+        m = re.search(r",\s*([A-Za-z]{2})\s*$", location or "")
+        if m and m.group(1).upper() in ISO_COUNTRIES:
+            code = m.group(1).upper()
+            return "UK" if code == "GB" else code
     for code, pat in COUNTRY_HINTS:
         if re.search(pat, location or "", re.IGNORECASE):
             return code
     return fallback
+
+
+LEVEL_RULES = [
+    ("Head", re.compile(r"\bhead\b|vice president|\bvp\b|chief|\bcdo\b|\bcio\b", re.IGNORECASE)),
+    ("Director", re.compile(r"director|direttore", re.IGNORECASE)),
+    ("Lead", re.compile(r"\blead\b|\bleader\b|principal|\bstaff\b|responsabile", re.IGNORECASE)),
+    ("Manager", re.compile(r"manager", re.IGNORECASE)),
+    ("Senior", re.compile(r"senior|\bsr\b", re.IGNORECASE)),
+]
+
+
+def guess_level(title):
+    """Livello dal titolo, nell'ordine Head > Director > Lead > Manager > Senior. Vuoto se non indicato."""
+    for label, pat in LEVEL_RULES:
+        if pat.search(title or ""):
+            return label
+    return ""
+
+
+_CUR = r"(?:€|£|\$|EUR|GBP|USD|CHF)"
+_NUM = r"\d{1,3}(?:[.,]\d{3})+|\d{2,3}\s?[kK]\b|\d{5,6}"
+RANGE_RE = re.compile(
+    rf"({_CUR})?\s*({_NUM})\s*({_CUR})?(?:\s*[-–—]\s*|\s+(?:to|and|a|e)\s+)({_CUR})?\s*({_NUM})\s*({_CUR})?",
+    re.IGNORECASE)
+SALARY_WORD_RE = re.compile(r"(RAL|salary|salario|stipendio|retribuzione|compensation|pay range|gross annual)", re.IGNORECASE)
+SINGLE_RAL_RE = re.compile(rf"\bRAL\b\D{{0,20}}({_CUR})?\s*({_NUM})", re.IGNORECASE)
+CUR_SYMBOL = {"EUR": "€", "GBP": "£", "USD": "$", "CHF": "CHF "}
+
+
+def _amount(token):
+    t = token.strip().lower().replace(" ", "")
+    if t.endswith("k"):
+        return int(t[:-1]) * 1000
+    return int(re.sub(r"[.,]", "", t))
+
+
+def _cur_symbol(code):
+    code = (code or "€").upper()
+    return CUR_SYMBOL.get(code, code)
+
+
+def extract_ral(text):
+    """Cerca nel testo un intervallo di retribuzione annua (es. '€40-50k') solo se c'e' una valuta o la parola RAL/salary.
+    Restituisce '' se non trova nulla di plausibile: in molti annunci italiani la RAL non c'e'."""
+    for m in RANGE_RE.finditer(text or ""):
+        cur = m.group(1) or m.group(3) or m.group(4) or m.group(6)
+        near = SALARY_WORD_RE.search((text or "")[max(0, m.start() - 60):m.start()])
+        if not cur and not near:
+            continue
+        try:
+            lo, hi = _amount(m.group(2)), _amount(m.group(5))
+        except ValueError:
+            continue
+        if 15000 <= lo <= hi <= 600000 and hi <= lo * 3:
+            sym = _cur_symbol(cur)
+            if lo % 1000 == 0 and hi % 1000 == 0:
+                return f"{sym}{lo // 1000}–{hi // 1000}k"
+            return f"{sym}{lo:,}–{hi:,}".replace(",", ".")
+    m = SINGLE_RAL_RE.search(text or "")
+    if m:
+        try:
+            v = _amount(m.group(2))
+        except ValueError:
+            return ""
+        if 15000 <= v <= 600000:
+            sym = _cur_symbol(m.group(1))
+            return f"{sym}{v // 1000}k" if v % 1000 == 0 else f"{sym}{v:,}".replace(",", ".")
+    return ""
 
 
 def strip_html(s):
@@ -158,6 +260,7 @@ def get_json(url):
 def norm(company, title, location, url, updated, remote, req_id=None, text="", detail_url=None, ats_id=None):
     return {
         "company": company["name"],
+        "domain": company.get("domain", ""),
         "country": "",
         "title": (title or "").strip(),
         "location": (location or "").strip(),
@@ -306,7 +409,8 @@ def group_jobs(jobs):
             continue
         key = (j["company"], j["req_id"] or j["title"].lower())
         g = groups.get(key)
-        place = {"loc": j["location"], "url": j["url"], "country": guess_country(j["location"])}
+        place = {"loc": j["location"], "url": j["url"],
+                 "country": guess_country(j["location"], iso=(j["ats"] == "smartrecruiters"))}
         if g is None:
             j = dict(j)
             j["places"] = [place]
@@ -317,6 +421,11 @@ def group_jobs(jobs):
     for g in groups.values():
         g["countries"] = sorted({p["country"] for p in g["places"] if p["country"]})
     return list(groups.values())
+
+
+def in_scope(job):
+    """Tiene l'annuncio se almeno una sede e' in Europa o se il paese non e' riconosciuto."""
+    return not job["countries"] or any(c in EUROPE for c in job["countries"])
 
 
 def career_search_links():
@@ -338,7 +447,14 @@ main{max-width:980px;margin:0 auto;padding:20px}
 input,select{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:14px}
 input[type=text]{flex:1;min-width:220px}
 label{font-size:14px}
-.card{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;gap:12px;align-items:flex-start}
+.logo{width:32px;height:32px;border-radius:6px;object-fit:contain;flex:none;background:#f1f3f5}
+.body{flex:1;min-width:0}
+.flag{vertical-align:-2px;margin-left:6px;border-radius:2px}
+.pills{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;padding:2px 9px;border-radius:999px;background:#e9ecef;color:#343a40}
+.pill.lvl{background:#e3ecf7;color:#1d3557}
+.pill.ral{background:#e9ecef;color:#343a40}
 .card a{color:#1d3557;font-weight:600;text-decoration:none}
 .meta{font-size:13px;color:#555;margin-top:3px}
 .star{color:#e0a100;margin-right:4px}
@@ -365,6 +481,15 @@ const JOBS = __DATA__;
 const LINKS = __LINKS__;
 const q = document.getElementById("q"), c = document.getElementById("c"), p = document.getElementById("p"), list = document.getElementById("list");
 [...new Set(JOBS.flatMap(j => j.countries))].sort().forEach(x => c.add(new Option(x, x)));
+function flag(code){
+  const k = (code === "UK" ? "gb" : code).toLowerCase();
+  return '<img class="flag" src="https://flagcdn.com/w20/' + esc(k) + '.png" width="20" height="15" alt="' + esc(code) + '" title="' + esc(code) + '" onerror="this.outerHTML=\'<span class=&quot;tag&quot;>\'+this.alt+\'</span>\'">';
+}
+function logo(j){
+  return j.domain
+    ? '<img class="logo" src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(j.domain) + '&sz=64" alt="" onerror="this.style.visibility=\'hidden\'">'
+    : '<span class="logo"></span>';
+}
 function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function render(){
   const t = q.value.toLowerCase(), k = c.value;
@@ -375,13 +500,17 @@ function render(){
     const places = j.places.length > 1
       ? '<div class="places">' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join("") + '</div>'
       : "";
-    return '<div class="card">' + (j.powerbi ? '<span class="star" title="Power BI citato">&#9733;</span>' : '') +
+    const pills = (j.level ? '<span class="pill lvl lvl-' + esc(j.level.toLowerCase()) + '">' + esc(j.level) + '</span>' : '') +
+      (j.ral ? '<span class="pill ral" title="Retribuzione indicata nell\'annuncio">' + esc(j.ral) + '</span>' : '');
+    return '<div class="card">' + logo(j) + '<div class="body">' +
+      (j.powerbi ? '<span class="star" title="Power BI citato">&#9733;</span>' : '') +
       '<a href="' + esc(first.url) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' +
-      j.countries.map(x => '<span class="tag">' + esc(x) + '</span>').join("") +
+      j.countries.map(flag).join("") +
       (j.isNew ? '<span class="tag new">nuovo</span>' : '') +
       '<div class="meta">' + esc(j.company) + ' - ' +
       esc(j.places.length > 1 ? j.places.length + ' sedi' : (first.loc || 'località non indicata')) +
-      ' - ' + esc(j.updated) + '</div>' + places + '</div>';
+      ' - ' + esc(j.updated) + '</div>' +
+      (pills ? '<div class="pills">' + pills + '</div>' : '') + places + '</div></div>';
   }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
 }
 q.oninput = render; c.onchange = render; p.onchange = render; render();
@@ -416,21 +545,37 @@ def main():
     for j in raw:
         raw_count[j["company"]] = raw_count.get(j["company"], 0) + 1
     jobs = group_jobs([j for j in raw if is_bi(j)])
+    # Filtro geografico: solo Italia ed Europa (si tiene anche chi ha il paese non riconosciuto).
+    out_of_scope = {}
+    for j in jobs:
+        if not in_scope(j):
+            out_of_scope[j["company"]] = out_of_scope.get(j["company"], 0) + 1
+    jobs = [j for j in jobs if in_scope(j)]
 
-    # Power BI nel corpo: solo sugli annunci che hanno passato il filtro sul titolo.
+    # Power BI e RAL nel corpo: solo sugli annunci che hanno passato i filtri su titolo e paese.
+    # La cache salva {"pbi": bool, "ral": str}; le voci vecchie (solo bool) vengono rifatte.
     def check(job):
         key = job["places"][0]["url"]
-        if key in cache:
-            return key, cache[key]
-        text = job["title"] + " " + fetch_text(job)
-        return key, bool(PBI_RE.search(text))
+        hit = cache.get(key)
+        if isinstance(hit, dict):
+            return key, hit, True
+        body = fetch_text(job)
+        text = job["title"] + " " + body
+        # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
+        ok = bool(body) or not job["detail_url"]
+        return key, {"pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body)}, ok
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        for job, (key, flag) in zip(jobs, pool.map(check, jobs)):
-            job["powerbi"] = flag
-            cache[key] = flag
+        for job, (key, res, ok) in zip(jobs, pool.map(check, jobs)):
+            job["powerbi"] = res["pbi"]
+            job["ral"] = res["ral"]
+            if ok:
+                cache[key] = res
+            else:
+                cache.pop(key, None)
 
     for j in jobs:
+        j["level"] = guess_level(j["title"])
         j["isNew"] = j["places"][0]["url"] not in seen
         for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id"):
             j.pop(k, None)
@@ -448,7 +593,10 @@ def main():
         "eseguito_utc": now,
         "annunci_totali": len(jobs),
         "annunci_con_power_bi": sum(j["powerbi"] for j in jobs),
-        "per_azienda": {c["name"]: {"grezzi": raw_count.get(c["name"], 0), "dopo_filtro": kept.get(c["name"], 0)}
+        "annunci_con_ral": sum(1 for j in jobs if j["ral"]),
+        "annunci_senza_paese": sum(1 for j in jobs if not j["countries"]),
+        "per_azienda": {c["name"]: {"grezzi": raw_count.get(c["name"], 0), "dopo_filtro": kept.get(c["name"], 0),
+                                    "fuori_europa": out_of_scope.get(c["name"], 0)}
                         for c in active},
         "errori_feed": ERRORS,
         "errori_dettaglio": DETAIL_ERRORS[:20],
