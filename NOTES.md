@@ -15,7 +15,11 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   legge `/sitemap.xml` (tutti gli annunci), apre solo le pagine il cui titolo nell'indirizzo passa il filtro BI e ne
   estrae titolo, sede (`itemprop=streetAddress`, es. "Sesto San Giovanni, Milan, IT, 20099"), data e testo.
   Il feed RSS (`/services/rss/job/?keywords=`) esiste ma restituisce al massimo 20 annunci e ignora la paginazione,
-  quindi non si usa. Massimo 80 pagine aperte per run.
+  quindi non si usa. Massimo 80 pagine aperte per run (`max_pages` in `COMPANIES` per cambiarlo: Nestlé 150, perché la
+  sitemap ha ~2000 annunci). Se i candidati superano il tetto, il report ha un `avvisi` con il numero.
+- Nestlé: `jobdetails.nestle.com` (stesso collegamento). Barilla (`jobs.barillagroup.com`, ricerca `/search/`) e Peroni
+  (`careersasahiinternational.jobs.hr.cloud.sap/BIRRA_PERONI/`, percorsi `/go/...`) sembrano SuccessFactors: da verificare
+  con `probe-career-sites` prima di attivarli.
 - Le altre aziende hanno token `None`: restano solo come link di ricerca carriere.
 - Le richieste HTTP ritentano su 429 e 503 fino a 5 tentativi, con backoff
   (10s, 20s, 40s, 80s) o `Retry-After` se più lungo. Tra le pagine Workday c'è una pausa di 1,5s.

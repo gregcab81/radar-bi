@@ -103,8 +103,17 @@ def probe_site(name, bases):
     if not origin:
         return out
     out["origine"] = origin
-    # sitemap (anche indice di sitemap)
-    sm = fetch(origin + "/sitemap.xml", accept="application/xml,text/xml,*/*")
+    robots = fetch(origin + "/robots.txt", accept="text/plain,*/*")
+    out["robots_sitemap"] = re.findall(r"(?im)^\s*sitemap:\s*(\S+)", robots["text"])[:6]
+    prefix = urllib.parse.urlsplit(bases[0]).path.strip("/").split("/")[0] if bases else ""
+    sm_candidates = [origin + "/sitemap.xml"] + ([f"{origin}/{prefix}/sitemap.xml"] if prefix else []) + out["robots_sitemap"][:2]
+    # sitemap (anche indice di sitemap): si usa la prima che contiene indirizzi
+    sm = {"status": None, "text": "", "error": "nessuna"}
+    for cand in sm_candidates:
+        sm = fetch(cand, accept="application/xml,text/xml,*/*")
+        if locs(sm["text"]):
+            out["sitemap_usata"] = cand
+            break
     entry = {"status": sm["status"], "errore": sm.get("error")}
     urls = locs(sm["text"])
     if urls and all(u.endswith(".xml") or "sitemap" in u for u in urls[:5]):
@@ -173,7 +182,7 @@ def main():
     print("=== RIEPILOGO ===")
     for r in results:
         sm, jp = r.get("sitemap") or {}, (r.get("pagina_annuncio") or {}).get("jobposting")
-        print(f"[probe] {r['azienda']}: origine={r['origine']} ats={r['ats'] or '?'} "
+        print(f"[probe] {r['azienda']}: origine={r['origine']} ats={r['ats'] or '?'} sitemap={r.get('sitemap_usata')} robots={r.get('robots_sitemap')} "
               f"sitemap_annunci={sm.get('url_annunci')} jobposting={'si' if jp else 'no'}")
     print("=== DETTAGLIO ===")
     print(json.dumps(results, ensure_ascii=False, indent=1))

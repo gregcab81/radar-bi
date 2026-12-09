@@ -26,6 +26,7 @@ CACHE_FILE = OUT_DIR / "pbi_cache.json"
 REPORT_FILE = OUT_DIR / "ultimo_run.json"
 ERRORS = {}          # azienda -> messaggio di errore del feed
 DETAIL_ERRORS = []   # errori nella lettura del corpo degli annunci
+WARNINGS = []        # avvisi non bloccanti (es. troppi annunci da aprire)
 
 # ---------------------------------------------------------------------------
 # Aziende target. "token" = slug del board pubblico dell'ATS:
@@ -65,7 +66,8 @@ COMPANIES = [
     {"name": "Heineken", "country": "NL", "ats": "successfactors", "token": None},
     {"name": "Carlsberg", "domain": "carlsberggroup.com", "country": "DK", "ats": "successfactors",
      "token": "careers.carlsberg.com", "remote_required": False},   # sitemap + pagine annuncio
-    {"name": "Nestlé", "country": "CH", "ats": "successfactors", "token": None},
+    {"name": "Nestlé", "domain": "nestle.com", "country": "CH", "ats": "successfactors",
+     "token": "jobdetails.nestle.com", "remote_required": False, "max_pages": 150},   # sitemap da ~2000 annunci
     {"name": "Barilla", "country": "IT", "ats": "successfactors", "token": None},
     {"name": "Peroni (Asahi)", "country": "IT", "ats": "successfactors", "token": None},
     {"name": "Coca-Cola HBC", "country": "CH", "ats": "altro", "token": None},
@@ -385,15 +387,21 @@ def fetch_successfactors(company):
         children, urls = urls[:5], []
         for ch in children:
             urls += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(ch))
-    out, opened = [], 0
+    jobs = []
     for raw_url in urls:
         m = SF_JOB_RE.search(raw_url)
-        if not m:
-            continue
-        url = html.unescape(raw_url)
-        slug = html.unescape(urllib.parse.unquote(m.group(1))).replace("-", " ")
+        if m:
+            slug = html.unescape(urllib.parse.unquote(m.group(1))).replace("-", " ")
+            jobs.append((html.unescape(raw_url), slug, m.group(2),
+                         bool(TITLE_RE.search(slug)) and not EXCLUDE_RE.search(slug)))
+    limit = company.get("max_pages", SF_MAX_PAGES)
+    candidates = sum(1 for j in jobs if j[3])
+    if candidates > limit:
+        WARNINGS.append(f"{company['name']}: aperte solo {limit} pagine su {candidates} candidate")
+    out, opened = [], 0
+    for url, slug, job_id, passes in jobs:
         job = {"title": slug, "location": "", "date": "", "text": ""}
-        if TITLE_RE.search(slug) and not EXCLUDE_RE.search(slug) and opened < SF_MAX_PAGES:
+        if passes and opened < limit:
             opened += 1
             try:
                 job.update({k: v for k, v in parse_sf_page(get_text(url)).items() if v})
@@ -402,7 +410,7 @@ def fetch_successfactors(company):
                 DETAIL_ERRORS.append(f"{company['name']}: {exc}")
             time.sleep(SF_PAGE_PAUSE)
         out.append(norm(company, job["title"], job["location"], url, job["date"],
-                        REMOTE_RE.search(job["location"]), req_id=m.group(2), text=job["text"], ats_id=m.group(2)))
+                        REMOTE_RE.search(job["location"]), req_id=job_id, text=job["text"], ats_id=job_id))
     return out
 
 
@@ -787,6 +795,7 @@ def main():
         "per_azienda": {c["name"]: {"grezzi": raw_count.get(c["name"], 0), "dopo_filtro": kept.get(c["name"], 0),
                                     "fuori_europa": out_of_scope.get(c["name"], 0)}
                         for c in active},
+        "avvisi": WARNINGS,
         "errori_feed": ERRORS,
         "errori_dettaglio": DETAIL_ERRORS[:20],
         "errori_dettaglio_totali": len(DETAIL_ERRORS),
