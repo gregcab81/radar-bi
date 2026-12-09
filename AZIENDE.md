@@ -3,18 +3,19 @@
 File di tracciamento dell'elenco aziende (colonne `azienda`, `ats`, `url_annuncio_esempio` dell'Excel di lavoro).
 L'ATS è dedotto dall'indirizzo di esempio, salvo dove è scritto "verificato"; nessun parametro di tracciamento dei link è conservato.
 
-Stati: **FUNZIONA** = attivo nel sito; **IN PROVA** = attivato ma non ancora confermato da un run; **PRONTO** = l'ATS ha già un collegamento, basta aggiungere i dati; **DA VERIFICARE** = ATS non determinato o sito da guardare;
+Stati: **FUNZIONA** = attivo nel sito; **PRONTO** = l'ATS ha già un collegamento, basta aggiungere i dati; **DA VERIFICARE** = ATS non determinato o sito da guardare;
 **NON GESTITO** = ATS senza collegamento; **SENZA INDIRIZZO** = manca l'indirizzo di esempio.
 
-Conteggio: FUNZIONA 7, PRONTO 7, DA VERIFICARE 29, NON GESTITO 9, SENZA INDIRIZZO 3 (totale 55).
+Conteggio: FUNZIONA 8, PRONTO 7, DA VERIFICARE 28, NON GESTITO 9, SENZA INDIRIZZO 3 (totale 55).
 
 ## Elenco
 
 | Azienda | ATS / sito | Stato | Note |
 |---|---|---|---|
 | Campari Group | SuccessFactors (sito `careers.camparigroup.com`) | FUNZIONA | Sitemap + pagine; 93 annunci, pochi BI. |
+| Heineken Italia | Sito `careers.theheinekencompany.com` (Drupal, elenco `/job-listing?page=0%2C0%2CN`, indirizzi `/job/<marchio>/<paese>/<titolo>`) | FUNZIONA | 158 annunci letti, 1 BI (Polonia) nel run del 9/12. Il sito SuccessFactors classico (`career5.successfactors.eu/careers?company=C0000032666P`) è solo JavaScript e non si usa. Data dell'annuncio non disponibile. |
 | Carlsberg Italia | SuccessFactors (sito `careers.carlsberg.com`) | FUNZIONA | Sitemap + pagine; 105 annunci, 0 BI nel run del 9/12. |
-| Peroni (Asahi) | SuccessFactors (`careersasahiinternational.jobs.hr.cloud.sap`) | FUNZIONA | Sitemap condivisa con tutto il gruppo Asahi International (152 annunci). |
+| Peroni (Asahi) | SuccessFactors (`careersasahiinternational.jobs.hr.cloud.sap`) | FUNZIONA | Tutto il gruppo Asahi International (152 annunci, 11 BI nel run del 9/12, quasi tutti in Repubblica Ceca). Alcune sedi hanno un codice paese sbagliato nella fonte (es. "Prague, GB"). |
 | Nestlé Italiana | SuccessFactors (sito `jobdetails.nestle.com`) | FUNZIONA | Sitemap da ~2000 annunci; tetto 150 pagine per run. |
 | Mondelez Italia | Workday (`wd3.myworkdaysite.com`, tenant `mdlz`) | FUNZIONA | 4 ricerche per run. |
 | Mars Italia | Workday (`mars.wd3.myworkdayjobs.com`, sito `External`) | FUNZIONA | Funziona con User-Agent da browser; 2 ricerche per run. |
@@ -26,7 +27,6 @@ Conteggio: FUNZIONA 7, PRONTO 7, DA VERIFICARE 29, NON GESTITO 9, SENZA INDIRIZZ
 | Thales Alenia Space Italia | Workday (`thales.wd3.myworkdayjobs.com`, sito `Careers`) | PRONTO | È il sito del gruppo Thales, non solo Thales Alenia Space. |
 | Prysmian Group | Workday (`prysmiangroup.wd3.myworkdayjobs.com`, sito `Careers`) | PRONTO | Il collegamento Workday esiste. |
 | Bosch Italia | SmartRecruiters (`BoschGroup`) | PRONTO | Il collegamento SmartRecruiters esiste: basta il token. |
-| Heineken Italia | Sito `careers.theheinekencompany.com` (Drupal, elenco `/job-listing?page=N` con indirizzi `/job/<marchio>/<paese>/<titolo>`); SuccessFactors classico `career5.successfactors.eu/careers?company=C0000032666P` (solo JavaScript, non usato) | IN PROVA | Collegamento `listing` attivato il 9/12: legge l'elenco paginato, filtra sul titolo e apre solo gli annunci BI. Da confermare con il primo run. |
 | Coca-Cola HBC Italia | `careers.coca-colahellenic.com`, percorso `/ApplicationMethods` | DA VERIFICARE | ATS non determinato. |
 | Unilever Italia | `careers.unilever.com`, percorso `/sys/apply` | DA VERIFICARE | ATS non determinato. |
 | Lactalis Italia (Galbani) | `jobs.lactalisvaloreitalia.it`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Zegna. |
