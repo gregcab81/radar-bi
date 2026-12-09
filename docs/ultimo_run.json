@@ -1,23 +1,24 @@
 {
- "eseguito_utc": "2026-12-09 16:11",
- "annunci_totali": 31,
- "annunci_con_power_bi": 4,
- "annunci_con_ral": 5,
- "annunci_senza_paese": 12,
+ "eseguito_utc": "2026-12-09 16:23",
+ "annunci_totali": 55,
+ "annunci_con_power_bi": 13,
+ "annunci_con_ral": 6,
+ "annunci_senza_paese": 26,
  "modalita_lavoro": {
-  "Hybrid": 13,
-  "n.d.": 17,
-  "Remote": 1
+  "Hybrid": 23,
+  "n.d.": 30,
+  "Remote": 1,
+  "Onsite": 1
  },
  "modalita_fonte": {
   "ATS": 11,
-  "testo": 3
+  "testo": 14
  },
  "ibridi_con_giorni": 1,
  "per_azienda": {
   "LEGO": {
-   "grezzi": 65,
-   "dopo_filtro": 4,
+   "grezzi": 67,
+   "dopo_filtro": 5,
    "fuori_europa": 0
   },
   "Mondelez": {
@@ -51,7 +52,7 @@
    "fuori_europa": 0
   },
   "Deliveroo": {
-   "grezzi": 187,
+   "grezzi": 186,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -66,7 +67,7 @@
    "fuori_europa": 0
   },
   "Docebo": {
-   "grezzi": 42,
+   "grezzi": 41,
    "dopo_filtro": 1,
    "fuori_europa": 2
   },
@@ -89,16 +90,23 @@
    "grezzi": 105,
    "dopo_filtro": 0,
    "fuori_europa": 1
+  },
+  "Nestlé": {
+   "grezzi": 2040,
+   "dopo_filtro": 23,
+   "fuori_europa": 9
   }
  },
+ "avvisi": [],
  "errori_feed": {},
  "errori_dettaglio": [
   "LEGO: HTTP Error 429: Too Many Requests",
   "LEGO: HTTP Error 429: Too Many Requests",
   "LEGO: HTTP Error 429: Too Many Requests",
-  "Mars: HTTP Error 429: Too Many Requests",
   "LEGO: HTTP Error 429: Too Many Requests",
+  "LEGO: HTTP Error 429: Too Many Requests",
+  "Mars: HTTP Error 429: Too Many Requests",
   "Mars: HTTP Error 429: Too Many Requests"
  ],
- "errori_dettaglio_totali": 6
+ "errori_dettaglio_totali": 7
 }
