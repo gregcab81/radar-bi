@@ -1,17 +1,17 @@
 {
- "eseguito_utc": "2026-12-09 16:56",
- "annunci_totali": 55,
- "annunci_con_power_bi": 19,
+ "eseguito_utc": "2026-12-09 17:11",
+ "annunci_totali": 80,
+ "annunci_con_power_bi": 26,
  "annunci_con_ral": 5,
- "annunci_senza_paese": 12,
+ "annunci_senza_paese": 24,
  "modalita_lavoro": {
-  "Hybrid": 28,
-  "n.d.": 24,
-  "Remote": 1,
+  "Remote": 2,
+  "Hybrid": 39,
+  "n.d.": 37,
   "Onsite": 2
  },
  "modalita_fonte": {
-  "ATS": 13,
+  "ATS": 25,
   "testo": 18
  },
  "ibridi_con_giorni": 1,
@@ -27,9 +27,44 @@
    "fuori_europa": 8
   },
   "Mars": {
-   "grezzi": 238,
+   "grezzi": 239,
    "dopo_filtro": 2,
    "fuori_europa": 13
+  },
+  "Kimberly-Clark": {
+   "grezzi": 50,
+   "dopo_filtro": 1,
+   "fuori_europa": 4
+  },
+  "Haleon": {
+   "grezzi": 123,
+   "dopo_filtro": 1,
+   "fuori_europa": 5
+  },
+  "Yoox Net-a-Porter": {
+   "grezzi": 17,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "Leonardo": {
+   "grezzi": 140,
+   "dopo_filtro": 2,
+   "fuori_europa": 0
+  },
+  "Thales": {
+   "grezzi": 160,
+   "dopo_filtro": 6,
+   "fuori_europa": 1
+  },
+  "Prysmian": {
+   "grezzi": 119,
+   "dopo_filtro": 3,
+   "fuori_europa": 0
+  },
+  "Bosch": {
+   "grezzi": 800,
+   "dopo_filtro": 12,
+   "fuori_europa": 17
   },
   "AbbVie": {
    "grezzi": 689,
@@ -42,7 +77,7 @@
    "fuori_europa": 0
   },
   "Accor": {
-   "grezzi": 22,
+   "grezzi": 21,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -97,7 +132,7 @@
    "fuori_europa": 1
   },
   "Nestlé": {
-   "grezzi": 2040,
+   "grezzi": 2041,
    "dopo_filtro": 13,
    "fuori_europa": 19
   },
@@ -115,8 +150,19 @@
  "avvisi": [],
  "errori_feed": {},
  "errori_dettaglio": [
+  "Kimberly-Clark: HTTP Error 429: Too Many Requests",
   "LEGO: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests"
+  "LEGO: HTTP Error 429: Too Many Requests",
+  "Haleon: HTTP Error 429: Too Many Requests",
+  "Leonardo: HTTP Error 429: Too Many Requests",
+  "Leonardo: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Prysmian: HTTP Error 429: Too Many Requests",
+  "Prysmian: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests"
  ],
- "errori_dettaglio_totali": 2
+ "errori_dettaglio_totali": 13
 }
