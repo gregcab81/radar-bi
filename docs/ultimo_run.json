@@ -1,8 +1,8 @@
 {
- "eseguito_utc": "2026-12-09 14:46",
+ "eseguito_utc": "2026-12-09 15:32",
  "annunci_totali": 23,
  "annunci_con_power_bi": 2,
- "annunci_con_ral": 4,
+ "annunci_con_ral": 5,
  "annunci_senza_paese": 5,
  "modalita_lavoro": {
   "Hybrid": 13,
@@ -31,7 +31,7 @@
    "fuori_europa": 0
   },
   "AbbVie": {
-   "grezzi": 691,
+   "grezzi": 690,
    "dopo_filtro": 2,
    "fuori_europa": 23
   },
