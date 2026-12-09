@@ -1,12 +1,12 @@
 {
- "eseguito_utc": "2026-12-09 16:29",
- "annunci_totali": 44,
- "annunci_con_power_bi": 13,
+ "eseguito_utc": "2026-12-09 16:43",
+ "annunci_totali": 55,
+ "annunci_con_power_bi": 19,
  "annunci_con_ral": 5,
  "annunci_senza_paese": 12,
  "modalita_lavoro": {
   "Hybrid": 27,
-  "n.d.": 14,
+  "n.d.": 25,
   "Remote": 1,
   "Onsite": 2
  },
@@ -102,8 +102,8 @@
    "fuori_europa": 0
   },
   "Peroni (Asahi)": {
-   "grezzi": 6,
-   "dopo_filtro": 0,
+   "grezzi": 152,
+   "dopo_filtro": 11,
    "fuori_europa": 0
   }
  },
