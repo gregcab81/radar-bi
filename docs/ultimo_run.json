@@ -1,18 +1,18 @@
 {
- "eseguito_utc": "2026-12-09 16:51",
- "annunci_totali": 54,
+ "eseguito_utc": "2026-12-09 16:56",
+ "annunci_totali": 55,
  "annunci_con_power_bi": 19,
  "annunci_con_ral": 5,
  "annunci_senza_paese": 12,
  "modalita_lavoro": {
-  "Hybrid": 27,
+  "Hybrid": 28,
   "n.d.": 24,
   "Remote": 1,
   "Onsite": 2
  },
  "modalita_fonte": {
   "ATS": 13,
-  "testo": 17
+  "testo": 18
  },
  "ibridi_con_giorni": 1,
  "per_azienda": {
@@ -87,8 +87,8 @@
    "fuori_europa": 1
   },
   "Heineken": {
-   "grezzi": 10,
-   "dopo_filtro": 0,
+   "grezzi": 158,
+   "dopo_filtro": 1,
    "fuori_europa": 0
   },
   "Carlsberg": {
