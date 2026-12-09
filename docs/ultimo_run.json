@@ -1,12 +1,12 @@
 {
- "eseguito_utc": "2026-12-09 16:43",
- "annunci_totali": 55,
+ "eseguito_utc": "2026-12-09 16:51",
+ "annunci_totali": 54,
  "annunci_con_power_bi": 19,
  "annunci_con_ral": 5,
  "annunci_senza_paese": 12,
  "modalita_lavoro": {
   "Hybrid": 27,
-  "n.d.": 25,
+  "n.d.": 24,
   "Remote": 1,
   "Onsite": 2
  },
@@ -23,16 +23,16 @@
   },
   "Mondelez": {
    "grezzi": 160,
-   "dopo_filtro": 7,
+   "dopo_filtro": 6,
    "fuori_europa": 8
   },
   "Mars": {
-   "grezzi": 237,
+   "grezzi": 238,
    "dopo_filtro": 2,
-   "fuori_europa": 14
+   "fuori_europa": 13
   },
   "AbbVie": {
-   "grezzi": 690,
+   "grezzi": 689,
    "dopo_filtro": 2,
    "fuori_europa": 23
   },
@@ -85,6 +85,11 @@
    "grezzi": 93,
    "dopo_filtro": 1,
    "fuori_europa": 1
+  },
+  "Heineken": {
+   "grezzi": 10,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
   },
   "Carlsberg": {
    "grezzi": 105,
