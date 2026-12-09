@@ -1,12 +1,12 @@
 {
- "eseguito_utc": "2026-12-09 15:52",
- "annunci_totali": 29,
- "annunci_con_power_bi": 2,
+ "eseguito_utc": "2026-12-09 16:11",
+ "annunci_totali": 31,
+ "annunci_con_power_bi": 4,
  "annunci_con_ral": 5,
- "annunci_senza_paese": 11,
+ "annunci_senza_paese": 12,
  "modalita_lavoro": {
   "Hybrid": 13,
-  "n.d.": 15,
+  "n.d.": 17,
   "Remote": 1
  },
  "modalita_fonte": {
@@ -26,9 +26,9 @@
    "fuori_europa": 8
   },
   "Mars": {
-   "grezzi": 236,
+   "grezzi": 237,
    "dopo_filtro": 2,
-   "fuori_europa": 13
+   "fuori_europa": 14
   },
   "AbbVie": {
    "grezzi": 690,
@@ -51,7 +51,7 @@
    "fuori_europa": 0
   },
   "Deliveroo": {
-   "grezzi": 185,
+   "grezzi": 187,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -79,6 +79,16 @@
    "grezzi": 8,
    "dopo_filtro": 0,
    "fuori_europa": 0
+  },
+  "Campari": {
+   "grezzi": 93,
+   "dopo_filtro": 2,
+   "fuori_europa": 0
+  },
+  "Carlsberg": {
+   "grezzi": 105,
+   "dopo_filtro": 0,
+   "fuori_europa": 1
   }
  },
  "errori_feed": {},
@@ -86,8 +96,8 @@
   "LEGO: HTTP Error 429: Too Many Requests",
   "LEGO: HTTP Error 429: Too Many Requests",
   "LEGO: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests",
   "Mars: HTTP Error 429: Too Many Requests",
+  "LEGO: HTTP Error 429: Too Many Requests",
   "Mars: HTTP Error 429: Too Many Requests"
  ],
  "errori_dettaglio_totali": 6
