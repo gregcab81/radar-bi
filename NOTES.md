@@ -17,9 +17,12 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   Il feed RSS (`/services/rss/job/?keywords=`) esiste ma restituisce al massimo 20 annunci e ignora la paginazione,
   quindi non si usa. Massimo 80 pagine aperte per run (`max_pages` in `COMPANIES` per cambiarlo: Nestlé 150, perché la
   sitemap ha ~2000 annunci). Se i candidati superano il tetto, il report ha un `avvisi` con il numero.
-- Nestlé: `jobdetails.nestle.com` (stesso collegamento). Barilla (`jobs.barillagroup.com`, ricerca `/search/`) e Peroni
-  (`careersasahiinternational.jobs.hr.cloud.sap/BIRRA_PERONI/`, percorsi `/go/...`) sembrano SuccessFactors: da verificare
-  con `probe-career-sites` prima di attivarli.
+- Nestlé (`jobdetails.nestle.com`), Barilla (`jobs.barillagroup.com`, ~55 annunci) e Peroni
+  (`careersasahiinternational.jobs.hr.cloud.sap`, sitemap condivisa con tutto il gruppo Asahi International: si tengono solo gli
+  indirizzi che contengono `/BIRRA_PERONI/`, chiave `url_contains`) usano lo stesso collegamento. La sede si legge da
+  `itemprop=streetAddress`, altrimenti `addressLocality`+`addressCountry`, altrimenti `jobGeoLocation`. Nel log `[sf]` si vedono
+  i prefissi della sitemap e `[sf-loc]` segnala le pagine senza sede, per diagnosi.
+- Il codice paese a due lettere nella sede si riconosce con la lista ISO completa: un paese extra-Europa (es. PY, PA) viene escluso.
 - Le altre aziende hanno token `None`: restano solo come link di ricerca carriere.
 - Le richieste HTTP ritentano su 429 e 503 fino a 5 tentativi, con backoff
   (10s, 20s, 40s, 80s) o `Retry-After` se più lungo. Tra le pagine Workday c'è una pausa di 1,5s.

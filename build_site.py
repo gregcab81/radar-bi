@@ -68,8 +68,11 @@ COMPANIES = [
      "token": "careers.carlsberg.com", "remote_required": False},   # sitemap + pagine annuncio
     {"name": "Nestlé", "domain": "nestle.com", "country": "CH", "ats": "successfactors",
      "token": "jobdetails.nestle.com", "remote_required": False, "max_pages": 150},   # sitemap da ~2000 annunci
-    {"name": "Barilla", "country": "IT", "ats": "successfactors", "token": None},
-    {"name": "Peroni (Asahi)", "country": "IT", "ats": "successfactors", "token": None},
+    {"name": "Barilla", "domain": "barillagroup.com", "country": "IT", "ats": "successfactors",
+     "token": "jobs.barillagroup.com", "remote_required": False},   # sitemap da ~55 annunci
+    {"name": "Peroni (Asahi)", "domain": "birraperoni.it", "country": "IT", "ats": "successfactors",
+     "token": "careersasahiinternational.jobs.hr.cloud.sap", "url_contains": "/BIRRA_PERONI/",
+     "remote_required": False},   # sottosito Birra Peroni dentro il sito Asahi International
     {"name": "Coca-Cola HBC", "country": "CH", "ats": "altro", "token": None},
     {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
     {"name": "Danone", "country": "FR", "ats": "icims", "token": None},
@@ -101,10 +104,10 @@ REMOTE_RE = re.compile(
 )
 # Paese dedotto dalla localita' dell'annuncio (euristica: nomi di paesi e alcune citta').
 COUNTRY_HINTS = [
-    ("IT", r"italy|italia|milan|milano|roma\b|rome\b|torino|turin|bologna|assago|rozzano|bergamo|varese|monza|brescia|verona|padova|napoli|firenze"),
+    ("IT", r"italy|italia|parma|foggia|cremona|ascoli|melfi|milan|milano|roma\b|rome\b|torino|turin|bologna|assago|rozzano|bergamo|varese|monza|brescia|verona|padova|napoli|firenze"),
     ("CH", r"switzerland|svizzera|schweiz|suisse|zurich|zürich|lugano|vevey|geneva|ginevra|basel"),
     ("DK", r"denmark|danmark|billund|copenhagen|k.benhavn|aarhus"),
-    ("DE", r"germany|deutschland|berlin|munich|m.nchen|hamburg|frankfurt"),
+    ("DE", r"germany|deutschland|cologne|k.ln|berlin|munich|m.nchen|hamburg|frankfurt"),
     ("FR", r"france|paris|lyon|marseille"),
     ("ES", r"spain|espa.a|madrid|barcelona"),
     ("NL", r"netherlands|nederland|amsterdam|rotterdam"),
@@ -141,8 +144,11 @@ EUROPE = {"AL", "AD", "AT", "BA", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE"
           "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT",
           "RO", "RS", "SE", "SI", "SK", "SM", "UA", "UK"}
 # Codici ISO a due lettere accettati quando la localita' finisce con ", XX" (SmartRecruiters).
-ISO_COUNTRIES = EUROPE | {"GB", "US", "CA", "MX", "BR", "AR", "CL", "CO", "CN", "JP", "IN", "SG", "AU", "NZ", "AE",
-                          "SA", "IL", "ZA", "HK", "KR", "PH", "TH", "VN", "MY", "ID", "TR", "EG", "MA", "RU"}
+ISO_COUNTRIES = EUROPE | set(
+    "AE AF AG AI AM AO AR AS AU AW AZ BB BD BF BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CI CK CL CM CN CO CR CU "
+    "CV DJ DM DO DZ EC EG ER ET FJ GA GB GD GE GH GM GN GQ GT GU GW GY HK HN HT ID IL IN IQ IR JM JO JP KE KG KH KR KW "
+    "KZ LA LB LK LR LS LY MA MG ML MM MN MO MR MU MV MW MX MY MZ NA NE NG NI NP NZ OM PA PE PG PH PK PR PS PY QA RU RW "
+    "SA SC SD SG SL SN SO SR SV SY TH TJ TM TN TR TT TW TZ UG US UY UZ VE VN ZA ZM ZW".split())
 
 
 def guess_country(location, fallback="", iso=False):
@@ -376,7 +382,14 @@ def parse_sf_page(html_text):
         day = raw_date[:10] if re.match(r"\d{4}-\d{2}-\d{2}", raw_date) else ""
     i = html_text.find('class="jobdescription"')
     body = strip_html(html_text[i:i + 20000]) if i >= 0 else ""
-    return {"title": title, "location": _itemprop(html_text, "streetAddress"), "date": day, "text": body}
+    location = _itemprop(html_text, "streetAddress")
+    if not location:
+        parts = [_itemprop(html_text, k) for k in ("addressLocality", "addressCountry")]
+        location = ", ".join(x for x in parts if x)
+    if not location:
+        m = re.search(r'class="[^"]*jobGeoLocation[^"]*"[^>]*>\s*([^<]{2,120})<', html_text)
+        location = html.unescape(m.group(1)).strip() if m else ""
+    return {"title": title, "location": location, "date": day, "text": body}
 
 
 def fetch_successfactors(company):
@@ -387,6 +400,15 @@ def fetch_successfactors(company):
         children, urls = urls[:5], []
         for ch in children:
             urls += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(ch))
+    prefixes = {}
+    for u in urls:
+        seg = urllib.parse.urlsplit(u).path.strip("/").split("/")[0]
+        key = seg if seg != "job" else "(radice)"
+        prefixes[key] = prefixes.get(key, 0) + 1
+    print(f"[sf] {company['name']}: {len(urls)} indirizzi in sitemap, per prefisso: {prefixes}", file=sys.stderr)
+    if company.get("url_contains"):
+        urls = [u for u in urls if company["url_contains"] in u]
+        print(f"[sf] {company['name']}: {len(urls)} indirizzi con '{company['url_contains']}'", file=sys.stderr)
     jobs = []
     for raw_url in urls:
         m = SF_JOB_RE.search(raw_url)
@@ -398,13 +420,19 @@ def fetch_successfactors(company):
     candidates = sum(1 for j in jobs if j[3])
     if candidates > limit:
         WARNINGS.append(f"{company['name']}: aperte solo {limit} pagine su {candidates} candidate")
-    out, opened = [], 0
+    out, opened, no_loc_logged = [], 0, 0
     for url, slug, job_id, passes in jobs:
         job = {"title": slug, "location": "", "date": "", "text": ""}
         if passes and opened < limit:
             opened += 1
             try:
-                job.update({k: v for k, v in parse_sf_page(get_text(url)).items() if v})
+                page = get_text(url)
+                job.update({k: v for k, v in parse_sf_page(page).items() if v})
+                if not job["location"] and no_loc_logged < 3:
+                    no_loc_logged += 1
+                    hints = re.findall(r'(?:itemprop="(?:streetAddress|addressLocality|addressCountry|addressRegion)"[^>]*>'
+                                       r'|class="[^"]*(?:jobGeoLocation|job-location|jobLocation)[^"]*"[^>]*>[^<]{0,80})', page)[:6]
+                    print(f"[sf-loc] {company['name']} {slug}: sede vuota; indizi: {hints}", file=sys.stderr)
             except Exception as exc:
                 print(f"[detail] {company['name']} {slug}: {exc}", file=sys.stderr)
                 DETAIL_ERRORS.append(f"{company['name']}: {exc}")
