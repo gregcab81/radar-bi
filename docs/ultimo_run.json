@@ -1,63 +1,77 @@
 {
- "eseguito_utc": "2026-12-09 14:04",
- "annunci_totali": 57,
- "annunci_con_power_bi": 11,
+ "eseguito_utc": "2026-12-09 14:25",
+ "annunci_totali": 27,
+ "annunci_con_power_bi": 4,
+ "annunci_con_ral": 4,
+ "annunci_senza_paese": 9,
  "per_azienda": {
   "LEGO": {
-   "grezzi": 0,
-   "dopo_filtro": 0
+   "grezzi": 136,
+   "dopo_filtro": 4,
+   "fuori_europa": 0
   },
   "Mondelez": {
    "grezzi": 160,
-   "dopo_filtro": 16
+   "dopo_filtro": 7,
+   "fuori_europa": 9
   },
   "Mars": {
    "grezzi": 0,
-   "dopo_filtro": 0
+   "dopo_filtro": 0,
+   "fuori_europa": 0
   },
   "AbbVie": {
    "grezzi": 691,
-   "dopo_filtro": 25
+   "dopo_filtro": 2,
+   "fuori_europa": 23
   },
   "Kiabi": {
    "grezzi": 11,
-   "dopo_filtro": 2
+   "dopo_filtro": 2,
+   "fuori_europa": 0
   },
   "Accor": {
    "grezzi": 22,
-   "dopo_filtro": 0
+   "dopo_filtro": 0,
+   "fuori_europa": 0
   },
   "Scalapay": {
    "grezzi": 10,
-   "dopo_filtro": 2
+   "dopo_filtro": 2,
+   "fuori_europa": 0
   },
   "Deliveroo": {
    "grezzi": 191,
-   "dopo_filtro": 1
+   "dopo_filtro": 1,
+   "fuori_europa": 0
   },
   "Satispay": {
    "grezzi": 81,
-   "dopo_filtro": 6
+   "dopo_filtro": 6,
+   "fuori_europa": 0
   },
   "Qonto": {
    "grezzi": 62,
-   "dopo_filtro": 2
+   "dopo_filtro": 2,
+   "fuori_europa": 0
   },
   "Docebo": {
    "grezzi": 40,
-   "dopo_filtro": 3
+   "dopo_filtro": 1,
+   "fuori_europa": 2
   },
   "Serenis": {
    "grezzi": 3,
-   "dopo_filtro": 0
+   "dopo_filtro": 0,
+   "fuori_europa": 0
   },
   "Alpinestars": {
    "grezzi": 8,
-   "dopo_filtro": 0
+   "dopo_filtro": 0,
+   "fuori_europa": 0
   }
  },
  "errori_feed": {
-  "LEGO": "HTTP Error 429: Too Many Requests",
   "Mars": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [],
