@@ -1,7 +1,7 @@
 {
- "eseguito_utc": "2026-12-08 18:02",
- "annunci_totali": 60,
- "annunci_con_power_bi": 13,
+ "eseguito_utc": "2026-12-09 14:04",
+ "annunci_totali": 57,
+ "annunci_con_power_bi": 11,
  "per_azienda": {
   "LEGO": {
    "grezzi": 0,
@@ -9,22 +9,22 @@
   },
   "Mondelez": {
    "grezzi": 160,
-   "dopo_filtro": 17
+   "dopo_filtro": 16
   },
   "Mars": {
    "grezzi": 0,
    "dopo_filtro": 0
   },
   "AbbVie": {
-   "grezzi": 690,
-   "dopo_filtro": 27
+   "grezzi": 691,
+   "dopo_filtro": 25
   },
   "Kiabi": {
-   "grezzi": 10,
+   "grezzi": 11,
    "dopo_filtro": 2
   },
   "Accor": {
-   "grezzi": 20,
+   "grezzi": 22,
    "dopo_filtro": 0
   },
   "Scalapay": {
@@ -32,11 +32,11 @@
    "dopo_filtro": 2
   },
   "Deliveroo": {
-   "grezzi": 190,
+   "grezzi": 191,
    "dopo_filtro": 1
   },
   "Satispay": {
-   "grezzi": 79,
+   "grezzi": 81,
    "dopo_filtro": 6
   },
   "Qonto": {
@@ -44,7 +44,7 @@
    "dopo_filtro": 2
   },
   "Docebo": {
-   "grezzi": 37,
+   "grezzi": 40,
    "dopo_filtro": 3
   },
   "Serenis": {
@@ -52,7 +52,7 @@
    "dopo_filtro": 0
   },
   "Alpinestars": {
-   "grezzi": 9,
+   "grezzi": 8,
    "dopo_filtro": 0
   }
  },
