@@ -24,7 +24,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - Sul sito ogni annuncio è una riga sola: logo azienda (favicon dal campo `domain` di `COMPANIES`, via Google),
   titolo con bandiera del paese (flagcdn.com), azienda, località (con più sedi: "N sedi", clic per l'elenco),
   data, e pill: livello (Head/Director/Lead/Manager/Senior, dal titolo), modalità di lavoro, RAL.
-- RAL: estratta dal testo (`extract_ral`), sempre in migliaia (`€40–50k`, `$122–168k`). Spesso vuota, soprattutto in Italia.
+- RAL: estratta dal testo (`extract_ral`), sempre in migliaia (`€40–50k`, `$122–168k`). Accetta come separatore delle
+  migliaia punto, virgola, apostrofo (`40'000`, anche `’`) e spazio. Spesso vuota, soprattutto in Italia.
   Colore dal valore centrale, senza convertire la valuta: verde > 75, rosso < 60, giallo in mezzo
   (`RAL_GREEN_K`, `RAL_RED_K`).
 - Modalità di lavoro (Remoto / Ibrido / In sede), in ordine di priorità: campo dell'ATS (Lever e Ashby
@@ -32,7 +33,7 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   località "remote" > testo dell'annuncio. Dal testo si leggono anche i giorni da remoto ("2 days remote",
   "2 giorni da remoto"); se c'è solo "3 giorni in ufficio" i giorni da remoto sono 5 meno quelli, e la pill
   mostra `~`. Il report ha `modalita_lavoro`, `modalita_fonte` (ATS / località / testo) e `ibridi_con_giorni`.
-- `docs/pbi_cache.json` salva per annuncio `{"v": 2, pbi, ral, mode, days, derived, src}`; le voci di
+- `docs/pbi_cache.json` salva per annuncio `{"v": 3, pbi, ral, mode, days, derived, src}`; le voci di
   versione diversa vengono ricalcolate.
 - `.github/workflows/jobs.yml` esegue lo script ogni giorno alle 06:00 UTC
   e committa `docs/` se cambia qualcosa.

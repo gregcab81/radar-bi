@@ -170,7 +170,8 @@ def guess_level(title):
 
 
 _CUR = r"(?:€|£|\$|EUR|GBP|USD|CHF)"
-_NUM = r"\d{1,3}(?:[.,]\d{3})+|\d{2,3}\s?[kK]\b|\d{5,6}"
+_SEP = "[.,'\u2019\u02bc`\u202f\u00a0 ]"   # separatori delle migliaia: . , ' ’ spazio (anche non separabile)
+_NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+|\d{{2,3}}\s?[kK]\b|\d{{5,6}}"
 RANGE_RE = re.compile(
     rf"({_CUR})?\s*({_NUM})\s*({_CUR})?(?:\s*[-–—]\s*|\s+(?:to|and|a|e)\s+)({_CUR})?\s*({_NUM})\s*({_CUR})?",
     re.IGNORECASE)
@@ -180,10 +181,10 @@ CUR_SYMBOL = {"EUR": "€", "GBP": "£", "USD": "$", "CHF": "CHF "}
 
 
 def _amount(token):
-    t = token.strip().lower().replace(" ", "")
+    t = token.strip().lower()
     if t.endswith("k"):
-        return int(t[:-1]) * 1000
-    return int(re.sub(r"[.,]", "", t))
+        return int(t[:-1].strip()) * 1000
+    return int(re.sub(_SEP, "", t))
 
 
 def _cur_symbol(code):
@@ -642,18 +643,18 @@ def main():
     jobs = [j for j in jobs if in_scope(j)]
 
     # Power BI e RAL nel corpo: solo sugli annunci che hanno passato i filtri su titolo e paese.
-    # La cache salva {"v": 2, "pbi", "ral", "mode", "days", "derived", "src"}; le voci di versione diversa vengono rifatte.
+    # La cache salva {"v": 3, "pbi", "ral", "mode", "days", "derived", "src"}; le voci di versione diversa vengono rifatte.
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        if isinstance(hit, dict) and hit.get("v") == 2:
+        if isinstance(hit, dict) and hit.get("v") == 3:
             return key, hit, True
         body = fetch_text(job)
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
         ok = bool(body) or not job["detail_url"]
         mode, days, derived, src = decide_mode(job, body)
-        return key, {"v": 2, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
+        return key, {"v": 3, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
                      "mode": mode, "days": days, "derived": derived, "src": src}, ok
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
