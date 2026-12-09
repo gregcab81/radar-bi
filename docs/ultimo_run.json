@@ -1,12 +1,12 @@
 {
- "eseguito_utc": "2026-12-09 15:43",
- "annunci_totali": 23,
+ "eseguito_utc": "2026-12-09 15:52",
+ "annunci_totali": 29,
  "annunci_con_power_bi": 2,
  "annunci_con_ral": 5,
- "annunci_senza_paese": 5,
+ "annunci_senza_paese": 11,
  "modalita_lavoro": {
   "Hybrid": 13,
-  "n.d.": 9,
+  "n.d.": 15,
   "Remote": 1
  },
  "modalita_fonte": {
@@ -16,8 +16,8 @@
  "ibridi_con_giorni": 1,
  "per_azienda": {
   "LEGO": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
+   "grezzi": 65,
+   "dopo_filtro": 4,
    "fuori_europa": 0
   },
   "Mondelez": {
@@ -26,9 +26,9 @@
    "fuori_europa": 8
   },
   "Mars": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
-   "fuori_europa": 0
+   "grezzi": 236,
+   "dopo_filtro": 2,
+   "fuori_europa": 13
   },
   "AbbVie": {
    "grezzi": 690,
@@ -51,7 +51,7 @@
    "fuori_europa": 0
   },
   "Deliveroo": {
-   "grezzi": 184,
+   "grezzi": 185,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -81,10 +81,14 @@
    "fuori_europa": 0
   }
  },
- "errori_feed": {
-  "LEGO": "HTTP Error 429: Too Many Requests",
-  "Mars": "HTTP Error 429: Too Many Requests"
- },
- "errori_dettaglio": [],
- "errori_dettaglio_totali": 0
+ "errori_feed": {},
+ "errori_dettaglio": [
+  "LEGO: HTTP Error 429: Too Many Requests",
+  "LEGO: HTTP Error 429: Too Many Requests",
+  "LEGO: HTTP Error 429: Too Many Requests",
+  "LEGO: HTTP Error 429: Too Many Requests",
+  "Mars: HTTP Error 429: Too Many Requests",
+  "Mars: HTTP Error 429: Too Many Requests"
+ ],
+ "errori_dettaglio_totali": 6
 }
