@@ -41,12 +41,14 @@ COMPANIES = [
     # Workday: token = tenant; host e site dall'URL dell'annuncio. remote_required=False
     # perche' la localita' Workday non dice quasi mai "remote".
     {"name": "LEGO", "domain": "lego.com", "country": "DK", "ats": "workday", "token": "lego",
-     "host": "lego.wd103.myworkdayjobs.com", "site": "LEGO_External", "remote_required": False},
+     "host": "lego.wd103.myworkdayjobs.com", "site": "LEGO_External", "remote_required": False,
+     "queries": ("business intelligence", "power bi")},
     {"name": "Mondelez", "domain": "mondelezinternational.com", "country": "IT", "ats": "workday", "token": "mdlz",
      "host": "wd3.myworkdaysite.com", "site": "External",
      "job_base": "https://wd3.myworkdaysite.com/recruiting/mdlz/External", "remote_required": False},
     {"name": "Mars", "domain": "mars.com", "country": "IT", "ats": "workday", "token": "mars",
-     "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False},
+     "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False,
+     "queries": ("business intelligence", "power bi")},
     {"name": "AbbVie", "domain": "abbvie.com", "country": "IT", "ats": "smartrecruiters", "token": "abbvie", "remote_required": False},
     {"name": "Kiabi", "domain": "kiabi.com", "country": "FR", "ats": "smartrecruiters", "token": "kiabi", "remote_required": False},
     {"name": "Accor", "domain": "accor.com", "country": "FR", "ats": "smartrecruiters", "token": "accor", "remote_required": False},
@@ -397,7 +399,8 @@ def fetch_company(company):
             host, site = company["host"], company["site"]
             api = f"https://{host}/wday/cxs/{token}/{site}"
             out = []
-            for query in ("business intelligence", "power bi", "analytics", "insights"):
+            # LEGO e Mars: solo 2 ricerche ("queries" in COMPANIES), per restare sotto il limite di richieste di Workday
+            for query in company.get("queries", ("business intelligence", "power bi", "analytics", "insights")):
                 offset = 0
                 while offset < 200:
                     payload = json.dumps({"appliedFacets": {}, "limit": 20,

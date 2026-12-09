@@ -15,6 +15,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - Le richieste HTTP ritentano su 429 e 503 fino a 5 tentativi, con backoff
   (10s, 20s, 40s, 80s) o `Retry-After` se più lungo. Tra le pagine Workday c'è una pausa di 1,5s.
   Le aziende Workday (LEGO, Mars, Mondelez) si scaricano una alla volta, non in parallelo.
+  LEGO e Mars fanno solo 2 ricerche (`queries`: business intelligence, power bi) invece di 4: restano fuori i titoli
+  trovati solo da "analytics" e "insights". Mondelez ne fa 4.
   Motivo: i run del 4 dicembre davano `HTTP Error 429` su LEGO e Mars, con 0 annunci grezzi.
   Con 4 tentativi (5s–20s) il 429 non si risolveva: il run 47387237963 lo confermava.
 - Filtri sugli annunci: titolo BI (vedi `TITLE_RE`), esclusi consulenza/stage/**junior** (`EXCLUDE_RE`)
