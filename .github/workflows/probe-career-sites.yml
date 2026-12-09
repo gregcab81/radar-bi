@@ -1,0 +1,28 @@
+name: probe-career-sites
+
+# Verifica a mano (solo lettura) dei siti carriere senza feed. Non committa nulla:
+# il risultato si legge nel log del job. Indirizzi aggiuntivi: "Nome=https://sito;Altro=https://altro".
+on:
+  workflow_dispatch:
+    inputs:
+      extra_urls:
+        description: 'Indirizzi aggiuntivi, formato Nome=URL separati da ";" (facoltativo)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verifica i siti carriere
+        env:
+          EXTRA_URLS: ${{ inputs.extra_urls }}
+        run: python probe_careers.py

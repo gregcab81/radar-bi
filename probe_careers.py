@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""
+Verifica dei siti carriere senza feed (SuccessFactors e simili). Solo lettura: non scrive nulla nel repo.
+Per ogni azienda prova alcuni indirizzi, riconosce l'ATS dalla pagina, cerca la sitemap e gli annunci,
+e controlla se una pagina di annuncio contiene i dati strutturati JobPosting (JSON-LD).
+Solo libreria standard.
+
+Uso:  python probe_careers.py
+      EXTRA_URLS="Nome=https://sito;Altro=https://altro" python probe_careers.py   (indirizzi aggiuntivi)
+Gli indirizzi di base sono tentativi: quelli non raggiungibili vengono segnalati e si passano a mano con EXTRA_URLS.
+"""
+import concurrent.futures
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/124.0.0.0 Safari/537.36")
+MAX_BYTES = 600_000
+
+# Indirizzi di partenza (tentativi: il primo noto e' quello di Campari, visto in un link di annuncio).
+SITES = {
+    "Campari": ["https://careers.camparigroup.com", "https://people.camparigroup.com"],
+    "Heineken": ["https://careers.theheinekencompany.com", "https://www.theheinekencompany.com/careers"],
+    "Carlsberg": ["https://careers.carlsberggroup.com", "https://www.carlsberggroup.com/careers/"],
+    "Nestlé": ["https://www.nestle.com/jobs", "https://jobs.nestle.com", "https://www.nestle.it/jobs"],
+    "Barilla": ["https://www.barillagroup.com/en/careers", "https://careers.barillagroup.com"],
+    "Peroni (Asahi)": ["https://www.birraperoni.it/lavora-con-noi", "https://careers.asahigroup-holdings.com"],
+}
+
+SIGNATURES = {
+    "SuccessFactors": r"successfactors|jobs2web|sfcareer|/careersection/|career_ns=|rmk-map",
+    "Phenom": r"phenompeople|phenom\.com|ph-widget|phApp|data-ph-id",
+    "Workday": r"myworkdayjobs|myworkdaysite",
+    "SmartRecruiters": r"smartrecruiters",
+    "Greenhouse": r"greenhouse\.io",
+    "iCIMS": r"icims\.com",
+    "Taleo": r"taleo\.net",
+    "Eightfold": r"eightfold\.ai",
+    "Oracle Recruiting": r"oraclecloud\.com/hcmUI|candidateexperience",
+    "Beamery/Avature": r"avature\.net|beamery",
+}
+
+
+def fetch(url, accept="text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Accept-Language": "en-US,en;q=0.9"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            body = resp.read(MAX_BYTES).decode("utf-8", errors="replace")
+            return {"status": resp.status, "url": resp.geturl(), "ctype": resp.headers.get("Content-Type", ""),
+                    "server": resp.headers.get("Server", ""), "text": body}
+    except urllib.error.HTTPError as exc:
+        return {"status": exc.code, "url": url, "error": f"HTTP {exc.code}", "text": ""}
+    except Exception as exc:
+        return {"status": None, "url": url, "error": f"{type(exc).__name__}: {exc}", "text": ""}
+
+
+def detect(text, extra=""):
+    blob = (text or "") + " " + extra
+    return [name for name, pat in SIGNATURES.items() if re.search(pat, blob, re.IGNORECASE)]
+
+
+def locs(xml):
+    return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml or "")
+
+
+def job_posting(html_text):
+    """Cerca il JSON-LD con @type JobPosting; restituisce i campi presenti."""
+    for m in re.finditer(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', html_text or "", re.S | re.I):
+        try:
+            data = json.loads(m.group(1))
+        except Exception:
+            continue
+        items = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
+        for it in items:
+            if isinstance(it, dict) and "JobPosting" in str(it.get("@type")):
+                loc = it.get("jobLocation")
+                loc = loc[0] if isinstance(loc, list) and loc else loc
+                addr = (loc or {}).get("address", {}) if isinstance(loc, dict) else {}
+                return {"campi": sorted(k for k in it if not k.startswith("@")),
+                        "titolo": it.get("title"), "data": it.get("datePosted"),
+                        "paese": addr.get("addressCountry") if isinstance(addr, dict) else None,
+                        "tipo_luogo": it.get("jobLocationType"), "ha_stipendio": "baseSalary" in it,
+                        "lunghezza_descrizione": len(str(it.get("description") or ""))}
+    return None
+
+
+def probe_site(name, bases):
+    out = {"azienda": name, "tentativi": [], "ats": [], "origine": None}
+    origin = None
+    for base in bases:
+        r = fetch(base)
+        out["tentativi"].append({"url": base, "status": r["status"], "finale": r["url"], "errore": r.get("error")})
+        if r["status"] and r["status"] < 400 and not origin:
+            parts = urllib.parse.urlsplit(r["url"])
+            origin = f"{parts.scheme}://{parts.netloc}"
+            out["ats"] = detect(r["text"], r["url"] + " " + r.get("server", ""))
+    if not origin:
+        return out
+    out["origine"] = origin
+    # sitemap (anche indice di sitemap)
+    sm = fetch(origin + "/sitemap.xml", accept="application/xml,text/xml,*/*")
+    entry = {"status": sm["status"], "errore": sm.get("error")}
+    urls = locs(sm["text"])
+    if urls and all(u.endswith(".xml") or "sitemap" in u for u in urls[:5]):
+        children = urls[:3]
+        urls = []
+        for ch in children:
+            urls += locs(fetch(ch, accept="application/xml,text/xml,*/*")["text"])
+        entry["indice_con_figli"] = children
+    job_urls = [u for u in urls if re.search(r"/job/|/jobs?/|/vacancy|/position", u, re.I)]
+    entry.update({"url_totali": len(urls), "url_annunci": len(job_urls), "esempi": job_urls[:3]})
+    out["sitemap"] = entry
+    # pagina di ricerca e feed possibili
+    sr = fetch(origin + "/search/?q=analytics")
+    out["ricerca"] = {"status": sr["status"], "errore": sr.get("error"),
+                      "link_annunci": len(re.findall(r'href="[^"]*/job/', sr["text"]))}
+    feeds = {}
+    for path in ("/services/rss/job/?locale=en_US&keywords=analytics", "/feed", "/jobs.rss", "/rss"):
+        fr = fetch(origin + path, accept="application/rss+xml,application/xml,*/*")
+        feeds[path] = {"status": fr["status"], "tipo": fr.get("ctype", "")[:40],
+                       "item": len(re.findall(r"<item[ >]", fr["text"]))}
+    out["feed"] = feeds
+    # una pagina di annuncio: dati strutturati
+    sample = (job_urls or re.findall(r'href="([^"]*/job/[^"]+)"', sr["text"]))[:1]
+    if sample:
+        jp = fetch(urllib.parse.urljoin(origin + "/", sample[0]))
+        out["pagina_annuncio"] = {"url": jp["url"], "status": jp["status"], "errore": jp.get("error"),
+                                  "jobposting": job_posting(jp["text"])}
+        out["ats"] = sorted(set(out["ats"]) | set(detect(jp["text"], jp["url"])))
+    return out
+
+
+def main():
+    sites = {k: list(v) for k, v in SITES.items()}
+    for item in re.split(r"[;\n]+", os.environ.get("EXTRA_URLS", "")):
+        if "=" in item:
+            name, url = item.split("=", 1)
+            sites.setdefault(name.strip(), []).insert(0, url.strip())
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(lambda kv: probe_site(*kv), sites.items()))
+    print("=== RIEPILOGO ===")
+    for r in results:
+        sm, jp = r.get("sitemap") or {}, (r.get("pagina_annuncio") or {}).get("jobposting")
+        print(f"[probe] {r['azienda']}: origine={r['origine']} ats={r['ats'] or '?'} "
+              f"sitemap_annunci={sm.get('url_annunci')} jobposting={'si' if jp else 'no'}")
+    print("=== DETTAGLIO ===")
+    print(json.dumps(results, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

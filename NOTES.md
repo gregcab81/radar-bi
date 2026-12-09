@@ -42,6 +42,14 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - `.github/workflows/jobs.yml` esegue lo script ogni giorno alle 06:00 UTC
   e committa `docs/` se cambia qualcosa.
 
+## Verifica dei siti carriere (SuccessFactors e simili)
+- `probe_careers.py` + workflow manuale `probe-career-sites` (solo lettura, non committa nulla): per Campari,
+  Heineken, Carlsberg, Nestlé, Barilla, Peroni riconosce l'ATS, cerca sitemap e annunci e controlla se le pagine
+  hanno i dati strutturati JobPosting (JSON-LD). L'esito si legge nel log del job. Gli indirizzi iniziali sono
+  tentativi: se non raggiungibili si passano con l'input `extra_urls` (`Nome=URL;Altro=URL`).
+- Indizio non verificato: gli annunci Campari hanno URL `careers.camparigroup.com/job/<città-titolo>/<id a 10 cifre>`,
+  formato tipico di SuccessFactors; in `COMPANIES` Campari risulta ancora `phenom`.
+
 ## Cosa non è verificato
 - Le chiamate reali ai feed non sono testate dall'ambiente di lavoro: il retry è stato
   verificato solo con risposte finte (mock di `urlopen`).
