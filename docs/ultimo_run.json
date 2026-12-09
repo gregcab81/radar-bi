@@ -1,19 +1,29 @@
 {
- "eseguito_utc": "2026-12-09 14:25",
- "annunci_totali": 27,
- "annunci_con_power_bi": 4,
+ "eseguito_utc": "2026-12-09 14:46",
+ "annunci_totali": 23,
+ "annunci_con_power_bi": 2,
  "annunci_con_ral": 4,
- "annunci_senza_paese": 9,
+ "annunci_senza_paese": 5,
+ "modalita_lavoro": {
+  "Hybrid": 13,
+  "n.d.": 9,
+  "Remote": 1
+ },
+ "modalita_fonte": {
+  "ATS": 11,
+  "testo": 3
+ },
+ "ibridi_con_giorni": 1,
  "per_azienda": {
   "LEGO": {
-   "grezzi": 136,
-   "dopo_filtro": 4,
+   "grezzi": 0,
+   "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Mondelez": {
    "grezzi": 160,
    "dopo_filtro": 7,
-   "fuori_europa": 9
+   "fuori_europa": 8
   },
   "Mars": {
    "grezzi": 0,
@@ -72,6 +82,7 @@
   }
  },
  "errori_feed": {
+  "LEGO": "HTTP Error 429: Too Many Requests",
   "Mars": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [],
