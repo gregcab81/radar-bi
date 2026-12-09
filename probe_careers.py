@@ -168,7 +168,29 @@ def probe_site(name, bases):
     return out
 
 
+def dump(url):
+    """Mostra com'e' fatta una pagina: titolo, collegamenti ad annunci, script e possibili indirizzi di API."""
+    r = fetch(url, accept="text/html,application/json,*/*")
+    text = r["text"]
+    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)))
+    hints = sorted(set(re.findall(r"""["'](/?[\w\-./]*(?:api|graphql|search|jobs?|vacanc|position)[\w\-./?=&%]*)["']""", text)))
+    return {"url": url, "status": r["status"], "finale": r["url"], "errore": r.get("error"), "tipo": r.get("ctype"),
+            "byte": len(text), "titolo": (re.search(r"<title>(.*?)</title>", text, re.S) or [None, ""])[1].strip()[:200],
+            "link_annunci": sorted(set(re.findall(r'href="([^"]*/job/[^"]+)"', text)))[:12],
+            "script": sorted(set(re.findall(r'<script[^>]+src="([^"]+)"', text)))[:15],
+            "indizi_api": hints[:30], "testo": plain[:1500]}
+
+
 def main():
+    dumps = [u.strip() for u in re.split(r"[;\n]+", os.environ.get("DUMP_URLS", "")) if u.strip()]
+    if dumps:
+        print("=== DUMP ===")
+        for u in dumps:
+            d = dump(u)
+            print(f"[dump] {u}: status={d['status']} byte={d['byte']} link_annunci={len(d['link_annunci'])} errore={d['errore']}")
+            print(json.dumps(d, ensure_ascii=False, indent=1))
+        if not os.environ.get("ONLY"):
+            return
     sites = {k: list(v) for k, v in SITES.items()}
     only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
     if only:

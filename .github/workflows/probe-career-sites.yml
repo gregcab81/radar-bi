@@ -9,6 +9,10 @@ on:
         description: 'Indirizzi aggiuntivi, formato Nome=URL separati da ";" (facoltativo)'
         required: false
         default: ''
+      dump_urls:
+        description: 'Pagine da esaminare, separate da ";" (facoltativo): mostra titolo, link, script e indizi di API'
+        required: false
+        default: ''
       only:
         description: 'Solo queste aziende, separate da virgola (facoltativo), es. Campari,Carlsberg'
         required: false
@@ -30,4 +34,5 @@ jobs:
         env:
           EXTRA_URLS: ${{ inputs.extra_urls }}
           ONLY: ${{ inputs.only }}
+          DUMP_URLS: ${{ inputs.dump_urls }}
         run: python probe_careers.py

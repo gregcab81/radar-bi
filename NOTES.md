@@ -18,8 +18,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   quindi non si usa. Massimo 80 pagine aperte per run (`max_pages` in `COMPANIES` per cambiarlo: Nestlé 150, perché la
   sitemap ha ~2000 annunci). Se i candidati superano il tetto, il report ha un `avvisi` con il numero.
 - Nestlé (`jobdetails.nestle.com`), Barilla (`jobs.barillagroup.com`, ~55 annunci) e Peroni
-  (`careersasahiinternational.jobs.hr.cloud.sap`, sitemap condivisa con tutto il gruppo Asahi International: si tengono solo gli
-  indirizzi che contengono `/BIRRA_PERONI/`, chiave `url_contains`) usano lo stesso collegamento. La sede si legge da
+  (`careersasahiinternational.jobs.hr.cloud.sap`, sitemap di tutto il gruppo Asahi International: si tiene tutto il gruppo e il
+  filtro Europa fa il resto; `url_contains` in `COMPANIES` limita a un sottosito se serve) usano lo stesso collegamento. La sede si legge da
   `itemprop=streetAddress`, altrimenti `addressLocality`+`addressCountry`, altrimenti `jobGeoLocation`. Nel log `[sf]` si vedono
   i prefissi della sitemap e `[sf-loc]` segnala le pagine senza sede, per diagnosi.
 - Il codice paese a due lettere nella sede si riconosce con la lista ISO completa: un paese extra-Europa (es. PY, PA) viene escluso.
@@ -53,6 +53,10 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   versione diversa vengono ricalcolate.
 - `.github/workflows/jobs.yml` esegue lo script ogni giorno alle 06:00 UTC
   e committa `docs/` se cambia qualcosa.
+
+## Tracciamento aziende
+- `AZIENDE.md` elenca le aziende dell'Excel di lavoro con stato FUNZIONA / PRONTO / DA VERIFICARE / NON GESTITO / SENZA INDIRIZZO.
+  Va aggiornato a ogni verifica o run. Gli indirizzi di esempio si conservano senza parametri di tracciamento.
 
 ## Verifica dei siti carriere (SuccessFactors e simili)
 - `probe_careers.py` + workflow manuale `probe-career-sites` (solo lettura, non committa nulla): per Campari,

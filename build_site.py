@@ -71,8 +71,8 @@ COMPANIES = [
     {"name": "Barilla", "domain": "barillagroup.com", "country": "IT", "ats": "successfactors",
      "token": "jobs.barillagroup.com", "remote_required": False},   # sitemap da ~55 annunci
     {"name": "Peroni (Asahi)", "domain": "birraperoni.it", "country": "IT", "ats": "successfactors",
-     "token": "careersasahiinternational.jobs.hr.cloud.sap", "url_contains": "/BIRRA_PERONI/",
-     "remote_required": False},   # sottosito Birra Peroni dentro il sito Asahi International
+     "token": "careersasahiinternational.jobs.hr.cloud.sap",
+     "remote_required": False},   # tutto il gruppo Asahi International (Birra Peroni e altri marchi)
     {"name": "Coca-Cola HBC", "country": "CH", "ats": "altro", "token": None},
     {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
     {"name": "Danone", "country": "FR", "ats": "icims", "token": None},
@@ -133,7 +133,7 @@ COUNTRY_HINTS = [
     ("JP", r"japan|tokyo"),
     ("SG", r"singapore"),
     ("AU", r"australia|sydney|melbourne"),
-    ("CA", r"canada|toronto|vancouver"),
+    ("CA", r"canada|toronto|vancouver|ontario|quebec|alberta|british columbia|calgary"),
     ("BR", r"brazil|brasil|s.o paulo"),
     ("MX", r"mexico|m.xico"),
     ("AE", r"dubai|emirates"),
