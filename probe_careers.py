@@ -99,6 +99,7 @@ def probe_site(name, bases):
             parts = urllib.parse.urlsplit(r["url"])
             origin = f"{parts.scheme}://{parts.netloc}"
             out["ats"] = detect(r["text"], r["url"] + " " + r.get("server", ""))
+            out["link_home"] = sorted(set(re.findall(r'href="([^"#]*(?:job|search|career|vacan|opening)[^"]*)"', r["text"])))[:12]
     if not origin:
         return out
     out["origine"] = origin
@@ -113,7 +114,7 @@ def probe_site(name, bases):
             urls += locs(fetch(ch, accept="application/xml,text/xml,*/*")["text"])
         entry["indice_con_figli"] = children
     job_urls = [u for u in urls if re.search(r"/job/|/jobs?/|/vacancy|/position", u, re.I)]
-    entry.update({"url_totali": len(urls), "url_annunci": len(job_urls), "esempi": job_urls[:3]})
+    entry.update({"url_totali": len(urls), "url_annunci": len(job_urls), "esempi": job_urls[:3], "esempi_tutti": urls[:8]})
     out["sitemap"] = entry
     # pagina di ricerca e feed possibili
     sr = fetch(origin + "/search/?q=analytics")
@@ -125,6 +126,18 @@ def probe_site(name, bases):
         feeds[path] = {"status": fr["status"], "tipo": fr.get("ctype", "")[:40],
                        "item": len(re.findall(r"<item[ >]", fr["text"]))}
     out["feed"] = feeds
+    # esempio di feed RSS (formato SuccessFactors/jobs2web) e prova di paginazione
+    base_rss = origin + "/services/rss/job/?locale=en_US&keywords=analytics"
+    rr = fetch(base_rss, accept="application/rss+xml,application/xml,*/*")
+    items = re.findall(r"<item[ >].*?</item>", rr["text"], re.S)
+    pages = {}
+    for extra in ("&startrow=20", "&startrow=25", "&start=20", "&page=2"):
+        r2 = fetch(base_rss + extra, accept="application/rss+xml,application/xml,*/*")
+        its = re.findall(r"<item[ >].*?</item>", r2["text"], re.S)
+        links = lambda xs: {m.group(1) for x in xs for m in [re.search(r"<link>\s*([^<\s]+)", x)] if m}
+        pages[extra] = {"status": r2["status"], "item": len(its), "nuovi_rispetto_alla_prima": len(links(its) - links(items))}
+    out["rss_esempio"] = {"item_prima_pagina": len(items), "canale": rr["text"][:500],
+                          "primo_item": items[0][:1500] if items else "", "paginazione": pages}
     # una pagina di annuncio: dati strutturati
     sample = (job_urls or re.findall(r'href="([^"]*/job/[^"]+)"', sr["text"]))[:1]
     if sample:
@@ -137,6 +150,9 @@ def probe_site(name, bases):
 
 def main():
     sites = {k: list(v) for k, v in SITES.items()}
+    only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
+    if only:
+        sites = {k: v for k, v in sites.items() if k in only}
     for item in re.split(r"[;\n]+", os.environ.get("EXTRA_URLS", "")):
         if "=" in item:
             name, url = item.split("=", 1)
