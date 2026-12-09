@@ -85,3 +85,6 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 ## Prossimi passi
 - Aggiungere altre aziende, verificando prima il sito carriere (ATS e token reali).
 - Valutare un filtro remote più preciso.
+
+- Attivate in prova (da confermare dal run): Kimberly-Clark, Haleon, Yoox Net-a-Porter, Leonardo, Thales, Prysmian (Workday, 4 ricerche, una azienda alla volta) e Bosch (SmartRecruiters `BoschGroup`).
+- Interfaccia: al posto della stella, una piccola icona Power BI (SVG inline, costante JS `PBI`, classe `.pbi`) nelle card, nell'intestazione e nel filtro "Solo Power BI".

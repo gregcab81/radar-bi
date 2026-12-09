@@ -50,6 +50,20 @@ COMPANIES = [
     {"name": "Mars", "domain": "mars.com", "country": "IT", "ats": "workday", "token": "mars",
      "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False,
      "queries": ("business intelligence", "power bi")},
+    # Workday (tenant, host e sito dall'indirizzo di un annuncio); 4 ricerche per run, una azienda alla volta
+    {"name": "Kimberly-Clark", "domain": "kimberly-clark.com", "country": "IT", "ats": "workday", "token": "kimberlyclark",
+     "host": "kimberlyclark.wd1.myworkdayjobs.com", "site": "GLOBAL", "remote_required": False},
+    {"name": "Haleon", "domain": "haleon.com", "country": "IT", "ats": "workday", "token": "gsknch",
+     "host": "gsknch.wd3.myworkdayjobs.com", "site": "GSKCareers", "remote_required": False},
+    {"name": "Yoox Net-a-Porter", "domain": "luxexperience.com", "country": "IT", "ats": "workday", "token": "luxexperience",
+     "host": "luxexperience.wd103.myworkdayjobs.com", "site": "LuxExperience_Careers", "remote_required": False},
+    {"name": "Leonardo", "domain": "leonardo.com", "country": "IT", "ats": "workday", "token": "leonardocompany",
+     "host": "leonardocompany.wd3.myworkdayjobs.com", "site": "LeonardoCareerSite", "remote_required": False},
+    {"name": "Thales", "domain": "thalesgroup.com", "country": "FR", "ats": "workday", "token": "thales",
+     "host": "thales.wd3.myworkdayjobs.com", "site": "Careers", "remote_required": False},
+    {"name": "Prysmian", "domain": "prysmian.com", "country": "IT", "ats": "workday", "token": "prysmiangroup",
+     "host": "prysmiangroup.wd3.myworkdayjobs.com", "site": "Careers", "remote_required": False},
+    {"name": "Bosch", "domain": "bosch.com", "country": "DE", "ats": "smartrecruiters", "token": "BoschGroup", "remote_required": False},
     {"name": "AbbVie", "domain": "abbvie.com", "country": "IT", "ats": "smartrecruiters", "token": "abbvie", "remote_required": False},
     {"name": "Kiabi", "domain": "kiabi.com", "country": "FR", "ats": "smartrecruiters", "token": "kiabi", "remote_required": False},
     {"name": "Accor", "domain": "accor.com", "country": "FR", "ats": "smartrecruiters", "token": "accor", "remote_required": False},
@@ -727,7 +741,8 @@ label{font-size:14px}
 .places{padding:6px 0 0 40px}
 .card a{color:#1d3557;font-weight:600;text-decoration:none}
 .meta{font-size:13px;color:#555;margin-top:3px}
-.star{color:#e0a100;margin-right:4px}
+.star{margin-right:6px;display:inline-block}
+.pbi{vertical-align:-2px}
 .tag{font-size:11px;background:#e7f1ea;color:#1b5e20;padding:2px 6px;border-radius:4px;margin-left:6px}
 .new{background:#fff3cd;color:#7a5b00}
 .places{font-size:13px;margin-top:4px}
@@ -736,12 +751,12 @@ details{margin-top:24px;background:#fff;padding:12px 14px;border-radius:8px}
 details a{display:block;padding:3px 0;color:#1d3557}
 .empty{color:#777;padding:20px;text-align:center}
 </style></head><body>
-<header><h1>Radar BI - ruoli Business Intelligence nelle grandi aziende</h1><p>Aggiornato: __UPDATED__ (UTC) - __COUNT__ annunci - &#9733; = Power BI citato nell'annuncio</p></header>
+<header><h1>Radar BI - ruoli Business Intelligence nelle grandi aziende</h1><p>Aggiornato: __UPDATED__ (UTC) - __COUNT__ annunci - <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg> = Power BI citato nell'annuncio</p></header>
 <main>
 <div class="bar">
   <input type="text" id="q" placeholder="Filtra per titolo, azienda, localita...">
   <select id="c"><option value="">Tutti i paesi</option></select>
-  <label><input type="checkbox" id="p"> Solo Power BI &#9733;</label>
+  <label><input type="checkbox" id="p"> Solo Power BI <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg></label>
 </div>
 <div id="list"></div>
 <details><summary>Aziende senza feed automatico: cerca sul loro sito carriere</summary><div id="links"></div></details>
@@ -761,6 +776,7 @@ function logo(j){
     : '<span class="logo"></span>';
 }
 function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+const PBI = '<svg class="pbi" viewBox="0 0 16 16" width="14" height="14" role="img" aria-label="Power BI"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg>';
 const MODE = {Remote: "Remoto", Hybrid: "Ibrido", Onsite: "In sede"};
 function render(){
   const t = q.value.toLowerCase(), k = c.value;
@@ -777,7 +793,7 @@ function render(){
       ? '<div class="places" hidden>' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join(" &middot; ") + '</div>'
       : "";
     return '<div class="card"><div class="row">' + logo(j) +
-      '<div class="t">' + (j.powerbi ? '<span class="star" title="Power BI citato">&#9733;</span>' : '') +
+      '<div class="t">' + (j.powerbi ? '<span class="star" title="Power BI citato nell\'annuncio">' + PBI + '</span>' : '') +
       '<a href="' + esc(first.url) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' +
       j.countries.map(flag).join("") + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + '</div>' +
       '<div class="co">' + esc(j.company) + '</div><div class="loc" title="' + esc(first.loc) + '">' + where + '</div>' +
