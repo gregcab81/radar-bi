@@ -64,7 +64,8 @@ COMPANIES = [
     {"name": "Campari", "domain": "camparigroup.com", "country": "IT", "ats": "successfactors",
      "token": "careers.camparigroup.com", "remote_required": False},   # sitemap + pagine annuncio
     {"name": "Heineken", "domain": "theheinekencompany.com", "country": "NL", "ats": "listing",
-     "token": "careers.theheinekencompany.com", "remote_required": False},   # elenco HTML paginato, paese nell'indirizzo
+     "token": "careers.theheinekencompany.com", "remote_required": False,
+     "listing_query": "page=0%2C0%2C{n}"},   # il pager di Drupal ha tre posizioni: la terza e' l'elenco annunci   # elenco HTML paginato, paese nell'indirizzo
     {"name": "Carlsberg", "domain": "carlsberggroup.com", "country": "DK", "ats": "successfactors",
      "token": "careers.carlsberg.com", "remote_required": False},   # sitemap + pagine annuncio
     {"name": "Nestlé", "domain": "nestle.com", "country": "CH", "ats": "successfactors",
@@ -467,7 +468,7 @@ def fetch_listing(company):
     path = company.get("listing_path", "/job-listing")
     found, seen_urls = [], set()
     for n in range(company.get("listing_pages", LISTING_MAX_PAGES)):
-        page = get_text(f"{base}{path}?page={n}")
+        page = get_text(f"{base}{path}?" + company.get("listing_query", "page={n}").format(n=n))
         new = []
         for m in LISTING_JOB_RE.findall(page):
             if m[0] not in seen_urls:        # lo stesso annuncio compare piu' volte nella stessa pagina

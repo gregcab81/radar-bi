@@ -23,7 +23,7 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   `itemprop=streetAddress`, altrimenti `addressLocality`+`addressCountry`, altrimenti `jobGeoLocation`. Nel log `[sf]` si vedono
   i prefissi della sitemap e `[sf-loc]` segnala le pagine senza sede, per diagnosi.
 - Il codice paese a due lettere nella sede si riconosce con la lista ISO completa: un paese extra-Europa (es. PY, PA) viene escluso.
-- Heineken (`ats: listing`, `careers.theheinekencompany.com`): l'elenco HTML `/job-listing?page=N` (10 per pagina, tetto 200 pagine, `avvisi` se
+- Heineken (`ats: listing`, `careers.theheinekencompany.com`): l'elenco HTML `/job-listing?page=0%2C0%2CN` (pager Drupal a tre posizioni; `?page=N` darebbe sempre la prima pagina; 10 per pagina, tetto 200 pagine, `avvisi` se
   raggiunto) dà indirizzi `/job/<marchio>/<paese>/<titolo>`; il paese si ricava dall'indirizzo, si aprono solo gli annunci con titolo BI e il testo
   si prende dalla pagina a partire da `<h1>` (data non disponibile). La ricerca del sito è Solr in JavaScript e il sito SuccessFactors classico
   è solo JavaScript: nessuno dei due è usato.
