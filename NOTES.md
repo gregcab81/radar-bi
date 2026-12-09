@@ -11,6 +11,11 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   AbbVie, Kiabi, Accor (SmartRecruiters); Scalapay, Deliveroo (Greenhouse);
   Satispay, Qonto, Docebo, Serenis (Ashby); Alpinestars (Lever).
   Tutte con `remote_required=False`, perché il campo località non dice quasi mai "remote".
+- Campari e Carlsberg (SuccessFactors, `ats: successfactors`, token = host del sito carriere): `fetch_successfactors`
+  legge `/sitemap.xml` (tutti gli annunci), apre solo le pagine il cui titolo nell'indirizzo passa il filtro BI e ne
+  estrae titolo, sede (`itemprop=streetAddress`, es. "Sesto San Giovanni, Milan, IT, 20099"), data e testo.
+  Il feed RSS (`/services/rss/job/?keywords=`) esiste ma restituisce al massimo 20 annunci e ignora la paginazione,
+  quindi non si usa. Massimo 80 pagine aperte per run.
 - Le altre aziende hanno token `None`: restano solo come link di ricerca carriere.
 - Le richieste HTTP ritentano su 429 e 503 fino a 5 tentativi, con backoff
   (10s, 20s, 40s, 80s) o `Retry-After` se più lungo. Tra le pagine Workday c'è una pausa di 1,5s.
@@ -47,8 +52,9 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   Heineken, Carlsberg, Nestlé, Barilla, Peroni riconosce l'ATS, cerca sitemap e annunci e controlla se le pagine
   hanno i dati strutturati JobPosting (JSON-LD). L'esito si legge nel log del job. Gli indirizzi iniziali sono
   tentativi: se non raggiungibili si passano con l'input `extra_urls` (`Nome=URL;Altro=URL`).
-- Indizio non verificato: gli annunci Campari hanno URL `careers.camparigroup.com/job/<città-titolo>/<id a 10 cifre>`,
-  formato tipico di SuccessFactors; in `COMPANIES` Campari risulta ancora `phenom`.
+- Esito della verifica (run 48343167134 e successivi): Campari e Carlsberg sono SuccessFactors con sitemap completa (93 e 105
+  annunci); Heineken ha un sito diverso (`/job-listing`, `/search-result`, nessuna sitemap di annunci); Nestlé e Barilla
+  davano 403 sugli indirizzi provati dai server GitHub; Peroni non ha un indirizzo noto.
 
 ## Cosa non è verificato
 - Le chiamate reali ai feed non sono testate dall'ambiente di lavoro: il retry è stato

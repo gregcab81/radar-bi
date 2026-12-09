@@ -60,9 +60,11 @@ COMPANIES = [
     {"name": "Serenis", "domain": "serenis.it", "country": "IT", "ats": "ashby", "token": "serenis", "remote_required": False},
     {"name": "Alpinestars", "domain": "alpinestars.com", "country": "IT", "ats": "lever", "token": "alpinestars", "remote_required": False},
     # --- Solo link di ricerca (nessun feed pubblico semplice) ---
-    {"name": "Campari", "country": "IT", "ats": "phenom", "token": None},
+    {"name": "Campari", "domain": "camparigroup.com", "country": "IT", "ats": "successfactors",
+     "token": "careers.camparigroup.com", "remote_required": False},   # sitemap + pagine annuncio
     {"name": "Heineken", "country": "NL", "ats": "successfactors", "token": None},
-    {"name": "Carlsberg", "country": "DK", "ats": "successfactors", "token": None},
+    {"name": "Carlsberg", "domain": "carlsberggroup.com", "country": "DK", "ats": "successfactors",
+     "token": "careers.carlsberg.com", "remote_required": False},   # sitemap + pagine annuncio
     {"name": "Nestlé", "country": "CH", "ats": "successfactors", "token": None},
     {"name": "Barilla", "country": "IT", "ats": "successfactors", "token": None},
     {"name": "Peroni (Asahi)", "country": "IT", "ats": "successfactors", "token": None},
@@ -144,10 +146,10 @@ ISO_COUNTRIES = EUROPE | {"GB", "US", "CA", "MX", "BR", "AR", "CL", "CO", "CN", 
 def guess_country(location, fallback="", iso=False):
     """Paese dalla localita'. iso=True: accetta anche il codice a due lettere finale (", US", ", GB")."""
     if iso:
-        m = re.search(r",\s*([A-Za-z]{2})\s*$", location or "")
-        if m and m.group(1).upper() in ISO_COUNTRIES:
-            code = m.group(1).upper()
-            return "UK" if code == "GB" else code
+        for code in reversed(re.findall(r",\s*([A-Za-z]{2})\s*(?=,|$)", location or "")):
+            code = code.upper()
+            if code in ISO_COUNTRIES:
+                return "UK" if code == "GB" else code
     for code, pat in COUNTRY_HINTS:
         if re.search(pat, location or "", re.IGNORECASE):
             return code
@@ -334,6 +336,76 @@ def get_json(url, ua="bi-job-board/1.0"):
         return json.load(resp)
 
 
+def get_text(url, ua=None):
+    req = urllib.request.Request(url, headers={"User-Agent": ua or BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
+    with open_with_retry(req) as resp:
+        return resp.read(1_500_000).decode("utf-8", errors="replace")
+
+
+SF_JOB_RE = re.compile(r"/job/([^/?#]+)/(\d+)/?(?:[?#]|$)")
+SF_PAGE_PAUSE = 0.3
+SF_MAX_PAGES = 80
+
+
+def _meta(html_text, name):
+    m = re.search(r'<meta[^>]+(?:property|name)="%s"[^>]*content="([^"]*)"' % re.escape(name), html_text, re.I)
+    return html.unescape(m.group(1)).strip() if m else ""
+
+
+def _itemprop(html_text, name):
+    for tag in re.findall(r'<[^>]*itemprop="%s"[^>]*>' % re.escape(name), html_text, re.I):
+        m = re.search(r'content="([^"]*)"', tag)
+        if m and m.group(1).strip():
+            return html.unescape(m.group(1)).strip()
+    return ""
+
+
+def parse_sf_page(html_text):
+    """Pagina annuncio SuccessFactors (Career Site Builder): titolo, localita', data, testo."""
+    title = _meta(html_text, "og:title")
+    if not title:
+        m = re.search(r"<title>(.*?)</title>", html_text, re.S)
+        title = re.sub(r"\s*Job Details\s*\|.*$", "", html.unescape(m.group(1)).strip()) if m else ""
+    day = ""
+    raw_date = _itemprop(html_text, "datePosted")
+    try:
+        day = datetime.datetime.strptime(raw_date, "%a %b %d %H:%M:%S UTC %Y").date().isoformat()
+    except ValueError:
+        day = raw_date[:10] if re.match(r"\d{4}-\d{2}-\d{2}", raw_date) else ""
+    i = html_text.find('class="jobdescription"')
+    body = strip_html(html_text[i:i + 20000]) if i >= 0 else ""
+    return {"title": title, "location": _itemprop(html_text, "streetAddress"), "date": day, "text": body}
+
+
+def fetch_successfactors(company):
+    """Sitemap con tutti gli annunci; si aprono solo le pagine il cui titolo (nell'indirizzo) passa il filtro BI."""
+    base = f"https://{company['token']}"
+    urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(base + "/sitemap.xml"))
+    if urls and all(u.endswith(".xml") or "sitemap" in u for u in urls[:5]):      # indice di sitemap
+        children, urls = urls[:5], []
+        for ch in children:
+            urls += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(ch))
+    out, opened = [], 0
+    for raw_url in urls:
+        m = SF_JOB_RE.search(raw_url)
+        if not m:
+            continue
+        url = html.unescape(raw_url)
+        slug = html.unescape(urllib.parse.unquote(m.group(1))).replace("-", " ")
+        job = {"title": slug, "location": "", "date": "", "text": ""}
+        if TITLE_RE.search(slug) and not EXCLUDE_RE.search(slug) and opened < SF_MAX_PAGES:
+            opened += 1
+            try:
+                job.update({k: v for k, v in parse_sf_page(get_text(url)).items() if v})
+            except Exception as exc:
+                print(f"[detail] {company['name']} {slug}: {exc}", file=sys.stderr)
+                DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            time.sleep(SF_PAGE_PAUSE)
+        out.append(norm(company, job["title"], job["location"], url, job["date"],
+                        REMOTE_RE.search(job["location"]), req_id=m.group(2), text=job["text"], ats_id=m.group(2)))
+    return out
+
+
 def norm(company, title, location, url, updated, remote, req_id=None, text="", detail_url=None, ats_id=None,
          mode=None):
     return {
@@ -430,6 +502,9 @@ def fetch_company(company):
                         break
             return out
 
+        if company["ats"] == "successfactors":
+            return fetch_successfactors(company)
+
         if company["ats"] == "smartrecruiters":
             out = []
             for query in ("business intelligence", "power bi", "analytics", "insights"):
@@ -494,7 +569,7 @@ def group_jobs(jobs):
         key = (j["company"], j["req_id"] or j["title"].lower())
         g = groups.get(key)
         place = {"loc": j["location"], "url": j["url"],
-                 "country": guess_country(j["location"], iso=(j["ats"] == "smartrecruiters"))}
+                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors")))}
         if g is None:
             j = dict(j)
             j["places"] = [place]
@@ -660,7 +735,7 @@ def main():
         body = fetch_text(job)
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
-        ok = bool(body) or not job["detail_url"]
+        ok = bool(body) or not (job["detail_url"] or job["ats"] == "successfactors")
         mode, days, derived, src = decide_mode(job, body)
         return key, {"v": 3, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
                      "mode": mode, "days": days, "derived": derived, "src": src}, ok
