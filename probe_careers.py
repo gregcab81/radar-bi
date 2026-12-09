@@ -178,7 +178,9 @@ def dump(url):
             "byte": len(text), "titolo": (re.search(r"<title>(.*?)</title>", text, re.S) or [None, ""])[1].strip()[:200],
             "link_annunci": sorted(set(re.findall(r'href="([^"]*/job/[^"]+)"', text)))[:12],
             "script": sorted(set(re.findall(r'<script[^>]+src="([^"]+)"', text)))[:15],
-            "indizi_api": hints[:30], "testo": plain[:1500]}
+            "indizi_api": hints[:30], "testo": plain[:1500],
+            "contesto_solr": [re.sub(r"\s+", " ", x)[:500] for x in re.findall(r".{0,200}(?:solr|apiUrl|endpoint|baseUrl|ajaxurl).{0,300}", text, re.I | re.S)][:8],
+            "paginazione": sorted(set(re.findall(r'href="([^"]*[?&]page=\d+[^"]*)"', text)))[:6]}
 
 
 def main():
