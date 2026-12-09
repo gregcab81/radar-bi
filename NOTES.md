@@ -21,11 +21,19 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   e tenuti solo annunci con almeno una sede in Italia/Europa (`EUROPE`) o con paese non riconosciuto.
   Il paese viene dalla località di ogni annuncio, non dal paese scritto in `COMPANIES`; per
   SmartRecruiters si legge anche il codice finale (", US", ", GB"→UK). Il report ha `fuori_europa` per azienda.
-- Sul sito ogni annuncio ha: logo azienda (favicon dal campo `domain` di `COMPANIES`, via Google),
-  bandiera del paese (flagcdn.com), pill del livello (Head/Director/Lead/Manager/Senior, dal titolo)
-  e pill della RAL, estratta dal testo dell'annuncio (`extract_ral`): spesso vuota, soprattutto in Italia.
-  Le regole di colore delle pill sono da definire (classi `.pill.lvl-*` e `.pill.ral`).
-- `docs/pbi_cache.json` ora salva `{"pbi": bool, "ral": str}` per annuncio.
+- Sul sito ogni annuncio è una riga sola: logo azienda (favicon dal campo `domain` di `COMPANIES`, via Google),
+  titolo con bandiera del paese (flagcdn.com), azienda, località (con più sedi: "N sedi", clic per l'elenco),
+  data, e pill: livello (Head/Director/Lead/Manager/Senior, dal titolo), modalità di lavoro, RAL.
+- RAL: estratta dal testo (`extract_ral`), sempre in migliaia (`€40–50k`, `$122–168k`). Spesso vuota, soprattutto in Italia.
+  Colore dal valore centrale, senza convertire la valuta: verde > 75, rosso < 60, giallo in mezzo
+  (`RAL_GREEN_K`, `RAL_RED_K`).
+- Modalità di lavoro (Remoto / Ibrido / In sede), in ordine di priorità: campo dell'ATS (Lever e Ashby
+  `workplaceType`, SmartRecruiters `location.hybrid/remote`, Workday `remoteType` del dettaglio) >
+  località "remote" > testo dell'annuncio. Dal testo si leggono anche i giorni da remoto ("2 days remote",
+  "2 giorni da remoto"); se c'è solo "3 giorni in ufficio" i giorni da remoto sono 5 meno quelli, e la pill
+  mostra `~`. Il report ha `modalita_lavoro`, `modalita_fonte` (ATS / località / testo) e `ibridi_con_giorni`.
+- `docs/pbi_cache.json` salva per annuncio `{"v": 2, pbi, ral, mode, days, derived, src}`; le voci di
+  versione diversa vengono ricalcolate.
 - `.github/workflows/jobs.yml` esegue lo script ogni giorno alle 06:00 UTC
   e committa `docs/` se cambia qualcosa.
 
@@ -34,7 +42,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   verificato solo con risposte finte (mock di `urlopen`).
 - Il filtro remote è disattivato per tutte le aziende attive (`remote_required=False`).
 - Logo e bandiere dipendono da servizi esterni (Google favicons, flagcdn): non verificati da qui.
-- L'estrazione della RAL è per espressioni regolari e provata solo con testi finti.
+- RAL e giorni da remoto sono estratti con espressioni regolari, provate solo con testi finti.
+- I nomi dei campi di modalità di lavoro degli ATS (soprattutto Workday `remoteType` e Ashby `workplaceType`) non sono verificati: si vede da `modalita_fonte` nel report.
 
 ## Prossimi passi
 - Aggiungere altre aziende, verificando prima il sito carriere (ATS e token reali).

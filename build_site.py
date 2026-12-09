@@ -205,9 +205,7 @@ def extract_ral(text):
             continue
         if 15000 <= lo <= hi <= 600000 and hi <= lo * 3:
             sym = _cur_symbol(cur)
-            if lo % 1000 == 0 and hi % 1000 == 0:
-                return f"{sym}{lo // 1000}–{hi // 1000}k"
-            return f"{sym}{lo:,}–{hi:,}".replace(",", ".")
+            return f"{sym}{round(lo / 1000)}–{round(hi / 1000)}k"
     m = SINGLE_RAL_RE.search(text or "")
     if m:
         try:
@@ -216,8 +214,79 @@ def extract_ral(text):
             return ""
         if 15000 <= v <= 600000:
             sym = _cur_symbol(m.group(1))
-            return f"{sym}{v // 1000}k" if v % 1000 == 0 else f"{sym}{v:,}".replace(",", ".")
+            return f"{sym}{round(v / 1000)}k"
     return ""
+
+
+RAL_GREEN_K = 75   # sopra: verde
+RAL_RED_K = 60     # sotto: rosso; in mezzo: giallo (valore centrale dell'intervallo, in migliaia, senza convertire la valuta)
+
+
+def ral_color(ral):
+    nums = [int(x) for x in re.findall(r"\d+", ral or "")]
+    if not nums:
+        return ""
+    mid = sum(nums) / len(nums)
+    return "green" if mid > RAL_GREEN_K else ("red" if mid < RAL_RED_K else "yellow")
+
+
+def parse_mode(value):
+    """Normalizza il campo 'workplace' di un ATS in Remote / Hybrid / Onsite (None se non dice nulla)."""
+    v = (value or "").lower()
+    if "hybrid" in v or "flex" in v:
+        return "Hybrid"
+    if "remote" in v:
+        return "Remote"
+    if re.search(r"on.?site|office|in.?person", v):
+        return "Onsite"
+    return None
+
+
+REMOTE_FULL_RE = re.compile(r"(?:fully|100%|full)[\s\-]*remote|remote[\s\-]*first|completamente da remoto|"
+                            r"full smart.?working|work from anywhere", re.IGNORECASE)
+HYBRID_RE = re.compile(r"hybrid|ibrid", re.IGNORECASE)
+ONSITE_RE = re.compile(r"on.?site (?:role|position|job|work|basis)|work(?:ing)? on.?site|fully on.?site|100% on.?site|"
+                       r"office.based|in presenza|presenza in sede|lavoro in sede", re.IGNORECASE)
+_DAYS = r"(\d)\s*(?:days?|giorni|gg)(?:\s*(?:per|a|alla|/)\s*(?:week|settimana))?\s*(?:of\s+|di\s+)?"
+DAYS_REMOTE_RE = re.compile(_DAYS + r"(?:remote|from home|smart.?working|work(?:ing)? from home|wfh|da remoto)", re.IGNORECASE)
+DAYS_REMOTE_SHORT_RE = re.compile(r"(\d)\s+(?:da remoto|in remoto|in smart.?working)", re.IGNORECASE)
+DAYS_OFFICE_RE = re.compile(_DAYS + r"(?:in the office|in office|in sede|in ufficio|on.?site|presso)", re.IGNORECASE)
+
+
+def work_mode_from_text(text):
+    """Dal testo: (modalita', giorni da remoto, giorni ricavati?). Se sono indicati solo i giorni in ufficio,
+    i giorni da remoto sono 5 meno quelli (settimana di 5 giorni): in quel caso il terzo valore e' True."""
+    text = text or ""
+    m = DAYS_REMOTE_RE.search(text) or DAYS_REMOTE_SHORT_RE.search(text)
+    if m and 1 <= int(m.group(1)) <= 4:
+        return "Hybrid", int(m.group(1)), False
+    m = DAYS_OFFICE_RE.search(text)
+    if m and 1 <= int(m.group(1)) <= 4:
+        return "Hybrid", 5 - int(m.group(1)), True
+    if REMOTE_FULL_RE.search(text):
+        return "Remote", None, False
+    if HYBRID_RE.search(text):
+        return "Hybrid", None, False
+    if ONSITE_RE.search(text):
+        return "Onsite", None, False
+    return None, None, False
+
+
+def decide_mode(job, body):
+    """Priorita': campo dell'ATS > campo del dettaglio > localita' 'remote' > testo. Restituisce (modalita', giorni, ricavati, fonte)."""
+    t_mode, days, derived = work_mode_from_text(body)
+    mode, src = job.get("mode_raw"), "ATS"
+    if not mode:
+        mode, src = job.get("detail_mode"), "ATS"
+    if not mode and job.get("remote"):
+        mode, src = "Remote", "località"
+    if not mode and t_mode:
+        mode, src = t_mode, "testo"
+    if not mode:
+        return None, None, False, ""
+    if mode != "Hybrid":
+        days, derived = None, False
+    return mode, days, derived, src
 
 
 def strip_html(s):
@@ -257,7 +326,8 @@ def get_json(url):
         return json.load(resp)
 
 
-def norm(company, title, location, url, updated, remote, req_id=None, text="", detail_url=None, ats_id=None):
+def norm(company, title, location, url, updated, remote, req_id=None, text="", detail_url=None, ats_id=None,
+         mode=None):
     return {
         "company": company["name"],
         "domain": company.get("domain", ""),
@@ -272,6 +342,7 @@ def norm(company, title, location, url, updated, remote, req_id=None, text="", d
         "text": text or "",        # corpo dell'annuncio, se gia' nel feed
         "detail_url": detail_url,  # URL del dettaglio, se il corpo va letto a parte
         "ats_id": ats_id,
+        "mode_raw": mode,          # Remote / Hybrid / Onsite se l'ATS lo dice in un campo
         "ats": company["ats"],
     }
 
@@ -305,7 +376,7 @@ def fetch_company(company):
                 body = (j.get("descriptionPlain") or "") + " " + " ".join(
                     (l.get("text") or "") + " " + strip_html(l.get("content")) for l in j.get("lists", []))
                 out.append(norm(company, j.get("text"), loc, j.get("hostedUrl"), day, remote,
-                                text=body, ats_id=j.get("id")))
+                                text=body, ats_id=j.get("id"), mode=parse_mode(j.get("workplaceType"))))
             return out
 
         if company["ats"] == "ashby":
@@ -316,7 +387,8 @@ def fetch_company(company):
                 remote = j.get("isRemote") or REMOTE_RE.search(loc)
                 body = j.get("descriptionPlain") or strip_html(j.get("descriptionHtml"))
                 out.append(norm(company, j.get("title"), loc, j.get("jobUrl"),
-                                (j.get("publishedAt") or "")[:10], remote, text=body, ats_id=j.get("id")))
+                                (j.get("publishedAt") or "")[:10], remote, text=body, ats_id=j.get("id"),
+                                mode=parse_mode(j.get("workplaceType")) or ("Remote" if j.get("isRemote") else None)))
             return out
 
         if company["ats"] == "workday":
@@ -365,7 +437,8 @@ def fetch_company(company):
                         out.append(norm(company, j.get("name"), place, url,
                                         (j.get("releasedDate") or "")[:10], remote,
                                         req_id=j.get("refNumber"),
-                                        detail_url=f"https://api.smartrecruiters.com/v1/companies/{token}/postings/{j.get('id')}"))
+                                        detail_url=f"https://api.smartrecruiters.com/v1/companies/{token}/postings/{j.get('id')}",
+                                        mode="Hybrid" if loc.get("hybrid") else ("Remote" if loc.get("remote") else None)))
                     offset += 100
                     if not postings or offset >= (data.get("totalFound") or 0):
                         break
@@ -386,7 +459,9 @@ def fetch_text(job):
     try:
         data = get_json(job["detail_url"])
         if job["ats"] == "workday":
-            return strip_html((data.get("jobPostingInfo") or {}).get("jobDescription"))
+            info = data.get("jobPostingInfo") or {}
+            job["detail_mode"] = parse_mode(info.get("remoteType"))
+            return strip_html(info.get("jobDescription"))
         if job["ats"] == "smartrecruiters":
             sections = ((data.get("jobAd") or {}).get("sections") or {}).values()
             return strip_html(" ".join((s or {}).get("text", "") for s in sections))
@@ -442,19 +517,28 @@ body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d1d1f}
 header{background:#1d3557;color:#fff;padding:20px 24px}
 header h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;opacity:.8;font-size:13px}
-main{max-width:980px;margin:0 auto;padding:20px}
+main{max-width:1280px;margin:0 auto;padding:20px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 input,select{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:14px}
 input[type=text]{flex:1;min-width:220px}
 label{font-size:14px}
-.card{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;gap:12px;align-items:flex-start}
-.logo{width:32px;height:32px;border-radius:6px;object-fit:contain;flex:none;background:#f1f3f5}
-.body{flex:1;min-width:0}
+.card{background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{width:28px;height:28px;border-radius:6px;object-fit:contain;flex:none;background:#f1f3f5}
+.t{flex:1 1 300px;min-width:0}
+.co{flex:0 0 110px;font-size:13px;font-weight:600;color:#333}
+.loc{flex:0 0 170px;font-size:13px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt{flex:0 0 78px;font-size:12px;color:#777}
 .flag{vertical-align:-2px;margin-left:6px;border-radius:2px}
-.pills{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
-.pill{font-size:12px;padding:2px 9px;border-radius:999px;background:#e9ecef;color:#343a40}
+.pills{display:flex;gap:6px;flex:0 0 340px;justify-content:flex-end}
+.pill{font-size:12px;padding:2px 9px;border-radius:999px;background:#e9ecef;color:#343a40;white-space:nowrap}
 .pill.lvl{background:#e3ecf7;color:#1d3557}
-.pill.ral{background:#e9ecef;color:#343a40}
+.pill.mode{background:#ece6f5;color:#44307a}
+.pill.ral-green{background:#d3f0dc;color:#14532d}
+.pill.ral-yellow{background:#fff3bf;color:#7a5b00}
+.pill.ral-red{background:#fbd5d5;color:#8a1c1c}
+.sedi{border:0;background:none;color:#1d3557;cursor:pointer;font-size:13px;padding:0}
+.places{padding:6px 0 0 40px}
 .card a{color:#1d3557;font-weight:600;text-decoration:none}
 .meta{font-size:13px;color:#555;margin-top:3px}
 .star{color:#e0a100;margin-right:4px}
@@ -491,28 +575,33 @@ function logo(j){
     : '<span class="logo"></span>';
 }
 function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+const MODE = {Remote: "Remoto", Hybrid: "Ibrido", Onsite: "In sede"};
 function render(){
   const t = q.value.toLowerCase(), k = c.value;
   const rows = JOBS.filter(j => (!k || j.countries.includes(k)) && (!p.checked || j.powerbi) &&
     (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
   list.innerHTML = rows.length ? rows.map(j => {
-    const first = j.places[0];
-    const places = j.places.length > 1
-      ? '<div class="places">' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join("") + '</div>'
+    const first = j.places[0], many = j.places.length > 1;
+    const modeTxt = j.mode ? MODE[j.mode] + (j.mode === "Hybrid" && j.remote_days ? " · " + (j.days_derived ? "~" : "") + j.remote_days + " gg remoto" : "") : "";
+    const pills = (j.level ? '<span class="pill lvl">' + esc(j.level) + '</span>' : '') +
+      (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') +
+      (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="Retribuzione indicata nell\'annuncio">' + esc(j.ral) + '</span>' : '');
+    const where = many ? '<button class="sedi" type="button">' + j.places.length + ' sedi &#9662;</button>' : esc(first.loc || 'località n.d.');
+    const places = many
+      ? '<div class="places" hidden>' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join(" &middot; ") + '</div>'
       : "";
-    const pills = (j.level ? '<span class="pill lvl lvl-' + esc(j.level.toLowerCase()) + '">' + esc(j.level) + '</span>' : '') +
-      (j.ral ? '<span class="pill ral" title="Retribuzione indicata nell\'annuncio">' + esc(j.ral) + '</span>' : '');
-    return '<div class="card">' + logo(j) + '<div class="body">' +
-      (j.powerbi ? '<span class="star" title="Power BI citato">&#9733;</span>' : '') +
+    return '<div class="card"><div class="row">' + logo(j) +
+      '<div class="t">' + (j.powerbi ? '<span class="star" title="Power BI citato">&#9733;</span>' : '') +
       '<a href="' + esc(first.url) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' +
-      j.countries.map(flag).join("") +
-      (j.isNew ? '<span class="tag new">nuovo</span>' : '') +
-      '<div class="meta">' + esc(j.company) + ' - ' +
-      esc(j.places.length > 1 ? j.places.length + ' sedi' : (first.loc || 'località non indicata')) +
-      ' - ' + esc(j.updated) + '</div>' +
-      (pills ? '<div class="pills">' + pills + '</div>' : '') + places + '</div></div>';
+      j.countries.map(flag).join("") + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + '</div>' +
+      '<div class="co">' + esc(j.company) + '</div><div class="loc" title="' + esc(first.loc) + '">' + where + '</div>' +
+      '<div class="dt">' + esc(j.updated) + '</div><div class="pills">' + pills + '</div></div>' + places + '</div>';
   }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
 }
+list.onclick = e => {
+  const b = e.target.closest(".sedi");
+  if (b) { const pl = b.closest(".card").querySelector(".places"); pl.hidden = !pl.hidden; }
+};
 q.oninput = render; c.onchange = render; p.onchange = render; render();
 document.getElementById("links").innerHTML = LINKS.map(l =>
   '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + ' - ricerca carriere</a>').join("");
@@ -553,31 +642,44 @@ def main():
     jobs = [j for j in jobs if in_scope(j)]
 
     # Power BI e RAL nel corpo: solo sugli annunci che hanno passato i filtri su titolo e paese.
-    # La cache salva {"pbi": bool, "ral": str}; le voci vecchie (solo bool) vengono rifatte.
+    # La cache salva {"v": 2, "pbi", "ral", "mode", "days", "derived", "src"}; le voci di versione diversa vengono rifatte.
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        if isinstance(hit, dict):
+        if isinstance(hit, dict) and hit.get("v") == 2:
             return key, hit, True
         body = fetch_text(job)
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
         ok = bool(body) or not job["detail_url"]
-        return key, {"pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body)}, ok
+        mode, days, derived, src = decide_mode(job, body)
+        return key, {"v": 2, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
+                     "mode": mode, "days": days, "derived": derived, "src": src}, ok
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for job, (key, res, ok) in zip(jobs, pool.map(check, jobs)):
             job["powerbi"] = res["pbi"]
             job["ral"] = res["ral"]
+            job["ral_c"] = ral_color(res["ral"])
+            job["mode"] = res["mode"]
+            job["remote_days"] = res["days"]
+            job["days_derived"] = res["derived"]
+            job["mode_src"] = res["src"]
             if ok:
                 cache[key] = res
             else:
                 cache.pop(key, None)
 
+    mode_count, mode_src_count = {}, {}
+    for j in jobs:
+        mode_count[j["mode"] or "n.d."] = mode_count.get(j["mode"] or "n.d.", 0) + 1
+        if j["mode"]:
+            mode_src_count[j["mode_src"]] = mode_src_count.get(j["mode_src"], 0) + 1
     for j in jobs:
         j["level"] = guess_level(j["title"])
         j["isNew"] = j["places"][0]["url"] not in seen
-        for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id"):
+        for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id",
+                  "mode_raw", "detail_mode", "mode_src"):
             j.pop(k, None)
     jobs.sort(key=lambda j: j["updated"], reverse=True)
     jobs.sort(key=lambda j: not j["powerbi"])
@@ -595,6 +697,9 @@ def main():
         "annunci_con_power_bi": sum(j["powerbi"] for j in jobs),
         "annunci_con_ral": sum(1 for j in jobs if j["ral"]),
         "annunci_senza_paese": sum(1 for j in jobs if not j["countries"]),
+        "modalita_lavoro": mode_count,
+        "modalita_fonte": mode_src_count,
+        "ibridi_con_giorni": sum(1 for j in jobs if j["mode"] == "Hybrid" and j["remote_days"]),
         "per_azienda": {c["name"]: {"grezzi": raw_count.get(c["name"], 0), "dopo_filtro": kept.get(c["name"], 0),
                                     "fuori_europa": out_of_scope.get(c["name"], 0)}
                         for c in active},
