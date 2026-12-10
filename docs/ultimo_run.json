@@ -1,16 +1,18 @@
 {
- "eseguito_utc": "2026-12-10 12:08",
- "annunci_totali": 259,
- "annunci_con_power_bi": 69,
+ "eseguito_utc": "2026-12-10 13:05",
+ "annunci_totali": 287,
+ "annunci_con_power_bi": 79,
  "annunci_con_ral": 28,
  "annunci_senza_paese": 104,
  "modalita_lavoro": {
-  "Hybrid": 93,
-  "n.d.": 117,
+  "Hybrid": 99,
+  "n.d.": 139,
   "Onsite": 46,
   "Remote": 3
  },
- "modalita_fonte": {},
+ "modalita_fonte": {
+  "testo": 6
+ },
  "ibridi_con_giorni": 10,
  "per_azienda": {
   "LEGO": {
@@ -30,6 +32,26 @@
    "dopo_filtro": 2,
    "fuori_europa": 14,
    "riusato": true
+  },
+  "ABB": {
+   "grezzi": 322,
+   "dopo_filtro": 6,
+   "fuori_europa": 12
+  },
+  "Legrand": {
+   "grezzi": 133,
+   "dopo_filtro": 0,
+   "fuori_europa": 4
+  },
+  "Zalando": {
+   "grezzi": 5,
+   "dopo_filtro": 5,
+   "fuori_europa": 0
+  },
+  "Amazon": {
+   "grezzi": 225,
+   "dopo_filtro": 17,
+   "fuori_europa": 0
   },
   "Mapei": {
    "grezzi": 34,
@@ -58,7 +80,8 @@
   "Dell Technologies": {
    "grezzi": 211,
    "dopo_filtro": 0,
-   "fuori_europa": 1
+   "fuori_europa": 1,
+   "riusato": true
   },
   "Hera": {
    "grezzi": 6,
@@ -572,42 +595,46 @@
   }
  },
  "scartati": {
-  "Dell Technologies": {
+  "Legrand": {
    "titoli_bi_scartati": [
-    "Consultant, Data Engineering [escluso: junior/stage/consulenza]"
+    "BI Developer/Analyst [fuori Europa: Minnetonka, MN, United States, US]",
+    "Business Intelligence e AI Intern - Controllo gestione Commerciale [escluso: junior/stage/consulenza]",
+    "Data Governance Manager - Hybrid [fuori Europa: Canonsburg, PA, United States, US]",
+    "AGM - Data Analytics [fuori Europa: Mumbai, Maharashtra, India, IN]",
+    "Data & Analytics Technical Lead [fuori Europa: West Hartford, CT, United States, US]"
    ],
    "altri_titoli_esempi": [
-    "Senior Systems Development Engineer",
-    "Consultant, Commodity Management",
-    "Consultant, Commodity Management",
-    "Principal Engineer - DSE Product Services team",
-    "Senior Advisor, Services Project/Program Management",
-    "Senior Principal Software Engineer - IT",
-    "OEM Solutions Sales Engineering Undergraduate Intern",
-    "Technical Staff-AI Architect (AI/ML, GenAI, LLMs, Agentic AI)",
-    "AI Server Product Manager",
-    "AI Server Product Manager",
-    "Senior AI Server Product Manager",
-    "Senior Principal Reliability Engineer",
-    "Services Project-Program Management Consultant",
-    "Principal Consultant, GenAI",
-    "Advisor, Data Science",
-    "Senior Principal Mechanical Engineer (Rack Portfolio Development)",
-    "Senior Principal Signal Integrity Engineer",
-    "Consultant, Technical Program Management - AI Development & Agent Ops",
-    "Digital Support Self-Serve Senior Strategic Consultant",
-    "Messaging and Streaming Platform Engineer",
-    "Consultant, Data Science",
-    "Principal Engineer - DSE Product Services team",
-    "Senior Product Manager – Core Portfolio and Power Commodity Planner",
-    "Data Science Undergraduate Intern",
-    "Senior Systems Development Engineer"
+    "Territory Manager - Sales (Trade)",
+    "Director, New Market Development",
+    "SIOP Director",
+    "Sr. Cybersecurity Governance and Compliance Specialist",
+    "Senior Product Manager, Product Lifecycle Management",
+    "DIY & RETAIL MANAGER",
+    "Project Developer – Smart Solutions (m/f/d)",
+    "Sales Representative - Sofia & West Bulgaria",
+    "Senior Buyer",
+    "Senior Manufacturing Engineer",
+    "SR. Manager - Operations Finance",
+    "IT/IS Intern",
+    "Value Engineer",
+    "APPRENTI DEPLOIEMENT SOLUTION PLANIFICATION INDUSTRIELLE GROUPE",
+    "Strategic Pricing Manager",
+    "Logistics Analyst",
+    "Manager",
+    "Financial Analysis Senior Manager",
+    "Quality ISO Auditor",
+    "BTicino - INDUSTRIAL CONTROLLER",
+    "Area Assistant Manager- Sales (Projects)",
+    "Executive - Service Reveunue",
+    "Manufacturing Method Engineer",
+    "Manager - Key Account Sales",
+    "Benefits Analyst"
    ],
-   "altri_totale": 210
+   "altri_totale": 128
   }
  },
  "avvisi": [
-  "Modalita' prova: scaricate solo Dell Technologies; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo ABB, Legrand, Amazon, Zalando; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
  "errori_dettaglio": [],
