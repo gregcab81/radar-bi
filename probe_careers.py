@@ -183,7 +183,39 @@ def xml_info(text):
     return {"inizio": head, "tag": {k: v for k, v in tags.items() if k[0].isupper() or k.startswith("filter")}, "primo_record": rec_txt[:2500]}
 
 
+UA_BROWSER = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/124.0.0.0 Safari/537.36")
+
+
+def wd_facets(spec):
+    """spec = 'wdfacets:host/tenant/sito': ricerca Workday vuota e elenco dei filtri (facets) con i valori del paese."""
+    host, tenant, site = spec.split(":", 1)[1].split("/")
+    url = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
+    body = json.dumps({"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": "analytics"}).encode()
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "Accept": "application/json",
+                                                         "User-Agent": UA_BROWSER})
+    try:
+        data = json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace"))
+    except Exception as exc:
+        return {"url": url, "errore": str(exc)}
+    out = {}
+    for f in data.get("facets") or []:
+        vals = f.get("values") or []
+        out[f.get("facetParameter")] = [(v.get("descriptor"), v.get("id") or v.get("facetParameter"), v.get("count")) for v in vals][:60] \
+            if "ountry" in (f.get("facetParameter") or "") else f"{len(vals)} valori"
+        # filtri annidati (es. locationMainGroup -> locationCountry)
+        for v in vals:
+            for sub in v.get("values") or []:
+                pass
+    nested = [(f.get("facetParameter"), [(v.get("facetParameter"), v.get("descriptor")) for v in f.get("values") or [] if v.get("values")][:5]) for f in data.get("facets") or []]
+    return {"url": url, "totale": data.get("total"), "facets": out, "annidati": nested}
+
+
 def dump(url):
+    if url.startswith("wdfacets:"):
+        return {"url": url, "status": 0, "finale": "", "errore": None, "tipo": "json", "byte": 0, "titolo": "",
+                "link_annunci": [], "script": [], "indizi_api": [], "testo": json.dumps(wd_facets(url), ensure_ascii=False)[:6000],
+                "contesto_solr": [], "paginazione": [], "xml": None, "cercato": [], "campi_json": []}
     """Mostra com'e' fatta una pagina: titolo, collegamenti ad annunci, script e possibili indirizzi di API."""
     r = fetch(url, accept="text/html,application/json,*/*")
     text = r["text"]
