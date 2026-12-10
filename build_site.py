@@ -243,6 +243,9 @@ COMPANIES = [
     {"name": "Mutti", "domain": "mutti.it", "country": "IT", "ats": "sitemap_jobs", "token": "mutti.altamiraweb.com", "sitemap": "https://mutti.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Giovanni Rana", "domain": "giovannirana.it", "country": "IT", "ats": "sitemap_jobs", "token": "pastificioranaspa.altamiraweb.com", "sitemap": "https://pastificioranaspa.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Lenovo", "domain": "lenovo.com", "country": "CN", "ats": "avature", "token": "jobs.lenovo.com", "av_path": "/en_US/careers", "av_offset": "jobOffset", "av_page": 50, "remote_required": False},
+    {"name": "Granarolo", "domain": "granarolo.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "granarolos", "remote_required": False},
+    {"name": "Esprinet", "domain": "esprinet.com", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "esprinetsp", "remote_required": False},
+    {"name": "Autostrade per l'Italia", "domain": "autostrade.it", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "autostrade", "remote_required": False},
 ]
 
 # Titoli BI / analytics / data / insights (solo titolo annuncio).
