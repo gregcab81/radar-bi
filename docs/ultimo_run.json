@@ -1,40 +1,41 @@
 {
- "eseguito_utc": "2026-12-10 08:53",
+ "eseguito_utc": "2026-12-10 09:13",
  "annunci_totali": 79,
  "annunci_con_power_bi": 31,
  "annunci_con_ral": 5,
  "annunci_senza_paese": 23,
  "modalita_lavoro": {
-  "Remote": 2,
   "Hybrid": 43,
   "n.d.": 31,
-  "Onsite": 3
+  "Onsite": 3,
+  "Remote": 2
  },
- "modalita_fonte": {
-  "ATS": 28,
-  "testo": 20
- },
+ "modalita_fonte": {},
  "ibridi_con_giorni": 2,
  "per_azienda": {
   "LEGO": {
    "grezzi": 67,
    "dopo_filtro": 5,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Mondelez": {
    "grezzi": 160,
    "dopo_filtro": 6,
-   "fuori_europa": 8
+   "fuori_europa": 8,
+   "riusato": true
   },
   "Mars": {
    "grezzi": 242,
    "dopo_filtro": 2,
-   "fuori_europa": 14
+   "fuori_europa": 14,
+   "riusato": true
   },
   "Kimberly-Clark": {
    "grezzi": 46,
    "dopo_filtro": 1,
-   "fuori_europa": 4
+   "fuori_europa": 4,
+   "riusato": true
   },
   "Haleon": {
    "grezzi": 122,
@@ -49,32 +50,38 @@
   "Leonardo": {
    "grezzi": 140,
    "dopo_filtro": 2,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Thales": {
    "grezzi": 160,
    "dopo_filtro": 6,
-   "fuori_europa": 1
+   "fuori_europa": 1,
+   "riusato": true
   },
   "Prysmian": {
    "grezzi": 119,
    "dopo_filtro": 3,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Bosch": {
    "grezzi": 800,
    "dopo_filtro": 12,
-   "fuori_europa": 17
+   "fuori_europa": 17,
+   "riusato": true
   },
   "AbbVie": {
    "grezzi": 689,
    "dopo_filtro": 2,
-   "fuori_europa": 23
+   "fuori_europa": 23,
+   "riusato": true
   },
   "Kiabi": {
    "grezzi": 11,
    "dopo_filtro": 2,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Accor": {
    "grezzi": 21,
@@ -84,27 +91,32 @@
   "Scalapay": {
    "grezzi": 10,
    "dopo_filtro": 2,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Deliveroo": {
    "grezzi": 185,
    "dopo_filtro": 1,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Satispay": {
    "grezzi": 81,
    "dopo_filtro": 6,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Qonto": {
    "grezzi": 62,
    "dopo_filtro": 2,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Docebo": {
    "grezzi": 41,
    "dopo_filtro": 1,
-   "fuori_europa": 2
+   "fuori_europa": 2,
+   "riusato": true
   },
   "Serenis": {
    "grezzi": 3,
@@ -119,22 +131,25 @@
   "Campari": {
    "grezzi": 92,
    "dopo_filtro": 1,
-   "fuori_europa": 1
+   "fuori_europa": 1,
+   "riusato": true
   },
   "Heineken": {
    "grezzi": 164,
    "dopo_filtro": 1,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Carlsberg": {
-   "grezzi": 106,
+   "grezzi": 107,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
   "Nestlé": {
    "grezzi": 2039,
    "dopo_filtro": 13,
-   "fuori_europa": 21
+   "fuori_europa": 21,
+   "riusato": true
   },
   "Barilla": {
    "grezzi": 55,
@@ -144,18 +159,203 @@
   "Peroni (Asahi)": {
    "grezzi": 153,
    "dopo_filtro": 11,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   }
  },
- "avvisi": [],
- "errori_feed": {},
- "errori_dettaglio": [
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "Kimberly-Clark: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Prysmian: HTTP Error 429: Too Many Requests"
+ "scartati": {
+  "Accor": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Directeur de Restaurant",
+    "Auditor Noturno - Caesar Business BH Belvedere",
+    "Hotel Manager",
+    "Chargé(e) de Réservations, Groupes & Events",
+    "Social Media and Marketing Manager",
+    "Senior Sales Manager - Jakarta Sales Office",
+    "Assistant Steward Manager",
+    "Cluster Marketing Communications Executive (Sofitel Singapore Sentosa)",
+    "STAGIAIRE SERVICE COMMERCIAL 2 mois maximum",
+    "Bartender",
+    "Cluster Director of Event Sales & Services (Raffles Sentosa Singapore)",
+    "Front Office Agent (m/w/d)",
+    "Rezeptions- & Empfangsmitarbeiter (m/w/d)  Mercure Hotel Berlin City",
+    "Haustechniker",
+    "Chief Engineer",
+    "Servicemitarbeiter Restaurant, Bar & Bankett (m/w/d)",
+    "Cluster Marketing Communications Executive (Sofitel Singapore Sentosa)",
+    "F&B Services Intern (Oriole)",
+    "Cost Control Intern",
+    "Senior Sales Manager - Jakarta Sales Office",
+    "Cluster Marketing Communications Executive (Sofitel Singapore Sentosa)"
+   ],
+   "altri_totale": 21
+  },
+  "Alpinestars": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Customer Service and Product Support Specialist",
+    "Helmet Category Manager - Sales",
+    "Junior Graphic Designer",
+    "Junior Production Designer",
+    "Racing Services - SX/MX",
+    "Senior Graphic Designer",
+    "Service Technician – Motorcycle Protective Equipment",
+    "Videographer/Editor – Motorcycling"
+   ],
+   "altri_totale": 8
+  },
+  "Barilla": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Boulogne Billancourt Demand Planning Senior Analyst Western Europe FH Boul Boulogne B",
+    "Boulogne Billancourt Chef(fe) de secteur GMS Bourges Boul Boulogne B",
+    "Boulogne Billancourt Stagiaire Service Qualité (HF) Boul Boulogne B",
+    "Istanbul Human Resources Intern Ista Istanbul",
+    "Istanbul Customer Service&Demand Planning Intern Ista Istanbul",
+    "Parma Pilot Plant Internship Parm Parma",
+    "Parma Junior Plant Controller Parm Parma",
+    "Boulogne Billancourt Stage Attaché(e) commercial(e) TOULOUSE Boul Boulogne B",
+    "Parma Senior Inventory Accounting Analyst Parm Parma",
+    "Parma Marketing Internship Bakery Innovation Parm Parma",
+    "Parma Internship in Food Safety & Quality Systems (HACCP) Parm Parma",
+    "Parma Asset Inventory Accounting Analyst fixed term Parm Parma",
+    "Baar National Key Account Manager Switzerland Baar Baar",
+    "Cologne HR Business Partner Colo Cologne",
+    "Filipstad Electrical & Automation Manager Fili Filipstad",
+    "Cologne Praktikum im Brand Management Category Condiments (Pesto) Colo Cologne",
+    "Parma Mill Engineering and Technology Specialist Parm Parma",
+    "Join our Talent Community",
+    "Celle Teamleiter Elektrik Celle Cell Celle",
+    "Hamar Key Account Manager Norway Hama Hamar",
+    "Parma Digital Transformation & Business Analyst Internship Q&FS Parm Parma",
+    "Parma HR Talent Management Internship Parm Parma",
+    "Parma Internal Audit Internship Parm Parma",
+    "Novara Plant Senior Technologist Nova Novara",
+    "Cologne Praktikum Human Resources Colo Cologne"
+   ],
+   "altri_totale": 55
+  },
+  "Carlsberg": {
+   "titoli_bi_scartati": [
+    "Assistant Manager, Corporate Reporting [fuori Europa: Shah Alam, Selangor, MY]"
+   ],
+   "altri_titoli_esempi": [
+    "Induno Olona Fleet & Facilities Specialist",
+    "West Thurrock Transport Shift Manager",
+    "Falkenberg Laboratorietekniker",
+    "Falkenberg Laboratorietekniker",
+    "Solna Public & Regulatory Affairs Manager",
+    "Solna Public & Regulatory Affairs Manager",
+    "Shah Alam, Selangor Internship Trainee, Brand Marketing",
+    "Falkenberg Sales Agent",
+    "Falkenberg Sales Agent",
+    "Farnborough Class 2 Driver",
+    "Copenhagen Student Assistant, Internal Communications (Legal & Compliance)",
+    "Shah Alam, Selangor Internship, Finance (Treasury)",
+    "Poznan Financial Controller",
+    "Poznan ITP Team Leader",
+    "Blackburn Class 2 Driver",
+    "Northampton Brewery Engineering Apprentice",
+    "Hemel Hempstead Finance Graduate",
+    "Milano Payroll & Admin Specialist (maternity cover)",
+    "Rheinfelden Brauer Rheinfelden (mwd)",
+    "West Thurrock Class 2 Driver",
+    "Vetroz Brasseur Valaisanne (hfd)",
+    "Shah Alam, Selangor Automation Engineer",
+    "Induno Olona Packaging Manager",
+    "West Thurrock Class 2 Driver",
+    "Rheinfelden Lehrstelle als Brau und Getränketechnologen innen EFZ"
+   ],
+   "altri_totale": 106
+  },
+  "Haleon": {
+   "titoli_bi_scartati": [
+    "Manager, Performance, Risk & Analytics [fuori Europa: Bengaluru Campus 31]",
+    "Business Intelligence Lead [fuori Europa: USA - New Jersey - Warren]",
+    "Data Analyst [fuori Europa: India - Haryana - Gurgaon]",
+    "Power BI & Azure Fabric Admin [fuori Europa: Bengaluru Campus 31]",
+    "Data Analyst [fuori Europa: India - Haryana - Gurgaon]",
+    "Power BI & Azure Fabric Admin [fuori Europa: Bengaluru Campus 31]",
+    "Data Engineer [fuori Europa: Bengaluru Campus 31]",
+    "Manager, Performance, Risk & Analytics [fuori Europa: Bengaluru Campus 31]",
+    "Business Intelligence Lead [fuori Europa: USA - New Jersey - Warren]",
+    "Data Analyst [fuori Europa: India - Haryana - Gurgaon]",
+    "Power BI & Azure Fabric Admin [fuori Europa: Bengaluru Campus 31]",
+    "Data Engineer [fuori Europa: Bengaluru Campus 31]",
+    "Manager, Performance, Risk & Analytics [fuori Europa: Bengaluru Campus 31]",
+    "Business Intelligence Lead [fuori Europa: USA - New Jersey - Warren]",
+    "Data Analyst [fuori Europa: India - Haryana - Gurgaon]"
+   ],
+   "altri_titoli_esempi": [
+    "Net Revenue Management Manager",
+    "Manager Capital Equipment",
+    "A&P Effectiveness Delivery Lead",
+    "Key Account Manager",
+    "Procurement Hub Sourcing Manager",
+    "Head de Mídia",
+    "NRM Director",
+    "Rural Territory Sales Executive - Srikakulam",
+    "Machine Learning Engineer",
+    "External Innovation, Principle Scientist",
+    "Sr. Territory Sales Executive - Bangalore",
+    "Demand Forecasting Mgr Southern Cone",
+    "Rural territory sales executive - Tirupathi",
+    "Demand Forecaster",
+    "Net Revenue Management Coordinator",
+    "Intern - OHC (Oral Healthcare)",
+    "Intern - Commercial Technology",
+    "Utilities/ Facilities Engineer",
+    "Intern - Digital Commerce",
+    "Brand Manager",
+    "Senior Customer Activation Manager",
+    "Finance Intern",
+    "Commercial Finance Manager, Canada",
+    "R&D Finance Partner",
+    "Tech Domain Specialist - Modern Workplace"
+   ],
+   "altri_totale": 107
+  },
+  "Serenis": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Psicoterapeuta (online e/o in studio)",
+    "Psichiatra online",
+    "Esperto di ADHD in età adulta"
+   ],
+   "altri_totale": 3
+  },
+  "Yoox Net-a-Porter": {
+   "titoli_bi_scartati": [
+    "Intern Business & Web Analytics (f/m/d) @MYTHERESA [escluso: junior/stage/consulenza]",
+    "Intern Customer Insights Analyst [escluso: junior/stage/consulenza]",
+    "Intern Business & Web Analytics (f/m/d) @MYTHERESA [escluso: junior/stage/consulenza]",
+    "Intern Customer Insights Analyst [escluso: junior/stage/consulenza]",
+    "Intern Customer Insights Analyst [escluso: junior/stage/consulenza]"
+   ],
+   "altri_titoli_esempi": [
+    "Intern Curated Partnership (f/m/d)",
+    "Intern Curated Partnership (f/m/d)",
+    "Personal Shopper @MYTHERESA",
+    "Junior Martech Analyst (Data & Tracking)",
+    "Intern Engineering (MarTech)",
+    "Personal Shopper @MYTHERESA",
+    "Technical SEO/Migration Specialist FTC @NET-A-PORTER",
+    "Style Advisor @NET A PORTER",
+    "Brand Marketing Executive - Fixed Term Contract @MRPORTER",
+    "Assistant Finance Manager @NET-A-PORTER @MR PORTER",
+    "Style Advisor @NET-A-PORTER",
+    "Personal Shopping Operations @NET-A-PORTER",
+    "Buyer @YOOX",
+    "Style Advisor @NET-A-PORTER"
+   ],
+   "altri_totale": 14
+  }
+ },
+ "avvisi": [
+  "Modalita' prova: scaricate solo Accor, Serenis, Alpinestars, Carlsberg, Barilla, Yoox Net-a-Porter, Haleon; le altre aziende riusano i dati del run precedente"
  ],
- "errori_dettaglio_totali": 6
+ "errori_feed": {},
+ "errori_dettaglio": [],
+ "errori_dettaglio_totali": 0
 }
