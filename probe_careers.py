@@ -230,8 +230,23 @@ def api_call(spec):
     headers = {"User-Agent": UA_BROWSER, "Accept": "application/json, text/plain, */*"}
     if body:
         headers["Content-Type"] = "application/json"
+    opener = urllib.request.urlopen
+    if "taleo.net" in rest and body:  # Taleo vuole i cookie di sessione (pagina di ricerca) e le intestazioni da browser
+        import http.cookiejar
+        base = rest.split("/careersection/")[0]
+        sec = re.search(r"section=([\w-]+)", rest)
+        cj = http.cookiejar.CookieJar()
+        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+        try:
+            op.open(urllib.request.Request(f"{base}/careersection/{sec.group(1) if sec else '2'}/jobsearch.ftl?lang=en", headers={"User-Agent": UA_BROWSER}), timeout=30).read(200000)
+        except Exception:
+            pass
+        headers.update({"tz": "GMT+01:00", "tzname": "Europe/Berlin", "X-Requested-With": "XMLHttpRequest", "Accept-Language": "en-US,en;q=0.9",
+                        "Referer": f"{base}/careersection/{sec.group(1) if sec else '2'}/jobsearch.ftl?lang=en"})
+        opener = op.open
+        rest = rest.replace("&section=" + (sec.group(1) if sec else ""), "")
     try:
-        resp = urllib.request.urlopen(urllib.request.Request(rest, data=body, headers=headers), timeout=30)
+        resp = opener(urllib.request.Request(rest, data=body, headers=headers), timeout=30)
         txt = resp.read(3_000_000).decode("utf-8", "replace")
         try:
             return {"status": resp.status, "byte": len(txt), "forma": json_shape(json.loads(txt))}
