@@ -106,3 +106,9 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - Phenom (`ats: phenom`, `refnum`): POST `https://<host>/widgets` con `ddoKey=refineSearch`; testo letto dalla pagina `/<ph_path>/job/<jobSeqNo>`.
 - `docs/` filtra gia' per paese via la sede; i titoli con "Consultant" (es. Dell: grado, non consulenza) sono esclusi dal filtro consulenza.
 - Amazon (`ats: amazon`): `amazon.jobs/en/search.json` con filtro paesi europei (`AMAZON_EUROPE`, codici ISO3), testo gia' nella risposta. Zalando (`ats: sitemap_jobs`): sitemap con `/en/jobs/<id>-<titolo>`, si aprono solo i titoli BI; l'API `/api/jobs` risponde 500. ABB e' Phenom (refNum `ABB1GLOBAL`), Legrand e' Oracle (`CX_1001`). Ferrero: 403 da GitHub.
+
+## Interfaccia (colonne e filtri)
+- Colonne fisse (griglia CSS): logo, azienda, annuncio, bandiere, icona Power BI, sede, data, livello, RAL, modalità. Ogni pill ha la sua colonna.
+- Filtri a tendina personalizzati (Paese con bandiera, Azienda, Livello, Modalità, RAL) con conteggi e "azzera filtri"; più ricerca testuale e "Solo Power BI".
+- RAL in valuta estera convertita in EUR con il cambio BCE del giorno (mensili x12); cache dettagli v4/v5.
+- Connettore sitemap_jobs (JSON-LD): Unilever, Sanofi, Baxter, Abbott dànno risultati; Leroy Merlin, Lactalis, Zegna, Mediaset restano a 0 grezzi (da indagare).

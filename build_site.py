@@ -1226,20 +1226,33 @@ body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d1d1f}
 header{background:#1d3557;color:#fff;padding:20px 24px}
 header h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;opacity:.8;font-size:13px}
-main{max-width:1280px;margin:0 auto;padding:20px}
+main{max-width:1440px;margin:0 auto;padding:20px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 input,select{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:14px}
 input[type=text]{flex:1;min-width:220px}
 label{font-size:14px}
 .card{background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.logo{width:28px;height:28px;border-radius:6px;object-fit:contain;flex:none;background:#f1f3f5}
-.t{flex:1 1 300px;min-width:0}
-.co{flex:0 0 110px;font-size:13px;font-weight:600;color:#333}
-.loc{flex:0 0 170px;font-size:13px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dt{flex:0 0 78px;font-size:12px;color:#777}
-.flag{vertical-align:-2px;margin-left:6px;border-radius:2px}
-.pills{display:flex;gap:6px;flex:0 0 340px;justify-content:flex-end}
+.cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px;gap:10px;align-items:center}
+.head{position:sticky;top:0;z-index:5;background:#f6f7f9;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#777;padding:6px 14px;margin-bottom:4px}
+.scroll{overflow-x:auto}
+.scroll .cols{min-width:1220px}
+.logo{width:28px;height:28px;border-radius:6px;object-fit:contain;background:#f1f3f5}
+.t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.co{font-size:13px;font-weight:600;color:#333;overflow:hidden;text-overflow:ellipsis}
+.loc{font-size:13px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt{font-size:12px;color:#777}
+.flags{display:flex;gap:4px;flex-wrap:wrap}
+.flag{vertical-align:-2px;border-radius:2px}
+.bi{display:flex;justify-content:center}
+.cell{display:flex}
+.dd{position:relative}
+.ddb{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:14px;background:#fff;cursor:pointer;white-space:nowrap}
+.ddb.on{border-color:#1d3557;background:#e3ecf7}
+.ddp{position:absolute;z-index:20;top:100%;left:0;margin-top:4px;background:#fff;border:1px solid #ccd;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:220px;max-height:320px;overflow:auto;padding:4px}
+.opt{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:6px 10px;font-size:14px;cursor:pointer;border-radius:6px}
+.opt:hover,.opt.sel{background:#e3ecf7}
+.opt .n{margin-left:auto;color:#888;font-size:12px}
+.reset{border:0;background:none;color:#1d3557;cursor:pointer;font-size:13px;text-decoration:underline}
 .pill{font-size:12px;padding:2px 9px;border-radius:999px;background:#e9ecef;color:#343a40;white-space:nowrap}
 .pill.lvl{background:#e3ecf7;color:#1d3557}
 .pill.mode{background:#ece6f5;color:#44307a}
@@ -1264,20 +1277,22 @@ details a{display:block;padding:3px 0;color:#1d3557}
 <main>
 <div class="bar">
   <input type="text" id="q" placeholder="Filtra per titolo, azienda, localita...">
-  <select id="c"><option value="">Tutti i paesi</option></select>
+  <div id="dds" class="bar" style="margin:0"></div>
   <label><input type="checkbox" id="p"> Solo Power BI <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg></label>
 </div>
-<div id="list"></div>
+<div class="scroll"><div class="cols head" id="head"></div><div id="list"></div></div>
 <details><summary>Aziende senza feed automatico: cerca sul loro sito carriere</summary><div id="links"></div></details>
 </main>
 <script>
 const JOBS = __DATA__;
 const LINKS = __LINKS__;
-const q = document.getElementById("q"), c = document.getElementById("c"), p = document.getElementById("p"), list = document.getElementById("list");
-[...new Set(JOBS.flatMap(j => j.countries))].sort().forEach(x => c.add(new Option(x, x)));
+const q = document.getElementById("q"), p = document.getElementById("p"), list = document.getElementById("list");
+const F = {country: "", company: "", level: "", mode: "", ral: ""};
+const regionNames = (() => { try { return new Intl.DisplayNames(["it"], {type: "region"}); } catch (e) { return null; } })();
+function countryName(code){ try { return regionNames ? regionNames.of(code === "UK" ? "GB" : code) : code; } catch (e) { return code; } }
 function flag(code){
   const k = (code === "UK" ? "gb" : code).toLowerCase();
-  return '<img class="flag" src="https://flagcdn.com/w20/' + esc(k) + '.png" width="20" height="15" alt="' + esc(code) + '" title="' + esc(code) + '" onerror="this.outerHTML=\'<span class=&quot;tag&quot;>\'+this.alt+\'</span>\'">';
+  return '<img class="flag" src="https://flagcdn.com/w20/' + esc(k) + '.png" width="20" height="15" alt="' + esc(code) + '" title="' + esc(countryName(code)) + '" onerror="this.outerHTML=\'<span class=&quot;tag&quot;>\'+this.alt+\'</span>\'">';
 }
 function logo(j){
   return j.domain
@@ -1287,33 +1302,71 @@ function logo(j){
 function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 const PBI = '<svg class="pbi" viewBox="0 0 16 16" width="14" height="14" role="img" aria-label="Power BI"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg>';
 const MODE = {Remote: "Remoto", Hybrid: "Ibrido", Onsite: "In sede"};
+const RALTXT = {green: "RAL alta (oltre 75k)", yellow: "RAL media", red: "RAL bassa (sotto 60k)"};
+const count = f => JOBS.filter(f).length;
+const DEFS = [
+  {key: "country", label: "Paese", opts: [...new Set(JOBS.flatMap(j => j.countries))].sort((a, b) => countryName(a).localeCompare(countryName(b), "it"))
+      .map(c => ({v: c, html: flag(c) + " " + esc(countryName(c)), n: count(j => j.countries.includes(c))}))},
+  {key: "company", label: "Azienda", opts: [...new Set(JOBS.map(j => j.company))].sort((a, b) => a.localeCompare(b, "it"))
+      .map(c => ({v: c, html: esc(c), n: count(j => j.company === c)}))},
+  {key: "level", label: "Livello", opts: ["Head", "Director", "Lead", "Manager", "Senior"].filter(l => count(j => j.level === l))
+      .map(l => ({v: l, html: esc(l), n: count(j => j.level === l)})).concat([{v: "_none", html: "Senza livello", n: count(j => !j.level)}])},
+  {key: "mode", label: "Modalità", opts: ["Remote", "Hybrid", "Onsite"].filter(m => count(j => j.mode === m))
+      .map(m => ({v: m, html: esc(MODE[m]), n: count(j => j.mode === m)})).concat([{v: "_none", html: "Non indicata", n: count(j => !j.mode)}])},
+  {key: "ral", label: "RAL", opts: [{v: "any", html: "Con RAL", n: count(j => j.ral)}, {v: "green", html: '<span class="pill ral-green">' + RALTXT.green + '</span>', n: count(j => j.ral_c === "green")},
+      {v: "yellow", html: '<span class="pill ral-yellow">' + RALTXT.yellow + '</span>', n: count(j => j.ral_c === "yellow")},
+      {v: "red", html: '<span class="pill ral-red">' + RALTXT.red + '</span>', n: count(j => j.ral_c === "red")}, {v: "none", html: "Senza RAL", n: count(j => !j.ral)}]}
+];
+const dds = document.getElementById("dds");
+function drawDropdowns(){
+  dds.innerHTML = DEFS.map(d => {
+    const cur = d.opts.find(o => o.v === F[d.key]);
+    return '<div class="dd" data-k="' + d.key + '"><button type="button" class="ddb' + (cur ? " on" : "") + '">' + esc(d.label) + ': ' +
+      (cur ? cur.html : "tutti") + ' &#9662;</button><div class="ddp" hidden><button type="button" class="opt' + (F[d.key] ? "" : " sel") + '" data-v="">Tutti</button>' +
+      d.opts.map(o => '<button type="button" class="opt' + (o.v === F[d.key] ? " sel" : "") + '" data-v="' + esc(o.v) + '">' + o.html + '<span class="n">' + o.n + '</span></button>').join("") +
+      '</div></div>';
+  }).join("") + (Object.values(F).some(Boolean) ? '<button type="button" class="reset" id="reset">azzera filtri</button>' : "");
+}
+dds.onclick = e => {
+  e.stopPropagation();
+  if (e.target.closest("#reset")) { Object.keys(F).forEach(k => F[k] = ""); drawDropdowns(); render(); return; }
+  const o = e.target.closest(".opt");
+  if (o) { F[o.closest(".dd").dataset.k] = o.dataset.v; drawDropdowns(); render(); return; }
+  const b = e.target.closest(".ddb");
+  if (b) { const panel = b.nextElementSibling, open = panel.hidden; document.querySelectorAll(".ddp").forEach(x => x.hidden = true); panel.hidden = !open; }
+};
+document.addEventListener("click", () => document.querySelectorAll(".ddp").forEach(x => x.hidden = true));
+document.getElementById("head").innerHTML = ["", "Azienda", "Annuncio", "Paese", "BI", "Sede", "Data", "Livello", "RAL", "Modalit\u00e0"].map(h => "<div>" + h + "</div>").join("");
 function render(){
-  const t = q.value.toLowerCase(), k = c.value;
-  const rows = JOBS.filter(j => (!k || j.countries.includes(k)) && (!p.checked || j.powerbi) &&
+  const t = q.value.toLowerCase();
+  const rows = JOBS.filter(j => (!F.country || j.countries.includes(F.country)) && (!F.company || j.company === F.company) &&
+    (!F.level || (F.level === "_none" ? !j.level : j.level === F.level)) && (!F.mode || (F.mode === "_none" ? !j.mode : j.mode === F.mode)) &&
+    (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) &&
     (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
   list.innerHTML = rows.length ? rows.map(j => {
     const first = j.places[0], many = j.places.length > 1;
-    const modeTxt = j.mode ? MODE[j.mode] + (j.mode === "Hybrid" && j.remote_days ? " · " + (j.days_derived ? "~" : "") + j.remote_days + " gg remoto" : "") : "";
-    const pills = (j.level ? '<span class="pill lvl">' + esc(j.level) + '</span>' : '') +
-      (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') +
-      (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="' + esc(j.ral_note || 'Retribuzione indicata nell\'annuncio') + '">' + esc(j.ral) + '</span>' : '');
+    const modeTxt = j.mode ? MODE[j.mode] + (j.mode === "Hybrid" && j.remote_days ? " · " + (j.days_derived ? "~" : "") + j.remote_days + " gg" : "") : "";
     const where = many ? '<button class="sedi" type="button">' + j.places.length + ' sedi &#9662;</button>' : esc(first.loc || 'località n.d.');
     const places = many
       ? '<div class="places" hidden>' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join(" &middot; ") + '</div>'
       : "";
-    return '<div class="card"><div class="row">' + logo(j) +
-      '<div class="t">' + (j.powerbi ? '<span class="star" title="Power BI citato nell\'annuncio">' + PBI + '</span>' : '') +
-      '<a href="' + esc(first.url) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' +
-      j.countries.map(flag).join("") + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + '</div>' +
-      '<div class="co">' + esc(j.company) + '</div><div class="loc" title="' + esc(first.loc) + '">' + where + '</div>' +
-      '<div class="dt">' + esc(j.updated) + '</div><div class="pills">' + pills + '</div></div>' + places + '</div>';
+    return '<div class="card"><div class="cols">' + logo(j) +
+      '<div class="co" title="' + esc(j.company) + '">' + esc(j.company) + '</div>' +
+      '<div class="t"><a href="' + esc(first.url) + '" target="_blank" rel="noopener" title="' + esc(j.title) + '">' + esc(j.title) + '</a>' + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + '</div>' +
+      '<div class="flags">' + j.countries.map(flag).join("") + '</div>' +
+      '<div class="bi">' + (j.powerbi ? '<span title="Power BI citato nell\'annuncio">' + PBI + '</span>' : '') + '</div>' +
+      '<div class="loc" title="' + esc(first.loc) + '">' + where + '</div><div class="dt">' + esc(j.updated) + '</div>' +
+      '<div class="cell">' + (j.level ? '<span class="pill lvl">' + esc(j.level) + '</span>' : '') + '</div>' +
+      '<div class="cell">' + (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="' + esc(j.ral_note || 'Retribuzione indicata nell\'annuncio') + '">' + esc(j.ral) + '</span>' : '') + '</div>' +
+      '<div class="cell">' + (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') + '</div>' +
+      '</div>' + places + '</div>';
   }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
 }
 list.onclick = e => {
   const b = e.target.closest(".sedi");
   if (b) { const pl = b.closest(".card").querySelector(".places"); pl.hidden = !pl.hidden; }
 };
-q.oninput = render; c.onchange = render; p.onchange = render; render();
+q.oninput = render; p.onchange = render; drawDropdowns(); render();
 document.getElementById("links").innerHTML = LINKS.map(l =>
   '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + ' - ricerca carriere</a>').join("");
 </script></body></html>
