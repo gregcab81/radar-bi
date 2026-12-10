@@ -1450,77 +1450,80 @@ HTML_TEMPLATE = r"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar BI - ruoli Business Intelligence nelle grandi aziende</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d1d1f}
-header{background:#1d3557;color:#fff;padding:20px 24px}
-header h1{margin:0;font-size:20px}
-header p{margin:4px 0 0;opacity:.8;font-size:13px}
-main{max-width:1440px;margin:0 auto;padding:20px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-input,select{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:14px}
-input[type=text]{flex:1;min-width:220px}
-label{font-size:14px}
-.card{background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 34px;gap:10px;align-items:center}
-.head{position:sticky;top:0;z-index:5;background:#f6f7f9;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#777;padding:6px 14px;margin-bottom:4px}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0b0e14;color:#d7dbe6}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #1c2230;background:#0e121b}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:18px;color:#fff;margin-right:6px}.brand i{color:#f2c811;font-style:normal}
+main{max-width:1560px;margin:0 auto;padding:14px 24px 40px}
+.cnt{font-size:12px;color:#6b7590;margin:4px 0 10px;display:flex;gap:6px;align-items:center}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{font-family:inherit}
+input[type=text]{flex:1;min-width:200px;background:#151a26;border:1px solid #232b3d;border-radius:8px;padding:9px 14px;color:#d7dbe6;font-size:13px}
+input[type=text]::placeholder{color:#5d6781}
+label{font-size:12px;color:#9aa3b8;display:flex;gap:6px;align-items:center;cursor:pointer}
 .scroll{overflow-x:auto}
+.cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 34px;gap:10px;align-items:center}
 .scroll .cols{min-width:1420px}
-.stsel{width:100%;font-size:12px;padding:4px;border:1px solid #ccd;border-radius:6px;background:#fff}
-.stsel.on{background:#e3f4e8;border-color:#2e8b57}
-.hide{border:0;background:none;cursor:pointer;font-size:15px;color:#999}
-.hide:hover{color:#c0392b}
-.card.hid{opacity:.55}
+.head{position:sticky;top:61px;z-index:5;background:#0b0e14;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7590;padding:8px 10px;border-bottom:1px solid #1c2230}
+.card{padding:8px 10px;border-bottom:1px solid #151b28}
+.card:hover{background:#11161f}
+.card.hid{opacity:.45}
 .card.gone .t a{text-decoration:line-through}
-.trk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 14px 10px 52px;font-size:12px;color:#555}
-.trk input[type=date]{font-size:12px;padding:2px 4px;border:1px solid #ccd;border-radius:4px}
-.trk .note{flex:1 1 240px;font-size:12px;padding:4px 6px;border:1px solid #ccd;border-radius:4px}
-.trk .x{border:0;background:none;color:#999;cursor:pointer}
-.tool{padding:8px 10px;border:1px solid #ccd;border-radius:6px;background:#fff;font-size:13px;cursor:pointer}
-#syncst{font-size:12px;color:#777}
-.logo{width:28px;height:28px;border-radius:6px;object-fit:contain;background:#f1f3f5}
+.logo{width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;padding:2px}
 .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.co{font-size:13px;font-weight:600;color:#333;overflow:hidden;text-overflow:ellipsis}
-.loc{font-size:13px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dt{font-size:12px;color:#777}
+.card a{color:#fff;font-weight:600;text-decoration:none;font-size:13px}
+.card a:hover{color:#f2c811}
+.co{font-size:13px;font-weight:500;color:#aab2c8;overflow:hidden;text-overflow:ellipsis}
+.loc{font-size:13px;color:#8b95ad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt{font-size:12px;color:#6b7590}
 .flags{display:flex;gap:4px;flex-wrap:wrap}
 .flag{vertical-align:-2px;border-radius:2px}
 .bi{display:flex;justify-content:center}
 .cell{display:flex}
 .dd{position:relative}
-.ddb{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:14px;background:#fff;cursor:pointer;white-space:nowrap}
-.ddb.on{border-color:#1d3557;background:#e3ecf7}
-.ddp{position:absolute;z-index:20;top:100%;left:0;margin-top:4px;background:#fff;border:1px solid #ccd;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:220px;max-height:320px;overflow:auto;padding:4px}
-.opt{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:6px 10px;font-size:14px;cursor:pointer;border-radius:6px}
-.opt:hover,.opt.sel{background:#e3ecf7}
-.opt .n{margin-left:auto;color:#888;font-size:12px}
-.reset{border:0;background:none;color:#1d3557;cursor:pointer;font-size:13px;text-decoration:underline}
-.pill{font-size:12px;padding:2px 9px;border-radius:999px;background:#e9ecef;color:#343a40;white-space:nowrap}
-.pill.lvl{background:#e3ecf7;color:#1d3557}
-.pill.mode{background:#ece6f5;color:#44307a}
-.pill.ral-green{background:#d3f0dc;color:#14532d}
-.pill.ral-yellow{background:#fff3bf;color:#7a5b00}
-.pill.ral-red{background:#fbd5d5;color:#8a1c1c}
-.sedi{border:0;background:none;color:#1d3557;cursor:pointer;font-size:13px;padding:0}
-.places{padding:6px 0 0 40px}
-.card a{color:#1d3557;font-weight:600;text-decoration:none}
-.meta{font-size:13px;color:#555;margin-top:3px}
-.star{margin-right:6px;display:inline-block}
+.ddb{padding:8px 12px;border:1px solid #232b3d;border-radius:8px;font-size:12px;background:#151a26;color:#9aa3b8;cursor:pointer;white-space:nowrap}
+.ddb:hover{border-color:#34405a}
+.ddb.on{border-color:#f2c811;color:#f2c811}
+.ddp{position:absolute;z-index:40;top:100%;left:0;margin-top:4px;background:#121723;border:1px solid #232b3d;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);min-width:230px;max-height:340px;overflow:auto;padding:4px}
+.opt{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;color:#d7dbe6;padding:7px 10px;font-size:13px;cursor:pointer;border-radius:6px}
+.opt:hover,.opt.sel{background:#1b2336}
+.opt .n{margin-left:auto;color:#6b7590;font-size:12px}
+.reset{border:0;background:none;color:#f2c811;cursor:pointer;font-size:12px;text-decoration:underline}
+.tool{padding:8px 12px;border:1px solid #232b3d;border-radius:8px;background:#151a26;color:#9aa3b8;font-size:12px;cursor:pointer}
+.tool:hover{border-color:#34405a;color:#d7dbe6}
+#syncst{font-size:11px;color:#6b7590}
+.pill{font-size:11px;padding:3px 8px;border-radius:5px;background:#1a2132;color:#9aa3b8;white-space:nowrap}
+.pill.lvl{background:#1a2132;color:#9fb4e0}
+.pill.mode{background:#1d1a32;color:#b4a6ec}
+.pill.ral-green{background:#10301f;color:#4ade80}
+.pill.ral-yellow{background:#3a3010;color:#facc15}
+.pill.ral-red{background:#3a1515;color:#f87171}
+.stsel{width:100%;font-size:12px;padding:5px;border:1px solid #232b3d;border-radius:6px;background:#151a26;color:#9aa3b8}
+.stsel.on{background:#10301f;border-color:#2e8b57;color:#4ade80}
+.hide{border:0;background:none;cursor:pointer;font-size:14px;color:#5d6781}
+.hide:hover{color:#f87171}
+.trk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:4px 10px 6px 48px;font-size:12px;color:#8b95ad}
+.trk input[type=date]{font-size:12px;padding:2px 4px;border:1px solid #232b3d;border-radius:4px;background:#151a26;color:#d7dbe6;color-scheme:dark}
+.trk .note{flex:1 1 240px;font-size:12px;padding:5px 8px;border:1px solid #232b3d;border-radius:6px;background:#151a26;color:#d7dbe6}
+.trk .x{border:0;background:none;color:#5d6781;cursor:pointer}
+.sedi{border:0;background:none;color:#f2c811;cursor:pointer;font-size:13px;padding:0}
+.places{font-size:12px;padding:6px 0 4px 40px;color:#8b95ad}
+.places a{font-weight:400;margin-right:10px;color:#9fb4e0}
 .pbi{vertical-align:-2px}
-.tag{font-size:11px;background:#e7f1ea;color:#1b5e20;padding:2px 6px;border-radius:4px;margin-left:6px}
-.new{background:#fff3cd;color:#7a5b00}
-.places{font-size:13px;margin-top:4px}
-.places a{font-weight:400;margin-right:10px}
-details{margin-top:24px;background:#fff;padding:12px 14px;border-radius:8px}
-details a{display:block;padding:3px 0;color:#1d3557}
-.empty{color:#777;padding:20px;text-align:center}
+.tag{font-size:10px;background:#1a2132;color:#9aa3b8;padding:2px 6px;border-radius:4px;margin-left:6px;font-weight:600}
+.new{background:#f2c811;color:#0b0e14;font-weight:700}
+details{margin-top:28px;background:#0e121b;border:1px solid #1c2230;padding:12px 16px;border-radius:10px;font-size:13px;color:#8b95ad}
+details a{display:block;padding:3px 0;color:#9fb4e0}
+.empty{color:#6b7590;padding:30px;text-align:center}
 </style></head><body>
-<header><h1>Radar BI - ruoli Business Intelligence nelle grandi aziende</h1><p>Aggiornato: __UPDATED__ (UTC) - __COUNT__ annunci - <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg> = Power BI citato nell'annuncio</p></header>
-<main>
-<div class="bar">
-  <input type="text" id="q" placeholder="Filtra per titolo, azienda, localita...">
+<div class="top"><div class="brand">Radar<i>BI</i></div>
+  <input type="text" id="q" placeholder="Cerca titolo, azienda, localita...">
   <div id="dds" class="bar" style="margin:0"></div>
-  <button type="button" class="tool" id="sync">Sync</button><button type="button" class="tool" id="exp">Esporta</button><button type="button" class="tool" id="imp">Importa</button><input type="file" id="impf" accept=".json" hidden><span id="syncst"></span>
   <label><input type="checkbox" id="p"> Solo Power BI <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg></label>
+  <button type="button" class="tool" id="sync">Sync</button><button type="button" class="tool" id="exp">Esporta</button><button type="button" class="tool" id="imp">Importa</button><input type="file" id="impf" accept=".json" hidden><span id="syncst"></span>
 </div>
+<main>
+<div class="cnt">__COUNT__ annunci &middot; <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg> = Power BI citato nell'annuncio &middot; aggiornato __UPDATED__ (UTC)</div>
 <div class="scroll"><div class="cols head" id="head"></div><div id="list"></div></div>
 <details><summary>Aziende senza feed automatico: cerca sul loro sito carriere</summary><div id="links"></div></details>
 </main>
