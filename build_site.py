@@ -234,7 +234,7 @@ COMPANIES = [
     {"name": "Brembo", "domain": "brembo.com", "country": "IT", "ats": "oracle", "token": "fa-eonj-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1001", "remote_required": False},
     {"name": "illycaffè", "domain": "illy.com", "country": "IT", "ats": "oracle", "token": "hdbs.fa.em2.oraclecloud.com", "site": "CX_1001", "remote_required": False},
     {"name": "Cargolux", "domain": "cargolux.com", "country": "LU", "ats": "oracle", "token": "cargolux-iajigs.fa.ocs.oraclecloud.com", "site": "CargoluxGroundStaff", "remote_required": False},
-    {"name": "Etihad", "domain": "etihad.com", "country": "AE", "ats": "smartrecruiters", "token": "EtihadAirways5", "remote_required": False},
+    {"name": "Etihad", "domain": "etihad.com", "country": "AE", "ats": "smartrecruiters", "token": "EtihadAirways5", "no_geo_filter": True, "remote_required": False},
     {"name": "Glovo (Delivery Hero)", "domain": "glovoapp.com", "country": "ES", "ats": "smartrecruiters", "token": "DeliveryHero", "remote_required": False},
     {"name": "Ryanair", "domain": "ryanair.com", "country": "IE", "ats": "smartrecruiters", "token": "RyanairGroupHoldings", "remote_required": False},
     {"name": "Serenis", "domain": "serenis.it", "country": "IT", "ats": "ashby", "token": "serenis", "remote_required": False},
@@ -262,7 +262,7 @@ COMPANIES = [
     {"name": "Tecnica Group", "domain": "tecnicagroup.com", "country": "IT", "ats": "teamtailor", "token": "tecnicagroup.teamtailor.com", "remote_required": False},
     {"name": "Juventus FC", "domain": "juventus.com", "country": "IT", "ats": "teamtailor", "token": "careers.juventus.com", "remote_required": False},
     {"name": "easyJet", "domain": "easyjet.com", "country": "UK", "ats": "taleo", "token": "easyjet.taleo.net", "section": "2", "portal": "101430233", "remote_required": False},
-    {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "avature", "token": "careers.qatarairways.com", "av_path": "/global", "av_offset": "folderOffset", "av_page": 6, "av_loc_text": True, "remote_required": False},
+    {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "avature", "token": "careers.qatarairways.com", "av_path": "/global", "av_offset": "folderOffset", "av_page": 6, "av_loc_text": True, "no_geo_filter": True, "remote_required": False},
     {"name": "Disney", "domain": "disney.com", "country": "US", "ats": "phenom", "token": "join.disneycareers.com", "refnum": "TWNTWDUS", "remote_required": False},
     {"name": "Netflix", "domain": "netflix.com", "country": "US", "ats": "eightfold", "token": "explore.jobs.netflix.net", "ef_domain": "netflix.com", "remote_required": False},
     {"name": "SAME Deutz-Fahr", "domain": "sdfgroup.com", "country": "IT", "ats": "workable", "token": "sdfgroup", "remote_required": False},
@@ -1529,8 +1529,13 @@ def group_jobs(jobs):
     return list(groups.values())
 
 
+NO_GEO_FILTER = {c["name"] for c in COMPANIES if c.get("no_geo_filter")}
+
+
 def in_scope(job):
     """Tiene l'annuncio se almeno una sede e' in Europa o se il paese non e' riconosciuto."""
+    if job.get("company") in NO_GEO_FILTER:      # aziende con flag "no_geo_filter": si tengono tutti i paesi
+        return True
     return not job["countries"] or any(c in EUROPE for c in job["countries"])
 
 
