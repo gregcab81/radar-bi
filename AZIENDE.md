@@ -222,3 +222,11 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | Bauli, Fileni, ENAV | Intervieweb | DA VERIFICARE | Pagine dietro schermata di accesso. |
 
 | Trenord, Cremonini / Inalca | Altamira (sitemap) | FUNZIONA | Nessun titolo BI (5 e 20 annunci in sitemap). |
+
+## Tentativi del 10/12 sulle piattaforme senza connettore
+| Piattaforma | Aziende | Esito |
+|---|---|---|
+| Taleo (easyJet, Qatar Airways) | | La ricerca REST risponde ancora HTTP 400 ("An Error Occurred in TEE") anche con cookie di sessione, `csrftoken` e intestazioni da browser. Due tentativi, sospeso. |
+| Taleo (Mercedes-Benz) | `tas-daimler.taleo.net` | La pagina di ricerca è uno stub di 1,5 KB, nessun codice portale: stesso problema di Taleo. |
+| NCore | SEA, Saipem, San Donato | Applicazione web che si carica con JavaScript, nessun elenco leggibile dalla pagina. |
+| PCRecruiter | Giorgio Armani | Servono l'indirizzo esatto della pagina carriere dell'azienda (quello disponibile è solo il dominio generico). |
