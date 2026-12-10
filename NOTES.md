@@ -88,3 +88,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 
 - Attivate in prova (da confermare dal run): Kimberly-Clark, Haleon, Yoox Net-a-Porter, Leonardo, Thales, Prysmian (Workday, 4 ricerche, una azienda alla volta) e Bosch (SmartRecruiters `BoschGroup`).
 - Interfaccia: al posto della stella, una piccola icona Power BI (SVG inline, costante JS `PBI`, classe `.pbi`) nelle card, nell'intestazione e nel filtro "Solo Power BI".
+- Pausa tra i dettagli Workday: `fetch_text` li legge uno alla volta con `WORKDAY_DETAIL_PAUSE` (1,2 s) per ridurre i 429 sul dettaglio.
+- Modalita' prova: se nella radice esiste `PROVA.txt` (un nome azienda per riga, `#` = commento), un run manuale scarica solo quelle
+  aziende e le altre riusano i dati dell'ultimo `docs/index.html` (nel report: `riusato: true` e un `avvisi`). Il run pianificato
+  delle 06:00 UTC e `--completo` la ignorano (run completo). Nomi sconosciuti o sito precedente illeggibile -> run completo con avviso.
+  Per tornare al normale basta cancellare `PROVA.txt`. Il flag `isNew` e i conteggi `modalita_fonte` delle aziende riusate non si ricalcolano.

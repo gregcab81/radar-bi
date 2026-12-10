@@ -10,9 +10,11 @@ import datetime
 import concurrent.futures
 import html
 import json
+import os
 import pathlib
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -340,6 +342,7 @@ def strip_html(s):
 RETRY_STATUS = (429, 503)   # rate limit / servizio momentaneamente non disponibile
 MAX_ATTEMPTS = 5            # tentativi totali per richiesta
 BACKOFF_SECONDS = 10        # attesa iniziale; raddoppia a ogni tentativo (10, 20, 40, 80s)
+WORKDAY_DETAIL_PAUSE = 1.2  # pausa tra due dettagli Workday (si leggono uno alla volta)
 WORKDAY_PAUSE = 1.5         # pausa tra due pagine Workday consecutive
 
 
@@ -652,12 +655,20 @@ def fetch_company(company):
         return []
 
 
+_WD_DETAIL_LOCK = threading.Lock()
+
+
 def fetch_text(job):
     """Legge il corpo dell'annuncio quando il feed non lo include (Workday, SmartRecruiters)."""
     if job["text"] or not job["detail_url"]:
         return job["text"]
     try:
-        data = get_json(job["detail_url"], ua=BROWSER_UA if job["ats"] == "workday" else "bi-job-board/1.0")
+        if job["ats"] == "workday":
+            with _WD_DETAIL_LOCK:  # un dettaglio alla volta, con pausa: evita i 429
+                time.sleep(WORKDAY_DETAIL_PAUSE)
+                data = get_json(job["detail_url"], ua=BROWSER_UA)
+        else:
+            data = get_json(job["detail_url"], ua="bi-job-board/1.0")
         if job["ats"] == "workday":
             info = data.get("jobPostingInfo") or {}
             job["detail_mode"] = parse_mode(info.get("remoteType"))
@@ -811,12 +822,50 @@ document.getElementById("links").innerHTML = LINKS.map(l =>
 """
 
 
+def trial_companies():
+    """Modalita' prova: se esiste PROVA.txt (un nome azienda per riga, # = commento) e il run non e' quello
+    pianificato, si scaricano solo quelle aziende e le altre riusano i dati dell'ultimo sito pubblicato."""
+    f = ROOT / "PROVA.txt"
+    if not f.exists() or "--completo" in sys.argv or os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        return None
+    names = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]
+    return names or None
+
+
+def previous_jobs():
+    try:
+        m = re.search(r"const JOBS = (\[.*?\]);\n", OUT_HTML.read_text(encoding="utf-8"), re.S)
+        return json.loads(m.group(1))
+    except Exception:
+        return None
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     seen = set(json.loads(SEEN_FILE.read_text())) if SEEN_FILE.exists() else set()
     cache = json.loads(CACHE_FILE.read_text()) if CACHE_FILE.exists() else {}
 
     active = [c for c in COMPANIES if c["token"]]
+    reused, prev_report, trial = [], {}, trial_companies()
+    if trial:
+        old = previous_jobs()
+        names = {c["name"] for c in active}
+        unknown = [n for n in trial if n not in names]
+        if old is None:
+            WARNINGS.append("Modalita' prova richiesta ma il sito precedente non e' leggibile: eseguito il run completo")
+        elif unknown:
+            WARNINGS.append("PROVA.txt: aziende sconosciute o senza feed (run completo): " + ", ".join(unknown))
+        else:
+            if REPORT_FILE.exists():
+                prev_report = json.loads(REPORT_FILE.read_text(encoding="utf-8")).get("per_azienda", {})
+            reused = [j for j in old if j.get("company") not in trial]
+            for j in reused:
+                j["_reuse"] = True
+            WARNINGS.append("Modalita' prova: scaricate solo " + ", ".join(trial) +
+                            "; le altre aziende riusano i dati del run precedente")
+            fetched_names = set(trial)
+            active_all = active
+            active = [c for c in active if c["name"] in fetched_names]
     # Workday si scarica una azienda alla volta: il suo limite di richieste e' il piu' stretto.
     workday = [c for c in active if c["ats"] == "workday"]
     others = [c for c in active if c["ats"] != "workday"]
@@ -872,14 +921,16 @@ def main():
             else:
                 cache.pop(key, None)
 
+    jobs.extend(reused)
     mode_count, mode_src_count = {}, {}
     for j in jobs:
         mode_count[j["mode"] or "n.d."] = mode_count.get(j["mode"] or "n.d.", 0) + 1
-        if j["mode"]:
+        if j["mode"] and j.get("mode_src"):
             mode_src_count[j["mode_src"]] = mode_src_count.get(j["mode_src"], 0) + 1
     for j in jobs:
         j["level"] = guess_level(j["title"])
-        j["isNew"] = j["places"][0]["url"] not in seen
+        if not j.pop("_reuse", False):
+            j["isNew"] = j["places"][0]["url"] not in seen
         for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id",
                   "mode_raw", "detail_mode", "mode_src"):
             j.pop(k, None)
@@ -902,9 +953,11 @@ def main():
         "modalita_lavoro": mode_count,
         "modalita_fonte": mode_src_count,
         "ibridi_con_giorni": sum(1 for j in jobs if j["mode"] == "Hybrid" and j["remote_days"]),
-        "per_azienda": {c["name"]: {"grezzi": raw_count.get(c["name"], 0), "dopo_filtro": kept.get(c["name"], 0),
-                                    "fuori_europa": out_of_scope.get(c["name"], 0)}
-                        for c in active},
+        "per_azienda": {c["name"]: ({"grezzi": raw_count.get(c["name"], 0), "dopo_filtro": kept.get(c["name"], 0),
+                                     "fuori_europa": out_of_scope.get(c["name"], 0)}
+                                    if (not reused or c["name"] in trial) else
+                                    dict(prev_report.get(c["name"], {}), riusato=True))
+                        for c in (active_all if reused else active)},
         "avvisi": WARNINGS,
         "errori_feed": ERRORS,
         "errori_dettaglio": DETAIL_ERRORS[:20],
