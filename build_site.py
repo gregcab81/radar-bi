@@ -987,14 +987,30 @@ def fetch_taleo(company):
     host, section = company["token"], company.get("section", "2")
     api = f"https://{host}/careersection/rest/jobboard/searchjobs?lang=en" + (f"&portal={company['portal']}" if company.get("portal") else "")
     seen, out = set(), []
+    # sessione: la pagina di ricerca imposta JSESSIONID, che Taleo pretende nella richiesta (altrimenti HTTP 400)
+    cookies = ""
+    try:
+        sreq = urllib.request.Request(f"https://{host}/careersection/{section}/jobsearch.ftl?lang=en", headers={"User-Agent": BROWSER_UA})
+        with open_with_retry(sreq) as sresp:
+            cookies = "; ".join(c.split(";")[0] for c in sresp.headers.get_all("Set-Cookie") or [])
+    except Exception:
+        pass
     for query in company.get("queries", ("business intelligence", "power bi", "data analyst", "analytics", "reporting")):
         for page_no in range(1, 6):
-            body = json.dumps({"multilineEnabled": False, "sortingSelection": {"sortBySelectionParam": "3", "ascendingSortingOrder": "false"},
-                               "fieldData": {"fields": {"KEYWORD": query, "LOCATION": ""}, "valid": True},
-                               "filterSelectionParam": {"searchFilterSelections": []}, "advancedSearchFiltersSelectionParam": {"searchFilterSelectionsList": []},
+            # corpo identico a quello del browser (copiato da easyJet): niente LOCATION nei campi, `searchFilterSelections` (non ...List)
+            empty = lambda i: {"id": i, "selectedValues": []}
+            body = json.dumps({"multilineEnabled": True, "sortingSelection": {"sortBySelectionParam": "5", "ascendingSortingOrder": "true"},
+                               "fieldData": {"fields": {"KEYWORD": query, "JOB_TITLE": "", "JOB_NUMBER": ""}, "valid": True},
+                               "filterSelectionParam": {"searchFilterSelections": [empty("JOB_FIELD"), empty("LOCATION"), empty("POSTING_DATE")], "activeFilterId": "LOCATION"},
+                               "advancedSearchFiltersSelectionParam": {"searchFilterSelections": [empty(i) for i in (
+                                   "ORGANIZATION", "LOCATION", "JOB_FIELD", "URGENT_JOB", "EMPLOYEE_STATUS", "STUDY_LEVEL", "WILL_TRAVEL", "JOB_SHIFT")]},
                                "pageNo": page_no}).encode()
-            req = urllib.request.Request(api, data=body, headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": BROWSER_UA,
-                                                                  "X-Requested-With": "XMLHttpRequest"})
+            hdr = {"Content-Type": "application/json", "Accept": "application/json, text/javascript, */*; q=0.01", "User-Agent": BROWSER_UA,
+                   "X-Requested-With": "XMLHttpRequest", "Origin": f"https://{host}", "Accept-Language": "en-US,en;q=0.9",
+                   "Referer": f"https://{host}/careersection/{section}/jobsearch.ftl?lang=en", "tz": "GMT+01:00", "tzname": "Europe/Berlin"}
+            if cookies:
+                hdr["Cookie"] = cookies
+            req = urllib.request.Request(api, data=body, headers=hdr)
             with open_with_retry(req) as resp:
                 data = json.load(resp)
             rows = data.get("requisitionList") or []
