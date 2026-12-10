@@ -1,22 +1,22 @@
 {
- "eseguito_utc": "2026-12-10 16:43",
- "annunci_totali": 330,
- "annunci_con_power_bi": 102,
+ "eseguito_utc": "2026-12-10 16:51",
+ "annunci_totali": 324,
+ "annunci_con_power_bi": 99,
  "annunci_con_ral": 27,
  "cambi_bce": {
   "data": "2026-12-10",
   "valute": 29
  },
- "annunci_senza_paese": 72,
+ "annunci_senza_paese": 65,
  "modalita_lavoro": {
-  "n.d.": 127,
-  "Hybrid": 144,
+  "n.d.": 124,
+  "Hybrid": 141,
   "Onsite": 49,
   "Remote": 10
  },
  "modalita_fonte": {
   "testo": 85,
-  "ATS": 117,
+  "ATS": 114,
   "località": 1
  },
  "ibridi_con_giorni": 9,
@@ -27,7 +27,7 @@
    "fuori_europa": 0
   },
   "Mondelez": {
-   "grezzi": 184,
+   "grezzi": 180,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
@@ -42,9 +42,9 @@
    "fuori_europa": 5
   },
   "Sanofi": {
-   "grezzi": 28,
-   "dopo_filtro": 12,
-   "fuori_europa": 16
+   "grezzi": 31,
+   "dopo_filtro": 13,
+   "fuori_europa": 18
   },
   "Baxter": {
    "grezzi": 4,
@@ -87,7 +87,7 @@
    "fuori_europa": 2
   },
   "Chiesi": {
-   "grezzi": 129,
+   "grezzi": 128,
    "dopo_filtro": 3,
    "fuori_europa": 1
   },
@@ -97,9 +97,9 @@
    "fuori_europa": 0
   },
   "ABB": {
-   "grezzi": 323,
+   "grezzi": 326,
    "dopo_filtro": 6,
-   "fuori_europa": 10
+   "fuori_europa": 12
   },
   "Legrand": {
    "grezzi": 132,
@@ -177,12 +177,12 @@
    "fuori_europa": 4
   },
   "Roche": {
-   "grezzi": 285,
+   "grezzi": 286,
    "dopo_filtro": 21,
    "fuori_europa": 9
   },
   "Cisco": {
-   "grezzi": 273,
+   "grezzi": 269,
    "dopo_filtro": 0,
    "fuori_europa": 10
   },
@@ -198,11 +198,11 @@
   },
   "Philips": {
    "grezzi": 285,
-   "dopo_filtro": 2,
+   "dopo_filtro": 1,
    "fuori_europa": 3
   },
   "Novartis": {
-   "grezzi": 190,
+   "grezzi": 177,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -258,8 +258,8 @@
   },
   "HP": {
    "grezzi": 400,
-   "dopo_filtro": 1,
-   "fuori_europa": 11
+   "dopo_filtro": 0,
+   "fuori_europa": 12
   },
   "Becton Dickinson": {
    "grezzi": 58,
@@ -272,7 +272,7 @@
    "fuori_europa": 0
   },
   "Alcon": {
-   "grezzi": 19,
+   "grezzi": 18,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -283,7 +283,7 @@
   },
   "MSD": {
    "grezzi": 382,
-   "dopo_filtro": 5,
+   "dopo_filtro": 3,
    "fuori_europa": 5
   },
   "Gilead": {
@@ -292,7 +292,7 @@
    "fuori_europa": 16
   },
   "Richemont": {
-   "grezzi": 156,
+   "grezzi": 157,
    "dopo_filtro": 5,
    "fuori_europa": 0
   },
@@ -322,9 +322,9 @@
    "fuori_europa": 0
   },
   "BASF": {
-   "grezzi": 528,
-   "dopo_filtro": 6,
-   "fuori_europa": 6
+   "grezzi": 529,
+   "dopo_filtro": 5,
+   "fuori_europa": 7
   },
   "Italgas": {
    "grezzi": 0,
@@ -333,8 +333,8 @@
   },
   "Boehringer Ingelheim": {
    "grezzi": 641,
-   "dopo_filtro": 7,
-   "fuori_europa": 8
+   "dopo_filtro": 6,
+   "fuori_europa": 9
   },
   "Recordati": {
    "grezzi": 94,
@@ -397,7 +397,7 @@
    "fuori_europa": 4
   },
   "Haleon": {
-   "grezzi": 40,
+   "grezzi": 34,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -412,7 +412,7 @@
    "fuori_europa": 0
   },
   "Thales": {
-   "grezzi": 266,
+   "grezzi": 260,
    "dopo_filtro": 11,
    "fuori_europa": 0
   },
@@ -462,7 +462,7 @@
    "fuori_europa": 0
   },
   "Docebo": {
-   "grezzi": 40,
+   "grezzi": 41,
    "dopo_filtro": 1,
    "fuori_europa": 2
   },
@@ -587,13 +587,13 @@
    "fuori_europa": 0
   },
   "Dow": {
-   "grezzi": 95,
+   "grezzi": 96,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
   "Biogen": {
-   "grezzi": 50,
-   "dopo_filtro": 1,
+   "grezzi": 43,
+   "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Viatris": {
@@ -602,7 +602,7 @@
    "fuori_europa": 3
   },
   "Visa": {
-   "grezzi": 144,
+   "grezzi": 120,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -642,7 +642,7 @@
    "fuori_europa": 1
   },
   "NH Hotel Group": {
-   "grezzi": 298,
+   "grezzi": 300,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -877,7 +877,7 @@
    "fuori_europa": 0
   },
   "Disney": {
-   "grezzi": 175,
+   "grezzi": 177,
    "dopo_filtro": 1,
    "fuori_europa": 19
   },
@@ -1076,6 +1076,37 @@
    ],
    "altri_totale": 134
   },
+  "Biogen": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Data Operations Analyst (with Spanish)",
+    "Associate Director, Performance Management, BIR",
+    "Intern, Customer Excellence & Operations",
+    "Care Network Manager (Rare Disease)",
+    "Global Markets Lead, People Relations",
+    "Manager, Affiliate Finance",
+    "Electrician II",
+    "Service Management, Senior Analyst, Global Business Services",
+    "Intern, Customer Excellence & Operations",
+    "Marketing Lead, FA",
+    "Marketing Lead, SMA",
+    "Launch Excellence Lead FA",
+    "Head of Immunology Global CE&O",
+    "Global Commercialization Lead, PMN/GN",
+    "Associate Director, Performance Management, BIR",
+    "Manager, Affiliate Finance",
+    "Procurement Analyst, Global Travel and Fleet",
+    "Marketing Lead, FA",
+    "Marketing Lead, SMA",
+    "Data Operations Analyst (with Spanish)",
+    "Global Markets Lead, People Relations",
+    "Medical Science Liaison, Rare Diseases (Emilia-Romagna, Marche, Abruzzo e Molise)",
+    "Launch Excellence Lead FA",
+    "Commercial Therapeutic Area Lead, Immunology, BIR",
+    "Regional Medical Lead, Nephrology"
+   ],
+   "altri_totale": 43
+  },
   "Bonduelle": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
@@ -1145,46 +1176,46 @@
   },
   "Cisco": {
    "titoli_bi_scartati": [
-    "Software Engineer Data & AI I (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
-    "Business Intelligence Manager [fuori Europa: San Jose, California, United States of America]",
-    "Software Engineer Data & AI PhD (Intern) - United States [escluso: junior/stage/consulenza]",
     "Software Engineer Data & AI II (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
+    "Business Intelligence Manager [fuori Europa: San Jose, California, United States of America]",
     "Program Manager - Data & Analytics - Components Transformation [fuori Europa: San Jose, California, United States of America]",
+    "Software Engineer Data & AI PhD (Intern) - United States [escluso: junior/stage/consulenza]",
+    "Software Engineer Data & AI I (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
     "Data Engineer [fuori Europa: Bangalore, India]",
     "Data Engineer [fuori Europa: Bangalore, India]",
     "Finance Analyst-Techno-Functional Financial Analyst – Finance, AI & Advanced Analytics - 6+yrs exp [fuori Europa: Bangalore, India]",
-    "Business Operations Manager (Data & AI Strategy) [fuori Europa: Research Triangle Park, North Carolina, United States of America]",
     "Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8+ years [fuori Europa: Bangalore, India]",
+    "Business Operations Manager (Data & AI Strategy) [fuori Europa: Research Triangle Park, North Carolina, United States of America]",
     "Software Data Engineer Application Development - Python/SQL/AWS/API - Redshift/Snowflake/Postgres  - React/Angular - 8 to 11 years - Bangalore [fuori Europa: Bangalore, India]"
    ],
    "altri_titoli_esempi": [
-    "Leader, Solutions Engineer- Splunk PBST - Military Defense",
-    "Supply Chain Regulatory Program Manager – Global Programs (Remote)",
     "Sales Business Development Manager",
     "Sales Business Development Manager",
-    "Solutions Engineer - Federal - Splunk (Remote)",
-    "Principal Designer, Networking",
-    "Leader, Pre-Sales Solutions Engineer-Federal",
-    "Solutions Engineer - Splunk",
-    "Solutions Engineer - Splunk",
-    "Account Executive - Splunk (Remote)",
-    "Account Executive - Splunk (Mexico)",
-    "Leader, Sales",
-    "Account Executive - Portfolio",
-    "Global Account Executive",
     "Corporate Counsel: Infrastructure Product legal",
-    "Mergers & Acquisition Integration Manager",
-    "Georgia SLED Solutions Engineer",
-    "Georgia SLED Solutions Engineer",
+    "Principal AI Researcher, AISWP (Hybrid)",
+    "AI Researcher",
+    "AI Researcher (Remote)",
     "IP Operations Manager",
+    "AI Researcher (Remote)",
+    "Machine Learning Engineering Technical Leader",
+    "Leader, Sales",
+    "Engineering Product Manager (Hybrid)",
+    "AI Research Scientist III (Full Time) – United States",
+    "Principal Designer, Networking",
+    "Lead Enginering Product Manager - Campus Switching & Fabrics",
+    "Security Software Engineering Technical Leader--Cisco Intersight",
+    "Technical Marketing Engineer II (Full Time) - United States",
+    "Lead Backend Engineer, AI Defense (Hybrid)",
+    "Director, AI Engineering",
     "AI Services Researcher",
-    "Customer Experience Customer Success Specialist II (Full Time) United States",
-    "Engineering Program Manager",
-    "Engineering Project Manager",
-    "Software Engineer",
-    "Technical Product Manager - Ecosystem Integrations"
+    "Mergers & Acquisition Integration Manager",
+    "Director Strategic Alliances-Silicon: San Jose",
+    "Public Relations Manager- Networking",
+    "Patent Agent",
+    "Technical Product Manager - Ecosystem Integrations",
+    "Solutions Engineer - Splunk"
    ],
-   "altri_totale": 262
+   "altri_totale": 258
   },
   "Columbia Sportswear": {
    "titoli_bi_scartati": [
@@ -1343,12 +1374,12 @@
     "Customer Service Specialist",
     "Senior Customer Service specialist",
     "Software Engineer (Full Stack – Angular/.NET/Azure)",
+    "Radiation Safety Officer",
     "EH&S Technician",
     "Associate Procure to Pay Specialist",
-    "Senior EHS&S EPS Specialist",
-    "Enterprise Applications Technology - Information Technology Analyst"
+    "Senior EHS&S EPS Specialist"
    ],
-   "altri_totale": 94
+   "altri_totale": 95
   },
   "Esprinet": {
    "titoli_bi_scartati": [],
@@ -1444,31 +1475,31 @@
     "BI Engineer [fuori Europa: Toronto, Ontario, Canada]"
    ],
    "altri_titoli_esempi": [
-    "Director of Food & Beverage",
+    "Director of Finance",
     "Assistant Director of Housekeeping",
-    "Housekeeping Attendant",
-    "Massage Therapist On-Call (Male and Female)",
-    "Restaurant Server Assistant",
-    "Banquet Houseman Full-Time",
-    "Banquet Houseman On-Call",
-    "Painter/Wallpaper Coverer",
-    "Hotel Concierge",
-    "Nail Technician On-Call",
-    "Security Officer *7:00pm-3:00am Shift*",
-    "Director of Security and Safety",
-    "Group Sales Manager",
-    "Banquets Cook",
-    "Banquet Chef de Partie",
-    "Bell Attendant",
-    "Executive Sous Chef",
-    "Sous Chef",
-    "Accounting Generalist",
-    "Director de F&B",
-    "Food and Beverage Social Media Manager",
-    "Restaurant Manager",
-    "Assistant Executive Steward",
-    "Housekeeping Manager",
-    "Tax Assistant Manager"
+    "Assistant Director of Food and Beverage",
+    "Commercial Director",
+    "Assistant Director of People & Culture",
+    "Hair Stylist",
+    "Food & Beverage Supervisor",
+    "Housekeeping Supervisor",
+    "Food & Beverage Assistant Manager",
+    "Cook 2 for Auro",
+    "Truss Cook 3",
+    "Part-Time Turndown Attendant",
+    "CAMPO Pool Restaurant and Banquets - Cook 2",
+    "Overnight Guest Relations Agent",
+    "Maintenance/Engineer 1 (experienced)",
+    "Front Desk Agent",
+    "Luxury Hotel Sales Manager",
+    "Learning and Development Manager",
+    "Guestroom Attendant - San Francisco, Market Street-3",
+    "Guestroom Attendant",
+    "Guestroom Attendant - San Francisco, Market Street",
+    "MKT Bartender (Union Extra/On-Call)",
+    "Security Officer (On-Call)",
+    "Bell Attendant - San Francisco",
+    "Director of Revenue & Yield"
    ],
    "altri_totale": 210
   },
@@ -1509,13 +1540,64 @@
    ],
    "altri_totale": 2
   },
+  "HP": {
+   "titoli_bi_scartati": [
+    "Data Analyst – Assurance & Continuous Monitoring [fuori Europa: Tlaquepaque, Jalisco, Mexico]",
+    "Data & Analytics Lead [fuori Europa: Ariana, Ariana, Tunisia]",
+    "Product Insights & Analytics Manager [fuori Europa: Vancouver, Washington, United States of America]",
+    "Data & AI Intern - Intelligent Operations [escluso: junior/stage/consulenza]",
+    "IT General Control Data and Reporting Lead",
+    "Print Supplies Big Data Analyst [fuori Europa: Vancouver, Washington, United States of America]",
+    "Military SkillBridge – Social Impact Data & Insights Analyst [fuori Europa: Spring, Texas, United States of America]",
+    "Senior Marketing Data Analyst (HP Solutions Marketing)",
+    "Data Architect, AI and Supply Chain Insights [fuori Europa: Spring, Texas, United States of America]",
+    "CSS Service Insights Analyst [fuori Europa: Vancouver, Washington, United States of America]",
+    "Business Intelligence and Infrastructure Analysts  Intern [escluso: junior/stage/consulenza]",
+    "Commodity Market Intelligence & Analytics Manager [fuori Europa: Spring, Texas, United States of America]",
+    "Electronics Engineering & Business Analytics Intern - Procurement [escluso: junior/stage/consulenza]",
+    "Data Analyst 4 [fuori Europa: Vancouver, Washington, United States of America]",
+    "Customer Success & Insights Engineer [fuori Europa: Singapore, South West, Singapore]",
+    "[Agentic AI] Senior Data Scientist – Edge AI Platforms & Systems Analytics",
+    "Data Analyst – Assurance & Continuous Monitoring [fuori Europa: Tlaquepaque, Jalisco, Mexico]",
+    "Data & Analytics Lead [fuori Europa: Ariana, Ariana, Tunisia]",
+    "Supply Chain & Procurement Data Analytics Specialist [fuori Europa: Dalian, Liaoning, China]",
+    "Data & AI Intern - Intelligent Operations [escluso: junior/stage/consulenza]"
+   ],
+   "altri_titoli_esempi": [
+    "AI & Ml Engineer",
+    "AI & Ml Engineer",
+    "AI & Ml Engineer",
+    "AI & Ml Engineer",
+    "AI & Ml Engineer",
+    "AI and Ml Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "Machine Learning Engineer",
+    "SAP Signavio Platform & Process Lead",
+    "Job Customer Service Project/Program Management",
+    "AI Lab - Junior Machine Learning Engineer",
+    "Greece Generalist Presales",
+    "Business Operations Associate",
+    "Supply Chain Program Manager",
+    "Android / Linux Networking - Software Eng"
+   ],
+   "altri_totale": 361
+  },
   "Haleon": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
     "Net Revenue Management Manager",
     "Manager Capital Equipment",
     "A&P Effectiveness Delivery Lead",
-    "Key Account Manager",
     "Senior Customer Activation Manager",
     "Manager Capital Equipment",
     "A&P Effectiveness Delivery Lead",
@@ -1533,12 +1615,13 @@
     "Solution Architect - Salesforce",
     "Domain Architect - Commercial",
     "Head of Content & EaaS Products",
-    "Marketing Manager-Centrum",
     "Net Revenue Management Manager",
     "Global Head of Packaging Design & Engineering",
-    "A&P Effectiveness Delivery Lead"
+    "A&P Effectiveness Delivery Lead",
+    "RGM Delivery Lead",
+    "Senior Customer Activation Manager"
    ],
-   "altri_totale": 40
+   "altri_totale": 34
   },
   "Hera": {
    "titoli_bi_scartati": [],
@@ -2176,7 +2259,7 @@
     "Bar Manager - moana bar - nhow Amsterdam",
     "Barman - Akwa Bar - Anantara Palazzo Naiadi Rome Hotel"
    ],
-   "altri_totale": 298
+   "altri_totale": 300
   },
   "Nike": {
    "titoli_bi_scartati": [
@@ -2207,7 +2290,7 @@
     "Global Intelligence Analyst II",
     "Senior Administrative Assistant - Jordan Global Marketplace",
     "Software Engineer I",
-    "Manager, Supply Chain Operations, Sports Marketing",
+    "",
     "Software Engineer I",
     "Senior Software Engineer",
     "Lead Designer, Golf Apparel Product Design",
@@ -2831,17 +2914,13 @@
   "Netflix": "HTTP Error 403: FORBIDDEN"
  },
  "errori_dettaglio": [
-  "Sanofi: IncompleteRead(210089 bytes read)",
-  "Sanofi: IncompleteRead(198050 bytes read)",
-  "Sanofi: IncompleteRead(252711 bytes read)",
   "LEGO: HTTP Error 429: Too Many Requests",
   "MSD: HTTP Error 429: Too Many Requests",
   "Alcon: HTTP Error 429: Too Many Requests",
-  "Philips: HTTP Error 429: Too Many Requests",
+  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
   "Iliad: HTTP Error 429: Too Many Requests",
   "Richemont: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Thales: dettaglio saltato (troppi 429 consecutivi)",
@@ -2849,5 +2928,5 @@
   "Thales: dettaglio saltato (troppi 429 consecutivi)",
   "Thales: dettaglio saltato (troppi 429 consecutivi)"
  ],
- "errori_dettaglio_totali": 17
+ "errori_dettaglio_totali": 13
 }
