@@ -244,7 +244,7 @@ COMPANIES = [
     {"name": "Hilti", "domain": "hilti.it", "country": "LI", "ats": "avature", "token": "hilticareers.avature.net", "av_path": "/en_US/careersmarketplace", "av_offset": "jobOffset", "av_page": 50, "remote_required": False},
     {"name": "Zignago Vetro", "domain": "zignagovetro.com", "country": "IT", "ats": "sitemap_jobs", "token": "zignagoholding.altamiraweb.com", "sitemap": "https://zignagoholding.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Gruppo Veronesi (AIA)", "domain": "veronesi.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoraconnoi.veronesi.it", "sitemap": "https://lavoraconnoi.veronesi.it/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
-    {"name": "Gruppo SAVE", "domain": "grupposave.com", "country": "IT", "ats": "sitemap_jobs", "token": "careers.grupposave.com", "sitemap": "https://careers.grupposave.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
+    {"name": "Gruppo SAVE", "domain": "grupposave.com", "country": "IT", "ats": "sitemap_jobs", "token": "careers.grupposave.com", "sitemap": "", "index_html": ["https://careers.grupposave.com/"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Mutti", "domain": "mutti.it", "country": "IT", "ats": "sitemap_jobs", "token": "mutti.altamiraweb.com", "sitemap": "https://mutti.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Giovanni Rana", "domain": "giovannirana.it", "country": "IT", "ats": "sitemap_jobs", "token": "pastificioranaspa.altamiraweb.com", "sitemap": "https://pastificioranaspa.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Lenovo", "domain": "lenovo.com", "country": "CN", "ats": "avature", "token": "jobs.lenovo.com", "av_path": "/en_US/careers", "av_offset": "jobOffset", "av_page": 50, "remote_required": False},
@@ -1179,7 +1179,12 @@ def fetch_sitemap_jobs(company):
     JSON-LD JobPosting se c'e' (titolo, sede, data, testo), altrimenti h1 e blocco "Location ... Contract"."""
     def locs(u):
         return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(u, ua=BROWSER_UA, limit=6_000_000))
-    urls = locs(company["sitemap"])
+    if company.get("index_html"):   # sito senza sitemap (Gruppo SAVE): gli annunci si leggono dai link dell'elenco in HTML
+        urls = []
+        for ix in company["index_html"]:
+            urls += [urllib.parse.urljoin(ix, html.unescape(h)) for h in re.findall(r'href="([^"#]+)"', get_text(ix, ua=BROWSER_UA, limit=3_000_000))]
+    else:
+        urls = locs(company["sitemap"])
     if urls and all(u.endswith(".xml") or "sitemap" in u for u in urls[:5]):      # indice di sitemap
         children, urls = urls[:company.get("max_sitemaps", 8)], []
         for ch in children:
