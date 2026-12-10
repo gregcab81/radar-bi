@@ -787,10 +787,20 @@ def fetch_sf_xml(company):
         req = val(block, "ReqId")
         if not title or not req:
             continue
-        loc = []
-        for lab, v in re.findall(r"<filter\d+>\s*<label>(.*?)</label>\s*<value>(.*?)</value>", block, re.S):
-            if html.unescape(lab).strip().lower() in ("country", "location", "city", "paese", "sede") and v.strip():
-                loc.append(html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", v)).strip())
+        # sede: campi "filterN" o "mfieldN" con etichetta di citta' o paese (es. "Country / Location", "Job Location(s)-City"),
+        # piu' l'eventuale elemento <Location>; citta' prima del paese
+        cities, countries = [], []
+        for lab, v in re.findall(r"<(?:m?field|filter)\d+>\s*<label>(.*?)</label>\s*<value>(.*?)</value>", block, re.S):
+            lab = html.unescape(lab).strip().lower()
+            v = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", v)).strip()
+            if not v:
+                continue
+            if re.search(r"\bcity\b|citt|stadt|ville|ciudad|\bsede\b|\bplace\b", lab):
+                cities.append(v)
+            elif re.search(r"country|region|location|paese|\bland\b|pays|pa[ií]s", lab):
+                countries.append(v)
+        plain_loc = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", val(block, "Location"))).strip()
+        loc = list(dict.fromkeys(cities + countries + ([plain_loc] if plain_loc else [])))
         url = f"https://{host}/career?career_ns=job_listing&company={urllib.parse.quote(code)}&career_job_req_id={req}"
         out.append(norm(company, title, ", ".join(loc), url, "", False, req_id=req,
                         text=strip_html(val(block, "Job-Description"))))
@@ -1500,10 +1510,10 @@ input,select{font-family:inherit}
 input[type=text]{flex:1;min-width:200px;background:#151a26;border:1px solid #232b3d;border-radius:8px;padding:9px 14px;color:#d7dbe6;font-size:13px}
 input[type=text]::placeholder{color:#5d6781}
 label{font-size:12px;color:#9aa3b8;display:flex;gap:6px;align-items:center;cursor:pointer}
-.scroll{overflow-x:auto}
+.scroll{overflow:auto;max-height:calc(100vh - 135px)}
 .cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 34px;gap:10px;align-items:center}
 .scroll .cols{min-width:1420px}
-.head{position:sticky;top:61px;z-index:5;background:#0b0e14;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7590;padding:8px 10px;border-bottom:1px solid #1c2230}
+.head{position:sticky;top:0;z-index:5;background:#0b0e14;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7590;padding:8px 10px;border-bottom:1px solid #1c2230}
 .card{padding:8px 10px;border-bottom:1px solid #151b28}
 .card:hover{background:#11161f}
 .card.hid{opacity:.45}
@@ -1528,7 +1538,9 @@ label{font-size:12px;color:#9aa3b8;display:flex;gap:6px;align-items:center;curso
 .opt:hover,.opt.sel{background:#1b2336}
 .opt .n{margin-left:auto;color:#6b7590;font-size:12px}
 .reset{border:0;background:none;color:#f2c811;cursor:pointer;font-size:12px;text-decoration:underline}
-.tool{padding:8px 12px;border:1px solid #232b3d;border-radius:8px;background:#151a26;color:#9aa3b8;font-size:12px;cursor:pointer}
+.tool{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #232b3d;border-radius:8px;background:#151a26;color:#9aa3b8;cursor:pointer}
+.tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool[data-tip]:hover::after,.tool[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;background:#1b2336;color:#d7dbe6;border:1px solid #2b3550;border-radius:6px;padding:5px 9px;font-size:12px;z-index:60;pointer-events:none}
 .tool:hover{border-color:#34405a;color:#d7dbe6}
 #syncst{font-size:11px;color:#6b7590}
 .pill{font-size:11px;padding:3px 8px;border-radius:5px;background:#1a2132;color:#9aa3b8;white-space:nowrap}
@@ -1559,7 +1571,7 @@ details a{display:block;padding:3px 0;color:#9fb4e0}
   <input type="text" id="q" placeholder="Cerca titolo, azienda, localita...">
   <div id="dds" class="bar" style="margin:0"></div>
   <label><input type="checkbox" id="p"> Solo Power BI <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg></label>
-  <button type="button" class="tool" id="sync">Sync</button><button type="button" class="tool" id="exp">Esporta</button><button type="button" class="tool" id="imp">Importa</button><input type="file" id="impf" accept=".json" hidden><span id="syncst"></span>
+  <button type="button" class="tool" id="sync" data-tip="Sincronizza le candidature tra dispositivi" aria-label="Sincronizza"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></button><button type="button" class="tool" id="exp" data-tip="Esporta candidature (file JSON)" aria-label="Esporta"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button><button type="button" class="tool" id="imp" data-tip="Importa candidature (file JSON)" aria-label="Importa"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg></button><input type="file" id="impf" accept=".json" hidden><span id="syncst"></span>
 </div>
 <main>
 <div class="cnt">__COUNT__ annunci &middot; <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg> = Power BI citato nell'annuncio &middot; aggiornato __UPDATED__ (UTC)</div>
