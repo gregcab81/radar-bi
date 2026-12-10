@@ -1,15 +1,15 @@
 {
- "eseguito_utc": "2026-12-10 16:15",
- "annunci_totali": 342,
+ "eseguito_utc": "2026-12-10 16:21",
+ "annunci_totali": 343,
  "annunci_con_power_bi": 106,
  "annunci_con_ral": 28,
  "cambi_bce": {
   "data": "2026-12-10",
   "valute": 29
  },
- "annunci_senza_paese": 95,
+ "annunci_senza_paese": 96,
  "modalita_lavoro": {
-  "n.d.": 142,
+  "n.d.": 143,
   "Hybrid": 149,
   "Onsite": 41,
   "Remote": 10
@@ -27,7 +27,7 @@
    "fuori_europa": 0
   },
   "Mondelez": {
-   "grezzi": 186,
+   "grezzi": 184,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
@@ -77,8 +77,8 @@
    "fuori_europa": 0
   },
   "Siemens": {
-   "grezzi": 25,
-   "dopo_filtro": 12,
+   "grezzi": 26,
+   "dopo_filtro": 13,
    "fuori_europa": 13
   },
   "Coca-Cola HBC": {
@@ -137,7 +137,7 @@
    "fuori_europa": 0
   },
   "Dell Technologies": {
-   "grezzi": 217,
+   "grezzi": 216,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -157,7 +157,7 @@
    "fuori_europa": 14
   },
   "Kering": {
-   "grezzi": 242,
+   "grezzi": 241,
    "dopo_filtro": 12,
    "fuori_europa": 0
   },
@@ -177,12 +177,12 @@
    "fuori_europa": 4
   },
   "Roche": {
-   "grezzi": 286,
+   "grezzi": 285,
    "dopo_filtro": 21,
    "fuori_europa": 9
   },
   "Cisco": {
-   "grezzi": 274,
+   "grezzi": 269,
    "dopo_filtro": 1,
    "fuori_europa": 10
   },
@@ -367,7 +367,7 @@
    "fuori_europa": 0
   },
   "Novo Nordisk": {
-   "grezzi": 138,
+   "grezzi": 139,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -502,7 +502,7 @@
    "fuori_europa": 1
   },
   "Prada Group (con Versace)": {
-   "grezzi": 265,
+   "grezzi": 266,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -517,7 +517,7 @@
    "fuori_europa": 0
   },
   "OTB (Diesel)": {
-   "grezzi": 139,
+   "grezzi": 140,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -1158,7 +1158,7 @@
     "Data Science Undergraduate Intern",
     "Senior Systems Development Engineer"
    ],
-   "altri_totale": 217
+   "altri_totale": 216
   },
   "Dolce & Gabbana": {
    "titoli_bi_scartati": [],
@@ -2090,7 +2090,7 @@
     "Client Advisor (m/f/d)",
     "Client Advisor (m/f/d)"
    ],
-   "altri_totale": 139
+   "altri_totale": 140
   },
   "Oberalp Group": {
    "titoli_bi_scartati": [],
@@ -2598,21 +2598,21 @@
  },
  "avvisi": [
   "Leroy Merlin: sitemap con 200 indirizzi, 75 sono annunci, nessuno con titolo BI",
+  "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
   "Zegna Group: sitemap con 66 indirizzi, 65 sono annunci, nessuno con titolo BI",
   "Lactalis Italia: sitemap con 32 indirizzi, 32 sono annunci, nessuno con titolo BI",
-  "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
   "Italgas: il feed XML non contiene annunci",
   "Humanitas: il feed XML non contiene annunci",
   "Esselunga: il feed XML non contiene annunci",
   "Wizz Air: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_FRANCE: 10 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
   "Zignago Vetro: sitemap con 17 indirizzi, 17 sono annunci, nessuno con titolo BI",
   "Gruppo Veronesi (AIA): sitemap con 12 indirizzi, 12 sono annunci, nessuno con titolo BI",
-  "Gruppo SAVE: sitemap con 0 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
   "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
+  "Gruppo SAVE: sitemap con 0 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
   "Giovanni Rana: sitemap con 3 indirizzi, 3 sono annunci, nessuno con titolo BI",
   "Autostrade per l'Italia: il feed XML non contiene annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 14 annunci",
@@ -2624,8 +2624,8 @@
  "errori_feed": {
   "A2A": "HTTP Error 403: Forbidden",
   "easyJet": "HTTP Error 400: Bad Request",
-  "Qatar Airways": "HTTP Error 400: Bad Request",
   "Netflix": "HTTP Error 403: FORBIDDEN",
+  "Qatar Airways": "HTTP Error 400: Bad Request",
   "Microsoft": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [
@@ -2633,16 +2633,16 @@
   "MSD: HTTP Error 429: Too Many Requests",
   "Kimberly-Clark: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
-  "Philips: HTTP Error 429: Too Many Requests",
-  "Iliad: HTTP Error 429: Too Many Requests",
   "Alcon: HTTP Error 429: Too Many Requests",
-  "Richemont: HTTP Error 429: Too Many Requests",
-  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Kimberly-Clark: HTTP Error 429: Too Many Requests",
+  "Iliad: HTTP Error 429: Too Many Requests",
+  "Philips: HTTP Error 429: Too Many Requests",
+  "Richemont: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Thales: dettaglio saltato (troppi 429 consecutivi)",
-  "Thales: HTTP Error 429: Too Many Requests",
   "Thales: dettaglio saltato (troppi 429 consecutivi)",
   "Thales: dettaglio saltato (troppi 429 consecutivi)",
   "Thales: dettaglio saltato (troppi 429 consecutivi)"
