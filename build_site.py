@@ -262,7 +262,7 @@ COMPANIES = [
     {"name": "Tecnica Group", "domain": "tecnicagroup.com", "country": "IT", "ats": "teamtailor", "token": "tecnicagroup.teamtailor.com", "remote_required": False},
     {"name": "Juventus FC", "domain": "juventus.com", "country": "IT", "ats": "teamtailor", "token": "careers.juventus.com", "remote_required": False},
     {"name": "easyJet", "domain": "easyjet.com", "country": "UK", "ats": "taleo", "token": "easyjet.taleo.net", "section": "2", "portal": "101430233", "remote_required": False},
-    {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "taleo", "token": "aa115.taleo.net", "section": "QA_External_CS", "remote_required": False},
+    {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "avature", "token": "careers.qatarairways.com", "av_path": "/global", "av_offset": "folderOffset", "av_page": 6, "av_loc_text": True, "remote_required": False},
     {"name": "Disney", "domain": "disney.com", "country": "US", "ats": "phenom", "token": "join.disneycareers.com", "refnum": "TWNTWDUS", "remote_required": False},
     {"name": "Netflix", "domain": "netflix.com", "country": "US", "ats": "eightfold", "token": "explore.jobs.netflix.net", "ef_domain": "netflix.com", "remote_required": False},
     {"name": "SAME Deutz-Fahr", "domain": "sdfgroup.com", "country": "IT", "ats": "workable", "token": "sdfgroup", "remote_required": False},
