@@ -237,3 +237,8 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | Giorgio Armani | CareerPuck (`api.careerpuck.com/v1/public/job-boards/armani-corporate`) | DA VERIFICARE | Nuovo connettore `careerpuck`; la fonte originale e' PCRecruiter. |
 | STMicroelectronics | Workday `st.wd3.myworkdayjobs.com/STCareers` | DA VERIFICARE | Il probe ha risposto 429 (sito esiste); sito indicato a tentativi. |
 | Micron | Eightfold `careers.micron.com` | DA VERIFICARE | Il probe risponde 200. |
+
+## Verifiche del 10/12 (feed vuoti, Mondadori, Club Med)
+- Italgas, Wizz Air, Esselunga (e Humanitas, Autostrade): il feed XML SuccessFactors risponde 200 ma con `<Job-Listing></Job-Listing>` vuoto (69 byte); la pagina carriere e' disegnata da JavaScript e non ha link ad annunci. Il feed e' disattivato dall'azienda: serve un'altra fonte (sito proprio o altra piattaforma).
+- Mondadori (Oracle): l'API risponde e il sito ha 16 annunci totali; la ricerca per parola chiave BI non trova nulla, quindi 0 grezzi non e' un errore.
+- Club Med (Workday): l'API risponde 429 anche con una sola chiamata dai server GitHub; non risolvibile dal codice.
