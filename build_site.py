@@ -53,6 +53,11 @@ COMPANIES = [
      "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False,
      "queries": ("business intelligence", "power bi")},
     # Oracle Recruiting Cloud, Eightfold e Phenom (API pubbliche dei siti carriere)
+    {"name": "ABB", "domain": "abb.com", "country": "CH", "ats": "phenom", "token": "careers.abb", "refnum": "ABB1GLOBAL", "remote_required": False},
+    {"name": "Legrand", "domain": "legrand.com", "country": "FR", "ats": "oracle", "token": "iadugs.fa.ocs.oraclecloud.com", "site": "CX_1001", "remote_required": False},
+    {"name": "Zalando", "domain": "zalando.com", "country": "DE", "ats": "sitemap_jobs", "token": "jobs.zalando.com",
+     "sitemap": "https://jobs.zalando.com/sitemap.xml", "job_re": r"/en/jobs/(\d+)-([^/?#]+)$", "remote_required": False},
+    {"name": "Amazon", "domain": "amazon.jobs", "country": "US", "ats": "amazon", "token": "amazon.jobs", "remote_required": False},
     {"name": "Mapei", "domain": "mapei.com", "country": "IT", "ats": "oracle", "token": "fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX", "remote_required": False},
     {"name": "A2A", "domain": "a2a.eu", "country": "IT", "ats": "oracle", "token": "hdeh.fa.em3.oraclecloud.com", "site": "CX_1", "remote_required": False},
     {"name": "Mondadori", "domain": "mondadori.it", "country": "IT", "ats": "oracle", "token": "eizj.fa.em2.oraclecloud.com", "site": "CX", "remote_required": False},
@@ -765,6 +770,74 @@ def fetch_phenom(company):
     return out
 
 
+AMAZON_EUROPE = ("ITA", "GBR", "DEU", "FRA", "ESP", "NLD", "POL", "IRL", "LUX", "AUT", "BEL", "CHE", "CZE", "DNK", "FIN",
+                 "GRC", "HUN", "NOR", "PRT", "ROU", "SWE", "BGR", "SVK", "HRV")
+
+
+def fetch_amazon(company):
+    """amazon.jobs: ricerca JSON pubblica (`search.json`), solo paesi europei; il testo e' gia' nella risposta."""
+    out, seen_ids = [], set()
+    countries = "".join(f"&normalized_country_code%5B%5D={c}" for c in AMAZON_EUROPE)
+    for query in company.get("queries", QUERIES):
+        offset = 0
+        while offset < MAX_RESULTS:
+            data = get_json(f"https://www.amazon.jobs/en/search.json?base_query={urllib.parse.quote(query)}{countries}"
+                            f"&result_limit=50&offset={offset}&sort=recent", ua=BROWSER_UA)
+            time.sleep(0.5)
+            jobs = data.get("jobs") or []
+            for r in jobs:
+                jid = str(r.get("id_icims") or r.get("id") or "")
+                if not jid or jid in seen_ids:
+                    continue
+                seen_ids.add(jid)
+                iso2 = (r.get("location") or "").split(",")[0].strip()
+                loc = ", ".join(x for x in (r.get("city"), iso2) if x)
+                try:
+                    posted = datetime.datetime.strptime(re.sub(r"\s+", " ", r.get("posted_date") or ""), "%B %d, %Y").strftime("%Y-%m-%d")
+                except ValueError:
+                    posted = ""
+                text = strip_html(" ".join(str(r.get(k) or "") for k in ("description", "basic_qualifications", "preferred_qualifications")))
+                out.append(norm(company, r.get("title"), loc, "https://www.amazon.jobs" + (r.get("job_path") or f"/en/jobs/{jid}"),
+                                posted, False, req_id=jid, text=text))
+            offset += 50
+            if not jobs or offset >= (data.get("hits") or 0):
+                break
+    return out
+
+
+def fetch_sitemap_jobs(company):
+    """Siti con sitemap di annunci (es. Zalando): il titolo e' nell'indirizzo (`/en/jobs/<id>-<titolo>`); si aprono solo
+    le pagine con titolo BI. Sede dal blocco "Location ... Contract" della pagina."""
+    xml = get_text(company["sitemap"], ua=BROWSER_UA, limit=4_000_000)
+    pat = re.compile(company["job_re"])
+    cands = []
+    for u in dict.fromkeys(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)):
+        m = pat.search(u)
+        if not m:
+            continue
+        title = urllib.parse.unquote(m.group(2)).replace("-", " ")
+        if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
+            cands.append((u, m.group(1)))
+    cap = company.get("max_pages", 80)
+    if len(cands) > cap:
+        WARNINGS.append(f"{company['name']}: {len(cands)} annunci candidati, letti solo {cap}")
+    out = []
+    for u, jid in cands[:cap]:
+        try:
+            page = get_text(u, ua=BROWSER_UA, limit=400_000)
+        except Exception as exc:
+            DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            continue
+        time.sleep(SF_PAGE_PAUSE)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+        tt = re.search(r"<title>(.*?)</title>", page, re.S)
+        title = strip_html((h1 or tt).group(1)) if (h1 or tt) else ""
+        text = strip_html(page)
+        loc = re.search(r"Location\s+(.+?)\s+(?:Contract|Job Category)", text)
+        out.append(norm(company, html.unescape(title), loc.group(1) if loc else "", u, "", False, req_id=jid, text=text))
+    return out
+
+
 def workday_europe_ids(data):
     """Id dei paesi europei (o non riconosciuti) nel filtro paese di una risposta Workday; [] se il sito non ha il filtro."""
     countries = []
@@ -882,6 +955,12 @@ def fetch_company(company):
         if company["ats"] == "oracle":
             return fetch_oracle(company)
 
+        if company["ats"] == "amazon":
+            return fetch_amazon(company)
+
+        if company["ats"] == "sitemap_jobs":
+            return fetch_sitemap_jobs(company)
+
         if company["ats"] == "eightfold":
             return fetch_eightfold(company)
 
@@ -996,7 +1075,7 @@ def group_jobs(jobs):
         key = (j["company"], j["req_id"] or j["title"].lower())
         g = groups.get(key)
         place = {"loc": j["location"], "url": j["url"],
-                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold")))}
+                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold", "amazon")))}
         if g is None:
             j = dict(j)
             j["places"] = [place]
