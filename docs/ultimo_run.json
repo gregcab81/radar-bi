@@ -1,18 +1,18 @@
 {
- "eseguito_utc": "2026-12-10 11:16",
- "annunci_totali": 191,
- "annunci_con_power_bi": 50,
+ "eseguito_utc": "2026-12-10 11:24",
+ "annunci_totali": 192,
+ "annunci_con_power_bi": 51,
  "annunci_con_ral": 18,
- "annunci_senza_paese": 98,
+ "annunci_senza_paese": 96,
  "modalita_lavoro": {
-  "Hybrid": 68,
-  "n.d.": 114,
+  "Hybrid": 73,
+  "n.d.": 109,
   "Onsite": 7,
-  "Remote": 2
+  "Remote": 3
  },
  "modalita_fonte": {
-  "ATS": 11,
-  "testo": 17
+  "ATS": 15,
+  "testo": 19
  },
  "ibridi_con_giorni": 9,
  "per_azienda": {
@@ -40,27 +40,27 @@
    "fuori_europa": 0
   },
   "Philips": {
-   "grezzi": 160,
+   "grezzi": 291,
    "dopo_filtro": 2,
    "fuori_europa": 3
   },
   "Novartis": {
-   "grezzi": 129,
+   "grezzi": 186,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
   "Sandoz": {
-   "grezzi": 294,
+   "grezzi": 245,
    "dopo_filtro": 8,
    "fuori_europa": 0
   },
   "Pfizer": {
-   "grezzi": 160,
+   "grezzi": 313,
    "dopo_filtro": 5,
    "fuori_europa": 9
   },
   "Bayer": {
-   "grezzi": 151,
+   "grezzi": 251,
    "dopo_filtro": 5,
    "fuori_europa": 0
   },
@@ -70,14 +70,14 @@
    "fuori_europa": 0
   },
   "Takeda": {
-   "grezzi": 160,
+   "grezzi": 387,
    "dopo_filtro": 3,
-   "fuori_europa": 6
+   "fuori_europa": 10
   },
   "Johnson & Johnson": {
-   "grezzi": 743,
-   "dopo_filtro": 12,
-   "fuori_europa": 12
+   "grezzi": 400,
+   "dopo_filtro": 9,
+   "fuori_europa": 9
   },
   "Fastweb + Vodafone": {
    "grezzi": 31,
@@ -95,14 +95,14 @@
    "fuori_europa": 0
   },
   "Salesforce": {
-   "grezzi": 160,
-   "dopo_filtro": 2,
-   "fuori_europa": 3
+   "grezzi": 400,
+   "dopo_filtro": 4,
+   "fuori_europa": 5
   },
   "HP": {
-   "grezzi": 160,
-   "dopo_filtro": 0,
-   "fuori_europa": 2
+   "grezzi": 400,
+   "dopo_filtro": 4,
+   "fuori_europa": 10
   },
   "Becton Dickinson": {
    "grezzi": 13,
@@ -125,17 +125,17 @@
    "fuori_europa": 2
   },
   "MSD": {
-   "grezzi": 520,
-   "dopo_filtro": 5,
-   "fuori_europa": 6
+   "grezzi": 380,
+   "dopo_filtro": 3,
+   "fuori_europa": 5
   },
   "Gilead": {
-   "grezzi": 160,
+   "grezzi": 312,
    "dopo_filtro": 3,
-   "fuori_europa": 14
+   "fuori_europa": 16
   },
   "Richemont": {
-   "grezzi": 140,
+   "grezzi": 188,
    "dopo_filtro": 5,
    "fuori_europa": 0
   },
@@ -205,7 +205,7 @@
    "fuori_europa": 1
   },
   "Alfasigma": {
-   "grezzi": 94,
+   "grezzi": 95,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -460,42 +460,6 @@
    ],
    "altri_totale": 10
   },
-  "HP": {
-   "titoli_bi_scartati": [
-    "Electronics Engineering & Business Analytics Intern - Procurement [escluso: junior/stage/consulenza]",
-    "Data Analyst 4 [fuori Europa: Vancouver, Washington, United States of America]",
-    "Customer Success & Insights Engineer [fuori Europa: Singapore, South West, Singapore]",
-    "Electronics Engineering & Business Analytics Intern - Procurement [escluso: junior/stage/consulenza]"
-   ],
-   "altri_titoli_esempi": [
-    "AI & Ml Engineer",
-    "AI & Ml Engineer",
-    "AI & Ml Engineer",
-    "AI & Ml Engineer",
-    "AI & Ml Engineer",
-    "AI and Ml Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Machine Learning Engineer",
-    "Macjine Learning Engineer",
-    "SAP Signavio Platform & Process Lead",
-    "Job Customer Service Project/Program Management",
-    "AI Lab - Junior Machine Learning Engineer",
-    "Greece Generalist Presales",
-    "Business Operations Associate"
-   ],
-   "altri_totale": 156
-  },
   "Marelli": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
@@ -703,9 +667,9 @@
  },
  "avvisi": [
   "Modalita' prova: scaricate solo Candy Hoover (Haier Europe), Philips, Novartis, Sandoz, Pfizer, Bayer, Bracco, Takeda, Johnson & Johnson, Fastweb + Vodafone, Iliad, Sky, Salesforce, HP, Becton Dickinson, Medtronic, Alcon, Menarini, MSD, Gilead, Richemont, Swarovski, Snam, IKEA (Inter IKEA Group), SAP Italia, Angelini Pharma, BASF, Italgas, Boehringer Ingelheim, Recordati, Zambon, Humanitas, Esselunga, Dentsply Sirona, Alfasigma, Novo Nordisk, Webuild, Mundys, Tenova (Techint), Marelli; le altre aziende riusano i dati del run precedente",
-  "Italgas: il feed XML non contiene annunci",
   "Humanitas: il feed XML non contiene annunci",
-  "Esselunga: il feed XML non contiene annunci"
+  "Esselunga: il feed XML non contiene annunci",
+  "Italgas: il feed XML non contiene annunci"
  ],
  "errori_feed": {},
  "errori_dettaglio": [
@@ -726,9 +690,9 @@
   "Bayer: HTTP Error 429: Too Many Requests",
   "Bayer: HTTP Error 429: Too Many Requests",
   "Bayer: HTTP Error 429: Too Many Requests",
-  "Bayer: dettaglio saltato (troppi 429 consecutivi)",
-  "Bayer: dettaglio saltato (troppi 429 consecutivi)",
+  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
+  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests"
  ],
- "errori_dettaglio_totali": 76
+ "errori_dettaglio_totali": 68
 }
