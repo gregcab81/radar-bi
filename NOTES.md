@@ -112,3 +112,8 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - Filtri a tendina personalizzati (Paese con bandiera, Azienda, Livello, Modalità, RAL) con conteggi e "azzera filtri"; più ricerca testuale e "Solo Power BI".
 - RAL in valuta estera convertita in EUR con il cambio BCE del giorno (mensili x12); cache dettagli v4/v5.
 - Connettore sitemap_jobs (JSON-LD): Unilever, Sanofi, Baxter, Abbott dànno risultati; Leroy Merlin, Lactalis, Zegna, Mediaset restano a 0 grezzi (da indagare).
+
+## Avature e Workday multi-sito
+- `ats: "avature"` (Siemens, Coca-Cola HBC): pagina `SearchJobs/<parola>` con elenco server-side; paginazione `folderOffset` (Siemens, 6 per pagina) o `jobOffset` (CCHBC, `jobRecordsPerPage=50`); link `JobDetail` o `ProjectDetail`. Il dettaglio si apre solo per i titoli BI.
+- Workday con `sites: [...]`: un sito per paese (Becton Dickinson, 17 siti, i 404 sono saltati); l'avviso del run riporta gli annunci per sito.
+- Probe: `rawfind:URL|PAROLA` mostra l'HTML grezzo attorno a una parola.

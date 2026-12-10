@@ -27,7 +27,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Thales Alenia Space Italia | Workday (`thales.wd3.myworkdayjobs.com`, sito `Careers`) | FUNZIONA | È il sito del gruppo Thales, non solo Thales Alenia Space. |
 | Prysmian Group | Workday (`prysmiangroup.wd3.myworkdayjobs.com`, sito `Careers`) | FUNZIONA | Il collegamento Workday esiste. |
 | Bosch Italia | SmartRecruiters (`BoschGroup`) | FUNZIONA | Il collegamento SmartRecruiters esiste: basta il token. |
-| Coca-Cola HBC Italia | `careers.coca-colahellenic.com`, percorso `/ApplicationMethods` | DA VERIFICARE | ATS non determinato. |
+| Coca-Cola HBC | Avature (`cchbc.avature.net`) | FUNZIONA | 4 annunci grezzi, 2 in Europa (run del 10/12). |
 | Unilever Italia | `careers.unilever.com`, percorso `/sys/apply` | DA VERIFICARE | ATS non determinato. |
 | Lactalis Italia (Galbani) | `jobs.lactalisvaloreitalia.it`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Zegna. |
 | Ferrero Italia | `www.ferrerocareers.com` | NON GESTITO | Il sito risponde 403 alle richieste da GitHub: non raggiungibile. |
@@ -52,7 +52,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Alstom Italia | SuccessFactors classico (`career5.successfactors.eu/careers?company=ALSTOM`) | DA VERIFICARE |  |
 | ATM Milano | SuccessFactors classico (`career2.successfactors.eu/careers?company=aziendatra`) | DA VERIFICARE |  |
 | ABB Italia | Phenom (`careers.abb`, refNum `ABB1GLOBAL`) | FUNZIONA | 322 annunci letti, 6 dopo il filtro (run del 10/12). |
-| Siemens Italia | `jobs.siemens.com`, percorso `/externaljobs/ApplicationMethods` | DA VERIFICARE | ATS non determinato. |
+| Siemens Italia | Avature (`jobs.siemens.com`) | FUNZIONA | 26 grezzi, 12 in Europa; le sedi "Multiple Locations" restano senza paese. |
 | Legrand / BTicino | Oracle Recruiting Cloud (`iadugs.fa.ocs.oraclecloud.com`, sito `CX_1001`) | FUNZIONA | 133 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Danone Italia | iCIMS (`enapply-danone.icims.com`) | NON GESTITO | Nessun collegamento iCIMS. |
 | Kraft Heinz Italia | Eightfold, API pubblica | FUNZIONA | 209 annunci letti, 0 dopo il filtro (run del 10/12). |
@@ -126,7 +126,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Gruppo San Donato | NCore (`app.ncoreplat.com`) | NON GESTITO |  |
 | Edison | join-us.it (`edison.join-us.it`) | NON GESTITO |  |
 | WindTre | join-us.it (`windtregroup.join-us.it`) | NON GESTITO |  |
-| Enel (uffici Milano) | `jobs.enel.com` | DA VERIFICARE | ATS non determinato. |
+| Enel (uffici Milano) | `jobs.enel.com`, probabile Avature | DA VERIFICARE | Serve il percorso Avature (probe). |
 | Sanofi Italia | `jobs.sanofi.com`, percorso `/sys/apply/` | DA VERIFICARE | ATS non determinato. |
 | AstraZeneca Italia | Eightfold, API pubblica | FUNZIONA | 257 annunci letti, 5 dopo il filtro (run del 10/12). |
 | Roche Italia | Phenom, API pubblica | FUNZIONA | 285 annunci letti, 22 dopo il filtro (run del 10/12). |
@@ -146,7 +146,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Amazon Italia | amazon.jobs, ricerca JSON pubblica (solo paesi europei) | FUNZIONA | 225 annunci letti, 17 dopo il filtro (run del 10/12). |
 | Zalando Italia | Sitemap `jobs.zalando.com` + pagine annuncio | FUNZIONA | 5 annunci letti, 5 dopo il filtro (run del 10/12). |
 | Google Italia | `google.com/about/careers` | DA VERIFICARE | Sito proprio. |
-| Lenovo Italia | `jobs.lenovo.com` | DA VERIFICARE | ATS non determinato. |
+| Lenovo Italia | `jobs.lenovo.com`, probabile Avature | DA VERIFICARE | Serve il percorso Avature (probe). |
 | STMicroelectronics | - | SENZA INDIRIZZO | L'indirizzo di esempio è di Philips (probabile errore di copia). |
 | Micron (Avezzano/Agrate) | - | SENZA INDIRIZZO | L'indirizzo di esempio è `careers.ti.com` (Texas Instruments): probabile errore di copia. |
 | Siemens Healthineers Italia | `jobs.siemens.com` | DA VERIFICARE | Come Siemens: ATS non determinato. |
