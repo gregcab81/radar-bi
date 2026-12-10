@@ -1,20 +1,22 @@
 {
- "eseguito_utc": "2026-12-10 14:22",
- "annunci_totali": 297,
- "annunci_con_power_bi": 79,
+ "eseguito_utc": "2026-12-10 14:31",
+ "annunci_totali": 323,
+ "annunci_con_power_bi": 84,
  "annunci_con_ral": 25,
  "cambi_bce": {
   "data": "2026-12-09",
   "valute": 29
  },
- "annunci_senza_paese": 86,
+ "annunci_senza_paese": 112,
  "modalita_lavoro": {
-  "n.d.": 151,
-  "Hybrid": 107,
+  "n.d.": 172,
+  "Hybrid": 112,
   "Onsite": 36,
   "Remote": 3
  },
- "modalita_fonte": {},
+ "modalita_fonte": {
+  "testo": 5
+ },
  "ibridi_con_giorni": 11,
  "per_azienda": {
   "LEGO": {
@@ -82,6 +84,16 @@
    "dopo_filtro": 0,
    "fuori_europa": 0,
    "riusato": true
+  },
+  "Siemens": {
+   "grezzi": 26,
+   "dopo_filtro": 26,
+   "fuori_europa": 0
+  },
+  "Coca-Cola HBC": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
   },
   "Chiesi": {
    "grezzi": 129,
@@ -296,7 +308,8 @@
   "Becton Dickinson": {
    "grezzi": 58,
    "dopo_filtro": 1,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Medtronic": {
    "grezzi": 65,
@@ -661,21 +674,9 @@
  },
  "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo Becton Dickinson; le altre aziende riusano i dati del run precedente",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_FRANCE: 10 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 14 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_POLAND: 13 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_IRELAND: 3 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SWEDEN: 5 annunci"
+  "Modalita' prova: scaricate solo Siemens, Coca-Cola HBC; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
- "errori_dettaglio": [
-  "Becton Dickinson: HTTP Error 429: Too Many Requests",
-  "Becton Dickinson: HTTP Error 429: Too Many Requests"
- ],
- "errori_dettaglio_totali": 2
+ "errori_dettaglio": [],
+ "errori_dettaglio_totali": 0
 }
