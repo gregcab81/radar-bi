@@ -892,6 +892,23 @@ def main():
             out_of_scope[j["company"]] = out_of_scope.get(j["company"], 0) + 1
     jobs = [j for j in jobs if in_scope(j)]
 
+    # Diagnosi: per le aziende con annunci grezzi ma nessuno rimasto, quali titoli sono stati scartati e perche'.
+    kept_names = {j["company"] for j in jobs}
+    scartati = {}
+    for name in sorted({j["company"] for j in raw} - kept_names):
+        mine = [j for j in raw if j["company"] == name]
+        bi, altri = [], []
+        for j in mine:
+            if TITLE_RE.search(j["title"]):
+                if EXCLUDE_RE.search(j["title"]):
+                    bi.append(f"{j['title']} [escluso: junior/stage/consulenza]")
+                else:
+                    g = group_jobs([j])
+                    bi.append(f"{j['title']} [fuori Europa: {j['location']}]" if g and not in_scope(g[0]) else j["title"])
+            else:
+                altri.append(j["title"])
+        scartati[name] = {"titoli_bi_scartati": bi[:20], "altri_titoli_esempi": altri[:25], "altri_totale": len(altri)}
+
     # Power BI e RAL nel corpo: solo sugli annunci che hanno passato i filtri su titolo e paese.
     # La cache salva {"v": 3, "pbi", "ral", "mode", "days", "derived", "src"}; le voci di versione diversa vengono rifatte.
     def check(job):
@@ -958,6 +975,7 @@ def main():
                                     if (not reused or c["name"] in trial) else
                                     dict(prev_report.get(c["name"], {}), riusato=True))
                         for c in (active_all if reused else active)},
+        "scartati": scartati,
         "avvisi": WARNINGS,
         "errori_feed": ERRORS,
         "errori_dettaglio": DETAIL_ERRORS[:20],
