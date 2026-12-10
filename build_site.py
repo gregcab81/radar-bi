@@ -924,6 +924,10 @@ def fetch_sitemap_jobs(company):
         title = urllib.parse.unquote(m.group("title")).replace("-", " ").replace("_", " ")
         if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
             cands.append((u, m.group("id")))
+    matched = sum(1 for u in set(html.unescape(x) for x in urls) if pat.search(u))
+    if not cands:
+        WARNINGS.append(f"{company['name']}: sitemap con {len(set(urls))} indirizzi, {matched} sono annunci, nessuno con titolo BI"
+                        + (" (controlla job_re: nessun annuncio riconosciuto)" if not matched else ""))
     cap = company.get("max_pages", 80)
     if len(cands) > cap:
         WARNINGS.append(f"{company['name']}: {len(cands)} annunci candidati, letti solo {cap}")
