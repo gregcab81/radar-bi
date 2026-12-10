@@ -1,15 +1,15 @@
 {
- "eseguito_utc": "2026-12-10 13:32",
- "annunci_totali": 301,
- "annunci_con_power_bi": 78,
+ "eseguito_utc": "2026-12-10 13:44",
+ "annunci_totali": 296,
+ "annunci_con_power_bi": 79,
  "annunci_con_ral": 25,
  "cambi_bce": {
   "data": "2026-12-09",
   "valute": 29
  },
- "annunci_senza_paese": 91,
+ "annunci_senza_paese": 87,
  "modalita_lavoro": {
-  "n.d.": 155,
+  "n.d.": 150,
   "Hybrid": 106,
   "Onsite": 37,
   "Remote": 3
@@ -41,8 +41,8 @@
    "fuori_europa": 5
   },
   "Sanofi": {
-   "grezzi": 30,
-   "dopo_filtro": 12,
+   "grezzi": 29,
+   "dopo_filtro": 11,
    "fuori_europa": 18
   },
   "Baxter": {
@@ -101,12 +101,12 @@
    "fuori_europa": 0
   },
   "Amazon": {
-   "grezzi": 226,
+   "grezzi": 227,
    "dopo_filtro": 17,
    "fuori_europa": 0
   },
   "Mapei": {
-   "grezzi": 34,
+   "grezzi": 35,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -136,12 +136,12 @@
    "fuori_europa": 0
   },
   "AstraZeneca": {
-   "grezzi": 260,
+   "grezzi": 259,
    "dopo_filtro": 5,
    "fuori_europa": 19
   },
   "Vodafone": {
-   "grezzi": 233,
+   "grezzi": 232,
    "dopo_filtro": 18,
    "fuori_europa": 14
   },
@@ -161,7 +161,7 @@
    "fuori_europa": 0
   },
   "Estée Lauder": {
-   "grezzi": 210,
+   "grezzi": 208,
    "dopo_filtro": 0,
    "fuori_europa": 4
   },
@@ -176,7 +176,7 @@
    "fuori_europa": 10
   },
   "GE HealthCare": {
-   "grezzi": 267,
+   "grezzi": 265,
    "dopo_filtro": 1,
    "fuori_europa": 2
   },
@@ -197,7 +197,7 @@
   },
   "Sandoz": {
    "grezzi": 246,
-   "dopo_filtro": 4,
+   "dopo_filtro": 2,
    "fuori_europa": 0
   },
   "Pfizer": {
@@ -216,13 +216,13 @@
    "fuori_europa": 0
   },
   "Takeda": {
-   "grezzi": 388,
+   "grezzi": 389,
    "dopo_filtro": 4,
    "fuori_europa": 11
   },
   "Johnson & Johnson": {
    "grezzi": 400,
-   "dopo_filtro": 9,
+   "dopo_filtro": 7,
    "fuori_europa": 10
   },
   "Fastweb + Vodafone": {
@@ -311,7 +311,7 @@
    "fuori_europa": 0
   },
   "BASF": {
-   "grezzi": 523,
+   "grezzi": 524,
    "dopo_filtro": 12,
    "fuori_europa": 0
   },
@@ -481,7 +481,7 @@
    "fuori_europa": 1
   },
   "Nestlé": {
-   "grezzi": 2056,
+   "grezzi": 2057,
    "dopo_filtro": 13,
    "fuori_europa": 22
   },
@@ -491,7 +491,7 @@
    "fuori_europa": 0
   },
   "Beiersdorf": {
-   "grezzi": 137,
+   "grezzi": 136,
    "dopo_filtro": 1,
    "fuori_europa": 1
   },
@@ -815,20 +815,20 @@
     "Specialist, Order Management",
     "Manager, CRM",
     "Travel Retail Beauty Planner (Dubai Based)",
-    "Senior Manager, IT Audit",
     "Logistics Conformity Specialist and Learning Curator",
-    "Supply Chain Apprentice",
+    "Senior Manager, IT Audit",
     "Logistics Executive - Inventory Management",
     "VMO Commercial Specialist",
-    "Demand Planning Assistant - Haircare",
-    "Retail Project Apprentice",
+    "Supply Chain Apprentice",
     "KSA Commercial Sales Executive",
     "Demand Planning Assistant - Dr. Jart+",
+    "Retail Project Apprentice",
+    "Demand Planning Assistant - Haircare",
     "Marketing Analyst",
     "National Sales Manager",
     "Italy Internship Indirect Procurement Assistant"
    ],
-   "altri_totale": 203
+   "altri_totale": 201
   },
   "Haleon": {
    "titoli_bi_scartati": [],
@@ -978,6 +978,7 @@
     "Analytics Specialist, Intern (Summer 2027) [escluso: junior/stage/consulenza]"
    ],
    "altri_titoli_esempi": [
+    "Sales Specialist",
     "Sales Representative - Epoxy Flooring",
     "Sales Representative",
     "Sales Representative, Concrete Admix (Houston, TX)",
@@ -1001,10 +1002,9 @@
     "Buyer",
     "Materials Engineer, Plastics & Foams - Intern (Summer 2027) FL",
     "Transportation and Logistics Manager – Bulk Liquid/Chemical",
-    "Product Manager - Shower Accessories",
-    "Buyer (Manufacturing Operations)"
+    "Product Manager - Shower Accessories"
    ],
-   "altri_totale": 33
+   "altri_totale": 34
   },
   "Marelli": {
    "titoli_bi_scartati": [],
@@ -1387,25 +1387,25 @@
     "Manager, AI (Artificial Intelligence) Strategy & Demand",
     "Senior Analyst, CX Consumer Care",
     "Credit Risk Manager",
-    "Commercial Finance Analyst",
     "Senior Finance Manager - KitchenAid Small Appliances (Latin America)",
+    "Commercial Finance Analyst",
     "Finance Manager",
     "Senior Analyst, Finance General",
     "Specialist, Payroll",
-    "Estágio em Desenvolvimento de Produtos - PDT",
-    "Junior E-commerce Webmaster",
     "Intern, Engineering",
     "Estágio em Desenvolvimento de Produto - Sensores, Atuadores, Iluminação & Redes Elétricass",
+    "Estágio em Desenvolvimento de Produtos - PDT",
+    "Junior E-commerce Webmaster",
     "NPI (New Product Introduction) Merchandising Manager",
     "Sr. Analyst System Information",
     "Senior Strategist - Brand Management",
+    "Integrated Brand Manager",
     "Senior Cost Analyst, Extended Service Plans",
     "Analyst, Operations / Engineering",
     "Program Manager, Brand Management",
-    "Integrated Brand Manager",
+    "Manager -  Network Architect",
     "Environmental Health and Safety  (Senior Analyst EH&S) - Ottawa",
     "Global Supply Chain Leadership Development Program Intern",
-    "Manager -  Network Architect",
     "Senior Manager, Business HR (KitchenAid Small Appliances)",
     "KitchenAid Brand Media Manager",
     "Director, Supply Chain Strategy & Transformation - KitchenAid Small Appliances"
@@ -1449,18 +1449,15 @@
   "Microsoft": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [
+  "Sanofi: IncompleteRead(197886 bytes read)",
   "LEGO: HTTP Error 429: Too Many Requests",
   "Candy Hoover (Haier Europe): HTTP Error 429: Too Many Requests",
   "Sandoz: HTTP Error 429: Too Many Requests",
-  "Sandoz: HTTP Error 429: Too Many Requests",
-  "Sandoz: HTTP Error 429: Too Many Requests",
   "Pfizer: HTTP Error 429: Too Many Requests",
   "Pfizer: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
-  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
-  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
   "HP: HTTP Error 429: Too Many Requests",
   "HP: HTTP Error 429: Too Many Requests",
   "MSD: HTTP Error 429: Too Many Requests",
@@ -1468,7 +1465,10 @@
   "MSD: HTTP Error 429: Too Many Requests",
   "MSD: dettaglio saltato (troppi 429 consecutivi)",
   "Kimberly-Clark: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests"
+  "Pfizer: HTTP Error 429: Too Many Requests",
+  "Pfizer: dettaglio saltato (troppi 429 consecutivi)",
+  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
+  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)"
  ],
- "errori_dettaglio_totali": 73
+ "errori_dettaglio_totali": 65
 }
