@@ -976,8 +976,14 @@ def fetch_text(job):
     return ""
 
 
+CONSULTANT_IS_GRADE = {"Dell Technologies"}
+
+
 def is_bi(job):
-    title_ok = bool(TITLE_RE.search(job["title"])) and not EXCLUDE_RE.search(job["title"])
+    check = job["title"]
+    if job["company"] in CONSULTANT_IS_GRADE:  # es. Dell: "Consultant" e' un livello, non una consulenza
+        check = re.sub(r"\bconsultants?\b", "", check, flags=re.IGNORECASE)
+    title_ok = bool(TITLE_RE.search(job["title"])) and not EXCLUDE_RE.search(check)
     return title_ok and (job["remote"] or not job["remote_required"])
 
 
