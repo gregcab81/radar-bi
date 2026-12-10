@@ -123,3 +123,10 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - Filtro "Stato": con candidatura, per stato, nascosti (di default i nascosti non si vedono).
 - Gli annunci seguiti che spariscono dal feed restano visibili (copia salvata, barrati).
 - Esporta/Importa JSON. Sync opzionale: token GitHub classic con solo permesso `gist`, dati in un gist segreto "radar-bi tracking"; merge per timestamp. Il token resta nel browser.
+
+## Altri connettori e dettagli recenti
+- Teamtailor (`ats: "teamtailor"`): feed RSS `https://<host>/jobs.rss`. Workable (`ats: "workable"`): POST `apply.workable.com/api/v3/accounts/<token>/jobs`, dettaglio via API v2. Taleo (`ats: "taleo"`): REST `searchjobs`, ancora HTTP 400 (easyJet, Qatar Airways): serve la richiesta reale copiata dal browser (headers e body).
+- sfxml: la sede si legge dai campi `mfieldN`/`filterN` ("Country / Location", "Job Location(s)-City/Country") e da `<Location>`; `sf_limit` alzato per feed grandi (Adidas).
+- `COUNTRY_HINTS` include ~30 paesi extra-europei (HK, TW, IN, SA, QA, IL...) per escludere gli annunci fuori Europa.
+- RAL: `_NUM`/`_amount` accettano decimali ("31.053,60 - 46.580,40 €"); il RAL e' nella cache dettagli, quindi ogni modifica a `extract_ral` richiede di alzare `ver` in `check()` (ora 5, SmartRecruiters 6).
+- Grafica: tema scuro denso; Sync/Esporta/Importa sono icone con tooltip (`data-tip`); l'intestazione e' sticky dentro `.scroll`; la riga con candidatura ha pannello compatto (chip per passaggio, accento verde).
