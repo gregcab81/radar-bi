@@ -259,6 +259,7 @@ COMPANIES = [
     {"name": "Juventus FC", "domain": "juventus.com", "country": "IT", "ats": "teamtailor", "token": "careers.juventus.com", "remote_required": False},
     {"name": "easyJet", "domain": "easyjet.com", "country": "UK", "ats": "taleo", "token": "easyjet.taleo.net", "section": "2", "portal": "101430233", "remote_required": False},
     {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "taleo", "token": "aa115.taleo.net", "section": "QA_External_CS", "remote_required": False},
+    {"name": "Disney", "domain": "disney.com", "country": "US", "ats": "phenom", "token": "join.disneycareers.com", "refnum": "TWNTWDUS", "remote_required": False},
 ]
 
 # Titoli BI / analytics / data / insights (solo titolo annuncio).
