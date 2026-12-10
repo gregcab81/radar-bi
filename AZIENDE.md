@@ -242,3 +242,15 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 - Italgas, Wizz Air, Esselunga (e Humanitas, Autostrade): il feed XML SuccessFactors risponde 200 ma con `<Job-Listing></Job-Listing>` vuoto (69 byte); la pagina carriere e' disegnata da JavaScript e non ha link ad annunci. Il feed e' disattivato dall'azienda: serve un'altra fonte (sito proprio o altra piattaforma).
 - Mondadori (Oracle): l'API risponde e il sito ha 16 annunci totali; la ricerca per parola chiave BI non trova nulla, quindi 0 grezzi non e' un errore.
 - Club Med (Workday): l'API risponde 429 anche con una sola chiamata dai server GitHub; non risolvibile dal codice.
+
+## Notte del 10/12: connettori aggiunti e problemi rimasti
+**Aggiunte e funzionanti (leggono gli annunci):** Decathlon Italia (sitemap), SEA, Saipem, Gruppo San Donato (NCore via sitemap condivisa `app.ncoreplat.com`, filtro per slug azienda), Gruppo SAVE (elenco HTML), Qatar Airways (Avature) ed Etihad senza filtro Europa (`no_geo_filter`), ENAV, Fileni e Bauli (Intervieweb: elenco pubblico `/it/career`, Bauli puo' non rispondere perche' la pagina e' dietro login), Armani (CareerPuck), Micron (Eightfold), Lexroom (Ashby), easyJet (Taleo con corpo del browser).
+**Aggiunte ma da guardare nel prossimo run:** Teva (Eightfold, API 403), Enel (Avature su `jobs.enel.com/en_US/careers`, la ricerca `SearchJobs` risponde 404: i `JobDetail` esistono ma l'elenco ha un altro percorso).
+**Bloccate (non risolvibili dal codice):**
+- iCIMS (Danone, Moncler, Schneider): il sito risponde 405 a ogni richiesta non da browser.
+- Cornerstone (Henkel, MSC): pagina vuota che si riempie con JavaScript, serve un token dell'API.
+- join-us.it (Edison, WindTre): errore di certificato TLS (catena incompleta); non si disattiva la verifica.
+- L'Oreal (careers-apply): 403; A2A: 403; Ferrero: 403; Netflix e Teva (Eightfold): 403.
+- Feed XML SuccessFactors vuoti: Italgas, Humanitas, Esselunga, Wizz Air, Autostrade, Reckitt, Alstom, ATM.
+- Altri senza fonte leggibile: Sol (Allibo, serve il parametro azienda), Gruppo CAP (HumanValue, sitemap con indirizzi vuoti), Stellantis (TalentSoft: RSS da trovare), Fresenius (sitemap vuota), Carrefour (sitemap senza titoli: serve aprire ogni pagina), Safilo, Saint-Gobain, Lilly, Bulgari, RCS, LVMH, Fiamm, Google.
+**Senza indirizzo:** Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, STMicroelectronics (Workday risponde 422: nome sito sbagliato).
