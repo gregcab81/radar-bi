@@ -97,3 +97,5 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - SmartRecruiters: la RAL si legge anche dal campo `compensation` del dettaglio (cache v4 per questi annunci).
 - Workday: per gli annunci senza paese nella sede si legge il paese dal dettaglio (cache `geo:<url>`); se il dettaglio da' 429 l'annuncio resta senza paese e viene tenuto (limite noto).
 - Il report ha `scartati` (titoli scartati per le aziende con 0 annunci).
+- Velocita': dettagli Workday con un solo nuovo tentativo (10 s) e stop dopo 3 429 di fila sullo stesso sito (`WORKDAY_MAX_FAILS`; i saltati non vanno in cache e si riprendono al run dopo); le aziende Workday girano in parallelo alle altre (restano una alla volta tra loro). Prima ogni 429 sul dettaglio costava ~150 s di attese.
+- Filtro paese Workday: dalla prima risposta si leggono i filtri (`locationCountry`, anche annidato in `locationMainGroup`) e si chiede al sito solo i paesi europei o non riconosciuti (`workday_europe_ids`); gli annunci cosi' ottenuti hanno `geo_eu` e non servono dettagli per il paese. I siti senza quel filtro (es. Mars) usano ancora il paese del dettaglio.

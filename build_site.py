@@ -593,6 +593,23 @@ def fetch_sf_xml(company):
     return out
 
 
+def workday_europe_ids(data):
+    """Id dei paesi europei (o non riconosciuti) nel filtro paese di una risposta Workday; [] se il sito non ha il filtro."""
+    countries = []
+    for f in data.get("facets") or []:
+        if f.get("facetParameter") == "locationCountry":
+            countries += f.get("values") or []
+        for v in f.get("values") or []:
+            if v.get("facetParameter") == "locationCountry":
+                countries += v.get("values") or []
+    ids = []
+    for c in countries:
+        code = guess_country(c.get("descriptor") or "")
+        if c.get("id") and (not code or code in EUROPE):
+            ids.append(c["id"])
+    return ids if countries else []
+
+
 def fetch_company(company):
     """Restituisce la lista di annunci normalizzati di una singola azienda."""
     token = company["token"]
@@ -642,18 +659,27 @@ def fetch_company(company):
             host, site = company["host"], company["site"]
             api = f"https://{host}/wday/cxs/{token}/{site}"
             out = []
+            applied = None  # filtro paese: si ricava dai filtri (facets) della prima risposta, se il sito ne ha
             # LEGO e Mars: solo 2 ricerche ("queries" in COMPANIES), per restare sotto il limite di richieste di Workday
             for query in company.get("queries", ("business intelligence", "power bi", "analytics", "insights")):
                 offset = 0
                 while offset < 200:
-                    payload = json.dumps({"appliedFacets": {}, "limit": 20,
-                                          "offset": offset, "searchText": query}).encode()
-                    req = urllib.request.Request(api + "/jobs", data=payload, headers={
-                        "Content-Type": "application/json", "Accept": "application/json",
-                        "User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
-                    with open_with_retry(req) as resp:
-                        data = json.load(resp)
+                    def post(facets):
+                        payload = json.dumps({"appliedFacets": facets, "limit": 20,
+                                              "offset": offset, "searchText": query}).encode()
+                        req = urllib.request.Request(api + "/jobs", data=payload, headers={
+                            "Content-Type": "application/json", "Accept": "application/json",
+                            "User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
+                        with open_with_retry(req) as resp:
+                            return json.load(resp)
+                    data = post(applied or {})
                     time.sleep(WORKDAY_PAUSE)  # pausa tra le pagine, per non farsi limitare da Workday
+                    if applied is None:
+                        ids = workday_europe_ids(data)
+                        applied = {"locationCountry": ids} if ids else {}
+                        if applied:  # si rifa' la prima richiesta gia' filtrata per paese
+                            data = post(applied)
+                            time.sleep(WORKDAY_PAUSE)
                     postings = data.get("jobPostings", [])
                     for j in postings:
                         loc = j.get("locationsText") or ""
@@ -663,6 +689,7 @@ def fetch_company(company):
                         req_id = path.rsplit("_", 1)[-1] if "_" in path else None
                         out.append(norm(company, j.get("title"), loc, url, "", REMOTE_RE.search(loc),
                                         req_id=req_id, detail_url=api + path))
+                        out[-1]["geo_eu"] = bool(applied)  # gia' filtrato per paese europeo dal sito
                     offset += 20
                     if not postings or offset >= (data.get("total") or 0):
                         break
@@ -942,11 +969,17 @@ def main():
     workday = [c for c in active if c["ats"] == "workday"]
     others = [c for c in active if c["ats"] != "workday"]
     raw = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    def run_workday():
+        res = []
+        for c in workday:
+            res.extend(fetch_company(c))
+        return res
+    # le aziende Workday (lente, una alla volta) girano in parallelo a tutte le altre
+    with concurrent.futures.ThreadPoolExecutor(max_workers=9) as pool:
+        wd_future = pool.submit(run_workday)
         for res in pool.map(fetch_company, others):
             raw.extend(res)
-    for c in workday:
-        raw.extend(fetch_company(c))
+        raw.extend(wd_future.result())
 
     if "--debug" in sys.argv:
         print(f"[debug] annunci grezzi ricevuti: {len(raw)}", file=sys.stderr)
@@ -965,7 +998,7 @@ def main():
     # Workday: la localita' nell'elenco spesso non dice il paese ("Hengelo", "MEX-Queretaro"). Per chi e' rimasto
     # senza paese si legge il campo paese del dettaglio (con cache), poi si rifa' il filtro geografico.
     for j in jobs:
-        if j["countries"] or j["ats"] != "workday" or not j["detail_url"]:
+        if j["countries"] or j["ats"] != "workday" or not j["detail_url"] or j.get("geo_eu"):
             continue
         gkey = "geo:" + j["places"][0]["url"]
         hit = cache.get(gkey)
@@ -1041,7 +1074,7 @@ def main():
         if not j.pop("_reuse", False):
             j["isNew"] = j["places"][0]["url"] not in seen
         for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id",
-                  "mode_raw", "detail_mode", "mode_src"):
+                  "mode_raw", "detail_mode", "mode_src", "geo_eu"):
             j.pop(k, None)
     jobs.sort(key=lambda j: j["updated"], reverse=True)
     jobs.sort(key=lambda j: not j["powerbi"])
