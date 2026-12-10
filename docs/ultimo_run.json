@@ -1,5 +1,5 @@
 {
- "eseguito_utc": "2026-12-10 13:44",
+ "eseguito_utc": "2026-12-10 13:53",
  "annunci_totali": 296,
  "annunci_con_power_bi": 79,
  "annunci_con_ral": 25,
@@ -7,16 +7,16 @@
   "data": "2026-12-09",
   "valute": 29
  },
- "annunci_senza_paese": 87,
+ "annunci_senza_paese": 85,
  "modalita_lavoro": {
   "n.d.": 150,
-  "Hybrid": 106,
-  "Onsite": 37,
+  "Hybrid": 107,
+  "Onsite": 36,
   "Remote": 3
  },
  "modalita_fonte": {
-  "testo": 72,
-  "ATS": 74
+  "testo": 73,
+  "ATS": 73
  },
  "ibridi_con_giorni": 11,
  "per_azienda": {
@@ -41,8 +41,8 @@
    "fuori_europa": 5
   },
   "Sanofi": {
-   "grezzi": 29,
-   "dopo_filtro": 11,
+   "grezzi": 30,
+   "dopo_filtro": 12,
    "fuori_europa": 18
   },
   "Baxter": {
@@ -106,7 +106,7 @@
    "fuori_europa": 0
   },
   "Mapei": {
-   "grezzi": 35,
+   "grezzi": 36,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -141,12 +141,12 @@
    "fuori_europa": 19
   },
   "Vodafone": {
-   "grezzi": 232,
-   "dopo_filtro": 18,
+   "grezzi": 231,
+   "dopo_filtro": 17,
    "fuori_europa": 14
   },
   "Kering": {
-   "grezzi": 239,
+   "grezzi": 240,
    "dopo_filtro": 13,
    "fuori_europa": 0
   },
@@ -166,17 +166,17 @@
    "fuori_europa": 4
   },
   "Roche": {
-   "grezzi": 283,
+   "grezzi": 284,
    "dopo_filtro": 21,
    "fuori_europa": 9
   },
   "Cisco": {
-   "grezzi": 270,
+   "grezzi": 262,
    "dopo_filtro": 0,
    "fuori_europa": 10
   },
   "GE HealthCare": {
-   "grezzi": 265,
+   "grezzi": 266,
    "dopo_filtro": 1,
    "fuori_europa": 2
   },
@@ -191,8 +191,8 @@
    "fuori_europa": 3
   },
   "Novartis": {
-   "grezzi": 189,
-   "dopo_filtro": 1,
+   "grezzi": 192,
+   "dopo_filtro": 2,
    "fuori_europa": 0
   },
   "Sandoz": {
@@ -201,8 +201,8 @@
    "fuori_europa": 0
   },
   "Pfizer": {
-   "grezzi": 314,
-   "dopo_filtro": 2,
+   "grezzi": 315,
+   "dopo_filtro": 1,
    "fuori_europa": 9
   },
   "Bayer": {
@@ -248,7 +248,7 @@
   "HP": {
    "grezzi": 400,
    "dopo_filtro": 2,
-   "fuori_europa": 10
+   "fuori_europa": 11
   },
   "Becton Dickinson": {
    "grezzi": 13,
@@ -271,7 +271,7 @@
    "fuori_europa": 2
   },
   "MSD": {
-   "grezzi": 383,
+   "grezzi": 381,
    "dopo_filtro": 5,
    "fuori_europa": 5
   },
@@ -321,7 +321,7 @@
    "fuori_europa": 0
   },
   "Boehringer Ingelheim": {
-   "grezzi": 638,
+   "grezzi": 639,
    "dopo_filtro": 15,
    "fuori_europa": 0
   },
@@ -346,7 +346,7 @@
    "fuori_europa": 0
   },
   "Dentsply Sirona": {
-   "grezzi": 170,
+   "grezzi": 171,
    "dopo_filtro": 1,
    "fuori_europa": 1
   },
@@ -686,46 +686,46 @@
   },
   "Cisco": {
    "titoli_bi_scartati": [
+    "Software Engineer Data & AI II (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
     "Software Engineer Data & AI PhD (Intern) - United States [escluso: junior/stage/consulenza]",
     "Business Intelligence Manager [fuori Europa: San Jose, California, United States of America]",
-    "Software Engineer Data & AI I (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
-    "Software Engineer Data & AI II (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
     "Program Manager - Data & Analytics - Components Transformation [fuori Europa: San Jose, California, United States of America]",
+    "Software Engineer Data & AI I (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
     "Data Engineer [fuori Europa: Bangalore, India]",
     "Data Engineer [fuori Europa: Bangalore, India]",
     "Finance Analyst-Techno-Functional Financial Analyst – Finance, AI & Advanced Analytics - 6+yrs exp [fuori Europa: Bangalore, India]",
-    "Business Operations Manager (Data & AI Strategy) [fuori Europa: Research Triangle Park, North Carolina, United States of America]",
     "Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8+ years [fuori Europa: Bangalore, India]",
+    "Business Operations Manager (Data & AI Strategy) [fuori Europa: Research Triangle Park, North Carolina, United States of America]",
     "Software Data Engineer Application Development - Python/SQL/AWS/API - Redshift/Snowflake/Postgres  - React/Angular - 8 to 11 years - Bangalore [fuori Europa: Bangalore, India]"
    ],
    "altri_titoli_esempi": [
+    "Global Account Executive",
     "Sales Business Development Manager",
     "Sales Business Development Manager",
     "Leader, Solutions Engineer- Splunk PBST - Military Defense",
-    "Corporate Counsel: Infrastructure Product legal",
     "Leader, Pre-Sales Solutions Engineer-Federal",
-    "Account Executive - Splunk (Remote)",
     "Solutions Engineer - Splunk",
     "Solutions Engineer - Splunk",
-    "Account Executive - Portfolio",
-    "Leader, Sales",
-    "Mergers & Acquisition Integration Manager",
-    "Georgia SLED Solutions Engineer",
-    "Georgia SLED Solutions Engineer",
-    "IP Operations Manager",
-    "Supply Chain Regulatory Program Manager – Global Programs (Remote)",
-    "Solutions Engineer - Federal - Splunk (Remote)",
-    "Principal Designer, Networking",
-    "Solutions Engineer",
+    "Director, AI Engineering",
     "AI Services Researcher",
-    "Customer Experience Customer Success Specialist II (Full Time) United States",
-    "Engineering Program Manager",
-    "Engineering Project Manager",
-    "Software Engineer",
+    "Mergers & Acquisition Integration Manager",
+    "Director Strategic Alliances-Silicon: San Jose",
+    "Engineering Product Manager (Hybrid)",
+    "AI Researcher",
+    "Public Relations Manager- Networking",
+    "Patent Agent",
+    "Technical Marketing Engineer II (Full Time) - United States",
     "Technical Product Manager - Ecosystem Integrations",
-    "Software Developer"
+    "Principal AI Researcher, AISWP (Hybrid)",
+    "Lead Enginering Product Manager - Campus Switching & Fabrics",
+    "Security Software Engineering Technical Leader--Cisco Intersight",
+    "Lead Backend Engineer, AI Defense (Hybrid)",
+    "AI Research Scientist III (Full Time) – United States",
+    "AI Researcher (Remote)",
+    "AI Researcher (Remote)",
+    "Principal Designer, Networking"
    ],
-   "altri_totale": 259
+   "altri_totale": 251
   },
   "Dell Technologies": {
    "titoli_bi_scartati": [
@@ -814,19 +814,19 @@
     "Assistant Manager, Integrated Media",
     "Specialist, Order Management",
     "Manager, CRM",
-    "Travel Retail Beauty Planner (Dubai Based)",
     "Logistics Conformity Specialist and Learning Curator",
     "Senior Manager, IT Audit",
+    "Travel Retail Beauty Planner (Dubai Based)",
     "Logistics Executive - Inventory Management",
     "VMO Commercial Specialist",
     "Supply Chain Apprentice",
     "KSA Commercial Sales Executive",
     "Demand Planning Assistant - Dr. Jart+",
-    "Retail Project Apprentice",
     "Demand Planning Assistant - Haircare",
-    "Marketing Analyst",
+    "Retail Project Apprentice",
     "National Sales Manager",
-    "Italy Internship Indirect Procurement Assistant"
+    "Aveda Online Assistant Manager",
+    "Demand Planning Assistant - La Mer"
    ],
    "altri_totale": 201
   },
@@ -998,13 +998,13 @@
     "Operations Manager, Shower Accessory Line",
     "Specjalista ds. Controllingu (K/M)",
     "Compensation Manager",
+    "Accountant",
     "Flooring Technical Representative",
     "Buyer",
     "Materials Engineer, Plastics & Foams - Intern (Summer 2027) FL",
-    "Transportation and Logistics Manager – Bulk Liquid/Chemical",
-    "Product Manager - Shower Accessories"
+    "Transportation and Logistics Manager – Bulk Liquid/Chemical"
    ],
-   "altri_totale": 34
+   "altri_totale": 35
   },
   "Marelli": {
    "titoli_bi_scartati": [],
@@ -1387,25 +1387,25 @@
     "Manager, AI (Artificial Intelligence) Strategy & Demand",
     "Senior Analyst, CX Consumer Care",
     "Credit Risk Manager",
-    "Senior Finance Manager - KitchenAid Small Appliances (Latin America)",
     "Commercial Finance Analyst",
+    "Senior Finance Manager - KitchenAid Small Appliances (Latin America)",
     "Finance Manager",
     "Senior Analyst, Finance General",
     "Specialist, Payroll",
-    "Intern, Engineering",
-    "Estágio em Desenvolvimento de Produto - Sensores, Atuadores, Iluminação & Redes Elétricass",
     "Estágio em Desenvolvimento de Produtos - PDT",
     "Junior E-commerce Webmaster",
+    "Intern, Engineering",
+    "Estágio em Desenvolvimento de Produto - Sensores, Atuadores, Iluminação & Redes Elétricass",
     "NPI (New Product Introduction) Merchandising Manager",
     "Sr. Analyst System Information",
     "Senior Strategist - Brand Management",
-    "Integrated Brand Manager",
     "Senior Cost Analyst, Extended Service Plans",
     "Analyst, Operations / Engineering",
     "Program Manager, Brand Management",
-    "Manager -  Network Architect",
+    "Integrated Brand Manager",
     "Environmental Health and Safety  (Senior Analyst EH&S) - Ottawa",
     "Global Supply Chain Leadership Development Program Intern",
+    "Manager -  Network Architect",
     "Senior Manager, Business HR (KitchenAid Small Appliances)",
     "KitchenAid Brand Media Manager",
     "Director, Supply Chain Strategy & Transformation - KitchenAid Small Appliances"
@@ -1440,6 +1440,10 @@
   }
  },
  "avvisi": [
+  "Zegna Group: sitemap con 66 indirizzi, 65 sono annunci, nessuno con titolo BI",
+  "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
+  "Leroy Merlin: sitemap con 200 indirizzi, 75 sono annunci, nessuno con titolo BI",
+  "Lactalis Italia: sitemap con 32 indirizzi, 32 sono annunci, nessuno con titolo BI",
   "Italgas: il feed XML non contiene annunci",
   "Humanitas: il feed XML non contiene annunci",
   "Esselunga: il feed XML non contiene annunci"
@@ -1449,11 +1453,8 @@
   "Microsoft": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [
-  "Sanofi: IncompleteRead(197886 bytes read)",
   "LEGO: HTTP Error 429: Too Many Requests",
-  "Candy Hoover (Haier Europe): HTTP Error 429: Too Many Requests",
   "Sandoz: HTTP Error 429: Too Many Requests",
-  "Pfizer: HTTP Error 429: Too Many Requests",
   "Pfizer: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
@@ -1466,9 +1467,12 @@
   "MSD: dettaglio saltato (troppi 429 consecutivi)",
   "Kimberly-Clark: HTTP Error 429: Too Many Requests",
   "Pfizer: HTTP Error 429: Too Many Requests",
-  "Pfizer: dettaglio saltato (troppi 429 consecutivi)",
+  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
+  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
+  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
+  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
   "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
   "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)"
  ],
- "errori_dettaglio_totali": 65
+ "errori_dettaglio_totali": 62
 }
