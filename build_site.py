@@ -1946,6 +1946,9 @@ def main():
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
         ok = bool(body) or not (job["detail_url"] or job["ats"] in ("successfactors", "listing"))
+        if not ok and isinstance(hit, dict) and "pbi" in hit:
+            # lettura fallita (es. 429): si tiene il dato vecchio in cache, verra' ritentata al prossimo run
+            return key, hit, True
         mode, days, derived, src = decide_mode(job, body)
         return key, {"v": ver, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
                      "mode": mode, "days": days, "derived": derived, "src": src}, ok
