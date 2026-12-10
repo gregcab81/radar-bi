@@ -237,10 +237,15 @@ def api_call(spec):
         sec = re.search(r"section=([\w-]+)", rest)
         cj = http.cookiejar.CookieJar()
         op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+        csrf = ""
         try:
-            op.open(urllib.request.Request(f"{base}/careersection/{sec.group(1) if sec else '2'}/jobsearch.ftl?lang=en", headers={"User-Agent": UA_BROWSER}), timeout=30).read(200000)
+            pg = op.open(urllib.request.Request(f"{base}/careersection/{sec.group(1) if sec else '2'}/jobsearch.ftl?lang=en", headers={"User-Agent": UA_BROWSER}), timeout=30).read(400000).decode("utf-8", "replace")
+            mm = re.search(r'name="csrftoken"\s+value="([^"]+)"|id="csrftoken"[^>]*value="([^"]+)"', pg)
+            csrf = (mm.group(1) or mm.group(2)) if mm else ""
         except Exception:
             pass
+        if csrf:
+            headers["csrftoken"] = csrf
         headers.update({"tz": "GMT+01:00", "tzname": "Europe/Berlin", "X-Requested-With": "XMLHttpRequest", "Accept-Language": "en-US,en;q=0.9",
                         "Referer": f"{base}/careersection/{sec.group(1) if sec else '2'}/jobsearch.ftl?lang=en"})
         opener = op.open
