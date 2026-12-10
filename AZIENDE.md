@@ -8,6 +8,13 @@ Stati: **FUNZIONA** = attivo nel sito; **PRONTO** = l'ATS ha già un collegament
 
 Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SENZA INDIRIZZO 3; secondo elenco (95 righe, 10/12): vedi la sezione dedicata. Classici con feed vuoto: Reckitt, Alstom, ATM Milano; EssilorLuxottica in timeout.
 
+## Da chiudere (aggiornato 10/12)
+1. **Connettore ok, problema da risolvere:** Taleo easyJet e Qatar Airways (HTTP 400), Netflix (403), Intervieweb Bauli/Fileni/ENAV, Club Med (0 annunci), feed XML vuoti (Wizz Air, Autostrade, Italgas, Humanitas, Esselunga, Reckitt, Alstom, ATM), Hilti, Gruppo SAVE, Enel, L'Oréal.
+2. **Bloccate da GitHub:** A2A, Ferrero, Eni, Teva, EssilorLuxottica.
+3. **Senza connettore:** iCIMS (Danone, Moncler, Schneider), Cornerstone (Henkel, MSC), Workable (SAME), PCRecruiter (Armani), Taleo Mercedes, NCore (SEA, Saipem, San Donato), join-us.it (Edison, WindTre), Allibo (Sol), HumanValue (CAP), Altamira (Trenord, Cremonini), Oracle Italia.
+4. **Sito proprio / da identificare:** Ferrarelle, Sapio, Amadori, Autogrill, Safilo, Stellantis, RCS, Carrefour, Decathlon, Fresenius, Lilly, Fiamm, LVMH, Bulgari, Google, Saint-Gobain, Eataly, Conad, Verallia, Neos, Inter, Starhotels, Emirates, Aeroitalia.
+5. **Mancano dati:** STMicroelectronics, Micron, Herno, Iveco, Hitachi Rail, Casavo, Open Fiber.
+
 ## Elenco
 
 | Azienda | ATS / sito | Stato | Note |
@@ -28,8 +35,8 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Prysmian Group | Workday (`prysmiangroup.wd3.myworkdayjobs.com`, sito `Careers`) | FUNZIONA | Il collegamento Workday esiste. |
 | Bosch Italia | SmartRecruiters (`BoschGroup`) | FUNZIONA | Il collegamento SmartRecruiters esiste: basta il token. |
 | Coca-Cola HBC | Avature (`cchbc.avature.net`) | FUNZIONA | 4 annunci grezzi, 2 in Europa (run del 10/12). |
-| Unilever Italia | `careers.unilever.com`, percorso `/sys/apply` | DA VERIFICARE | ATS non determinato. |
-| Lactalis Italia (Galbani) | `jobs.lactalisvaloreitalia.it`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Zegna. |
+| Unilever Italia | Sitemap + JSON-LD (`careers.unilever.com`) | FUNZIONA | Verificato nei run del 10/12. |
+| Lactalis Italia (Galbani) | Portale `.htm` con sitemap | FUNZIONA | Verificato nei run del 10/12. |
 | Ferrero Italia | `www.ferrerocareers.com` | NON GESTITO | Il sito risponde 403 alle richieste da GitHub: non raggiungibile. |
 | Vergani / Autogrill (Avolta) | Pagina propria `www.autogrill.it/.../search-open-positions-...` | DA VERIFICARE | ATS non determinato. |
 | Beiersdorf Italia | SuccessFactors classico (`career5.successfactors.eu/career?company=beiersdorfP`) | FUNZIONA | Feed XML: 138 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
@@ -40,7 +47,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Prada Group | SuccessFactors classico (`career5.successfactors.eu/careers?company=pradaspaP2`) | FUNZIONA | Feed XML: 263 annunci, include Versace (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Dolce & Gabbana | SuccessFactors classico (`career2.successfactors.eu/careers?company=dolcegabba`) | FUNZIONA | Feed XML: 97 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Valentino | SuccessFactors classico (`career2.successfactors.eu/careers?company=valentinos`) | FUNZIONA | Feed XML: 59 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
-| Zegna Group | `careers.zegnagroup.com`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Lactalis. |
+| Zegna Group | Portale `.htm` con sitemap | FUNZIONA | Verificato nei run del 10/12. |
 | Tod's Group | SuccessFactors classico (`career55.sapsf.eu/careers?company=todsspa`) | FUNZIONA | Feed XML: 11 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | OTB (Diesel) | SuccessFactors classico (`career2.successfactors.eu/careers?company=otbspa`) | FUNZIONA | Feed XML: 140 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | EssilorLuxottica Italia | SuccessFactors classico (`career5.successfactors.eu/careers?company=LUXGRP`) | DA VERIFICARE | Su SmartRecruiters (slug `essilorluxottica`) c'erano 7 annunci nella prova iniziale: da controllare quale sia la fonte giusta. |
@@ -93,7 +100,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Richemont Italia | Workday (`richemont.wd3.myworkdayjobs.com`) | FUNZIONA | 188 annunci letti, 5 dopo il filtro (run del 10/12). |
 | Swarovski Italia | Workday (`swarovski.wd3.myworkdayjobs.com`) | FUNZIONA | 7 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Snam | Workday (`wd103.myworkdaysite.com/snam`) | FUNZIONA | 17 annunci letti, 1 dopo il filtro (run del 10/12). |
-| Becton Dickinson Italia | Workday (`bdx.wd1.myworkdayjobs.com`), un sito per paese (`EXTERNAL_CAREER_SITE_FRANCE`, `_ITALY`, `_GERMANY`...) | IN PROVA | Il connettore cicla su 17 siti; quelli inesistenti (404) sono saltati. |
+| Becton Dickinson Italia | Workday, un sito per paese (17 siti) | FUNZIONA | Verificato nei run del 10/12. |
 | IKEA Italia | SmartRecruiters (`InterIKEAGroup`) | FUNZIONA | 53 annunci letti, 1 dopo il filtro (run del 10/12). |
 | SAP Italia | SmartRecruiters (`SAPITBusinessSysteme`) | FUNZIONA | 800 annunci letti, 7 dopo il filtro (run del 10/12). |
 | Angelini Pharma (uffici Milano) | SmartRecruiters (`AngeliniPharmaSpa`) | FUNZIONA | 133 annunci letti, 1 dopo il filtro (run del 10/12). |
@@ -127,31 +134,31 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Edison | join-us.it (`edison.join-us.it`) | NON GESTITO |  |
 | WindTre | join-us.it (`windtregroup.join-us.it`) | NON GESTITO |  |
 | Enel (uffici Milano) | `jobs.enel.com`, probabile Avature | DA VERIFICARE | Serve il percorso Avature (probe). |
-| Sanofi Italia | `jobs.sanofi.com`, percorso `/sys/apply/` | DA VERIFICARE | ATS non determinato. |
+| Sanofi Italia | Sitemap + JSON-LD | FUNZIONA | Verificato nei run del 10/12. |
 | AstraZeneca Italia | Eightfold, API pubblica | FUNZIONA | 257 annunci letti, 5 dopo il filtro (run del 10/12). |
 | Roche Italia | Phenom, API pubblica | FUNZIONA | 285 annunci letti, 22 dopo il filtro (run del 10/12). |
 | Cisco Italia | Phenom, API pubblica | FUNZIONA | 263 annunci letti, 0 dopo il filtro (run del 10/12). |
 | GE HealthCare Italia | Phenom, API pubblica | FUNZIONA | 266 annunci letti, 1 dopo il filtro (run del 10/12). |
-| Chiesi Italia | `careers.chiesi.com` | DA VERIFICARE | ATS non determinato. |
+| Chiesi Italia | SuccessFactors con sitemap | FUNZIONA | Verificato nei run del 10/12. |
 | Vodafone Italia | Eightfold, API pubblica | FUNZIONA | 233 annunci letti, 18 dopo il filtro (run del 10/12). |
 | Teva Italia | `www.careers.teva`, percorso `/careers/apply?pid=` | NON GESTITO | L'API Eightfold risponde 404 su questo dominio: da riguardare. |
 | Microsoft Italia | Eightfold, API pubblica | FUNZIONA | 267 annunci letti, 7 dopo il filtro (run del 10/12). |
-| Mediaset (MFE) | `lavoraconnoi.mediaset.it` | DA VERIFICARE | ATS non determinato (probabile HumanValue). |
+| Mediaset (MFE) | Portale `.htm` con sitemap | FUNZIONA | Verificato nei run del 10/12. |
 | Gruppo CAP | `jobs.humanvalue.it` | DA VERIFICARE | HumanValue (non verificato). |
 | RCS MediaGroup | `cairorcsmedia.it` | DA VERIFICARE | Sito proprio (WordPress). |
 | Carrefour Italia | `lavoraconnoi.carrefour.it` | DA VERIFICARE | ATS non determinato. |
 | Decathlon Italia | `lavoraconnoi.decathlon-careers.it` | DA VERIFICARE | ATS non determinato. |
-| Leroy Merlin Italia | `lavoro.leroymerlin.it` | DA VERIFICARE | ATS non determinato. |
-| MediaWorld | `careers.mediamarktsaturn.com` | DA VERIFICARE | ATS non determinato. |
+| Leroy Merlin Italia | Sitemap annunci | FUNZIONA | Verificato nei run del 10/12. |
+| MediaWorld | SuccessFactors con sitemap | FUNZIONA | Verificato nei run del 10/12. |
 | Amazon Italia | amazon.jobs, ricerca JSON pubblica (solo paesi europei) | FUNZIONA | 225 annunci letti, 17 dopo il filtro (run del 10/12). |
 | Zalando Italia | Sitemap `jobs.zalando.com` + pagine annuncio | FUNZIONA | 5 annunci letti, 5 dopo il filtro (run del 10/12). |
 | Google Italia | `google.com/about/careers` | DA VERIFICARE | Sito proprio. |
-| Lenovo Italia | `jobs.lenovo.com`, probabile Avature | DA VERIFICARE | Serve il percorso Avature (probe). |
+| Lenovo Italia | Avature (`jobs.lenovo.com`) | FUNZIONA | Verificato nei run del 10/12. |
 | STMicroelectronics | - | SENZA INDIRIZZO | L'indirizzo di esempio è di Philips (probabile errore di copia). |
 | Micron (Avezzano/Agrate) | - | SENZA INDIRIZZO | L'indirizzo di esempio è `careers.ti.com` (Texas Instruments): probabile errore di copia. |
-| Siemens Healthineers Italia | `jobs.siemens.com` | DA VERIFICARE | Come Siemens: ATS non determinato. |
-| Baxter Italia | `jobs.baxter.com` | DA VERIFICARE | ATS non determinato. |
-| Abbott Italia | `www.jobs.abbott` | DA VERIFICARE | ATS non determinato. |
+| Siemens Healthineers Italia | Avature (`jobs.siemens.com`), coperto dal connettore Siemens | FUNZIONA | Verificato nei run del 10/12. |
+| Baxter Italia | Sitemap + JSON-LD | FUNZIONA | Verificato nei run del 10/12. |
+| Abbott Italia | Sitemap + JSON-LD | FUNZIONA | Verificato nei run del 10/12. |
 | Fresenius Kabi Italia | `careers.fresenius.com` | DA VERIFICARE | ATS non determinato. |
 | Lilly Italia | `careers.lilly.com` | DA VERIFICARE | ATS non determinato. |
 | Autostrade per l'Italia (uffici Milano) | SuccessFactors classico (`career55.sapsf.eu`) | SENZA INDIRIZZO | Nell'indirizzo manca `company=`: serve il codice azienda. |
@@ -199,9 +206,7 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | Granarolo, Esprinet | SuccessFactors XML | FUNZIONA | 2 e 3 annunci grezzi, nessun titolo BI. |
 | Autostrade per l'Italia | SuccessFactors XML (`company=autostrade`) | DA VERIFICARE | Il feed XML non contiene annunci. |
 | Casavo, Open Fiber | - | SENZA INDIRIZZO | |
-| Rocco Forte, Volotea, Idealista, Cortilia, Il Santagostino, up2you, Unobravo, Fyul, Tecnica, Juventus | Teamtailor | NON GESTITO | Connettore da scrivere. |
-| easyJet, Qatar Airways | Taleo | NON GESTITO | |
-| Bauli, Fileni, ENAV | Intervieweb | NON GESTITO | |
+| Rocco Forte, Volotea, Idealista, Cortilia, Il Santagostino, up2you, Unobravo, Fyul, Tecnica, Juventus | Teamtailor (RSS) | FUNZIONA | Vedi quarto elenco. |
 | Schneider Electric, SAME Deutz-Fahr | iCIMS, Workable | NON GESTITO | |
 | Altri (Eataly, Conad, Verallia, Neos, Inter, Starhotels, Emirates, Ferrarelle, Sapio, Amadori, ecc.) | portali propri | NON GESTITO | |
 
@@ -210,7 +215,7 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 |---|---|---|---|
 | Disney | Phenom (`join.disneycareers.com`, `TWNTWDUS`) | FUNZIONA | 177 grezzi, 1 dopo il filtro, 19 fuori Europa. |
 | Idealista, Fyul | Teamtailor (RSS) | FUNZIONA | 1 e 4 annunci dopo il filtro. |
-| Rocco Forte, Volotea, Cortilia, Il Santagostino, up2you, Unobravo, Tecnica, Juventus | Teamtailor (RSS) | FUNZIONA | Nessun titolo BI. |
+| Rocco Forte, Volotea, Idealista, Cortilia, Il Santagostino, up2you, Unobravo, Fyul, Tecnica, Juventus | Teamtailor (RSS) | FUNZIONA | Vedi quarto elenco. |
 | easyJet, Qatar Airways | Taleo | DA VERIFICARE | La ricerca REST risponde HTTP 400: il corpo della richiesta va corretto. |
 | Netflix | Eightfold (`explore.jobs.netflix.net`) | DA VERIFICARE | HTTP 403 dall'API. |
 | Bauli, Fileni, ENAV | Intervieweb | DA VERIFICARE | Pagine dietro schermata di accesso. |
