@@ -822,7 +822,7 @@ def fetch_avature(company):
             if page_no:
                 url += f"&{off_param}={page_no * step}"
             page = get_text(url, ua=BROWSER_UA, limit=1_500_000)
-            anchors = [m for m in re.finditer(r'<a[^>]+href="([^"]*/JobDetail/[^"]*?(\d+))(?:\?[^"]*)?"[^>]*>(.*?)</a>', page, re.S)
+            anchors = [m for m in re.finditer(r'<a[^>]+href="([^"]*/(?:JobDetail|ProjectDetail)/[^"?]*?(\d+))(?:\?[^"]*)?"[^>]*>(.*?)</a>', page, re.S)
                        if "twitter.com" not in m.group(1) and strip_html(m.group(3)).strip()]
             new = 0
             for i, m in enumerate(anchors):
@@ -834,8 +834,10 @@ def fetch_avature(company):
                 title = html.unescape(strip_html(m.group(3))).strip()
                 nxt = next((x for x in anchors[i + 1:] if x.group(2) != jid), None)  # salta i collegamenti doppi allo stesso annuncio
                 end = nxt.start() if nxt else m.end() + 1500
-                chunk = html.unescape(strip_html(page[m.end():min(end, m.end() + 1500)]))
-                loc = re.split(r"\s*[\u2022\u00b7|]\s*|\s+Job ID", chunk.strip(), 1)[0].strip(" ,")
+                raw = page[m.end():min(end, m.end() + 6000)]
+                chunk = html.unescape(strip_html(raw))
+                locs = [html.unescape(strip_html(x)).strip() for x in re.findall(r'class="list-item-location\d*"[^>]*>(.*?)</span>', raw, re.S)]
+                loc = " | ".join(dict.fromkeys(x for x in locs if x)) or re.split(r"\s*[\u2022\u00b7|]\s*|\s+Job ID", chunk.strip(), 1)[0].strip(" ,")
                 dm = re.search(r"Date posted:\s*(\d{1,2})-(\w{3})-(\d{4})", chunk)
                 date = ""
                 if dm:
