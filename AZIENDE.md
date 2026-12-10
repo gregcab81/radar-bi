@@ -30,7 +30,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Coca-Cola HBC Italia | `careers.coca-colahellenic.com`, percorso `/ApplicationMethods` | DA VERIFICARE | ATS non determinato. |
 | Unilever Italia | `careers.unilever.com`, percorso `/sys/apply` | DA VERIFICARE | ATS non determinato. |
 | Lactalis Italia (Galbani) | `jobs.lactalisvaloreitalia.it`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Zegna. |
-| Ferrero Italia | `www.ferrerocareers.com/it/it/jobs/...` | DA VERIFICARE | Probabile Phenom (da schema dell'indirizzo, non verificato). |
+| Ferrero Italia | `www.ferrerocareers.com` | NON GESTITO | Il sito risponde 403 alle richieste da GitHub: non raggiungibile. |
 | Vergani / Autogrill (Avolta) | Pagina propria `www.autogrill.it/.../search-open-positions-...` | DA VERIFICARE | ATS non determinato. |
 | Beiersdorf Italia | SuccessFactors classico (`career5.successfactors.eu/career?company=beiersdorfP`) | FUNZIONA | Feed XML: 138 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Reckitt Italia | SuccessFactors classico (`career2.successfactors.eu/careers?company=reckittb01`) | DA VERIFICARE |  |
@@ -52,9 +52,9 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Volvo Car Italia | SuccessFactors classico (`career55.sapsf.eu/careers?company=volvoinfor`) | FUNZIONA | Feed XML: 371 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Alstom Italia | SuccessFactors classico (`career5.successfactors.eu/careers?company=ALSTOM`) | DA VERIFICARE |  |
 | ATM Milano | SuccessFactors classico (`career2.successfactors.eu/careers?company=aziendatra`) | DA VERIFICARE |  |
-| ABB Italia | `careers.abb`, percorso `/global/it/job/` | DA VERIFICARE | Probabile Phenom (non verificato). |
+| ABB Italia | Phenom (`careers.abb`, refNum `ABB1GLOBAL`) | FUNZIONA | 322 annunci letti, 6 dopo il filtro (run del 10/12). |
 | Siemens Italia | `jobs.siemens.com`, percorso `/externaljobs/ApplicationMethods` | DA VERIFICARE | ATS non determinato. |
-| Legrand / BTicino | Oracle Recruiting Cloud (`iadugs.fa.ocs.oraclecloud.com`, sito `CX_1001`) | DA VERIFICARE | Nessun collegamento; Oracle ha di solito un'API pubblica da verificare. |
+| Legrand / BTicino | Oracle Recruiting Cloud (`iadugs.fa.ocs.oraclecloud.com`, sito `CX_1001`) | FUNZIONA | 133 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Danone Italia | iCIMS (`enapply-danone.icims.com`) | NON GESTITO | Nessun collegamento iCIMS. |
 | Kraft Heinz Italia | Eightfold, API pubblica | FUNZIONA | 209 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Henkel Italia | Cornerstone (`henkel.csod.com`) | NON GESTITO | Nessun collegamento. |
@@ -144,8 +144,8 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Decathlon Italia | `lavoraconnoi.decathlon-careers.it` | DA VERIFICARE | ATS non determinato. |
 | Leroy Merlin Italia | `lavoro.leroymerlin.it` | DA VERIFICARE | ATS non determinato. |
 | MediaWorld | `careers.mediamarktsaturn.com` | DA VERIFICARE | ATS non determinato. |
-| Amazon Italia | `atoz.amazon` | NON GESTITO | Il sito amazon.jobs ha una ricerca JSON pubblica: da verificare. |
-| Zalando Italia | `jobs.zalando.com` | DA VERIFICARE | Ha un'API propria: da verificare. |
+| Amazon Italia | amazon.jobs, ricerca JSON pubblica (solo paesi europei) | FUNZIONA | 225 annunci letti, 17 dopo il filtro (run del 10/12). |
+| Zalando Italia | Sitemap `jobs.zalando.com` + pagine annuncio | FUNZIONA | 5 annunci letti, 5 dopo il filtro (run del 10/12). |
 | Google Italia | `google.com/about/careers` | DA VERIFICARE | Sito proprio. |
 | Lenovo Italia | `jobs.lenovo.com` | DA VERIFICARE | ATS non determinato. |
 | STMicroelectronics | - | SENZA INDIRIZZO | L'indirizzo di esempio è di Philips (probabile errore di copia). |
