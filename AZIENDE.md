@@ -56,9 +56,9 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Siemens Italia | `jobs.siemens.com`, percorso `/externaljobs/ApplicationMethods` | DA VERIFICARE | ATS non determinato. |
 | Legrand / BTicino | Oracle Recruiting Cloud (`iadugs.fa.ocs.oraclecloud.com`, sito `CX_1001`) | DA VERIFICARE | Nessun collegamento; Oracle ha di solito un'API pubblica da verificare. |
 | Danone Italia | iCIMS (`enapply-danone.icims.com`) | NON GESTITO | Nessun collegamento iCIMS. |
-| Kraft Heinz Italia | `jobs.kraftheinz.com`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (da schema dell'indirizzo, non verificato); nessun collegamento. |
+| Kraft Heinz Italia | Eightfold, API pubblica | FUNZIONA | 209 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Henkel Italia | Cornerstone (`henkel.csod.com`) | NON GESTITO | Nessun collegamento. |
-| Estée Lauder Italia | `careers.elcompanies.com`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Estée Lauder Italia | Eightfold, API pubblica | FUNZIONA | 209 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Giorgio Armani | PCRecruiter (`www2.pcrecruiter.net`) | NON GESTITO | Nessun collegamento. |
 | Moncler | iCIMS (`careers-fr-moncler.icims.com`) | NON GESTITO | Nessun collegamento iCIMS. |
 | Mercedes-Benz Italia | Taleo (`tas-daimler.taleo.net`) | NON GESTITO | Nessun collegamento Taleo. |
@@ -113,15 +113,15 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Italgas | SuccessFactors classico (`career2`, `italgasret`) | DA VERIFICARE | Il feed XML risponde ma è vuoto. |
 | Humanitas | SuccessFactors classico (`career2`, `humanitasm`) | DA VERIFICARE | Il feed XML risponde ma è vuoto. |
 | Esselunga | SuccessFactors classico (`career5`, `esselungasP`) | DA VERIFICARE | Il feed XML risponde ma è vuoto. |
-| Whirlpool EMEA | `jobs.whirlpool.com`, percorso `/careers?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Whirlpool EMEA | Eightfold, API pubblica | FUNZIONA | 67 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Saint-Gobain Italia | `joinus.saint-gobain.com` | DA VERIFICARE | ATS non determinato. |
-| Mapei | Oracle Recruiting Cloud (`fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
-| A2A | Oracle Recruiting Cloud (`hdeh.fa.em3.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
-| Mondadori | Oracle Recruiting Cloud (`eizj.fa.em2.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
-| Nexi | Oracle Recruiting Cloud (`fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
-| Dell Technologies Italia | Oracle Recruiting Cloud (`enterpriseplatform.dell.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
-| Hera (uffici Milano) | Oracle Recruiting Cloud (`hdbj.fa.em2.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
-| Eni | Oracle Recruiting Cloud (`jobs.eni.com (sito `CX_1004`)`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Mapei | Oracle Recruiting Cloud, API pubblica | FUNZIONA | 34 annunci letti, 0 dopo il filtro (run del 10/12). |
+| A2A | Oracle Recruiting Cloud (`hdeh.fa.em3.oraclecloud.com`) | NON GESTITO | Il sito risponde 403 (WAF) alle richieste da GitHub: non raggiungibile. |
+| Mondadori | Oracle Recruiting Cloud, API pubblica | FUNZIONA | 0 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Nexi | Oracle Recruiting Cloud, API pubblica | FUNZIONA | 1 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Dell Technologies Italia | Oracle Recruiting Cloud, API pubblica | FUNZIONA | 212 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Hera (uffici Milano) | Oracle Recruiting Cloud, API pubblica | FUNZIONA | 6 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Eni | Oracle Recruiting Cloud (`jobs.eni.com (sito `CX_1004`)`) | NON GESTITO | Il certificato del sito non viene accettato (errore TLS): non raggiungibile in modo sicuro. |
 | Oracle Italia | Oracle Recruiting Cloud (`careers.oracle.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
 | Saipem | NCore (`app.ncoreplat.com`) | NON GESTITO |  |
 | Gruppo San Donato | NCore (`app.ncoreplat.com`) | NON GESTITO |  |
@@ -129,14 +129,14 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | WindTre | join-us.it (`windtregroup.join-us.it`) | NON GESTITO |  |
 | Enel (uffici Milano) | `jobs.enel.com` | DA VERIFICARE | ATS non determinato. |
 | Sanofi Italia | `jobs.sanofi.com`, percorso `/sys/apply/` | DA VERIFICARE | ATS non determinato. |
-| AstraZeneca Italia | Eightfold (`astrazeneca.eightfold.ai`) | NON GESTITO |  |
-| Roche Italia | `careers.roche.com`, percorso `/global/en/apply?jobSeqNo=` | NON GESTITO | Probabile Phenom (non verificato). |
-| Cisco Italia | `careers.cisco.com`, percorso `/global/en/apply?jobSeqNo=` | NON GESTITO | Probabile Phenom (non verificato). |
-| GE HealthCare Italia | `careers.gehealthcare.com`, percorso `/global/en/apply?jobSeqNo=` | NON GESTITO | Probabile Phenom (non verificato). |
+| AstraZeneca Italia | Eightfold, API pubblica | FUNZIONA | 257 annunci letti, 5 dopo il filtro (run del 10/12). |
+| Roche Italia | Phenom, API pubblica | FUNZIONA | 285 annunci letti, 22 dopo il filtro (run del 10/12). |
+| Cisco Italia | Phenom, API pubblica | FUNZIONA | 263 annunci letti, 0 dopo il filtro (run del 10/12). |
+| GE HealthCare Italia | Phenom, API pubblica | FUNZIONA | 266 annunci letti, 1 dopo il filtro (run del 10/12). |
 | Chiesi Italia | `careers.chiesi.com` | DA VERIFICARE | ATS non determinato. |
-| Vodafone Italia | `jobs.vodafone.com`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
-| Teva Italia | `www.careers.teva`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
-| Microsoft Italia | `apply.careers.microsoft.com`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Vodafone Italia | Eightfold, API pubblica | FUNZIONA | 233 annunci letti, 18 dopo il filtro (run del 10/12). |
+| Teva Italia | `www.careers.teva`, percorso `/careers/apply?pid=` | NON GESTITO | L'API Eightfold risponde 404 su questo dominio: da riguardare. |
+| Microsoft Italia | Eightfold, API pubblica | FUNZIONA | 267 annunci letti, 7 dopo il filtro (run del 10/12). |
 | Mediaset (MFE) | `lavoraconnoi.mediaset.it` | DA VERIFICARE | ATS non determinato (probabile HumanValue). |
 | Gruppo CAP | `jobs.humanvalue.it` | DA VERIFICARE | HumanValue (non verificato). |
 | RCS MediaGroup | `cairorcsmedia.it` | DA VERIFICARE | Sito proprio (WordPress). |
@@ -158,7 +158,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Autostrade per l'Italia (uffici Milano) | SuccessFactors classico (`career55.sapsf.eu`) | SENZA INDIRIZZO | Nell'indirizzo manca `company=`: serve il codice azienda. |
 | Fiamm Energy | `www.fiamm.com` | DA VERIFICARE | Sito proprio. |
 | Sol Group | `joblink.allibo.com` | DA VERIFICARE | Allibo (non verificato). |
-| Kering Italia | `careers.kering.com`, percorso `/careers/<id>` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Kering Italia | Eightfold, API pubblica | FUNZIONA | 244 annunci letti, 13 dopo il filtro (run del 10/12). |
 | LVMH Italia | `www.lvmh.com/en/join-us` | DA VERIFICARE | Sito proprio. |
 | Bulgari (uffici Milano) | `bulgari.recruitmentplatform.com` | DA VERIFICARE | ATS non determinato. |
 
