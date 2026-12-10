@@ -266,6 +266,7 @@ def dump(url):
             "paginazione": sorted(set(re.findall(r'href="([^"]*[?&]page=\d+[^"]*)"', text)))[:6],
             "xml": xml_info(text),
             "cercato": [re.sub(r"\s+", " ", x)[:500] for x in re.findall(r".{0,200}(?:ompensation|alary|retribuz|EUR ?\d).{0,300}", text, re.S)][:6],
+            "refnum": sorted(set(re.findall(r'"refNum"\s*:\s*"([^"]+)"', text)))[:5],
             "campi_json": sorted(set(re.findall(r'"(\w*[Ff]ield\w*|\w*[Cc]ompensation\w*)"\s*:', text)))[:20]}
 
 
