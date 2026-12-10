@@ -291,7 +291,12 @@ def main():
             name, url = item.split("=", 1)
             sites.setdefault(name.strip(), []).insert(0, url.strip())
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(lambda kv: probe_site(*kv), sites.items()))
+        def safe_probe(kv):
+            try:
+                return probe_site(*kv)
+            except Exception as exc:  # un sito con risposta anomala non deve fermare gli altri
+                return {"azienda": kv[0], "origine": "", "ats": [], "errore": f"{type(exc).__name__}: {exc}"}
+        results = list(pool.map(safe_probe, sites.items()))
     print("=== RIEPILOGO ===")
     for r in results:
         sm, jp = r.get("sitemap") or {}, (r.get("pagina_annuncio") or {}).get("jobposting")
