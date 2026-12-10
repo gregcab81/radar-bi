@@ -832,7 +832,8 @@ def fetch_avature(company):
                 seen.add(jid)
                 new += 1
                 title = html.unescape(strip_html(m.group(3))).strip()
-                end = anchors[i + 1].start() if i + 1 < len(anchors) else m.end() + 1500
+                nxt = next((x for x in anchors[i + 1:] if x.group(2) != jid), None)  # salta i collegamenti doppi allo stesso annuncio
+                end = nxt.start() if nxt else m.end() + 1500
                 chunk = html.unescape(strip_html(page[m.end():min(end, m.end() + 1500)]))
                 loc = re.split(r"\s*[\u2022\u00b7|]\s*|\s+Job ID", chunk.strip(), 1)[0].strip(" ,")
                 dm = re.search(r"Date posted:\s*(\d{1,2})-(\w{3})-(\d{4})", chunk)

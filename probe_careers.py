@@ -248,6 +248,14 @@ def dump(url):
         return {"url": url, "status": 0, "finale": "", "errore": None, "tipo": "json", "byte": 0, "titolo": "",
                 "link_annunci": [], "script": [], "indizi_api": [], "testo": json.dumps(api_call(url), ensure_ascii=False)[:9000],
                 "contesto_solr": [], "paginazione": [], "xml": None, "cercato": [], "campi_json": []}
+    if url.startswith("rawfind:"):
+        u, kw = url[len("rawfind:"):].split("|", 1)
+        txt = fetch(u, accept="text/html,*/*")["text"]
+        i = txt.find(kw)
+        snip = txt[max(0, i - 400):i + 2400] if i >= 0 else "(parola non trovata)"
+        return {"url": url, "status": 0, "finale": "", "errore": None, "tipo": "raw", "byte": len(txt), "titolo": "",
+                "link_annunci": [], "script": [], "indizi_api": [], "testo": snip,
+                "contesto_solr": [], "paginazione": [], "xml": None, "cercato": [], "campi_json": []}
     if url.startswith("wdfacets:"):
         return {"url": url, "status": 0, "finale": "", "errore": None, "tipo": "json", "byte": 0, "titolo": "",
                 "link_annunci": [], "script": [], "indizi_api": [], "testo": json.dumps(wd_facets(url), ensure_ascii=False)[:6000],
@@ -275,7 +283,7 @@ def main():
     if dumps:
         print("=== DUMP ===")
         for u in dumps:
-            if u.startswith(("wdfacets:", "json:", "postjson:")):
+            if u.startswith(("wdfacets:", "json:", "postjson:", "rawfind:")):
                 time.sleep(2)
             d = dump(u)
             print(f"[dump] {u}: status={d['status']} byte={d['byte']} link_annunci={len(d['link_annunci'])} errore={d['errore']}")
