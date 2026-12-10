@@ -1,20 +1,20 @@
 {
- "eseguito_utc": "2026-12-09 20:31",
- "annunci_totali": 80,
- "annunci_con_power_bi": 27,
+ "eseguito_utc": "2026-12-10 08:53",
+ "annunci_totali": 79,
+ "annunci_con_power_bi": 31,
  "annunci_con_ral": 5,
- "annunci_senza_paese": 24,
+ "annunci_senza_paese": 23,
  "modalita_lavoro": {
   "Remote": 2,
-  "Hybrid": 40,
-  "n.d.": 36,
-  "Onsite": 2
+  "Hybrid": 43,
+  "n.d.": 31,
+  "Onsite": 3
  },
  "modalita_fonte": {
-  "ATS": 25,
-  "testo": 19
+  "ATS": 28,
+  "testo": 20
  },
- "ibridi_con_giorni": 1,
+ "ibridi_con_giorni": 2,
  "per_azienda": {
   "LEGO": {
    "grezzi": 67,
@@ -27,18 +27,18 @@
    "fuori_europa": 8
   },
   "Mars": {
-   "grezzi": 240,
+   "grezzi": 242,
    "dopo_filtro": 2,
-   "fuori_europa": 13
+   "fuori_europa": 14
   },
   "Kimberly-Clark": {
-   "grezzi": 47,
+   "grezzi": 46,
    "dopo_filtro": 1,
    "fuori_europa": 4
   },
   "Haleon": {
    "grezzi": 122,
-   "dopo_filtro": 1,
+   "dopo_filtro": 0,
    "fuori_europa": 5
   },
   "Yoox Net-a-Porter": {
@@ -87,7 +87,7 @@
    "fuori_europa": 0
   },
   "Deliveroo": {
-   "grezzi": 186,
+   "grezzi": 185,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -117,24 +117,24 @@
    "fuori_europa": 0
   },
   "Campari": {
-   "grezzi": 95,
+   "grezzi": 92,
    "dopo_filtro": 1,
    "fuori_europa": 1
   },
   "Heineken": {
-   "grezzi": 160,
+   "grezzi": 164,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
   "Carlsberg": {
-   "grezzi": 105,
+   "grezzi": 106,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
   "Nestlé": {
-   "grezzi": 2056,
+   "grezzi": 2039,
    "dopo_filtro": 13,
-   "fuori_europa": 20
+   "fuori_europa": 21
   },
   "Barilla": {
    "grezzi": 55,
@@ -142,7 +142,7 @@
    "fuori_europa": 0
   },
   "Peroni (Asahi)": {
-   "grezzi": 152,
+   "grezzi": 153,
    "dopo_filtro": 11,
    "fuori_europa": 0
   }
@@ -150,17 +150,12 @@
  "avvisi": [],
  "errori_feed": {},
  "errori_dettaglio": [
+  "LEGO: HTTP Error 429: Too Many Requests",
+  "LEGO: HTTP Error 429: Too Many Requests",
   "Kimberly-Clark: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Haleon: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "Leonardo: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Prysmian: HTTP Error 429: Too Many Requests"
  ],
- "errori_dettaglio_totali": 11
+ "errori_dettaglio_totali": 6
 }
