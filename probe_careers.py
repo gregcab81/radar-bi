@@ -195,7 +195,9 @@ def dump(url):
             "indizi_api": hints[:30], "testo": plain[:1500],
             "contesto_solr": [re.sub(r"\s+", " ", x)[:500] for x in re.findall(r".{0,200}(?:solr|apiUrl|endpoint|baseUrl|ajaxurl).{0,300}", text, re.I | re.S)][:8],
             "paginazione": sorted(set(re.findall(r'href="([^"]*[?&]page=\d+[^"]*)"', text)))[:6],
-            "xml": xml_info(text)}
+            "xml": xml_info(text),
+            "cercato": [re.sub(r"\s+", " ", x)[:500] for x in re.findall(r".{0,200}(?:ompensation|alary|retribuz|EUR ?\d).{0,300}", text, re.S)][:6],
+            "campi_json": sorted(set(re.findall(r'"(\w*[Ff]ield\w*|\w*[Cc]ompensation\w*)"\s*:', text)))[:20]}
 
 
 def main():
