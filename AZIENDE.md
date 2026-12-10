@@ -6,7 +6,7 @@ L'ATS è dedotto dall'indirizzo di esempio, salvo dove è scritto "verificato"; 
 Stati: **FUNZIONA** = attivo nel sito; **PRONTO** = l'ATS ha già un collegamento, basta aggiungere i dati; **DA VERIFICARE** = ATS non determinato o sito da guardare;
 **NON GESTITO** = ATS senza collegamento; **SENZA INDIRIZZO** = manca l'indirizzo di esempio.
 
-Conteggio: aggiornato dopo il 10/12 (vedi le righe FUNZIONA, DA VERIFICARE). Classici con feed vuoto: Reckitt, Alstom, ATM Milano; EssilorLuxottica in timeout.
+Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SENZA INDIRIZZO 3; secondo elenco (95 righe, 10/12): vedi la sezione dedicata. Classici con feed vuoto: Reckitt, Alstom, ATM Milano; EssilorLuxottica in timeout.
 
 ## Elenco
 
@@ -67,6 +67,100 @@ Conteggio: aggiornato dopo il 10/12 (vedi le righe FUNZIONA, DA VERIFICARE). Cla
 | Herno | - | SENZA INDIRIZZO | Manca l'indirizzo di esempio. |
 | Iveco Group | - | SENZA INDIRIZZO | Manca l'indirizzo di esempio. |
 | Hitachi Rail Italia | - | SENZA INDIRIZZO | Manca l'indirizzo di esempio. |
+
+### Secondo elenco (10/12)
+
+| Azienda | ATS / sito | Stato | Note |
+|---|---|---|---|
+| Candy Hoover (Haier Europe) | Workday (`haier.wd3.myworkdayjobs.com`) | FUNZIONA | 12 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Philips | Workday (`philips.wd3.myworkdayjobs.com`) | FUNZIONA | 291 annunci letti, 2 dopo il filtro (run del 10/12). |
+| Novartis Italia | Workday (`novartis.wd3.myworkdayjobs.com`) | FUNZIONA | 186 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Sandoz Italia | Workday (`sandoz.wd103.myworkdayjobs.com`) | FUNZIONA | 245 annunci letti, 8 dopo il filtro (run del 10/12). |
+| Pfizer Italia | Workday (`pfizer.wd1.myworkdayjobs.com`) | FUNZIONA | 313 annunci letti, 5 dopo il filtro (run del 10/12). |
+| Bayer Italia | Workday (`bayer.wd103.myworkdayjobs.com`) | FUNZIONA | 251 annunci letti, 5 dopo il filtro (run del 10/12). |
+| Bracco | Workday (`bracco.wd103.myworkdayjobs.com`) | FUNZIONA | 73 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Takeda Italia | Workday (`takeda.wd502.myworkdayjobs.com`) | FUNZIONA | 387 annunci letti, 3 dopo il filtro (run del 10/12). |
+| Johnson & Johnson Italia | Workday (`jj.wd5.myworkdayjobs.com`) | FUNZIONA | 400 annunci letti, 9 dopo il filtro (run del 10/12). |
+| Fastweb + Vodafone | Workday (`swisscom.wd103.myworkdayjobs.com`) | FUNZIONA | 31 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Iliad Italia | Workday (`iliad.wd3.myworkdayjobs.com`) | FUNZIONA | 12 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Sky Italia | Workday (`sky.wd3.myworkdayjobs.com`) | FUNZIONA | 33 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Salesforce Italia | Workday (`salesforce.wd12.myworkdayjobs.com`) | FUNZIONA | 400 annunci letti, 4 dopo il filtro (run del 10/12). |
+| HP Italy | Workday (`hp.wd5.myworkdayjobs.com`) | FUNZIONA | 400 annunci letti, 4 dopo il filtro (run del 10/12). |
+| Medtronic Italia | Workday (`medtronic.wd1.myworkdayjobs.com`) | FUNZIONA | 66 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Alcon Italia | Workday (`alcon.wd5.myworkdayjobs.com`) | FUNZIONA | 19 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Menarini (uffici Milano) | Workday (`menarini.wd103.myworkdayjobs.com`) | FUNZIONA | 37 annunci letti, 0 dopo il filtro (run del 10/12). |
+| MSD Italia | Workday (`msd.wd5.myworkdayjobs.com`) | FUNZIONA | 380 annunci letti, 3 dopo il filtro (run del 10/12). |
+| Gilead Italia | Workday (`gilead.wd1.myworkdayjobs.com`) | FUNZIONA | 312 annunci letti, 3 dopo il filtro (run del 10/12). |
+| Richemont Italia | Workday (`richemont.wd3.myworkdayjobs.com`) | FUNZIONA | 188 annunci letti, 5 dopo il filtro (run del 10/12). |
+| Swarovski Italia | Workday (`swarovski.wd3.myworkdayjobs.com`) | FUNZIONA | 7 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Snam | Workday (`wd103.myworkdaysite.com/snam`) | FUNZIONA | 17 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Becton Dickinson Italia | Workday (`bdx.wd1.myworkdayjobs.com`, sito `EXTERNAL_CAREER_SITE_MALAYSIA`) | FUNZIONA | 13 annunci letti, 0 dopo il filtro (run del 10/12). |
+| IKEA Italia | SmartRecruiters (`InterIKEAGroup`) | FUNZIONA | 53 annunci letti, 1 dopo il filtro (run del 10/12). |
+| SAP Italia | SmartRecruiters (`SAPITBusinessSysteme`) | FUNZIONA | 800 annunci letti, 7 dopo il filtro (run del 10/12). |
+| Angelini Pharma (uffici Milano) | SmartRecruiters (`AngeliniPharmaSpa`) | FUNZIONA | 133 annunci letti, 1 dopo il filtro (run del 10/12). |
+| BASF Italia | SuccessFactors classico, feed XML (`career5`, `C0000159936P`) | FUNZIONA | 523 annunci letti, 12 dopo il filtro (run del 10/12). |
+| Boehringer Ingelheim Italia | SuccessFactors classico, feed XML (`career5`, `BoehringerPRD`) | FUNZIONA | 634 annunci letti, 14 dopo il filtro (run del 10/12). |
+| Recordati | SuccessFactors classico, feed XML (`career55.sapsf.eu`, `recordatii`) | FUNZIONA | 90 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Zambon | SuccessFactors classico, feed XML (`career5`, `zambonspa`) | FUNZIONA | 15 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Dentsply Sirona Italia | SuccessFactors classico, feed XML (`career5`, `DENTSPLY`) | FUNZIONA | 170 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Alfasigma (uffici Milano) | SuccessFactors classico, feed XML (`career5`, `alfasigmas`) | FUNZIONA | 95 annunci letti, 2 dopo il filtro (run del 10/12). |
+| Novo Nordisk Italia | SuccessFactors classico, feed XML (`career2`, `novonordisk`) | FUNZIONA | 139 annunci letti, 1 dopo il filtro (run del 10/12). |
+| Webuild | SuccessFactors classico, feed XML (`career5`, `saliniimprP`) | FUNZIONA | 13 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Mundys | SuccessFactors classico, feed XML (`career55.sapsf.eu`, `atlantiasp`) | FUNZIONA | 1 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Tenova | SuccessFactors classico, feed XML (`career5`, `Techint`) | FUNZIONA | 35 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Marelli | SuccessFactors classico, feed XML (`career2`, `Marelli`) | FUNZIONA | 74 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Marni | SuccessFactors classico (`career2`, `otbspa`) | FUNZIONA | Stesso sito di OTB (già attivo): Marni è un marchio OTB. |
+| Italgas | SuccessFactors classico (`career2`, `italgasret`) | DA VERIFICARE | Il feed XML risponde ma è vuoto. |
+| Humanitas | SuccessFactors classico (`career2`, `humanitasm`) | DA VERIFICARE | Il feed XML risponde ma è vuoto. |
+| Esselunga | SuccessFactors classico (`career5`, `esselungasP`) | DA VERIFICARE | Il feed XML risponde ma è vuoto. |
+| Whirlpool EMEA | `jobs.whirlpool.com`, percorso `/careers?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Saint-Gobain Italia | `joinus.saint-gobain.com` | DA VERIFICARE | ATS non determinato. |
+| Mapei | Oracle Recruiting Cloud (`fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| A2A | Oracle Recruiting Cloud (`hdeh.fa.em3.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Mondadori | Oracle Recruiting Cloud (`eizj.fa.em2.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Nexi | Oracle Recruiting Cloud (`fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Dell Technologies Italia | Oracle Recruiting Cloud (`enterpriseplatform.dell.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Hera (uffici Milano) | Oracle Recruiting Cloud (`hdbj.fa.em2.oraclecloud.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Eni | Oracle Recruiting Cloud (`jobs.eni.com (sito `CX_1004`)`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Oracle Italia | Oracle Recruiting Cloud (`careers.oracle.com`) | NON GESTITO | Nessun collegamento Oracle: ha di solito un'API pubblica, candidato per il prossimo collegamento (8 aziende). |
+| Saipem | NCore (`app.ncoreplat.com`) | NON GESTITO |  |
+| Gruppo San Donato | NCore (`app.ncoreplat.com`) | NON GESTITO |  |
+| Edison | join-us.it (`edison.join-us.it`) | NON GESTITO |  |
+| WindTre | join-us.it (`windtregroup.join-us.it`) | NON GESTITO |  |
+| Enel (uffici Milano) | `jobs.enel.com` | DA VERIFICARE | ATS non determinato. |
+| Sanofi Italia | `jobs.sanofi.com`, percorso `/sys/apply/` | DA VERIFICARE | ATS non determinato. |
+| AstraZeneca Italia | Eightfold (`astrazeneca.eightfold.ai`) | NON GESTITO |  |
+| Roche Italia | `careers.roche.com`, percorso `/global/en/apply?jobSeqNo=` | NON GESTITO | Probabile Phenom (non verificato). |
+| Cisco Italia | `careers.cisco.com`, percorso `/global/en/apply?jobSeqNo=` | NON GESTITO | Probabile Phenom (non verificato). |
+| GE HealthCare Italia | `careers.gehealthcare.com`, percorso `/global/en/apply?jobSeqNo=` | NON GESTITO | Probabile Phenom (non verificato). |
+| Chiesi Italia | `careers.chiesi.com` | DA VERIFICARE | ATS non determinato. |
+| Vodafone Italia | `jobs.vodafone.com`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Teva Italia | `www.careers.teva`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Microsoft Italia | `apply.careers.microsoft.com`, percorso `/careers/apply?pid=` | NON GESTITO | Probabile Eightfold (non verificato). |
+| Mediaset (MFE) | `lavoraconnoi.mediaset.it` | DA VERIFICARE | ATS non determinato (probabile HumanValue). |
+| Gruppo CAP | `jobs.humanvalue.it` | DA VERIFICARE | HumanValue (non verificato). |
+| RCS MediaGroup | `cairorcsmedia.it` | DA VERIFICARE | Sito proprio (WordPress). |
+| Carrefour Italia | `lavoraconnoi.carrefour.it` | DA VERIFICARE | ATS non determinato. |
+| Decathlon Italia | `lavoraconnoi.decathlon-careers.it` | DA VERIFICARE | ATS non determinato. |
+| Leroy Merlin Italia | `lavoro.leroymerlin.it` | DA VERIFICARE | ATS non determinato. |
+| MediaWorld | `careers.mediamarktsaturn.com` | DA VERIFICARE | ATS non determinato. |
+| Amazon Italia | `atoz.amazon` | NON GESTITO | Il sito amazon.jobs ha una ricerca JSON pubblica: da verificare. |
+| Zalando Italia | `jobs.zalando.com` | DA VERIFICARE | Ha un'API propria: da verificare. |
+| Google Italia | `google.com/about/careers` | DA VERIFICARE | Sito proprio. |
+| Lenovo Italia | `jobs.lenovo.com` | DA VERIFICARE | ATS non determinato. |
+| STMicroelectronics | - | SENZA INDIRIZZO | L'indirizzo di esempio è di Philips (probabile errore di copia). |
+| Micron (Avezzano/Agrate) | - | SENZA INDIRIZZO | L'indirizzo di esempio è `careers.ti.com` (Texas Instruments): probabile errore di copia. |
+| Siemens Healthineers Italia | `jobs.siemens.com` | DA VERIFICARE | Come Siemens: ATS non determinato. |
+| Baxter Italia | `jobs.baxter.com` | DA VERIFICARE | ATS non determinato. |
+| Abbott Italia | `www.jobs.abbott` | DA VERIFICARE | ATS non determinato. |
+| Fresenius Kabi Italia | `careers.fresenius.com` | DA VERIFICARE | ATS non determinato. |
+| Lilly Italia | `careers.lilly.com` | DA VERIFICARE | ATS non determinato. |
+| Autostrade per l'Italia (uffici Milano) | SuccessFactors classico (`career55.sapsf.eu`) | SENZA INDIRIZZO | Nell'indirizzo manca `company=`: serve il codice azienda. |
+| Fiamm Energy | `www.fiamm.com` | DA VERIFICARE | Sito proprio. |
+| Sol Group | `joblink.allibo.com` | DA VERIFICARE | Allibo (non verificato). |
+| Kering Italia | `careers.kering.com`, percorso `/careers/<id>` | NON GESTITO | Probabile Eightfold (non verificato). |
+| LVMH Italia | `www.lvmh.com/en/join-us` | DA VERIFICARE | Sito proprio. |
+| Bulgari (uffici Milano) | `bulgari.recruitmentplatform.com` | DA VERIFICARE | ATS non determinato. |
 
 ## Attive nel sito ma fuori dall'elenco Excel
 
