@@ -205,6 +205,9 @@ COMPANIES = [
     {"name": "SEA Aeroporti di Milano", "domain": "seamilano.eu", "country": "IT", "ats": "sitemap_jobs", "token": "app.ncoreplat.com", "sitemap": "https://app.ncoreplat.com/sitemap.xml", "job_re": r"/jobposition/(?P<id>\d+)/(?P<title>[^/]+)/sea-milan-airports$", "remote_required": False},
     {"name": "Saipem", "domain": "saipem.com", "country": "IT", "ats": "sitemap_jobs", "token": "app.ncoreplat.com", "sitemap": "https://app.ncoreplat.com/sitemap.xml", "job_re": r"/jobposition/(?P<id>\d+)/(?P<title>[^/]+)/saipem[^/]*$", "remote_required": False},
     {"name": "Gruppo San Donato", "domain": "grupposandonato.it", "country": "IT", "ats": "sitemap_jobs", "token": "app.ncoreplat.com", "sitemap": "https://app.ncoreplat.com/sitemap.xml", "job_re": r"/jobposition/(?P<id>\d+)/(?P<title>[^/]+)/gsd[^/]*$", "remote_required": False},
+    {"name": "ENAV", "domain": "enav.it", "country": "IT", "ats": "sitemap_jobs", "token": "enav.intervieweb.it", "sitemap": "", "index_html": ["https://enav.intervieweb.it/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
+    {"name": "Fileni", "domain": "fileni.it", "country": "IT", "ats": "sitemap_jobs", "token": "zinrec.intervieweb.it", "sitemap": "", "index_html": ["https://zinrec.intervieweb.it/fileni/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
+    {"name": "Bauli", "domain": "bauli.it", "country": "IT", "ats": "sitemap_jobs", "token": "inrecruiting.intervieweb.it", "sitemap": "", "index_html": ["https://inrecruiting.intervieweb.it/bauli/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lindt & Sprüngli", "domain": "lindt.it", "country": "CH", "ats": "workday", "token": "lindtspruengli", "host": "lindtspruengli.wd103.myworkdayjobs.com", "site": "LindtSpruengliGroupCareers", "remote_required": False},
     {"name": "Nike", "domain": "nike.com", "country": "US", "ats": "workday", "token": "nike", "host": "nike.wd1.myworkdayjobs.com", "site": "nke", "remote_required": False},
@@ -1238,7 +1241,7 @@ def fetch_sitemap_jobs(company):
             tt = re.search(r"<title>(.*?)</title>", page, re.S)
             title = html.unescape(strip_html((h1 or tt).group(1))) if (h1 or tt) else ""
             plain = strip_html(page)
-            lm = re.search(r"Location\s+(.+?)\s+(?:Contract|Job Category)", plain)
+            lm = re.search(r"Location\s+(.+?)\s+(?:Contract|Job Category)", plain) or re.search(r"\bSede\s+(.+?)\s+Professione", plain)  # Intervieweb: "Sede Roma, Italia Professione/ Funzione"
             loc, date, text = (lm.group(1) if lm else ""), "", plain
         out.append(norm(company, title, loc, u, date, False, req_id=jid, text=text))
     return out
