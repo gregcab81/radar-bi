@@ -52,6 +52,22 @@ COMPANIES = [
     {"name": "Mars", "domain": "mars.com", "country": "IT", "ats": "workday", "token": "mars",
      "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False,
      "queries": ("business intelligence", "power bi")},
+    # Oracle Recruiting Cloud, Eightfold e Phenom (API pubbliche dei siti carriere)
+    {"name": "Mapei", "domain": "mapei.com", "country": "IT", "ats": "oracle", "token": "fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX", "remote_required": False},
+    {"name": "A2A", "domain": "a2a.eu", "country": "IT", "ats": "oracle", "token": "hdeh.fa.em3.oraclecloud.com", "site": "CX_1", "remote_required": False},
+    {"name": "Mondadori", "domain": "mondadori.it", "country": "IT", "ats": "oracle", "token": "eizj.fa.em2.oraclecloud.com", "site": "CX", "remote_required": False},
+    {"name": "Nexi", "domain": "nexi.it", "country": "IT", "ats": "oracle", "token": "fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1", "remote_required": False},
+    {"name": "Dell Technologies", "domain": "dell.com", "country": "US", "ats": "oracle", "token": "enterpriseplatform.dell.com", "site": "careers", "remote_required": False},
+    {"name": "Hera", "domain": "gruppohera.it", "country": "IT", "ats": "oracle", "token": "hdbj.fa.em2.oraclecloud.com", "site": "CX_1", "remote_required": False},
+    {"name": "AstraZeneca", "domain": "astrazeneca.com", "country": "GB", "ats": "eightfold", "token": "astrazeneca.eightfold.ai", "ef_domain": "astrazeneca.com", "remote_required": False},
+    {"name": "Vodafone", "domain": "vodafone.com", "country": "GB", "ats": "eightfold", "token": "jobs.vodafone.com", "ef_domain": "vodafone.com", "remote_required": False},
+    {"name": "Kering", "domain": "kering.com", "country": "FR", "ats": "eightfold", "token": "careers.kering.com", "ef_domain": "kering.com", "remote_required": False},
+    {"name": "Whirlpool", "domain": "whirlpool.com", "country": "US", "ats": "eightfold", "token": "jobs.whirlpool.com", "ef_domain": "whirlpool.com", "remote_required": False},
+    {"name": "Microsoft", "domain": "microsoft.com", "country": "US", "ats": "eightfold", "token": "apply.careers.microsoft.com", "ef_domain": "microsoft.com", "remote_required": False},
+    {"name": "Estée Lauder", "domain": "elcompanies.com", "country": "US", "ats": "eightfold", "token": "careers.elcompanies.com", "ef_domain": "elcompanies.com", "remote_required": False},
+    {"name": "Roche", "domain": "roche.com", "country": "CH", "ats": "phenom", "token": "careers.roche.com", "refnum": "ROCHGLOBAL", "remote_required": False},
+    {"name": "Cisco", "domain": "cisco.com", "country": "US", "ats": "phenom", "token": "careers.cisco.com", "refnum": "CISCISGLOBAL", "remote_required": False},
+    {"name": "GE HealthCare", "domain": "gehealthcare.com", "country": "US", "ats": "phenom", "token": "careers.gehealthcare.com", "refnum": "GEVGHLGLOBAL", "remote_required": False},
     # Elenco del 10/12 (Excel): Workday, SmartRecruiters e SuccessFactors classico (feed XML)
     {"name": "Candy Hoover (Haier Europe)", "domain": "haier.com", "country": "IT", "ats": "workday", "token": "haier", "host": "haier.wd3.myworkdayjobs.com", "site": "HaierEurope_Professional_Careers", "remote_required": False},
     {"name": "Philips", "domain": "philips.com", "country": "NL", "ats": "workday", "token": "philips", "host": "philips.wd3.myworkdayjobs.com", "site": "jobs-and-careers", "remote_required": False},
@@ -147,7 +163,7 @@ COMPANIES = [
     {"name": "Coca-Cola HBC", "country": "CH", "ats": "altro", "token": None},
     {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
     {"name": "Danone", "country": "FR", "ats": "icims", "token": None},
-    {"name": "Kraft Heinz", "country": "US", "ats": "eightfold", "token": None},
+    {"name": "Kraft Heinz", "domain": "kraftheinzcompany.com", "country": "US", "ats": "eightfold", "token": "jobs.kraftheinz.com", "ef_domain": "kraftheinz.com", "remote_required": False},
     {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
@@ -635,6 +651,120 @@ def fetch_sf_xml(company):
     return out
 
 
+QUERIES = ("business intelligence", "power bi", "analytics", "insights")
+MAX_RESULTS = 100  # per ricerca: i titoli BI sono in cima per rilevanza
+
+
+def _iso_date_ts(ts):
+    try:
+        return datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).strftime("%Y-%m-%d")
+    except (TypeError, ValueError, OSError):
+        return ""
+
+
+def fetch_oracle(company):
+    """Oracle Recruiting Cloud: API REST pubblica `hcmRestApi/.../recruitingCEJobRequisitions`.
+    token = host, `site` = codice sito (es. CX_1). Il dettaglio (testo) si legge a parte."""
+    host, site = company["token"], company["site"]
+    out, seen_ids = [], set()
+    for query in company.get("queries", QUERIES):
+        offset = 0
+        while offset < MAX_RESULTS:
+            url = (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+                   f"&expand=requisitionList.secondaryLocations&finder=findReqs%3BsiteNumber={site},limit=25,offset={offset},"
+                   f"keyword=%22{urllib.parse.quote(query)}%22,sortBy=POSTING_DATES_DESC")
+            data = get_json(url, ua=BROWSER_UA)
+            time.sleep(0.5)
+            item = (data.get("items") or [{}])[0]
+            reqs = item.get("requisitionList") or []
+            for r in reqs:
+                rid = str(r.get("Id") or "")
+                if not rid or rid in seen_ids:
+                    continue
+                seen_ids.add(rid)
+                loc = r.get("PrimaryLocation") or ""
+                cc = r.get("PrimaryLocationCountry") or ""
+                if cc and not re.search(r",\s*%s\s*$" % re.escape(cc), loc):
+                    loc = f"{loc}, {cc}" if loc else cc
+                out.append(norm(company, r.get("Title"), loc,
+                                f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{rid}",
+                                (r.get("PostedDate") or "")[:10], False, req_id=rid, text="",
+                                detail_url=(f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+                                            f"?expand=all&onlyData=true&finder=ById%3BId=%22{rid}%22,siteNumber={site}"),
+                                mode=parse_mode(r.get("WorkplaceType"))))
+            offset += 25
+            if not reqs or offset >= (item.get("TotalJobsCount") or 0):
+                break
+    return out
+
+
+def fetch_eightfold(company):
+    """Eightfold (sito carriere "PCSX"): `/api/pcsx/search`. token = host, `ef_domain` = dominio dell'azienda."""
+    host, dom = company["token"], company["ef_domain"]
+    out, seen_ids = [], set()
+    for query in company.get("queries", QUERIES):
+        start = 0
+        while start < MAX_RESULTS:
+            data = get_json(f"https://{host}/api/pcsx/search?domain={urllib.parse.quote(dom)}&query={urllib.parse.quote(query)}"
+                            f"&location=&start={start}&sort_by=relevance", ua=BROWSER_UA)
+            time.sleep(0.5)
+            d = data.get("data") or {}
+            positions = d.get("positions") or []
+            for r in positions:
+                pid = str(r.get("id") or "")
+                if not pid or pid in seen_ids:
+                    continue
+                seen_ids.add(pid)
+                locs = r.get("standardizedLocations") or r.get("locations") or []
+                # piu' sedi: si preferisce quella europea (il codice paese e' l'ultimo pezzo, es. "Lisbon, Lisbon, PT")
+                pick = next((x for x in locs if guess_country(x, iso=True) in EUROPE), locs[0] if locs else (r.get("location") or ""))
+                out.append(norm(company, r.get("name"), pick, f"https://{host}{r.get('positionUrl') or '/careers/job/' + pid}",
+                                _iso_date_ts(r.get("postedTs")), False, req_id=str(r.get("displayJobId") or pid),
+                                detail_url=f"https://{host}/api/pcsx/position_details?position_id={pid}&domain={urllib.parse.quote(dom)}&hl=en",
+                                mode=parse_mode(r.get("workLocationOption"))))
+            start += 10
+            if not positions or start >= (d.get("count") or 0):
+                break
+    return out
+
+
+def fetch_phenom(company):
+    """Phenom: POST `/widgets` (ddoKey refineSearch). token = host, `refnum`, `ph_path` (default global/en)."""
+    host, refnum = company["token"], company["refnum"]
+    path = company.get("ph_path", "global/en")
+    lang = company.get("ph_lang", "en_global")
+    out, seen_ids = [], set()
+    for query in company.get("queries", QUERIES):
+        offset = 0
+        while offset < MAX_RESULTS:
+            body = json.dumps({"lang": lang, "deviceType": "desktop", "country": path.split("/")[0], "pageName": "search-results",
+                               "ddoKey": "refineSearch", "sortBy": "", "subsearch": "", "from": offset, "jobs": True, "counts": True,
+                               "all_fields": ["category", "country", "city"], "pageType": "landingPage", "size": 20,
+                               "clearAll": False, "jdsource": "facets", "isSliderEnable": False, "pageId": "page1",
+                               "siteType": "external", "location": "", "keywords": query, "global": True,
+                               "selected_fields": {}, "locationData": {}, "refNum": refnum}).encode()
+            req = urllib.request.Request(f"https://{host}/widgets", data=body, headers={
+                "Content-Type": "application/json", "Accept": "application/json", "User-Agent": BROWSER_UA})
+            with open_with_retry(req) as resp:
+                data = json.load(resp)
+            time.sleep(0.5)
+            rs = data.get("refineSearch") or {}
+            jobs = (rs.get("data") or {}).get("jobs") or []
+            for r in jobs:
+                sid = str(r.get("jobSeqNo") or r.get("jobId") or "")
+                if not sid or sid in seen_ids:
+                    continue
+                seen_ids.add(sid)
+                url = f"https://{host}/{path}/job/{sid}"
+                out.append(norm(company, r.get("title"), r.get("cityStateCountry") or r.get("location") or r.get("country") or "",
+                                url, (r.get("postedDate") or "")[:10], False, req_id=str(r.get("reqId") or sid),
+                                text="", detail_url=url, mode=parse_mode(r.get("RemoteType"))))
+            offset += 20
+            if not jobs or offset >= (rs.get("totalHits") or 0):
+                break
+    return out
+
+
 def workday_europe_ids(data):
     """Id dei paesi europei (o non riconosciuti) nel filtro paese di una risposta Workday; [] se il sito non ha il filtro."""
     countries = []
@@ -749,6 +879,15 @@ def fetch_company(company):
         if company["ats"] == "sfxml":
             return fetch_sf_xml(company)
 
+        if company["ats"] == "oracle":
+            return fetch_oracle(company)
+
+        if company["ats"] == "eightfold":
+            return fetch_eightfold(company)
+
+        if company["ats"] == "phenom":
+            return fetch_phenom(company)
+
         if company["ats"] == "smartrecruiters":
             out = []
             for query in ("business intelligence", "power bi", "analytics", "insights"):
@@ -808,8 +947,16 @@ def fetch_text(job):
                     if exc.code == 429:
                         _WD_FAILS[host] = _WD_FAILS.get(host, 0) + 1
                     raise
+        elif job["ats"] == "phenom":
+            # pagina dell'annuncio: il testo e' nel codice della pagina (JSON dei dati), qui basta per Power BI e RAL
+            return strip_html(get_text(job["detail_url"], ua=BROWSER_UA, limit=600_000))
         else:
-            data = get_json(job["detail_url"], ua="bi-job-board/1.0")
+            data = get_json(job["detail_url"], ua=BROWSER_UA if job["ats"] in ("oracle", "eightfold") else "bi-job-board/1.0")
+        if job["ats"] == "oracle":
+            item = (data.get("items") or [{}])[0]
+            return strip_html(" ".join(str(v) for k, v in item.items() if k.endswith("Str") and isinstance(v, str)))
+        if job["ats"] == "eightfold":
+            return strip_html(((data.get("data") or {}).get("jobDescription")) or "")
         if job["ats"] == "workday":
             info = data.get("jobPostingInfo") or {}
             job["detail_mode"] = parse_mode(info.get("remoteType"))
@@ -843,7 +990,7 @@ def group_jobs(jobs):
         key = (j["company"], j["req_id"] or j["title"].lower())
         g = groups.get(key)
         place = {"loc": j["location"], "url": j["url"],
-                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors")))}
+                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold")))}
         if g is None:
             j = dict(j)
             j["places"] = [place]
