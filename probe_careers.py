@@ -168,6 +168,20 @@ def probe_site(name, bases):
     return out
 
 
+def xml_info(text):
+    """Se la risposta e' XML: tag piu' frequenti, inizio e primo record con i testi lunghi accorciati."""
+    head = text.lstrip()[:200]
+    if not head.startswith("<"):
+        return None
+    tags = {}
+    for t in re.findall(r"<([A-Za-z][\w:.-]*)[ />]", text):
+        tags[t] = tags.get(t, 0) + 1
+    first_tag = max(tags, key=tags.get) if tags else ""
+    rec = re.search(r"<%s[ >].*?</%s>" % (re.escape(first_tag), re.escape(first_tag)), text, re.S) if first_tag else None
+    rec_txt = re.sub(r"(<!\[CDATA\[.{0,120}).*?(\]\]>)", r"\1...\2", rec.group(0), flags=re.S) if rec else ""
+    return {"inizio": head, "tag": dict(sorted(tags.items(), key=lambda kv: -kv[1])[:25]), "primo_record": rec_txt[:1800]}
+
+
 def dump(url):
     """Mostra com'e' fatta una pagina: titolo, collegamenti ad annunci, script e possibili indirizzi di API."""
     r = fetch(url, accept="text/html,application/json,*/*")
@@ -180,7 +194,8 @@ def dump(url):
             "script": sorted(set(re.findall(r'<script[^>]+src="([^"]+)"', text)))[:15],
             "indizi_api": hints[:30], "testo": plain[:1500],
             "contesto_solr": [re.sub(r"\s+", " ", x)[:500] for x in re.findall(r".{0,200}(?:solr|apiUrl|endpoint|baseUrl|ajaxurl).{0,300}", text, re.I | re.S)][:8],
-            "paginazione": sorted(set(re.findall(r'href="([^"]*[?&]page=\d+[^"]*)"', text)))[:6]}
+            "paginazione": sorted(set(re.findall(r'href="([^"]*[?&]page=\d+[^"]*)"', text)))[:6],
+            "xml": xml_info(text)}
 
 
 def main():
