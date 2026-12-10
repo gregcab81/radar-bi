@@ -86,6 +86,10 @@ COMPANIES = [
      "token": "careers.carlsberg.com", "remote_required": False},   # sitemap + pagine annuncio
     {"name": "Nestlé", "domain": "nestle.com", "country": "CH", "ats": "successfactors",
      "token": "jobdetails.nestle.com", "remote_required": False, "max_pages": 150},   # sitemap da ~2000 annunci
+    # SuccessFactors classico: feed XML completo (token = host, sf_company = codice azienda)
+    {"name": "Pirelli", "domain": "pirelli.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "Pirelli", "remote_required": False},
+    {"name": "Beiersdorf", "domain": "beiersdorf.com", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "beiersdorfP", "remote_required": False},
+    {"name": "Prada Group (con Versace)", "domain": "pradagroup.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "pradaspaP2", "remote_required": False},
     {"name": "Barilla", "domain": "barillagroup.com", "country": "IT", "ats": "successfactors",
      "token": "jobs.barillagroup.com", "remote_required": False},   # sitemap da ~55 annunci
     {"name": "Peroni (Asahi)", "domain": "birraperoni.it", "country": "IT", "ats": "successfactors",
@@ -543,6 +547,36 @@ def norm(company, title, location, url, updated, remote, req_id=None, text="", d
     }
 
 
+def fetch_sf_xml(company):
+    """SuccessFactors classico (RCM): feed XML con tutti gli annunci e il testo, `career?company=X&career_ns=job_listing_summary&resultType=XML`.
+    token = host (es. career5.successfactors.eu), `sf_company` = codice azienda. Il feed da' titolo, ReqId, testo e filtri
+    (Country, Function, ...) ma non data ne' indirizzo dell'annuncio: l'indirizzo si costruisce dal ReqId."""
+    import xml.etree.ElementTree as ET
+    host, code = company["token"], company["sf_company"]
+    raw = get_text(f"https://{host}/career?company={urllib.parse.quote(code)}&career_ns=job_listing_summary&resultType=XML",
+                   ua=BROWSER_UA)
+    raw = re.sub(r"^[^<]*", "", raw)
+    root = ET.fromstring(raw.encode("utf-8"))
+    out = []
+    for job in root.iter("Job"):
+        title = (job.findtext("JobTitle") or "").strip()
+        req = (job.findtext("ReqId") or "").strip()
+        if not title or not req:
+            continue
+        loc = []
+        for f in job:
+            if f.tag.startswith("filter") and (f.findtext("label") or "").strip().lower() in ("country", "location", "city", "paese", "sede"):
+                v = (f.findtext("value") or "").strip()
+                if v:
+                    loc.append(v)
+        url = f"https://{host}/career?career_ns=job_listing&company={urllib.parse.quote(code)}&career_job_req_id={req}"
+        out.append(norm(company, title, ", ".join(loc), url, "", False, req_id=req,
+                        text=strip_html(job.findtext("Job-Description") or "")))
+    if not out:
+        WARNINGS.append(f"{company['name']}: il feed XML non contiene annunci")
+    return out
+
+
 def fetch_company(company):
     """Restituisce la lista di annunci normalizzati di una singola azienda."""
     token = company["token"]
@@ -624,6 +658,9 @@ def fetch_company(company):
         if company["ats"] == "listing":
             return fetch_listing(company)
 
+        if company["ats"] == "sfxml":
+            return fetch_sf_xml(company)
+
         if company["ats"] == "smartrecruiters":
             out = []
             for query in ("business intelligence", "power bi", "analytics", "insights"):
@@ -672,6 +709,7 @@ def fetch_text(job):
         if job["ats"] == "workday":
             info = data.get("jobPostingInfo") or {}
             job["detail_mode"] = parse_mode(info.get("remoteType"))
+            job["detail_country"] = ((info.get("country") or {}).get("descriptor") or "")
             return strip_html(info.get("jobDescription"))
         if job["ats"] == "smartrecruiters":
             sections = ((data.get("jobAd") or {}).get("sections") or {}).values()
@@ -895,6 +933,25 @@ def main():
     for j in jobs:
         if not in_scope(j):
             out_of_scope[j["company"]] = out_of_scope.get(j["company"], 0) + 1
+    # Workday: la localita' nell'elenco spesso non dice il paese ("Hengelo", "MEX-Queretaro"). Per chi e' rimasto
+    # senza paese si legge il campo paese del dettaglio (con cache), poi si rifa' il filtro geografico.
+    for j in jobs:
+        if j["countries"] or j["ats"] != "workday" or not j["detail_url"]:
+            continue
+        gkey = "geo:" + j["places"][0]["url"]
+        hit = cache.get(gkey)
+        if not hit:
+            body = fetch_text(j)
+            name = j.get("detail_country") or ""
+            if not body or not name:
+                continue  # dettaglio non letto: resta senza paese, si riprova al prossimo run
+            j["text"] = body
+            hit = {"v": "geo", "country": name}
+            cache[gkey] = hit
+        code = guess_country(hit["country"])
+        if code:
+            j["places"][0]["country"] = code
+            j["countries"] = sorted({p["country"] for p in j["places"] if p["country"]})
     jobs = [j for j in jobs if in_scope(j)]
 
     # Diagnosi: per le aziende con annunci grezzi ma nessuno rimasto, quali titoli sono stati scartati e perche'.
