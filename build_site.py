@@ -261,6 +261,9 @@ COMPANIES = [
     {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "taleo", "token": "aa115.taleo.net", "section": "QA_External_CS", "remote_required": False},
     {"name": "Disney", "domain": "disney.com", "country": "US", "ats": "phenom", "token": "join.disneycareers.com", "refnum": "TWNTWDUS", "remote_required": False},
     {"name": "Netflix", "domain": "netflix.com", "country": "US", "ats": "eightfold", "token": "explore.jobs.netflix.net", "ef_domain": "netflix.com", "remote_required": False},
+    {"name": "SAME Deutz-Fahr", "domain": "sdfgroup.com", "country": "IT", "ats": "workable", "token": "sdfgroup", "remote_required": False},
+    {"name": "Trenord", "domain": "trenord.it", "country": "IT", "ats": "sitemap_jobs", "token": "trenord.altamiraweb.com", "sitemap": "https://trenord.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|Annunci)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
+    {"name": "Cremonini / Inalca", "domain": "cremonini.it", "country": "IT", "ats": "sitemap_jobs", "token": "careerstaffservicesrlgruppocremonini.sites.altamiraweb.com", "sitemap": "https://careerstaffservicesrlgruppocremonini.sites.altamiraweb.com/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
 ]
 
 # Titoli BI / analytics / data / insights (solo titolo annuncio).
@@ -1005,6 +1008,37 @@ def fetch_taleo(company):
     return out
 
 
+def fetch_workable(company):
+    """Workable: API pubblica `apply.workable.com/api/v3/accounts/<token>/jobs` (POST, ricerca per parola) e dettaglio v2."""
+    acct, out, seen = company["token"], [], set()
+    for query in company.get("queries", QUERIES):
+        token = None
+        for _ in range(5):
+            body = {"query": query, "location": [], "department": [], "worktype": [], "remote": []}
+            if token:
+                body["token"] = token
+            req = urllib.request.Request(f"https://apply.workable.com/api/v3/accounts/{acct}/jobs", data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": BROWSER_UA})
+            with open_with_retry(req) as resp:
+                data = json.load(resp)
+            for j in data.get("results") or []:
+                code = j.get("shortcode") or j.get("id")
+                if not code or code in seen:
+                    continue
+                seen.add(code)
+                loc = j.get("location") or {}
+                place = ", ".join(x for x in (loc.get("city"), loc.get("region"), loc.get("country")) if x)
+                wt = str(j.get("workplace") or "").lower()
+                out.append(norm(company, j.get("title"), place, f"https://apply.workable.com/{acct}/j/{code}/",
+                                (j.get("published") or "")[:10], bool(j.get("remote")) or wt == "remote", req_id=str(code),
+                                detail_url=f"https://apply.workable.com/api/v2/accounts/{acct}/jobs/{code}",
+                                mode={"remote": "Remote", "hybrid": "Hybrid", "on_site": "Onsite"}.get(wt)))
+            token = data.get("nextPage")
+            if not token:
+                break
+    return out
+
+
 def fetch_phenom(company):
     """Phenom: POST `/widgets` (ddoKey refineSearch). token = host, `refnum`, `ph_path` (default global/en)."""
     host, refnum = company["token"], company["refnum"]
@@ -1314,6 +1348,9 @@ def fetch_company(company):
         if company["ats"] == "taleo":
             return fetch_taleo(company)
 
+        if company["ats"] == "workable":
+            return fetch_workable(company)
+
         if company["ats"] == "smartrecruiters":
             out = []
             for query in ("business intelligence", "power bi", "analytics", "insights"):
@@ -1388,6 +1425,8 @@ def fetch_text(job):
             job["detail_mode"] = parse_mode(info.get("remoteType"))
             job["detail_country"] = ((info.get("country") or {}).get("descriptor") or "")
             return strip_html(info.get("jobDescription"))
+        if job["ats"] == "workable":
+            return strip_html(" ".join(str(data.get(k) or "") for k in ("description", "requirements", "benefits")))
         if job["ats"] == "smartrecruiters":
             sections = ((data.get("jobAd") or {}).get("sections") or {}).values()
             text = strip_html(" ".join((s or {}).get("text", "") for s in sections))
