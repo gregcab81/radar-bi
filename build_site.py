@@ -90,6 +90,14 @@ COMPANIES = [
     {"name": "Pirelli", "domain": "pirelli.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "Pirelli", "remote_required": False},
     {"name": "Beiersdorf", "domain": "beiersdorf.com", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "beiersdorfP", "remote_required": False},
     {"name": "Prada Group (con Versace)", "domain": "pradagroup.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "pradaspaP2", "remote_required": False},
+    {"name": "Coty", "domain": "coty.com", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "Coty", "remote_required": False},
+    {"name": "Dolce & Gabbana", "domain": "dolcegabbana.com", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "dolcegabba", "remote_required": False},
+    {"name": "OTB (Diesel)", "domain": "otb.net", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "otbspa", "remote_required": False},
+    {"name": "Valentino", "domain": "valentino.com", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "valentinos", "remote_required": False},
+    {"name": "BMW", "domain": "bmwgroup.com", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "bmwag", "remote_required": False},
+    {"name": "Intercos", "domain": "intercos.com", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "intercosspP2", "remote_required": False},
+    {"name": "Tod's Group", "domain": "todsgroup.com", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "todsspa", "remote_required": False},
+    {"name": "Volvo Car", "domain": "volvocars.com", "country": "SE", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "volvoinfor", "remote_required": False},
     {"name": "Barilla", "domain": "barillagroup.com", "country": "IT", "ats": "successfactors",
      "token": "jobs.barillagroup.com", "remote_required": False},   # sitemap da ~55 annunci
     {"name": "Peroni (Asahi)", "domain": "birraperoni.it", "country": "IT", "ats": "successfactors",
@@ -556,6 +564,10 @@ def fetch_sf_xml(company):
     raw = get_text(f"https://{host}/career?company={urllib.parse.quote(code)}&career_ns=job_listing_summary&resultType=XML",
                    ua=BROWSER_UA)
     raw = re.sub(r"^[^<]*", "", raw)
+    if len(raw) > 585_000:  # il feed sembra tagliato intorno a 600 KB: si tiene fino all'ultimo annuncio completo
+        WARNINGS.append(f"{company['name']}: feed XML di {len(raw) // 1000} KB, forse troncato (annunci in coda non letti)")
+    if not raw.rstrip().endswith("</Job-Listing>"):
+        raw = raw[:raw.rfind("</Job>") + 6] + "</Job-Listing>"
     root = ET.fromstring(raw.encode("utf-8"))
     out = []
     for job in root.iter("Job"):
