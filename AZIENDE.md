@@ -207,7 +207,8 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | Autostrade per l'Italia | SuccessFactors XML (`company=autostrade`) | DA VERIFICARE | Il feed XML non contiene annunci. |
 | Casavo, Open Fiber | - | SENZA INDIRIZZO | |
 | Rocco Forte, Volotea, Idealista, Cortilia, Il Santagostino, up2you, Unobravo, Fyul, Tecnica, Juventus | Teamtailor (RSS) | FUNZIONA | Vedi quarto elenco. |
-| Schneider Electric, SAME Deutz-Fahr | iCIMS, Workable | NON GESTITO | |
+| Schneider Electric | iCIMS | NON GESTITO | Il sito risponde 405 al runner. |
+| SAME Deutz-Fahr | Workable (`sdfgroup`) | FUNZIONA | 0 annunci con le ricerche BI (10/12). |
 | Altri (Eataly, Conad, Verallia, Neos, Inter, Starhotels, Emirates, Ferrarelle, Sapio, Amadori, ecc.) | portali propri | NON GESTITO | |
 
 ## Quarto elenco (10/12)
@@ -219,3 +220,5 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | easyJet, Qatar Airways | Taleo | DA VERIFICARE | La ricerca REST risponde HTTP 400: il corpo della richiesta va corretto. |
 | Netflix | Eightfold (`explore.jobs.netflix.net`) | DA VERIFICARE | HTTP 403 dall'API. |
 | Bauli, Fileni, ENAV | Intervieweb | DA VERIFICARE | Pagine dietro schermata di accesso. |
+
+| Trenord, Cremonini / Inalca | Altamira (sitemap) | FUNZIONA | Nessun titolo BI (5 e 20 annunci in sitemap). |
