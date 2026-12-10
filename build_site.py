@@ -70,7 +70,7 @@ COMPANIES = [
     {"name": "Mediaset (MFE)", "domain": "mediaset.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoraconnoi.mediaset.it",
      "sitemap": "https://lavoraconnoi.mediaset.it/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Siemens", "domain": "siemens.com", "country": "DE", "ats": "avature", "token": "jobs.siemens.com", "av_path": "/en_US/externaljobs",
-     "av_offset": "folderOffset", "av_page": 6, "remote_required": False},
+     "av_offset": "folderOffset", "av_page": 6, "av_loc_text": True, "remote_required": False},
     {"name": "Coca-Cola HBC", "domain": "coca-colahellenic.com", "country": "CH", "ats": "avature", "token": "cchbc.avature.net", "av_path": "/en_US/careers",
      "av_offset": "jobOffset", "av_page": 50, "remote_required": False},
     {"name": "Chiesi", "domain": "chiesi.com", "country": "IT", "ats": "successfactors", "token": "careers.chiesi.com", "remote_required": False},
@@ -838,6 +838,10 @@ def fetch_avature(company):
                 chunk = html.unescape(strip_html(raw))
                 locs = [html.unescape(strip_html(x)).strip() for x in re.findall(r'class="list-item-location\d*"[^>]*>(.*?)</span>', raw, re.S)]
                 loc = " | ".join(dict.fromkeys(x for x in locs if x)) or re.split(r"\s*[\u2022\u00b7|]\s*|\s+Job ID", chunk.strip(), 1)[0].strip(" ,")
+                if company.get("av_loc_text"):  # Siemens: citta', regione e paese stanno nel testo prima di "Job ID"
+                    lt = re.split(r"\s*[\u2022\u00b7]\s*|\s+Job ID", chunk.strip(), 1)[0].strip(" ,")
+                    if lt and len(lt) < 140:
+                        loc = lt
                 dm = re.search(r"Date posted:\s*(\d{1,2})-(\w{3})-(\d{4})", chunk)
                 date = ""
                 if dm:
