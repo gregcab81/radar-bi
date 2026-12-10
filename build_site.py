@@ -69,6 +69,10 @@ COMPANIES = [
      "sitemap": "https://careers.zegnagroup.com/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Mediaset (MFE)", "domain": "mediaset.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoraconnoi.mediaset.it",
      "sitemap": "https://lavoraconnoi.mediaset.it/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
+    {"name": "Siemens", "domain": "siemens.com", "country": "DE", "ats": "avature", "token": "jobs.siemens.com", "av_path": "/en_US/externaljobs",
+     "av_offset": "folderOffset", "av_page": 6, "remote_required": False},
+    {"name": "Coca-Cola HBC", "domain": "coca-colahellenic.com", "country": "CH", "ats": "avature", "token": "cchbc.avature.net", "av_path": "/en_US/careers",
+     "av_offset": "jobOffset", "av_page": 50, "remote_required": False},
     {"name": "Chiesi", "domain": "chiesi.com", "country": "IT", "ats": "successfactors", "token": "careers.chiesi.com", "remote_required": False},
     {"name": "MediaWorld", "domain": "mediaworld.it", "country": "IT", "ats": "successfactors", "token": "careers.mediamarktsaturn.com", "url_contains": "/MediaWorld/", "max_pages": 120, "remote_required": False},
     # Oracle Recruiting Cloud, Eightfold e Phenom (API pubbliche dei siti carriere)
@@ -186,7 +190,6 @@ COMPANIES = [
     {"name": "Peroni (Asahi)", "domain": "birraperoni.it", "country": "IT", "ats": "successfactors",
      "token": "careersasahiinternational.jobs.hr.cloud.sap",
      "remote_required": False},   # tutto il gruppo Asahi International (Birra Peroni e altri marchi)
-    {"name": "Coca-Cola HBC", "country": "CH", "ats": "altro", "token": None},
     {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
     {"name": "Danone", "country": "FR", "ats": "icims", "token": None},
     {"name": "Kraft Heinz", "domain": "kraftheinzcompany.com", "country": "US", "ats": "eightfold", "token": "jobs.kraftheinz.com", "ef_domain": "kraftheinz.com", "remote_required": False},
@@ -805,6 +808,60 @@ def fetch_eightfold(company):
     return out
 
 
+def fetch_avature(company):
+    """Portali Avature (Siemens, Coca-Cola HBC): pagina di ricerca `<host><av_path>/SearchJobs/<parola>` con elenco server-side.
+    Parametri in COMPANIES: token = host, `av_path` (es. /en_US/externaljobs), `av_offset` (nome del parametro di paginazione:
+    folderOffset su Siemens, jobOffset su Coca-Cola HBC), `av_page` (annunci per pagina, 6 su Siemens), `max_pages`.
+    Dall'elenco si ricavano id, titolo, sede e data; la pagina di dettaglio si apre solo per i titoli BI."""
+    host, base = company["token"], company.get("av_path", "/en_US/careers")
+    off_param, step = company.get("av_offset", "folderOffset"), company.get("av_page", 6)
+    seen, cands = set(), []
+    for query in company.get("queries", ("business intelligence", "power bi", "data analyst", "analytics", "reporting")):
+        for page_no in range(company.get("max_pages", 8)):
+            url = f"https://{host}{base}/SearchJobs/{urllib.parse.quote(query)}?jobRecordsPerPage={step}"
+            if page_no:
+                url += f"&{off_param}={page_no * step}"
+            page = get_text(url, ua=BROWSER_UA, limit=1_500_000)
+            anchors = [m for m in re.finditer(r'<a[^>]+href="([^"]*/JobDetail/[^"]*?(\d+))(?:\?[^"]*)?"[^>]*>(.*?)</a>', page, re.S)
+                       if "twitter.com" not in m.group(1) and strip_html(m.group(3)).strip()]
+            new = 0
+            for i, m in enumerate(anchors):
+                jid = m.group(2)
+                if jid in seen:
+                    continue
+                seen.add(jid)
+                new += 1
+                title = html.unescape(strip_html(m.group(3))).strip()
+                end = anchors[i + 1].start() if i + 1 < len(anchors) else m.end() + 1500
+                chunk = html.unescape(strip_html(page[m.end():min(end, m.end() + 1500)]))
+                loc = re.split(r"\s*[\u2022\u00b7|]\s*|\s+Job ID", chunk.strip(), 1)[0].strip(" ,")
+                dm = re.search(r"Date posted:\s*(\d{1,2})-(\w{3})-(\d{4})", chunk)
+                date = ""
+                if dm:
+                    try:
+                        date = datetime.datetime.strptime(" ".join(dm.groups()), "%d %b %Y").date().isoformat()
+                    except ValueError:
+                        pass
+                link = html.unescape(m.group(1))
+                link = link if link.startswith("http") else f"https://{host}{link}"
+                if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
+                    cands.append((link, jid, title, loc, date))
+            if new == 0 or len(anchors) < step:
+                break
+    out = []
+    for link, jid, title, loc, date in cands:
+        try:
+            page = get_text(link, ua=BROWSER_UA, limit=600_000)
+        except Exception as exc:
+            DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            page = ""
+        time.sleep(SF_PAGE_PAUSE)
+        node = _jsonld_job(page) if page else None
+        text = strip_html(str((node or {}).get("description") or "")) if node else strip_html(page)
+        out.append(norm(company, title, loc, link, date, False, req_id=jid, text=text))
+    return out
+
+
 def fetch_phenom(company):
     """Phenom: POST `/widgets` (ddoKey refineSearch). token = host, `refnum`, `ph_path` (default global/en)."""
     host, refnum = company["token"], company["refnum"]
@@ -1104,6 +1161,9 @@ def fetch_company(company):
 
         if company["ats"] == "phenom":
             return fetch_phenom(company)
+
+        if company["ats"] == "avature":
+            return fetch_avature(company)
 
         if company["ats"] == "smartrecruiters":
             out = []
