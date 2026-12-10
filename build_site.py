@@ -198,6 +198,7 @@ COMPANIES = [
     {"name": "Giorgio Armani", "domain": "armani.com", "country": "IT", "ats": "careerpuck", "token": "armani-corporate", "remote_required": False},
     {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "workday", "token": "st", "host": "st.wd3.myworkdayjobs.com", "site": "STCareers", "remote_required": False},
     {"name": "Micron", "domain": "micron.com", "country": "US", "ats": "eightfold", "token": "careers.micron.com", "ef_domain": "micron.com", "remote_required": False},
+    {"name": "Lexroom", "domain": "lexroom.ai", "country": "IT", "ats": "ashby", "token": "lexroom", "remote_required": False},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lindt & Sprüngli", "domain": "lindt.it", "country": "CH", "ats": "workday", "token": "lindtspruengli", "host": "lindtspruengli.wd103.myworkdayjobs.com", "site": "LindtSpruengliGroupCareers", "remote_required": False},
     {"name": "Nike", "domain": "nike.com", "country": "US", "ats": "workday", "token": "nike", "host": "nike.wd1.myworkdayjobs.com", "site": "nke", "remote_required": False},
