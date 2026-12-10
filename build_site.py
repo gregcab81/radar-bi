@@ -388,10 +388,10 @@ def get_json(url, ua="bi-job-board/1.0"):
         return json.load(resp)
 
 
-def get_text(url, ua=None):
+def get_text(url, ua=None, limit=1_500_000):
     req = urllib.request.Request(url, headers={"User-Agent": ua or BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
     with open_with_retry(req) as resp:
-        return resp.read(1_500_000).decode("utf-8", errors="replace")
+        return resp.read(limit).decode("utf-8", errors="replace")
 
 
 SF_JOB_RE = re.compile(r"/job/([^/?#]+)/(\d+)/?(?:[?#]|$)")
@@ -559,31 +559,34 @@ def fetch_sf_xml(company):
     """SuccessFactors classico (RCM): feed XML con tutti gli annunci e il testo, `career?company=X&career_ns=job_listing_summary&resultType=XML`.
     token = host (es. career5.successfactors.eu), `sf_company` = codice azienda. Il feed da' titolo, ReqId, testo e filtri
     (Country, Function, ...) ma non data ne' indirizzo dell'annuncio: l'indirizzo si costruisce dal ReqId."""
-    import xml.etree.ElementTree as ET
     host, code = company["token"], company["sf_company"]
     raw = get_text(f"https://{host}/career?company={urllib.parse.quote(code)}&career_ns=job_listing_summary&resultType=XML",
-                   ua=BROWSER_UA)
-    raw = re.sub(r"^[^<]*", "", raw)
-    if len(raw) > 585_000:  # il feed sembra tagliato intorno a 600 KB: si tiene fino all'ultimo annuncio completo
-        WARNINGS.append(f"{company['name']}: feed XML di {len(raw) // 1000} KB, forse troncato (annunci in coda non letti)")
-    if not raw.rstrip().endswith("</Job-Listing>"):
-        raw = raw[:raw.rfind("</Job>") + 6] + "</Job-Listing>"
-    root = ET.fromstring(raw.encode("utf-8"))
+                   ua=BROWSER_UA, limit=8_000_000)
+    if len(raw) >= 7_900_000:
+        WARNINGS.append(f"{company['name']}: feed XML troncato al limite di lettura (annunci in coda non letti)")
+
+    def val(block, tag):
+        m = re.search(r"<%s>(.*?)</%s>" % (tag, tag), block, re.S)
+        if not m:
+            return ""
+        v = re.sub(r"^\s*<!\[CDATA\[(.*?)\]\]>\s*$", r"\1", m.group(1), flags=re.S)
+        return v.strip()
+
     out = []
-    for job in root.iter("Job"):
-        title = (job.findtext("JobTitle") or "").strip()
-        req = (job.findtext("ReqId") or "").strip()
+    # lettura con espressioni regolari: il feed puo' contenere caratteri non validi per un parser XML
+    for m in re.finditer(r"<Job>(.*?)</Job>", raw, re.S):
+        block = m.group(1)
+        title = html.unescape(val(block, "JobTitle")).strip()
+        req = val(block, "ReqId")
         if not title or not req:
             continue
         loc = []
-        for f in job:
-            if f.tag.startswith("filter") and (f.findtext("label") or "").strip().lower() in ("country", "location", "city", "paese", "sede"):
-                v = (f.findtext("value") or "").strip()
-                if v:
-                    loc.append(v)
+        for lab, v in re.findall(r"<filter\d+>\s*<label>(.*?)</label>\s*<value>(.*?)</value>", block, re.S):
+            if html.unescape(lab).strip().lower() in ("country", "location", "city", "paese", "sede") and v.strip():
+                loc.append(html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", v)).strip())
         url = f"https://{host}/career?career_ns=job_listing&company={urllib.parse.quote(code)}&career_job_req_id={req}"
         out.append(norm(company, title, ", ".join(loc), url, "", False, req_id=req,
-                        text=strip_html(job.findtext("Job-Description") or "")))
+                        text=strip_html(val(block, "Job-Description"))))
     if not out:
         WARNINGS.append(f"{company['name']}: il feed XML non contiene annunci")
     return out
