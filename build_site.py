@@ -395,6 +395,7 @@ def strip_html(s):
 RETRY_STATUS = (429, 503)   # rate limit / servizio momentaneamente non disponibile
 MAX_ATTEMPTS = 5            # tentativi totali per richiesta
 BACKOFF_SECONDS = 10        # attesa iniziale; raddoppia a ogni tentativo (10, 20, 40, 80s)
+WORKDAY_MAX_OFFSET = 100   # al massimo 100 risultati per ricerca (i titoli BI sono in cima per rilevanza)
 WORKDAY_DETAIL_PAUSE = 1.2  # pausa tra due dettagli Workday (si leggono uno alla volta)
 WORKDAY_PAUSE = 1.5         # pausa tra due pagine Workday consecutive
 
@@ -704,7 +705,8 @@ def fetch_company(company):
             # LEGO e Mars: solo 2 ricerche ("queries" in COMPANIES), per restare sotto il limite di richieste di Workday
             for query in company.get("queries", ("business intelligence", "power bi", "analytics", "insights")):
                 offset = 0
-                while offset < 200:
+                total = None  # Workday riporta "total" solo nella prima pagina: lo si ricorda
+                while offset < WORKDAY_MAX_OFFSET:
                     def post(facets):
                         payload = json.dumps({"appliedFacets": facets, "limit": 20,
                                               "offset": offset, "searchText": query}).encode()
@@ -722,6 +724,8 @@ def fetch_company(company):
                             data = post(applied)
                             time.sleep(WORKDAY_PAUSE)
                     postings = data.get("jobPostings", [])
+                    if total is None or data.get("total"):
+                        total = data.get("total") or total or 0
                     for j in postings:
                         loc = j.get("locationsText") or ""
                         path = j.get("externalPath", "")
@@ -732,7 +736,7 @@ def fetch_company(company):
                                         req_id=req_id, detail_url=api + path))
                         out[-1]["geo_eu"] = bool(applied)  # gia' filtrato per paese europeo dal sito
                     offset += 20
-                    if not postings or offset >= (data.get("total") or 0):
+                    if not postings or offset >= (total or 0):
                         break
             return out
 
@@ -776,7 +780,8 @@ def fetch_company(company):
         return []
 
 
-_WD_DETAIL_LOCK = threading.Lock()
+_WD_LOCKS = {}
+_WD_LOCKS_GUARD = threading.Lock()
 _WD_FAILS = {}
 WORKDAY_MAX_FAILS = 3  # dopo tanti 429 di fila sullo stesso sito si saltano i dettagli restanti
 
@@ -788,7 +793,9 @@ def fetch_text(job):
     try:
         if job["ats"] == "workday":
             host = urllib.parse.urlparse(job["detail_url"]).netloc
-            with _WD_DETAIL_LOCK:  # un dettaglio alla volta, con pausa: evita i 429
+            with _WD_LOCKS_GUARD:
+                lock = _WD_LOCKS.setdefault(host, threading.Lock())
+            with lock:  # un dettaglio alla volta per sito, con pausa: evita i 429
                 if _WD_FAILS.get(host, 0) >= WORKDAY_MAX_FAILS:
                     # il sito sta limitando le richieste: si rinuncia ai dettagli restanti (non in cache, ripresi al prossimo run)
                     DETAIL_ERRORS.append(f"{job['company']}: dettaglio saltato (troppi 429 consecutivi)")
@@ -1012,8 +1019,10 @@ def main():
     raw = []
     def run_workday():
         res = []
-        for c in workday:
-            res.extend(fetch_company(c))
+        # siti diversi in parallelo (4 alla volta); ogni sito ha le sue pause
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as wp:
+            for r in wp.map(fetch_company, workday):
+                res.extend(r)
         return res
     # le aziende Workday (lente, una alla volta) girano in parallelo a tutte le altre
     with concurrent.futures.ThreadPoolExecutor(max_workers=9) as pool:
