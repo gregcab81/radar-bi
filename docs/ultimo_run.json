@@ -1,17 +1,16 @@
 {
- "eseguito_utc": "2026-12-10 09:45",
- "annunci_totali": 84,
- "annunci_con_power_bi": 31,
- "annunci_con_ral": 9,
- "annunci_senza_paese": 26,
+ "eseguito_utc": "2026-12-10 09:46",
+ "annunci_totali": 95,
+ "annunci_con_power_bi": 36,
+ "annunci_con_ral": 10,
+ "annunci_senza_paese": 37,
  "modalita_lavoro": {
-  "Remote": 2,
-  "Hybrid": 45,
-  "n.d.": 35,
-  "Onsite": 2
+  "n.d.": 45,
+  "Onsite": 2,
+  "Hybrid": 46,
+  "Remote": 2
  },
  "modalita_fonte": {
-  "ATS": 16,
   "testo": 2
  },
  "ibridi_con_giorni": 3,
@@ -31,7 +30,8 @@
   "Mars": {
    "grezzi": 243,
    "dopo_filtro": 2,
-   "fuori_europa": 14
+   "fuori_europa": 14,
+   "riusato": true
   },
   "Kimberly-Clark": {
    "grezzi": 46,
@@ -60,7 +60,8 @@
   "Thales": {
    "grezzi": 160,
    "dopo_filtro": 5,
-   "fuori_europa": 1
+   "fuori_europa": 1,
+   "riusato": true
   },
   "Prysmian": {
    "grezzi": 119,
@@ -71,7 +72,8 @@
   "Bosch": {
    "grezzi": 800,
    "dopo_filtro": 12,
-   "fuori_europa": 17
+   "fuori_europa": 17,
+   "riusato": true
   },
   "AbbVie": {
    "grezzi": 689,
@@ -165,51 +167,56 @@
   "Beiersdorf": {
    "grezzi": 138,
    "dopo_filtro": 1,
-   "fuori_europa": 1
+   "fuori_europa": 1,
+   "riusato": true
   },
   "Prada Group (con Versace)": {
-   "grezzi": 200,
+   "grezzi": 263,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
   "Coty": {
-   "grezzi": 53,
-   "dopo_filtro": 1,
+   "grezzi": 131,
+   "dopo_filtro": 4,
    "fuori_europa": 0
   },
   "Dolce & Gabbana": {
    "grezzi": 97,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "OTB (Diesel)": {
-   "grezzi": 0,
+   "grezzi": 140,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Valentino": {
    "grezzi": 59,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "BMW": {
-   "grezzi": 205,
-   "dopo_filtro": 2,
+   "grezzi": 280,
+   "dopo_filtro": 3,
    "fuori_europa": 0
   },
   "Intercos": {
    "grezzi": 4,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Tod's Group": {
    "grezzi": 11,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Volvo Car": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
+   "grezzi": 371,
+   "dopo_filtro": 7,
    "fuori_europa": 0
   },
   "Barilla": {
@@ -226,53 +233,43 @@
   }
  },
  "scartati": {
-  "Dolce & Gabbana": {
+  "OTB (Diesel)": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
-    "(Sr.) Client Advisor Munich",
-    "(Sr.) Client Advisor Vienna",
-    "*Permanent* Client Advisor - Dallas NorthPark",
-    "*Permanent* Client Advisor - San Francisco",
-    "*Permanent* Flagship Assistant Store Manager - 695 Madison",
-    "*Permanent* Sales Manager - Boca",
-    "*Permanent* Senior Client Advisor - Cabazon Outlet",
-    "*Permanent* Senior Client Advisor - Dallas",
-    "*Permanent* Senior Client Advisor - Las Vegas Crystals",
-    "*Permanent* Senior Client Advisor - San Francisco",
-    "*Permanent* Stock Keeper - Rodeo Drive",
-    "*Permanent* Store Manager - Ala Moana",
-    "*Permanent* Store Manager - Las Vegas Forum",
-    "*Permanent* Store Manager - San Diego",
-    "Account Executive - Wholesales",
-    "Accountant - North America",
-    "Assistente Administrativo de Loja - Vaga Temporária",
-    "Associate Buyer- North America",
-    "Banco de Talentos Dolce &amp; Gabbana | Client Advisor - Fortaleza",
-    "Banco de Talentos Dolce &amp; Gabbana | Client Advisor - Salvador",
-    "Banco de Talentos Dolce &amp; Gabbana | Client Advisor - São Paulo",
-    "Business Processes Analyst - Retail &amp; POS",
-    "Client Advisor (m/f/d) - Amsterdam Donna",
-    "Client Advisor (vacante temporal) - Buenos Aires",
-    "Client Advisor - Chicago"
+    "[OTB Korea] Business Finance Manager",
+    "[OTB Korea] Logistics Assistant (Contract)",
+    "[OTB Korea] Merchandising Senior Manager",
+    "[OTB Korea] Retail Trainer_Luxury Group",
+    "Accessories Collection Merchandiser MM6",
+    "Accessories Senior collection Merchandiser  MM6",
+    "Account Executive - Diesel NAM",
+    "Addetto al montaggio - calzatura",
+    "Addetto/a Ufficio Acquisti Produzione e Campionario",
+    "Assistant Showroom Presse Intern",
+    "Assistant Store Manager - Diesel King of Prussia",
+    "Assistant Store Manager - Diesel Orlando Vineland Outlet",
+    "Assistant Store Manager - Diesel Waikiki",
+    "Assistant Store Manager MM Leccio",
+    "Aushilfe im Verkauf (m/w/d)",
+    "Back Office & Quality Control Intern",
+    "Client Advisor",
+    "Client Advisor",
+    "Client Advisor",
+    "Client Advisor",
+    "Client Advisor (m/f/d)",
+    "Client Advisor (m/f/d)",
+    "Client Advisor (m/f/d)",
+    "Client Advisor (m/f/d)",
+    "Client Advisor (m/f/d)"
    ],
-   "altri_totale": 97
-  },
-  "Intercos": {
-   "titoli_bi_scartati": [],
-   "altri_titoli_esempi": [
-    "CUSTOMER SERVICE INTERN",
-    "QM SPECIALIST",
-    "SALES ACCOUNT PROJECT MANAGER",
-    "STRATEGIC MARKETING ASSOCIATE MANAGER"
-   ],
-   "altri_totale": 4
+   "altri_totale": 140
   },
   "Pirelli": {
    "titoli_bi_scartati": [
-    "Internship - Planning &amp; Reporting [escluso: junior/stage/consulenza]",
+    "Internship - Planning & Reporting [escluso: junior/stage/consulenza]",
     "Internship - Quality Data Analytics [escluso: junior/stage/consulenza]",
     "Internship Marketing Reporting and Data Automation [escluso: junior/stage/consulenza]",
-    "Operative Marketing &amp; Data Analytics Internship [escluso: junior/stage/consulenza]",
+    "Operative Marketing & Data Analytics Internship [escluso: junior/stage/consulenza]",
     "Praktikum / Werkstudent - Business Intelligence [escluso: junior/stage/consulenza]"
    ],
    "altri_titoli_esempi": [
@@ -288,7 +285,7 @@
     "Business Development Manager - DRIVER",
     "Computer Vision System Engineer",
     "Computer Vision Team Lead",
-    "Corporate Development and M&amp;A Specialist",
+    "Corporate Development and M&A Specialist",
     "Cyber Security Defence Center Manager",
     "Cyber Tyre Algorithms Engineer",
     "Digital Marketing Internship",
@@ -303,79 +300,12 @@
     "Filialleitung (m/w/d) DRIVER CENTER Darmstadt"
    ],
    "altri_totale": 148
-  },
-  "Tod's Group": {
-   "titoli_bi_scartati": [],
-   "altri_titoli_esempi": [
-    "Addetto Preparazione/Scarnitura  Tolentino",
-    "Bottega dei Mestieri",
-    "Collection Merchandising Intern",
-    "Modellista Abbigliamento Donna",
-    "Sales Assistant Full Time DEV Verona",
-    "Sales Assistant Full Time Tod&#39;s Montenapoleone",
-    "Sales Assistant Full Time Tod&#39;s Venezia",
-    "Sales Assistant Full-Time Roma Rinascente Roger Vivier",
-    "Sales Assistant Torino Rinascente",
-    "Stockiste St-Tropez (mai à octobre 2026)",
-    "Store Manager Venezia Roger Vivier"
-   ],
-   "altri_totale": 11
-  },
-  "Valentino": {
-   "titoli_bi_scartati": [],
-   "altri_titoli_esempi": [
-    "Client &amp; Operations Advisor- Holt Renfrew ( Temp)",
-    "Client Advisor",
-    "Client Advisor",
-    "Client Advisor - Barcelona (fixed term)",
-    "Client Advisor - Bicester Outlet",
-    "Client Advisor - Madrid Canalejas (Fixed Term)",
-    "Client Advisor - Madrid ECI (fixed term)",
-    "Client Advisor - Nordstrom ( Temp/ Bilingual)",
-    "Client Advisor - Puerto Banus El Corte Inglés",
-    "Client Advisor - Serravalle",
-    "Client Advisor - Sloane St.",
-    "Client Advisor - Venezia (fixed term)",
-    "Client Advisor/ Stylist - Bal Harbour Boutique",
-    "Client Advisor/ Stylist - Belmont Outlet",
-    "Client Advisor/ Stylist - Manhasset",
-    "Client Advisor/ Stylist - Neiman Marcus",
-    "Client Relationship Expert- Rodeo Drive",
-    "Client Service Intern",
-    "Digital Factory Project Manager - Client Technology",
-    "Digital HR Specialist - Workday 1",
-    "Digital Learning Specialist",
-    "EMBROIDERIES INTERN",
-    "EUROPE WHOLESALE INTERN",
-    "Facility Specialist - Sostituzione Maternità",
-    "Graphic Design Intern"
-   ],
-   "altri_totale": 59
   }
  },
  "avvisi": [
-  "Modalita' prova: scaricate solo Mars, Thales, Bosch, Pirelli, Beiersdorf, Prada Group (con Versace), Coty, Dolce & Gabbana, OTB (Diesel), Valentino, BMW, Intercos, Tod's Group, Volvo Car; le altre aziende riusano i dati del run precedente",
-  "Dolce & Gabbana: feed XML di 713 KB, forse troncato (annunci in coda non letti)",
-  "OTB (Diesel): feed XML di 934 KB, forse troncato (annunci in coda non letti)",
-  "Beiersdorf: feed XML di 674 KB, forse troncato (annunci in coda non letti)",
-  "Pirelli: feed XML di 1191 KB, forse troncato (annunci in coda non letti)",
-  "Coty: feed XML di 1496 KB, forse troncato (annunci in coda non letti)",
-  "Prada Group (con Versace): feed XML di 1428 KB, forse troncato (annunci in coda non letti)",
-  "BMW: feed XML di 1494 KB, forse troncato (annunci in coda non letti)",
-  "Volvo Car: feed XML di 1489 KB, forse troncato (annunci in coda non letti)"
+  "Modalita' prova: scaricate solo OTB (Diesel), Volvo Car, Coty, Pirelli, BMW, Prada Group (con Versace); le altre aziende riusano i dati del run precedente"
  ],
- "errori_feed": {
-  "OTB (Diesel)": "not well-formed (invalid token): line 197, column 1",
-  "Volvo Car": "not well-formed (invalid token): line 65, column 1"
- },
- "errori_dettaglio": [
-  "Mars: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests"
- ],
- "errori_dettaglio_totali": 7
+ "errori_feed": {},
+ "errori_dettaglio": [],
+ "errori_dettaglio_totali": 0
 }
