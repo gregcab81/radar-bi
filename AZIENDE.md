@@ -39,7 +39,6 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Intercos | SuccessFactors classico (`career55.sapsf.eu/careers?company=intercosspP2`) | FUNZIONA | Feed XML: 4 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Prada Group | SuccessFactors classico (`career5.successfactors.eu/careers?company=pradaspaP2`) | FUNZIONA | Feed XML: 263 annunci, include Versace (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Dolce & Gabbana | SuccessFactors classico (`career2.successfactors.eu/careers?company=dolcegabba`) | FUNZIONA | Feed XML: 97 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
-| Versace | SuccessFactors classico, ma con `company=pradaspaP2` | DA VERIFICARE | L'indirizzo è identico a quello di Prada: probabile errore di copia, da ricontrollare. |
 | Valentino | SuccessFactors classico (`career2.successfactors.eu/careers?company=valentinos`) | FUNZIONA | Feed XML: 59 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Zegna Group | `careers.zegnagroup.com`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Lactalis. |
 | Tod's Group | SuccessFactors classico (`career55.sapsf.eu/careers?company=todsspa`) | FUNZIONA | Feed XML: 11 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
@@ -94,7 +93,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 | Richemont Italia | Workday (`richemont.wd3.myworkdayjobs.com`) | FUNZIONA | 188 annunci letti, 5 dopo il filtro (run del 10/12). |
 | Swarovski Italia | Workday (`swarovski.wd3.myworkdayjobs.com`) | FUNZIONA | 7 annunci letti, 0 dopo il filtro (run del 10/12). |
 | Snam | Workday (`wd103.myworkdaysite.com/snam`) | FUNZIONA | 17 annunci letti, 1 dopo il filtro (run del 10/12). |
-| Becton Dickinson Italia | Workday (`bdx.wd1.myworkdayjobs.com`, sito `EXTERNAL_CAREER_SITE_MALAYSIA`) | FUNZIONA | 13 annunci letti, 0 dopo il filtro (run del 10/12). |
+| Becton Dickinson Italia | Workday (`bdx.wd1.myworkdayjobs.com`), un sito per paese (`EXTERNAL_CAREER_SITE_FRANCE`, `_ITALY`, `_GERMANY`...) | IN PROVA | Il connettore cicla su 17 siti; quelli inesistenti (404) sono saltati. |
 | IKEA Italia | SmartRecruiters (`InterIKEAGroup`) | FUNZIONA | 53 annunci letti, 1 dopo il filtro (run del 10/12). |
 | SAP Italia | SmartRecruiters (`SAPITBusinessSysteme`) | FUNZIONA | 800 annunci letti, 7 dopo il filtro (run del 10/12). |
 | Angelini Pharma (uffici Milano) | SmartRecruiters (`AngeliniPharmaSpa`) | FUNZIONA | 133 annunci letti, 1 dopo il filtro (run del 10/12). |

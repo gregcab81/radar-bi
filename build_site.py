@@ -107,7 +107,9 @@ COMPANIES = [
     {"name": "Sky", "domain": "sky.it", "country": "IT", "ats": "workday", "token": "sky", "host": "sky.wd3.myworkdayjobs.com", "site": "sky_careers", "remote_required": False},
     {"name": "Salesforce", "domain": "salesforce.com", "country": "US", "ats": "workday", "token": "salesforce", "host": "salesforce.wd12.myworkdayjobs.com", "site": "External_Career_Site", "remote_required": False},
     {"name": "HP", "domain": "hp.com", "country": "US", "ats": "workday", "token": "hp", "host": "hp.wd5.myworkdayjobs.com", "site": "ExternalCareerSite", "remote_required": False},
-    {"name": "Becton Dickinson", "domain": "bd.com", "country": "US", "ats": "workday", "token": "bdx", "host": "bdx.wd1.myworkdayjobs.com", "site": "EXTERNAL_CAREER_SITE_MALAYSIA", "remote_required": False},
+    {"name": "Becton Dickinson", "domain": "bd.com", "country": "US", "ats": "workday", "token": "bdx", "host": "bdx.wd1.myworkdayjobs.com", "site": "EXTERNAL_CAREER_SITE_FRANCE",
+     "sites": ["EXTERNAL_CAREER_SITE_" + c for c in ("FRANCE", "ITALY", "GERMANY", "SPAIN", "UK", "NETHERLANDS", "POLAND", "EUROPE", "BELGIUM", "SWITZERLAND", "IRELAND", "SWEDEN", "AUSTRIA", "PORTUGAL", "DENMARK", "CZECH")] + ["EXTERNAL_CAREER_SITE"],
+     "queries": ("business intelligence", "power bi", "analytics"), "remote_required": False},
     {"name": "Medtronic", "domain": "medtronic.com", "country": "US", "ats": "workday", "token": "medtronic", "host": "medtronic.wd1.myworkdayjobs.com", "site": "MedtronicCareers", "remote_required": False},
     {"name": "Alcon", "domain": "alcon.com", "country": "CH", "ats": "workday", "token": "alcon", "host": "alcon.wd5.myworkdayjobs.com", "site": "careers_alcon", "remote_required": False},
     {"name": "Menarini", "domain": "menarini.com", "country": "IT", "ats": "workday", "token": "menarini", "host": "menarini.wd103.myworkdayjobs.com", "site": "Menarini_Global_Careers", "remote_required": False},
@@ -1024,46 +1026,59 @@ def fetch_company(company):
 
         if company["ats"] == "workday":
             # Endpoint CXS dei siti Workday: ricerca per parola chiave, paginazione a 20.
-            host, site = company["host"], company["site"]
-            api = f"https://{host}/wday/cxs/{token}/{site}"
+            # "sites": alcune aziende (es. Becton Dickinson) hanno un sito Workday per paese: si cicla su tutti
+            host = company["host"]
             out = []
-            applied = None  # filtro paese: si ricava dai filtri (facets) della prima risposta, se il sito ne ha
-            # LEGO e Mars: solo 2 ricerche ("queries" in COMPANIES), per restare sotto il limite di richieste di Workday
-            for query in company.get("queries", ("business intelligence", "power bi", "analytics", "insights")):
-                offset = 0
-                total = None  # Workday riporta "total" solo nella prima pagina: lo si ricorda
-                while offset < WORKDAY_MAX_OFFSET:
-                    def post(facets):
-                        payload = json.dumps({"appliedFacets": facets, "limit": 20,
-                                              "offset": offset, "searchText": query}).encode()
-                        req = urllib.request.Request(api + "/jobs", data=payload, headers={
-                            "Content-Type": "application/json", "Accept": "application/json",
-                            "User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
-                        with open_with_retry(req) as resp:
-                            return json.load(resp)
-                    data = post(applied or {})
-                    time.sleep(WORKDAY_PAUSE)  # pausa tra le pagine, per non farsi limitare da Workday
-                    if applied is None:
-                        ids = workday_europe_ids(data)
-                        applied = {"locationCountry": ids} if ids else {}
-                        if applied:  # si rifa' la prima richiesta gia' filtrata per paese
-                            data = post(applied)
-                            time.sleep(WORKDAY_PAUSE)
-                    postings = data.get("jobPostings", [])
-                    if total is None or data.get("total"):
-                        total = data.get("total") or total or 0
-                    for j in postings:
-                        loc = j.get("locationsText") or ""
-                        path = j.get("externalPath", "")
-                        url = company.get("job_base", f"https://{host}/{site}") + path
-                        # l'ultimo pezzo del percorso dopo "_" e' l'id della requisition (uguale tra sedi)
-                        req_id = path.rsplit("_", 1)[-1] if "_" in path else None
-                        out.append(norm(company, j.get("title"), loc, url, "", REMOTE_RE.search(loc),
-                                        req_id=req_id, detail_url=api + path))
-                        out[-1]["geo_eu"] = bool(applied)  # gia' filtrato per paese europeo dal sito
-                    offset += 20
-                    if not postings or offset >= (total or 0):
-                        break
+            for site in company.get("sites") or [company["site"]]:
+                n_before = len(out)
+                try:
+                    api = f"https://{host}/wday/cxs/{token}/{site}"
+                    applied = None  # filtro paese: si ricava dai filtri (facets) della prima risposta, se il sito ne ha
+                    # LEGO e Mars: solo 2 ricerche ("queries" in COMPANIES), per restare sotto il limite di richieste di Workday
+                    for query in company.get("queries", ("business intelligence", "power bi", "analytics", "insights")):
+                        offset = 0
+                        total = None  # Workday riporta "total" solo nella prima pagina: lo si ricorda
+                        while offset < WORKDAY_MAX_OFFSET:
+                            def post(facets):
+                                payload = json.dumps({"appliedFacets": facets, "limit": 20,
+                                                      "offset": offset, "searchText": query}).encode()
+                                req = urllib.request.Request(api + "/jobs", data=payload, headers={
+                                    "Content-Type": "application/json", "Accept": "application/json",
+                                    "User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
+                                with open_with_retry(req) as resp:
+                                    return json.load(resp)
+                            data = post(applied or {})
+                            time.sleep(WORKDAY_PAUSE)  # pausa tra le pagine, per non farsi limitare da Workday
+                            if applied is None:
+                                ids = workday_europe_ids(data)
+                                applied = {"locationCountry": ids} if ids else {}
+                                if applied:  # si rifa' la prima richiesta gia' filtrata per paese
+                                    data = post(applied)
+                                    time.sleep(WORKDAY_PAUSE)
+                            postings = data.get("jobPostings", [])
+                            if total is None or data.get("total"):
+                                total = data.get("total") or total or 0
+                            for j in postings:
+                                loc = j.get("locationsText") or ""
+                                path = j.get("externalPath", "")
+                                url = (company.get("job_base") or f"https://{host}/{site}") + path
+                                # l'ultimo pezzo del percorso dopo "_" e' l'id della requisition (uguale tra sedi)
+                                req_id = path.rsplit("_", 1)[-1] if "_" in path else None
+                                out.append(norm(company, j.get("title"), loc, url, "", REMOTE_RE.search(loc),
+                                                req_id=req_id, detail_url=api + path))
+                                out[-1]["geo_eu"] = bool(applied)  # gia' filtrato per paese europeo dal sito
+                            offset += 20
+                            if not postings or offset >= (total or 0):
+                                break
+
+                except urllib.error.HTTPError as exc:
+                    if len(company.get("sites") or []) < 2:
+                        raise
+                    if exc.code != 404:  # 404 = sito per quel paese inesistente: si salta in silenzio
+                        WARNINGS.append(f"{company['name']}: sito {site} non letto (HTTP {exc.code})")
+                    continue
+                if len(company.get("sites") or []) > 1 and len(out) > n_before:
+                    WARNINGS.append(f"{company['name']}: sito {site}: {len(out) - n_before} annunci")
             return out
 
         if company["ats"] == "successfactors":
