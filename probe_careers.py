@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -200,15 +201,10 @@ def wd_facets(spec):
         return {"url": url, "errore": str(exc)}
     out = {}
     for f in data.get("facets") or []:
-        vals = f.get("values") or []
-        out[f.get("facetParameter")] = [(v.get("descriptor"), v.get("id") or v.get("facetParameter"), v.get("count")) for v in vals][:60] \
-            if "ountry" in (f.get("facetParameter") or "") else f"{len(vals)} valori"
-        # filtri annidati (es. locationMainGroup -> locationCountry)
-        for v in vals:
-            for sub in v.get("values") or []:
-                pass
-    nested = [(f.get("facetParameter"), [(v.get("facetParameter"), v.get("descriptor")) for v in f.get("values") or [] if v.get("values")][:5]) for f in data.get("facets") or []]
-    return {"url": url, "totale": data.get("total"), "facets": out, "annidati": nested}
+        for v in f.get("values") or []:
+            if v.get("facetParameter") == "locationCountry":
+                out["locationCountry"] = [(x.get("descriptor"), x.get("id")) for x in v.get("values") or []]
+    return {"url": url, "totale": data.get("total"), "paesi": out}
 
 
 def dump(url):
@@ -238,6 +234,8 @@ def main():
     if dumps:
         print("=== DUMP ===")
         for u in dumps:
+            if u.startswith("wdfacets:"):
+                time.sleep(8)
             d = dump(u)
             print(f"[dump] {u}: status={d['status']} byte={d['byte']} link_annunci={len(d['link_annunci'])} errore={d['errore']}")
             print(json.dumps(d, ensure_ascii=False, indent=1))

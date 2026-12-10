@@ -358,21 +358,22 @@ WORKDAY_DETAIL_PAUSE = 1.2  # pausa tra due dettagli Workday (si leggono uno all
 WORKDAY_PAUSE = 1.5         # pausa tra due pagine Workday consecutive
 
 
-def open_with_retry(req):
+def open_with_retry(req, attempts=None):
     """Apre la richiesta con retry su 429/503: rispetta Retry-After, altrimenti backoff esponenziale."""
     delay = BACKOFF_SECONDS
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    attempts = attempts or MAX_ATTEMPTS
+    for attempt in range(1, attempts + 1):
         try:
             return urllib.request.urlopen(req, timeout=25)
         except urllib.error.HTTPError as exc:
-            if exc.code not in RETRY_STATUS or attempt == MAX_ATTEMPTS:
+            if exc.code not in RETRY_STATUS or attempt == attempts:
                 raise
             wait = delay
             retry_after = exc.headers.get("Retry-After") if exc.headers else None
             if retry_after and retry_after.isdigit():
                 wait = max(wait, int(retry_after))
             print(f"[retry] {req.full_url}: HTTP {exc.code}, nuovo tentativo tra {wait}s "
-                  f"({attempt}/{MAX_ATTEMPTS - 1})", file=sys.stderr)
+                  f"({attempt}/{attempts - 1})", file=sys.stderr)
             time.sleep(wait)
             delay *= 2
 
@@ -382,9 +383,9 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHT
               "Chrome/124.0.0.0 Safari/537.36")
 
 
-def get_json(url, ua="bi-job-board/1.0"):
+def get_json(url, ua="bi-job-board/1.0", attempts=None):
     req = urllib.request.Request(url, headers={"User-Agent": ua})
-    with open_with_retry(req) as resp:
+    with open_with_retry(req, attempts) as resp:
         return json.load(resp)
 
 
@@ -708,6 +709,8 @@ def fetch_company(company):
 
 
 _WD_DETAIL_LOCK = threading.Lock()
+_WD_FAILS = {}
+WORKDAY_MAX_FAILS = 3  # dopo tanti 429 di fila sullo stesso sito si saltano i dettagli restanti
 
 
 def fetch_text(job):
@@ -716,9 +719,20 @@ def fetch_text(job):
         return job["text"]
     try:
         if job["ats"] == "workday":
+            host = urllib.parse.urlparse(job["detail_url"]).netloc
             with _WD_DETAIL_LOCK:  # un dettaglio alla volta, con pausa: evita i 429
+                if _WD_FAILS.get(host, 0) >= WORKDAY_MAX_FAILS:
+                    # il sito sta limitando le richieste: si rinuncia ai dettagli restanti (non in cache, ripresi al prossimo run)
+                    DETAIL_ERRORS.append(f"{job['company']}: dettaglio saltato (troppi 429 consecutivi)")
+                    return ""
                 time.sleep(WORKDAY_DETAIL_PAUSE)
-                data = get_json(job["detail_url"], ua=BROWSER_UA)
+                try:
+                    data = get_json(job["detail_url"], ua=BROWSER_UA, attempts=2)  # un solo nuovo tentativo, dopo 10 s
+                    _WD_FAILS[host] = 0
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 429:
+                        _WD_FAILS[host] = _WD_FAILS.get(host, 0) + 1
+                    raise
         else:
             data = get_json(job["detail_url"], ua="bi-job-board/1.0")
         if job["ats"] == "workday":
