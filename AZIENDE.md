@@ -230,3 +230,10 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | Taleo (Mercedes-Benz) | `tas-daimler.taleo.net` | La pagina di ricerca è uno stub di 1,5 KB, nessun codice portale: stesso problema di Taleo. |
 | NCore | SEA, Saipem, San Donato | Applicazione web che si carica con JavaScript, nessun elenco leggibile dalla pagina. |
 | PCRecruiter | Giorgio Armani | Servono l'indirizzo esatto della pagina carriere dell'azienda (quello disponibile è solo il dominio generico). |
+
+## Aggiunte del 10/12 (da verificare al prossimo run)
+| Azienda | Piattaforma | Stato | Note |
+|---|---|---|---|
+| Giorgio Armani | CareerPuck (`api.careerpuck.com/v1/public/job-boards/armani-corporate`) | DA VERIFICARE | Nuovo connettore `careerpuck`; la fonte originale e' PCRecruiter. |
+| STMicroelectronics | Workday `st.wd3.myworkdayjobs.com/STCareers` | DA VERIFICARE | Il probe ha risposto 429 (sito esiste); sito indicato a tentativi. |
+| Micron | Eightfold `careers.micron.com` | DA VERIFICARE | Il probe risponde 200. |

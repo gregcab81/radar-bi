@@ -195,6 +195,9 @@ COMPANIES = [
     {"name": "Kraft Heinz", "domain": "kraftheinzcompany.com", "country": "US", "ats": "eightfold", "token": "jobs.kraftheinz.com", "ef_domain": "kraftheinz.com", "remote_required": False},
     {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Giorgio Armani", "domain": "armani.com", "country": "IT", "ats": "careerpuck", "token": "armani-corporate", "remote_required": False},
+    {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "workday", "token": "st", "host": "st.wd3.myworkdayjobs.com", "site": "STCareers", "remote_required": False},
+    {"name": "Micron", "domain": "micron.com", "country": "US", "ats": "eightfold", "token": "careers.micron.com", "ef_domain": "micron.com", "remote_required": False},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lindt & Sprüngli", "domain": "lindt.it", "country": "CH", "ats": "workday", "token": "lindtspruengli", "host": "lindtspruengli.wd103.myworkdayjobs.com", "site": "LindtSpruengliGroupCareers", "remote_required": False},
     {"name": "Nike", "domain": "nike.com", "country": "US", "ats": "workday", "token": "nike", "host": "nike.wd1.myworkdayjobs.com", "site": "nke", "remote_required": False},
@@ -1243,6 +1246,20 @@ def fetch_company(company):
                                 (j.get("updated_at") or "")[:10], REMOTE_RE.search(loc),
                                 req_id=j.get("requisition_id"), text=strip_html(j.get("content")),
                                 ats_id=j.get("id")))
+            return out
+
+        if company["ats"] == "careerpuck":
+            # CareerPuck (bacheca che aggrega ATS, es. Armani via PCRecruiter): API pubblica, testo gia' nel feed (HTML escapato)
+            data = get_json(f"https://api.careerpuck.com/v1/public/job-boards/{token}")
+            out = []
+            for j in data.get("jobs", []):
+                loc = j.get("location") or ""
+                url = j.get("publicUrl") or f"https://app.careerpuck.com/job-board/{token}/job/{j.get('atsSourceId') or j.get('permalink')}"
+                body = strip_html(html.unescape(html.unescape(j.get("content") or "")))
+                out.append(norm(company, j.get("title"), loc, url, str(j.get("postedAt") or "")[:10],
+                                REMOTE_RE.search(loc) or j.get("workplaceType") == "remote",
+                                text=body + " " + (j.get("salaryDescription") or ""), ats_id=j.get("permalink"),
+                                mode=parse_mode(j.get("workplaceType"))))
             return out
 
         if company["ats"] == "lever":
