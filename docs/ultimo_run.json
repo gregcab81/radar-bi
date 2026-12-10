@@ -1,21 +1,21 @@
 {
- "eseguito_utc": "2026-12-10 14:36",
- "annunci_totali": 319,
- "annunci_con_power_bi": 83,
+ "eseguito_utc": "2026-12-10 14:40",
+ "annunci_totali": 311,
+ "annunci_con_power_bi": 81,
  "annunci_con_ral": 25,
  "cambi_bce": {
   "data": "2026-12-09",
   "valute": 29
  },
- "annunci_senza_paese": 105,
+ "annunci_senza_paese": 95,
  "modalita_lavoro": {
-  "n.d.": 169,
-  "Hybrid": 111,
+  "n.d.": 162,
+  "Hybrid": 110,
   "Onsite": 36,
   "Remote": 3
  },
  "modalita_fonte": {
-  "testo": 4
+  "testo": 3
  },
  "ibridi_con_giorni": 11,
  "per_azienda": {
@@ -87,8 +87,8 @@
   },
   "Siemens": {
    "grezzi": 26,
-   "dopo_filtro": 20,
-   "fuori_europa": 6
+   "dopo_filtro": 12,
+   "fuori_europa": 14
   },
   "Coca-Cola HBC": {
    "grezzi": 4,
