@@ -175,3 +175,31 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 
 Quando l'utente incolla nuove righe dell'Excel si aggiungono qui e si aggiorna lo stato dopo ogni verifica o run.
 Lo stato FUNZIONA vale solo se l'azienda compare nel report `docs/ultimo_run.json` con `grezzi` > 0 e senza errore.
+
+## Terzo elenco (10/12)
+Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 titoli BI.
+
+| Azienda | Sistema | Stato | Note |
+|---|---|---|---|
+| Lindt, Nike, Puma, Columbia, Dow, Biogen, Viatris, Visa, Davines | Workday | FUNZIONA | Nike/Viatris/Visa con qualche 429 sui dettagli. |
+| Club Med | Workday (`clubmed.wd3`, `External_Career_Site_2024`) | DA VERIFICARE | 0 annunci grezzi: il sito potrebbe essere cambiato. |
+| Bonduelle, Lavazza, Amcor, Mondi, Adidas, Asics, NH, Tenaris, Gewiss, Radici, Camozzi, Tetra Pak, IMA, Technogym, Oberalp, ITA Airways | SuccessFactors XML | FUNZIONA | Adidas: feed oltre 8 MB, limite alzato a 30 MB. |
+| Wizz Air | SuccessFactors XML | DA VERIFICARE | Il feed non contiene annunci. |
+| Hilton, Marriott, IHG, SEW-Eurodrive, Brembo, illycaffè, Cargolux | Oracle | FUNZIONA | |
+| Etihad, Glovo (Delivery Hero), Ryanair | SmartRecruiters | FUNZIONA | Glovo usa il gruppo Delivery Hero. |
+| Octopus Energy, Serenis | Lever, Ashby | FUNZIONA | |
+| Four Seasons, Verisure | Phenom | FUNZIONA | |
+| Zignago, Veronesi, Mutti, Giovanni Rana | Altamira (sitemap) | FUNZIONA | Nessun titolo BI. |
+| Gruppo SAVE | Altamira | DA VERIFICARE | Sitemap vuota. |
+| Hilti | Avature (`hilticareers.avature.net`) | DA VERIFICARE | Il percorso `SearchJobs` non restituisce annunci. |
+| Lenovo | Avature (`jobs.lenovo.com`) | IN PROVA | |
+| Enel | Avature? | DA VERIFICARE | `jobs.enel.com/en_US/careers` dà 404. |
+| L'Oréal | Avature? | DA VERIFICARE | 403 dal runner. |
+| Parmalat | Portale Lactalis | FUNZIONA | Coperto da Lactalis Italia. |
+| Granarolo, Esprinet, Autostrade | SuccessFactors | SENZA CODICE | Manca `company=` nell'indirizzo. |
+| Casavo, Open Fiber | - | SENZA INDIRIZZO | |
+| Rocco Forte, Volotea, Idealista, Cortilia, Il Santagostino, up2you, Unobravo, Fyul, Tecnica, Juventus | Teamtailor | NON GESTITO | Connettore da scrivere. |
+| easyJet, Qatar Airways | Taleo | NON GESTITO | |
+| Bauli, Fileni, ENAV | Intervieweb | NON GESTITO | |
+| Schneider Electric, SAME Deutz-Fahr | iCIMS, Workable | NON GESTITO | |
+| Altri (Eataly, Conad, Verallia, Neos, Inter, Starhotels, Emirates, Ferrarelle, Sapio, Amadori, ecc.) | portali propri | NON GESTITO | |

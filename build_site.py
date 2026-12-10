@@ -209,7 +209,7 @@ COMPANIES = [
     {"name": "Lavazza", "domain": "lavazza.it", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "C0001098597P", "remote_required": False},
     {"name": "Amcor", "domain": "amcor.com", "country": "CH", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "Amcor", "remote_required": False},
     {"name": "Mondi", "domain": "mondigroup.com", "country": "AT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "mondiag", "remote_required": False},
-    {"name": "Adidas", "domain": "adidas.it", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "AdidasP", "remote_required": False},
+    {"name": "Adidas", "domain": "adidas.it", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "AdidasP", "sf_limit": 30_000_000, "remote_required": False},
     {"name": "Asics", "domain": "asics.com", "country": "JP", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "S003910448P", "remote_required": False},
     {"name": "NH Hotel Group", "domain": "nh-hotels.it", "country": "ES", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "2732424P", "remote_required": False},
     {"name": "Wizz Air", "domain": "wizzair.com", "country": "HU", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "wizzairhun", "remote_required": False},
@@ -242,6 +242,7 @@ COMPANIES = [
     {"name": "Gruppo SAVE", "domain": "grupposave.com", "country": "IT", "ats": "sitemap_jobs", "token": "careers.grupposave.com", "sitemap": "https://careers.grupposave.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Mutti", "domain": "mutti.it", "country": "IT", "ats": "sitemap_jobs", "token": "mutti.altamiraweb.com", "sitemap": "https://mutti.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Giovanni Rana", "domain": "giovannirana.it", "country": "IT", "ats": "sitemap_jobs", "token": "pastificioranaspa.altamiraweb.com", "sitemap": "https://pastificioranaspa.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|annunci-lavoro)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
+    {"name": "Lenovo", "domain": "lenovo.com", "country": "CN", "ats": "avature", "token": "jobs.lenovo.com", "av_path": "/en_US/careers", "av_offset": "jobOffset", "av_page": 50, "remote_required": False},
 ]
 
 # Titoli BI / analytics / data / insights (solo titolo annuncio).
@@ -746,8 +747,8 @@ def fetch_sf_xml(company):
     (Country, Function, ...) ma non data ne' indirizzo dell'annuncio: l'indirizzo si costruisce dal ReqId."""
     host, code = company["token"], company["sf_company"]
     raw = get_text(f"https://{host}/career?company={urllib.parse.quote(code)}&career_ns=job_listing_summary&resultType=XML",
-                   ua=BROWSER_UA, limit=8_000_000)
-    if len(raw) >= 7_900_000:
+                   ua=BROWSER_UA, limit=company.get("sf_limit", 8_000_000))
+    if len(raw) >= company.get("sf_limit", 8_000_000) - 100_000:
         WARNINGS.append(f"{company['name']}: feed XML troncato al limite di lettura (annunci in coda non letti)")
 
     def val(block, tag):
