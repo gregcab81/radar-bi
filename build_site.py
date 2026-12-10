@@ -7,6 +7,7 @@ Solo libreria standard: nessuna dipendenza da installare.
 Uso:  python build_site.py
 """
 import datetime
+import email.utils
 import concurrent.futures
 import html
 import json
@@ -246,6 +247,18 @@ COMPANIES = [
     {"name": "Granarolo", "domain": "granarolo.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "granarolos", "remote_required": False},
     {"name": "Esprinet", "domain": "esprinet.com", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "esprinetsp", "remote_required": False},
     {"name": "Autostrade per l'Italia", "domain": "autostrade.it", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "autostrade", "remote_required": False},
+    {"name": "Rocco Forte Hotels", "domain": "roccofortehotels.com", "country": "IT", "ats": "teamtailor", "token": "roccofortehotelsitaly.teamtailor.com", "remote_required": False},
+    {"name": "Volotea", "domain": "volotea.com", "country": "IT", "ats": "teamtailor", "token": "volotea.teamtailor.com", "remote_required": False},
+    {"name": "Idealista", "domain": "idealista.it", "country": "IT", "ats": "teamtailor", "token": "careers.idealista.com", "remote_required": False},
+    {"name": "Cortilia", "domain": "cortilia.it", "country": "IT", "ats": "teamtailor", "token": "jobs.cortilia.it", "remote_required": False},
+    {"name": "Il Santagostino", "domain": "santagostino.it", "country": "IT", "ats": "teamtailor", "token": "carriere.santagostino.it", "remote_required": False},
+    {"name": "up2you", "domain": "up2you.it", "country": "IT", "ats": "teamtailor", "token": "careers.u2y.io", "remote_required": False},
+    {"name": "Unobravo", "domain": "unobravo.com", "country": "IT", "ats": "teamtailor", "token": "unobravo.teamtailor.com", "remote_required": False},
+    {"name": "Fyul", "domain": "fyul.com", "country": "IT", "ats": "teamtailor", "token": "careers.fyul.com", "remote_required": False},
+    {"name": "Tecnica Group", "domain": "tecnicagroup.com", "country": "IT", "ats": "teamtailor", "token": "tecnicagroup.teamtailor.com", "remote_required": False},
+    {"name": "Juventus FC", "domain": "juventus.com", "country": "IT", "ats": "teamtailor", "token": "careers.juventus.com", "remote_required": False},
+    {"name": "easyJet", "domain": "easyjet.com", "country": "UK", "ats": "taleo", "token": "easyjet.taleo.net", "section": "2", "portal": "101430233", "remote_required": False},
+    {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "taleo", "token": "aa115.taleo.net", "section": "QA_External_CS", "remote_required": False},
 ]
 
 # Titoli BI / analytics / data / insights (solo titolo annuncio).
@@ -919,6 +932,77 @@ def fetch_avature(company):
     return out
 
 
+def fetch_teamtailor(company):
+    """Teamtailor: feed RSS `https://<host>/jobs.rss` con tutti gli annunci (titolo, testo, sede, data). token = host."""
+    raw = get_text(f"https://{company['token']}/jobs.rss", ua=BROWSER_UA, limit=8_000_000)
+    out = []
+    for item in re.findall(r"<item>(.*?)</item>", raw, re.S):
+        def tag(name):
+            m = re.search(rf"<{name}[^>]*>(.*?)</{name}>", item, re.S)
+            return html.unescape(re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())) if m else ""
+        title, link, desc = tag("title"), tag("link"), tag("description")
+        city = [html.unescape(x) for x in re.findall(r"<tt:city>(.*?)</tt:city>", item, re.S)]
+        country = [html.unescape(x) for x in re.findall(r"<tt:country>(.*?)</tt:country>", item, re.S)]
+        loc = " | ".join(dict.fromkeys(", ".join(x for x in (c, k) if x) for c, k in zip(city + [""] * (len(country) - len(city)), country + [""] * (len(city) - len(country))))) or tag("tt:name")
+        date = ""
+        try:
+            date = email.utils.parsedate_to_datetime(tag("pubDate")).date().isoformat()
+        except Exception:
+            pass
+        remote = tag("remoteStatus") in ("fully", "hybrid", "temporary")
+        jid = (re.search(r"/jobs/(\d+)", link) or [None, None])[1]
+        out.append(norm(company, title, loc, link, date, remote and tag("remoteStatus") == "fully", req_id=jid, text=strip_html(desc),
+                        mode={"fully": "Remote", "hybrid": "Hybrid", "none": "Onsite"}.get(tag("remoteStatus"))))
+    return out
+
+
+def fetch_taleo(company):
+    """Taleo (careersection): ricerca REST `/careersection/rest/jobboard/searchjobs` (POST), dettaglio `jobdetail.ftl?job=<id>`.
+    Parametri: token = host, `section` (es. 2), `portal` (numero, si trova nella pagina `jobsearch.ftl`)."""
+    host, section = company["token"], company.get("section", "2")
+    api = f"https://{host}/careersection/rest/jobboard/searchjobs?lang=en" + (f"&portal={company['portal']}" if company.get("portal") else "")
+    seen, out = set(), []
+    for query in company.get("queries", ("business intelligence", "power bi", "data analyst", "analytics", "reporting")):
+        for page_no in range(1, 6):
+            body = json.dumps({"multilineEnabled": False, "sortingSelection": {"sortBySelectionParam": "3", "ascendingSortingOrder": "false"},
+                               "fieldData": {"fields": {"KEYWORD": query, "LOCATION": ""}, "valid": True},
+                               "filterSelectionParam": {"searchFilterSelections": []}, "advancedSearchFiltersSelectionParam": {"searchFilterSelectionsList": []},
+                               "pageNo": page_no}).encode()
+            req = urllib.request.Request(api, data=body, headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": BROWSER_UA,
+                                                                  "X-Requested-With": "XMLHttpRequest"})
+            with open_with_retry(req) as resp:
+                data = json.load(resp)
+            rows = data.get("requisitionList") or []
+            for r in rows:
+                jid = str(r.get("contestNo") or r.get("jobId") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
+                cols = r.get("column") or []
+                title = html.unescape(str(cols[0] if cols else "")).strip()
+                loc = re.sub(r'^\[|\]$|"', "", str(cols[1] if len(cols) > 1 else "")).strip()
+                date = ""
+                for c in cols[2:]:
+                    try:
+                        date = datetime.datetime.strptime(str(c).strip(), company.get("date_fmt", "%b %d, %Y")).date().isoformat()
+                        break
+                    except ValueError:
+                        continue
+                if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+                    continue
+                url = f"https://{host}/careersection/{section}/jobdetail.ftl?job={jid}"
+                try:
+                    text = strip_html(get_text(url, ua=BROWSER_UA, limit=600_000))
+                except Exception as exc:
+                    DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+                    text = ""
+                time.sleep(SF_PAGE_PAUSE)
+                out.append(norm(company, title, loc, url, date, False, req_id=jid, text=text))
+            if len(rows) < 25 or page_no * 25 >= ((data.get("pagingData") or {}).get("totalCount") or 0):
+                break
+    return out
+
+
 def fetch_phenom(company):
     """Phenom: POST `/widgets` (ddoKey refineSearch). token = host, `refnum`, `ph_path` (default global/en)."""
     host, refnum = company["token"], company["refnum"]
@@ -1221,6 +1305,12 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "teamtailor":
+            return fetch_teamtailor(company)
+
+        if company["ats"] == "taleo":
+            return fetch_taleo(company)
 
         if company["ats"] == "smartrecruiters":
             out = []
