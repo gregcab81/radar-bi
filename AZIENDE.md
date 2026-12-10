@@ -196,7 +196,8 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | Enel | Avature? | DA VERIFICARE | `jobs.enel.com/en_US/careers` dà 404. |
 | L'Oréal | Avature? | DA VERIFICARE | 403 dal runner. |
 | Parmalat | Portale Lactalis | FUNZIONA | Coperto da Lactalis Italia. |
-| Granarolo, Esprinet, Autostrade | SuccessFactors | SENZA CODICE | Manca `company=` nell'indirizzo. |
+| Granarolo, Esprinet | SuccessFactors XML | FUNZIONA | 2 e 3 annunci grezzi, nessun titolo BI. |
+| Autostrade per l'Italia | SuccessFactors XML (`company=autostrade`) | DA VERIFICARE | Il feed XML non contiene annunci. |
 | Casavo, Open Fiber | - | SENZA INDIRIZZO | |
 | Rocco Forte, Volotea, Idealista, Cortilia, Il Santagostino, up2you, Unobravo, Fyul, Tecnica, Juventus | Teamtailor | NON GESTITO | Connettore da scrivere. |
 | easyJet, Qatar Airways | Taleo | NON GESTITO | |
