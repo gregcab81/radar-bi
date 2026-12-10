@@ -207,7 +207,47 @@ def wd_facets(spec):
     return {"url": url, "totale": data.get("total"), "paesi": out}
 
 
+def json_shape(obj, depth=0):
+    """Struttura di un JSON: chiavi e un esempio breve per ogni valore; per le liste solo il primo elemento."""
+    if depth > 4:
+        return "..."
+    if isinstance(obj, dict):
+        return {k: json_shape(v, depth + 1) for k, v in list(obj.items())[:40]}
+    if isinstance(obj, list):
+        return [f"{len(obj)} elementi"] + ([json_shape(obj[0], depth + 1)] if obj else [])
+    if isinstance(obj, str):
+        return obj[:70]
+    return obj
+
+
+def api_call(spec):
+    """'postjson:URL|CORPO' oppure 'json:URL': mostra la struttura della risposta JSON."""
+    kind, rest = spec.split(":", 1)
+    body = None
+    if kind == "postjson":
+        rest, raw = rest.split("|", 1)
+        body = raw.encode()
+    headers = {"User-Agent": UA_BROWSER, "Accept": "application/json, text/plain, */*"}
+    if body:
+        headers["Content-Type"] = "application/json"
+    try:
+        resp = urllib.request.urlopen(urllib.request.Request(rest, data=body, headers=headers), timeout=30)
+        txt = resp.read(3_000_000).decode("utf-8", "replace")
+        try:
+            return {"status": resp.status, "byte": len(txt), "forma": json_shape(json.loads(txt))}
+        except ValueError:
+            return {"status": resp.status, "byte": len(txt), "non_json": re.sub(r"\s+", " ", txt)[:600]}
+    except urllib.error.HTTPError as exc:
+        return {"errore": f"HTTP {exc.code}", "corpo": exc.read(600).decode("utf-8", "replace")}
+    except Exception as exc:
+        return {"errore": str(exc)}
+
+
 def dump(url):
+    if url.startswith(("json:", "postjson:")):
+        return {"url": url, "status": 0, "finale": "", "errore": None, "tipo": "json", "byte": 0, "titolo": "",
+                "link_annunci": [], "script": [], "indizi_api": [], "testo": json.dumps(api_call(url), ensure_ascii=False)[:9000],
+                "contesto_solr": [], "paginazione": [], "xml": None, "cercato": [], "campi_json": []}
     if url.startswith("wdfacets:"):
         return {"url": url, "status": 0, "finale": "", "errore": None, "tipo": "json", "byte": 0, "titolo": "",
                 "link_annunci": [], "script": [], "indizi_api": [], "testo": json.dumps(wd_facets(url), ensure_ascii=False)[:6000],
@@ -234,8 +274,8 @@ def main():
     if dumps:
         print("=== DUMP ===")
         for u in dumps:
-            if u.startswith("wdfacets:"):
-                time.sleep(8)
+            if u.startswith(("wdfacets:", "json:", "postjson:")):
+                time.sleep(2)
             d = dump(u)
             print(f"[dump] {u}: status={d['status']} byte={d['byte']} link_annunci={len(d['link_annunci'])} errore={d['errore']}")
             print(json.dumps(d, ensure_ascii=False, indent=1))
