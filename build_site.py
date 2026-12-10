@@ -52,11 +52,30 @@ COMPANIES = [
     {"name": "Mars", "domain": "mars.com", "country": "IT", "ats": "workday", "token": "mars",
      "host": "mars.wd3.myworkdayjobs.com", "site": "External", "remote_required": False,
      "queries": ("business intelligence", "power bi")},
+    # Siti con sitemap di annunci (JSON-LD o pagina) e SuccessFactors con sitemap
+    {"name": "Unilever", "domain": "unilever.com", "country": "GB", "ats": "sitemap_jobs", "token": "careers.unilever.com",
+     "sitemap": "https://careers.unilever.com/sitemap.xml", "job_re": r"/en/job/[^/]+/(?P<title>[^/]+)/\d+/(?P<id>\d+)$", "remote_required": False},
+    {"name": "Sanofi", "domain": "sanofi.com", "country": "FR", "ats": "sitemap_jobs", "token": "jobs.sanofi.com",
+     "sitemap": "https://jobs.sanofi.com/sitemap.xml", "job_re": r"/en/job/[^/]+/(?P<title>[^/]+)/\d+/(?P<id>\d+)$", "remote_required": False},
+    {"name": "Baxter", "domain": "baxter.com", "country": "US", "ats": "sitemap_jobs", "token": "jobs.baxter.com",
+     "sitemap": "https://jobs.baxter.com/sitemap.xml", "job_re": r"/en/job/[^/]+/(?P<title>[^/]+)/\d+/(?P<id>\d+)$", "remote_required": False},
+    {"name": "Abbott", "domain": "abbott.com", "country": "US", "ats": "sitemap_jobs", "token": "www.jobs.abbott",
+     "sitemap": "https://www.jobs.abbott/sitemap.xml", "job_re": r"/job/(?P<id>\d+)/(?P<title>[^/?#]+)$", "max_sitemaps": 12, "remote_required": False},
+    {"name": "Leroy Merlin", "domain": "leroymerlin.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoro.leroymerlin.it",
+     "sitemap": "https://lavoro.leroymerlin.it/sitemap.xml", "job_re": r"/jobs/(?P<id>\d+)-(?P<title>[^/?#]+)$", "remote_required": False},
+    {"name": "Lactalis Italia", "domain": "lactalis.it", "country": "IT", "ats": "sitemap_jobs", "token": "jobs.lactalisvaloreitalia.it",
+     "sitemap": "https://jobs.lactalisvaloreitalia.it/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
+    {"name": "Zegna Group", "domain": "zegnagroup.com", "country": "IT", "ats": "sitemap_jobs", "token": "careers.zegnagroup.com",
+     "sitemap": "https://careers.zegnagroup.com/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
+    {"name": "Mediaset (MFE)", "domain": "mediaset.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoraconnoi.mediaset.it",
+     "sitemap": "https://lavoraconnoi.mediaset.it/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
+    {"name": "Chiesi", "domain": "chiesi.com", "country": "IT", "ats": "successfactors", "token": "careers.chiesi.com", "remote_required": False},
+    {"name": "MediaWorld", "domain": "mediaworld.it", "country": "IT", "ats": "successfactors", "token": "careers.mediamarktsaturn.com", "url_contains": "/MediaWorld/", "max_pages": 120, "remote_required": False},
     # Oracle Recruiting Cloud, Eightfold e Phenom (API pubbliche dei siti carriere)
     {"name": "ABB", "domain": "abb.com", "country": "CH", "ats": "phenom", "token": "careers.abb", "refnum": "ABB1GLOBAL", "remote_required": False},
     {"name": "Legrand", "domain": "legrand.com", "country": "FR", "ats": "oracle", "token": "iadugs.fa.ocs.oraclecloud.com", "site": "CX_1001", "remote_required": False},
     {"name": "Zalando", "domain": "zalando.com", "country": "DE", "ats": "sitemap_jobs", "token": "jobs.zalando.com",
-     "sitemap": "https://jobs.zalando.com/sitemap.xml", "job_re": r"/en/jobs/(\d+)-([^/?#]+)$", "remote_required": False},
+     "sitemap": "https://jobs.zalando.com/sitemap.xml", "job_re": r"/en/jobs/(?P<id>\d+)-(?P<title>[^/?#]+)$", "remote_required": False},
     {"name": "Amazon", "domain": "amazon.jobs", "country": "US", "ats": "amazon", "token": "amazon.jobs", "remote_required": False},
     {"name": "Mapei", "domain": "mapei.com", "country": "IT", "ats": "oracle", "token": "fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX", "remote_required": False},
     {"name": "A2A", "domain": "a2a.eu", "country": "IT", "ats": "oracle", "token": "hdeh.fa.em3.oraclecloud.com", "site": "CX_1", "remote_required": False},
@@ -856,36 +875,85 @@ def fetch_amazon(company):
     return out
 
 
+def _jsonld_job(page):
+    """Primo oggetto JSON-LD di tipo JobPosting nella pagina (o None)."""
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(html.unescape(m.group(1)).strip())
+        except ValueError:
+            continue
+        for node in (data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []):
+            if isinstance(node, dict) and "JobPosting" in str(node.get("@type")):
+                return node
+    return None
+
+
+def _jsonld_place(node):
+    locs = node.get("jobLocation")
+    locs = locs if isinstance(locs, list) else [locs] if locs else []
+    parts = []
+    for l in locs:
+        a = (l or {}).get("address") or {}
+        if isinstance(a, dict):
+            country = a.get("addressCountry")
+            country = country.get("name") if isinstance(country, dict) else country
+            parts.append(", ".join(str(x) for x in (a.get("addressLocality"), a.get("addressRegion"), country) if x))
+    return " | ".join(x for x in parts if x)
+
+
 def fetch_sitemap_jobs(company):
-    """Siti con sitemap di annunci (es. Zalando): il titolo e' nell'indirizzo (`/en/jobs/<id>-<titolo>`); si aprono solo
-    le pagine con titolo BI. Sede dal blocco "Location ... Contract" della pagina."""
-    xml = get_text(company["sitemap"], ua=BROWSER_UA, limit=4_000_000)
+    """Siti con sitemap di annunci (Zalando, Unilever, Sanofi, Baxter, Abbott, Leroy Merlin, portali `.htm`): `job_re` ha i gruppi
+    con nome `id` e `title` (il titolo e' nell'indirizzo); si aprono solo le pagine con titolo BI. Dati dalla pagina:
+    JSON-LD JobPosting se c'e' (titolo, sede, data, testo), altrimenti h1 e blocco "Location ... Contract"."""
+    def locs(u):
+        return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(u, ua=BROWSER_UA, limit=6_000_000))
+    urls = locs(company["sitemap"])
+    if urls and all(u.endswith(".xml") or "sitemap" in u for u in urls[:5]):      # indice di sitemap
+        children, urls = urls[:company.get("max_sitemaps", 8)], []
+        for ch in children:
+            try:
+                urls += locs(html.unescape(ch))
+            except Exception as exc:
+                WARNINGS.append(f"{company['name']}: sitemap {ch} non letta ({exc})")
     pat = re.compile(company["job_re"])
     cands = []
-    for u in dict.fromkeys(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)):
+    for u in dict.fromkeys(html.unescape(x) for x in urls):
         m = pat.search(u)
         if not m:
             continue
-        title = urllib.parse.unquote(m.group(2)).replace("-", " ")
+        title = urllib.parse.unquote(m.group("title")).replace("-", " ").replace("_", " ")
         if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
-            cands.append((u, m.group(1)))
+            cands.append((u, m.group("id")))
     cap = company.get("max_pages", 80)
     if len(cands) > cap:
         WARNINGS.append(f"{company['name']}: {len(cands)} annunci candidati, letti solo {cap}")
     out = []
     for u, jid in cands[:cap]:
         try:
-            page = get_text(u, ua=BROWSER_UA, limit=400_000)
+            page = get_text(u, ua=BROWSER_UA, limit=500_000)
         except Exception as exc:
             DETAIL_ERRORS.append(f"{company['name']}: {exc}")
             continue
         time.sleep(SF_PAGE_PAUSE)
-        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
-        tt = re.search(r"<title>(.*?)</title>", page, re.S)
-        title = strip_html((h1 or tt).group(1)) if (h1 or tt) else ""
-        text = strip_html(page)
-        loc = re.search(r"Location\s+(.+?)\s+(?:Contract|Job Category)", text)
-        out.append(norm(company, html.unescape(title), loc.group(1) if loc else "", u, "", False, req_id=jid, text=text))
+        node = _jsonld_job(page)
+        if node:
+            title = html.unescape(strip_html(str(node.get("title") or "")))
+            loc = _jsonld_place(node)
+            date = str(node.get("datePosted") or "")[:10]
+            text = strip_html(str(node.get("description") or ""))
+            sal = node.get("baseSalary") or {}
+            val = (sal.get("value") or {}) if isinstance(sal, dict) else {}
+            if isinstance(val, dict) and val.get("minValue") and val.get("maxValue") and "YEAR" in str(val.get("unitText", "")).upper():
+                cur = sal.get("currency") or "EUR"
+                text += f" Compensation: {cur} {int(float(val['minValue'])):,} - {cur} {int(float(val['maxValue'])):,} yearly".replace(",", ".")
+        else:
+            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+            tt = re.search(r"<title>(.*?)</title>", page, re.S)
+            title = html.unescape(strip_html((h1 or tt).group(1))) if (h1 or tt) else ""
+            plain = strip_html(page)
+            lm = re.search(r"Location\s+(.+?)\s+(?:Contract|Job Category)", plain)
+            loc, date, text = (lm.group(1) if lm else ""), "", plain
+        out.append(norm(company, title, loc, u, date, False, req_id=jid, text=text))
     return out
 
 
