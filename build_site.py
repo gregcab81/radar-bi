@@ -1559,10 +1559,14 @@ label{font-size:12px;color:#9aa3b8;display:flex;gap:6px;align-items:center;curso
 .stsel.on{background:#10301f;border-color:#2e8b57;color:#4ade80}
 .hide{border:0;background:none;cursor:pointer;font-size:14px;color:#5d6781}
 .hide:hover{color:#f87171}
-.trk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:4px 10px 6px 48px;font-size:12px;color:#8b95ad}
-.trk input[type=date]{font-size:12px;padding:2px 4px;border:1px solid #232b3d;border-radius:4px;background:#151a26;color:#d7dbe6;color-scheme:dark}
-.trk .note{flex:1 1 240px;font-size:12px;padding:5px 8px;border:1px solid #232b3d;border-radius:6px;background:#151a26;color:#d7dbe6}
-.trk .x{border:0;background:none;color:#5d6781;cursor:pointer}
+.card.trkd{background:#0f1520;box-shadow:inset 3px 0 0 #2e8b57}
+.trk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 44px 2px 178px;font-size:12px;color:#8b95ad}
+.trk .step{display:inline-flex;align-items:center;gap:6px;background:#141c2b;border:1px solid #232b3d;border-radius:999px;padding:2px 4px 2px 10px;color:#b9c2d8}
+.trk input[type=date]{font-size:12px;padding:1px 2px;border:0;background:transparent;color:#d7dbe6;color-scheme:dark}
+.trk .note{flex:1 1 240px;min-width:160px;font-size:12px;padding:4px 2px;border:0;border-bottom:1px solid #232b3d;border-radius:0;background:transparent;color:#d7dbe6;outline:0}
+.trk .note:focus{border-bottom-color:#f2c811}
+.trk .x{border:0;background:none;color:#5d6781;cursor:pointer;font-size:14px;padding:0 4px}
+.trk .x:hover{color:#f87171}
 .sedi{border:0;background:none;color:#f2c811;cursor:pointer;font-size:13px;padding:0}
 .places{font-size:12px;padding:6px 0 4px 40px;color:#8b95ad}
 .places a{font-weight:400;margin-right:10px;color:#9fb4e0}
@@ -1709,7 +1713,7 @@ function statoOk(j){
 }
 function trk(e, j){
   if (!e.st) return "";
-  return '<div class="trk">' + e.hist.map((h, i) => '<span>' + esc(h.s) + ' <input type="date" class="hd" data-i="' + i + '" value="' + esc(h.d) + '"><button type="button" class="x" data-i="' + i + '" title="Elimina passaggio">&times;</button></span>').join("") +
+  return '<div class="trk">' + e.hist.map((h, i) => '<span class="step">' + esc(h.s) + ' <input type="date" class="hd" data-i="' + i + '" value="' + esc(h.d) + '"><button type="button" class="x" data-i="' + i + '" title="Elimina passaggio">&times;</button></span>').join("") +
     '<input class="note" placeholder="Note (referente, link, ...)" value="' + esc(e.note) + '">' + (j.gone ? '<span>(annuncio non piu\' online)</span>' : '') + '</div>';
 }
 function render(){
@@ -1726,7 +1730,7 @@ function render(){
       ? '<div class="places" hidden>' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join(" &middot; ") + '</div>'
       : "";
     const e = STATE[j._k] || {};
-    return '<div class="card' + (e.h ? ' hid' : '') + (j.gone ? ' gone' : '') + '" data-k="' + esc(j._k) + '"><div class="cols">' + logo(j) +
+    return '<div class="card' + (e.st ? ' trkd' : '') + (e.h ? ' hid' : '') + (j.gone ? ' gone' : '') + '" data-k="' + esc(j._k) + '"><div class="cols">' + logo(j) +
       '<div class="co" title="' + esc(j.company) + '">' + esc(j.company) + '</div>' +
       '<div class="t"><a href="' + esc(first.url) + '" target="_blank" rel="noopener" title="' + esc(j.title) + '">' + esc(j.title) + '</a>' + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + '</div>' +
       '<div class="flags">' + j.countries.map(flag).join("") + '</div>' +
