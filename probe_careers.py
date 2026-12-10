@@ -176,10 +176,11 @@ def xml_info(text):
     tags = {}
     for t in re.findall(r"<([A-Za-z][\w:.-]*)[ />]", text):
         tags[t] = tags.get(t, 0) + 1
-    first_tag = max(tags, key=tags.get) if tags else ""
+    first_tag = "Job" if "Job" in tags else (max(tags, key=tags.get) if tags else "")
     rec = re.search(r"<%s[ >].*?</%s>" % (re.escape(first_tag), re.escape(first_tag)), text, re.S) if first_tag else None
-    rec_txt = re.sub(r"(<!\[CDATA\[.{0,120}).*?(\]\]>)", r"\1...\2", rec.group(0), flags=re.S) if rec else ""
-    return {"inizio": head, "tag": dict(sorted(tags.items(), key=lambda kv: -kv[1])[:25]), "primo_record": rec_txt[:1800]}
+    rec_txt = re.sub(r"<Job-Description>.*?</Job-Description>", "<Job-Description>...</Job-Description>", rec.group(0), flags=re.S) if rec else ""
+    rec_txt = re.sub(r"(<!\[CDATA\[.{0,120}).*?(\]\]>)", r"\1...\2", rec_txt, flags=re.S)
+    return {"inizio": head, "tag": {k: v for k, v in tags.items() if k[0].isupper() or k.startswith("filter")}, "primo_record": rec_txt[:2500]}
 
 
 def dump(url):

@@ -675,7 +675,12 @@ def fetch_text(job):
             return strip_html(info.get("jobDescription"))
         if job["ats"] == "smartrecruiters":
             sections = ((data.get("jobAd") or {}).get("sections") or {}).values()
-            return strip_html(" ".join((s or {}).get("text", "") for s in sections))
+            text = strip_html(" ".join((s or {}).get("text", "") for s in sections))
+            comp = data.get("compensation") or {}  # campo strutturato: {"min", "max", "currency", "period"}
+            if comp.get("min") and comp.get("max") and str(comp.get("period", "")).upper() == "YEARLY":
+                cur = comp.get("currency") or "EUR"
+                text += f" Compensation: {cur} {int(comp['min']):,} - {cur} {int(comp['max']):,} yearly".replace(",", ".")
+            return text
     except Exception as exc:
         print(f"[detail] {job['company']} {job['title']}: {exc}", file=sys.stderr)
         DETAIL_ERRORS.append(f"{job['company']}: {exc}")
@@ -914,14 +919,15 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        if isinstance(hit, dict) and hit.get("v") == 3:
+        ver = 4 if job["ats"] == "smartrecruiters" else 3  # v4: legge anche il campo strutturato "compensation"
+        if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
         ok = bool(body) or not (job["detail_url"] or job["ats"] in ("successfactors", "listing"))
         mode, days, derived, src = decide_mode(job, body)
-        return key, {"v": 3, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
+        return key, {"v": ver, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
                      "mode": mode, "days": days, "derived": derived, "src": src}, ok
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
