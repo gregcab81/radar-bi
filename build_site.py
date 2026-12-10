@@ -286,7 +286,8 @@ def guess_level(title):
     return ""
 
 
-_CUR = r"(?:€|£|\$|EUR|GBP|USD|CHF)"
+_CODES = "EUR|GBP|USD|CHF|PLN|CZK|HUF|RON|SEK|NOK|DKK|BGN|INR|AUD|CAD|JPY|CNY|BRL|MXN|ZAR|SGD"
+_CUR = rf"(?:€|£|\$|(?<![A-Za-z])(?:{_CODES})(?![A-Za-z]))"
 _SEP = "[.,'\u2019\u02bc`\u202f\u00a0 ]"   # separatori delle migliaia: . , ' ’ spazio (anche non separabile)
 _NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+|\d{{2,3}}\s?[kK]\b|\d{{5,6}}"
 RANGE_RE = re.compile(
@@ -309,6 +310,9 @@ def _cur_symbol(code):
     return CUR_SYMBOL.get(code, code)
 
 
+MONTHLY_RE = re.compile(r"per month|monthly|/\s?month|a month|al mese|mensil|miesi[ęe]cz|pro monat|monatlich|par mois|mensuel|per maand|/\s?mo\b", re.IGNORECASE)
+
+
 def extract_ral(text):
     """Cerca nel testo un intervallo di retribuzione annua (es. '€40-50k') solo se c'e' una valuta o la parola RAL/salary.
     Restituisce '' se non trova nulla di plausibile: in molti annunci italiani la RAL non c'e'."""
@@ -321,9 +325,11 @@ def extract_ral(text):
             lo, hi = _amount(m.group(2)), _amount(m.group(5))
         except ValueError:
             continue
-        if 15000 <= lo <= hi <= 600000 and hi <= lo * 3:
+        around = (text or "")[max(0, m.start() - 60):m.end() + 60]
+        monthly = bool(MONTHLY_RE.search(around))  # importi mensili: si segnano con "/m" e si portano ad anno nella conversione
+        if (1000 if monthly else 15000) <= lo <= hi <= 600000 and hi <= lo * 3:
             sym = _cur_symbol(cur)
-            return f"{sym}{round(lo / 1000)}–{round(hi / 1000)}k"
+            return f"{sym}{round(lo / 1000)}–{round(hi / 1000)}k" + ("/m" if monthly else "")
     m = SINGLE_RAL_RE.search(text or "")
     if m:
         try:
@@ -338,6 +344,51 @@ def extract_ral(text):
 
 RAL_GREEN_K = 75   # sopra: verde
 RAL_RED_K = 60     # sotto: rosso; in mezzo: giallo (valore centrale dell'intervallo, in migliaia, senza convertire la valuta)
+
+
+FX_RATES = {}   # unita' di valuta per 1 EUR (tassi di riferimento BCE del giorno), riempito in main()
+FX_DATE = ""
+
+
+def load_fx():
+    """Tassi di cambio BCE del giorno (eurofxref-daily.xml). Se non raggiungibili, nessuna conversione e un avviso."""
+    global FX_DATE
+    try:
+        xml = get_text("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", ua="bi-job-board/1.0", limit=200_000)
+        FX_RATES.update({c: float(r) for c, r in re.findall(r"currency=['\"]([A-Z]{3})['\"]\s+rate=['\"]([\d.]+)['\"]", xml)})
+        m = re.search(r"time=['\"](\d{4}-\d{2}-\d{2})['\"]", xml)
+        FX_DATE = m.group(1) if m else ""
+    except Exception as exc:
+        WARNINGS.append(f"Cambi BCE non disponibili ({exc}): RAL in valuta estera non convertite")
+
+
+_SYMBOL_CODE = {"£": "GBP", "$": "USD", "CHF ": "CHF"}
+
+
+def ral_to_eur(ral):
+    """Converte una RAL come 'PLN19–35k' o 'PLN2–3k/m' in euro annui con il cambio del giorno.
+    Restituisce (testo, nota). Gli importi in euro restano com'erano; senza tasso la RAL resta in valuta originale."""
+    m = re.match(r"^(\D*?)(\d+)(?:–(\d+))?k(/m)?$", ral or "")
+    if not m:
+        return ral, ""
+    sym, lo, hi, monthly = m.group(1), int(m.group(2)), m.group(3), bool(m.group(4))
+    code = _SYMBOL_CODE.get(sym) or sym.strip().upper()
+    if code in ("€", "EUR", "") and not monthly:
+        return ral, ""
+    rate = 1.0 if code in ("€", "EUR", "") else FX_RATES.get(code)
+    if not rate:
+        return ral, ""
+    lo_e, hi_e = lo / rate, (int(hi) if hi else lo) / rate
+    note_mult = ""
+    # importo mensile (dichiarato, o implicito: in euro sarebbe troppo basso per essere annuo)
+    if monthly or hi_e < 15:
+        lo_e, hi_e, note_mult = lo_e * 12, hi_e * 12, " al mese x 12"
+    rng = f"{round(lo_e)}–{round(hi_e)}k" if hi else f"{round(lo_e)}k"
+    orig = f"{lo}–{hi}k" if hi else f"{lo}k"
+    note = f"{orig} {code}{note_mult} = circa €{rng} annui"
+    if code not in ("€", "EUR", ""):
+        note += f" (cambio BCE del {FX_DATE})" if FX_DATE else " (cambio BCE)"
+    return f"€{rng}", note
 
 
 def ral_color(ral):
@@ -1177,7 +1228,7 @@ function render(){
     const modeTxt = j.mode ? MODE[j.mode] + (j.mode === "Hybrid" && j.remote_days ? " · " + (j.days_derived ? "~" : "") + j.remote_days + " gg remoto" : "") : "";
     const pills = (j.level ? '<span class="pill lvl">' + esc(j.level) + '</span>' : '') +
       (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') +
-      (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="Retribuzione indicata nell\'annuncio">' + esc(j.ral) + '</span>' : '');
+      (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="' + esc(j.ral_note || 'Retribuzione indicata nell\'annuncio') + '">' + esc(j.ral) + '</span>' : '');
     const where = many ? '<button class="sedi" type="button">' + j.places.length + ' sedi &#9662;</button>' : esc(first.loc || 'località n.d.');
     const places = many
       ? '<div class="places" hidden>' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join(" &middot; ") + '</div>'
@@ -1221,6 +1272,7 @@ def previous_jobs():
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    load_fx()
     seen = set(json.loads(SEEN_FILE.read_text())) if SEEN_FILE.exists() else set()
     cache = json.loads(CACHE_FILE.read_text()) if CACHE_FILE.exists() else {}
 
@@ -1320,7 +1372,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 4 if job["ats"] == "smartrecruiters" else 3  # v4: legge anche il campo strutturato "compensation"
+        ver = 5 if job["ats"] == "smartrecruiters" else 4  # v4: legge anche il campo strutturato "compensation"
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
@@ -1334,8 +1386,8 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for job, (key, res, ok) in zip(jobs, pool.map(check, jobs)):
             job["powerbi"] = res["pbi"]
-            job["ral"] = res["ral"]
-            job["ral_c"] = ral_color(res["ral"])
+            job["ral"], job["ral_note"] = ral_to_eur(res["ral"])
+            job["ral_c"] = ral_color(job["ral"])
             job["mode"] = res["mode"]
             job["remote_days"] = res["days"]
             job["days_derived"] = res["derived"]
@@ -1373,6 +1425,7 @@ def main():
         "annunci_totali": len(jobs),
         "annunci_con_power_bi": sum(j["powerbi"] for j in jobs),
         "annunci_con_ral": sum(1 for j in jobs if j["ral"]),
+        "cambi_bce": {"data": FX_DATE, "valute": len(FX_RATES)},
         "annunci_senza_paese": sum(1 for j in jobs if not j["countries"]),
         "modalita_lavoro": mode_count,
         "modalita_fonte": mode_src_count,
