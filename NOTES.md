@@ -117,3 +117,9 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - `ats: "avature"` (Siemens, Coca-Cola HBC): pagina `SearchJobs/<parola>` con elenco server-side; paginazione `folderOffset` (Siemens, 6 per pagina) o `jobOffset` (CCHBC, `jobRecordsPerPage=50`); link `JobDetail` o `ProjectDetail`. Il dettaglio si apre solo per i titoli BI.
 - Workday con `sites: [...]`: un sito per paese (Becton Dickinson, 17 siti, i 404 sono saltati); l'avviso del run riporta gli annunci per sito.
 - Probe: `rawfind:URL|PAROLA` mostra l'HTML grezzo attorno a una parola.
+
+## Candidature e nascosti (lato browser)
+- Stato in `localStorage` (`radarbi_state`), chiave = azienda|primo URL dell'annuncio. Per ogni annuncio: nascosto, stato (Candidatura inviata, Colloquio HR, Colloquio tecnico, Offerta, Rifiutato, Ritirato), storico con date modificabili, note.
+- Filtro "Stato": con candidatura, per stato, nascosti (di default i nascosti non si vedono).
+- Gli annunci seguiti che spariscono dal feed restano visibili (copia salvata, barrati).
+- Esporta/Importa JSON. Sync opzionale: token GitHub classic con solo permesso `gist`, dati in un gist segreto "radar-bi tracking"; merge per timestamp. Il token resta nel browser.

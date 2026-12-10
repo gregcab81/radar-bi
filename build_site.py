@@ -1368,10 +1368,22 @@ input,select{padding:8px 10px;border:1px solid #ccd;border-radius:6px;font-size:
 input[type=text]{flex:1;min-width:220px}
 label{font-size:14px}
 .card{background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px;gap:10px;align-items:center}
+.cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 34px;gap:10px;align-items:center}
 .head{position:sticky;top:0;z-index:5;background:#f6f7f9;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#777;padding:6px 14px;margin-bottom:4px}
 .scroll{overflow-x:auto}
-.scroll .cols{min-width:1220px}
+.scroll .cols{min-width:1420px}
+.stsel{width:100%;font-size:12px;padding:4px;border:1px solid #ccd;border-radius:6px;background:#fff}
+.stsel.on{background:#e3f4e8;border-color:#2e8b57}
+.hide{border:0;background:none;cursor:pointer;font-size:15px;color:#999}
+.hide:hover{color:#c0392b}
+.card.hid{opacity:.55}
+.card.gone .t a{text-decoration:line-through}
+.trk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 14px 10px 52px;font-size:12px;color:#555}
+.trk input[type=date]{font-size:12px;padding:2px 4px;border:1px solid #ccd;border-radius:4px}
+.trk .note{flex:1 1 240px;font-size:12px;padding:4px 6px;border:1px solid #ccd;border-radius:4px}
+.trk .x{border:0;background:none;color:#999;cursor:pointer}
+.tool{padding:8px 10px;border:1px solid #ccd;border-radius:6px;background:#fff;font-size:13px;cursor:pointer}
+#syncst{font-size:12px;color:#777}
 .logo{width:28px;height:28px;border-radius:6px;object-fit:contain;background:#f1f3f5}
 .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .co{font-size:13px;font-weight:600;color:#333;overflow:hidden;text-overflow:ellipsis}
@@ -1414,6 +1426,7 @@ details a{display:block;padding:3px 0;color:#1d3557}
 <div class="bar">
   <input type="text" id="q" placeholder="Filtra per titolo, azienda, localita...">
   <div id="dds" class="bar" style="margin:0"></div>
+  <button type="button" class="tool" id="sync">Sync</button><button type="button" class="tool" id="exp">Esporta</button><button type="button" class="tool" id="imp">Importa</button><input type="file" id="impf" accept=".json" hidden><span id="syncst"></span>
   <label><input type="checkbox" id="p"> Solo Power BI <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg></label>
 </div>
 <div class="scroll"><div class="cols head" id="head"></div><div id="list"></div></div>
@@ -1422,8 +1435,69 @@ details a{display:block;padding:3px 0;color:#1d3557}
 <script>
 const JOBS = __DATA__;
 const LINKS = __LINKS__;
+const ST = ["Candidatura inviata", "Colloquio HR", "Colloquio tecnico", "Offerta", "Rifiutato", "Ritirato"];
+const LS = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} }};
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+let STATE = {};
+try { STATE = JSON.parse(LS.get("radarbi_state") || "{}"); } catch (e) { STATE = {}; }
+JOBS.forEach(j => { j._k = j.company + "|" + j.places[0].url; });
+(function(){ // annunci seguiti che non sono piu' nel feed: si riprendono dalla copia salvata
+  const have = new Set(JOBS.map(j => j._k));
+  Object.keys(STATE).forEach(k => { const e = STATE[k]; if (e && e.st && e.snap && !have.has(k)) JOBS.push(Object.assign({}, e.snap, {_k: k, gone: true})); });
+})();
+const entry = k => STATE[k] || (STATE[k] = {h: 0, st: "", hist: [], note: "", t: 0});
+let syncTimer = null;
+function saveState(job){
+  const e = job && STATE[job._k];
+  if (e) { e.t = Date.now(); if (e.st && job) { const c = Object.assign({}, job); delete c.gone; e.snap = c; } }
+  LS.set("radarbi_state", JSON.stringify(STATE));
+  clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500);
+}
+function mergeState(remote){
+  let changed = false;
+  Object.keys(remote || {}).forEach(k => { const r = remote[k]; if (r && (!STATE[k] || (r.t || 0) > (STATE[k].t || 0))) { STATE[k] = r; changed = true; } });
+  return changed;
+}
+const GH = "https://api.github.com";
+const ghHead = () => ({"Authorization": "Bearer " + LS.get("radarbi_gh"), "Accept": "application/vnd.github+json"});
+const setSt = t => { document.getElementById("syncst").textContent = t; };
+async function sync(){
+  if (!LS.get("radarbi_gh")) { setSt(""); return; }
+  try {
+    setSt("sync...");
+    let id = LS.get("radarbi_gist");
+    if (!id) {
+      const list = await (await fetch(GH + "/gists?per_page=100", {headers: ghHead()})).json();
+      const f = Array.isArray(list) && list.find(g => g.description === "radar-bi tracking");
+      if (f) id = f.id;
+      else {
+        const r = await fetch(GH + "/gists", {method: "POST", headers: ghHead(), body: JSON.stringify({description: "radar-bi tracking", public: false, files: {"radar-bi.json": {content: "{}"}}})});
+        if (!r.ok) throw new Error("creazione gist " + r.status);
+        id = (await r.json()).id;
+      }
+      LS.set("radarbi_gist", id);
+    }
+    const g = await fetch(GH + "/gists/" + id, {headers: ghHead()});
+    if (!g.ok) throw new Error("lettura " + g.status);
+    const gj = await g.json(), file = gj.files["radar-bi.json"];
+    let remote = {};
+    try { remote = JSON.parse(file.truncated ? await (await fetch(file.raw_url)).text() : file.content) || {}; } catch (e) { remote = {}; }
+    const changedLocal = mergeState(remote);
+    LS.set("radarbi_state", JSON.stringify(STATE));
+    if (JSON.stringify(STATE) !== JSON.stringify(remote)) {
+      const r = await fetch(GH + "/gists/" + id, {method: "PATCH", headers: ghHead(), body: JSON.stringify({files: {"radar-bi.json": {content: JSON.stringify(STATE)}}})});
+      if (!r.ok) throw new Error("scrittura " + r.status);
+    }
+    setSt("sincronizzato " + new Date().toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}));
+    if (changedLocal) { addGone(); render(); }
+  } catch (e) { setSt("sync non riuscita: " + e.message); }
+}
+function addGone(){
+  const have = new Set(JOBS.map(j => j._k));
+  Object.keys(STATE).forEach(k => { const e = STATE[k]; if (e && e.st && e.snap && !have.has(k)) JOBS.push(Object.assign({}, e.snap, {_k: k, gone: true})); });
+}
 const q = document.getElementById("q"), p = document.getElementById("p"), list = document.getElementById("list");
-const F = {country: "", company: "", level: "", mode: "", ral: ""};
+const F = {country: "", company: "", level: "", mode: "", ral: "", stato: ""};
 const regionNames = (() => { try { return new Intl.DisplayNames(["it"], {type: "region"}); } catch (e) { return null; } })();
 function countryName(code){ try { return regionNames ? regionNames.of(code === "UK" ? "GB" : code) : code; } catch (e) { return code; } }
 function flag(code){
@@ -1453,6 +1527,7 @@ const DEFS = [
       {v: "yellow", html: '<span class="pill ral-yellow">' + RALTXT.yellow + '</span>', n: count(j => j.ral_c === "yellow")},
       {v: "red", html: '<span class="pill ral-red">' + RALTXT.red + '</span>', n: count(j => j.ral_c === "red")}, {v: "none", html: "Senza RAL", n: count(j => !j.ral)}]}
 ];
+DEFS.push({key: "stato", label: "Stato", opts: [{v: "tracked", html: "Con candidatura (tutte)", n: 0}].concat(ST.map(x => ({v: x, html: esc(x), n: 0})), [{v: "hidden", html: "Nascosti", n: 0}])});
 const dds = document.getElementById("dds");
 function drawDropdowns(){
   dds.innerHTML = DEFS.map(d => {
@@ -1472,12 +1547,24 @@ dds.onclick = e => {
   if (b) { const panel = b.nextElementSibling, open = panel.hidden; document.querySelectorAll(".ddp").forEach(x => x.hidden = true); panel.hidden = !open; }
 };
 document.addEventListener("click", () => document.querySelectorAll(".ddp").forEach(x => x.hidden = true));
-document.getElementById("head").innerHTML = ["", "Azienda", "Annuncio", "Paese", "BI", "Sede", "Data", "Livello", "RAL", "Modalit\u00e0"].map(h => "<div>" + h + "</div>").join("");
+document.getElementById("head").innerHTML = ["", "Azienda", "Annuncio", "Paese", "BI", "Sede", "Data", "Livello", "RAL", "Modalit\u00e0", "Stato", ""].map(h => "<div>" + h + "</div>").join("");
+function statoOk(j){
+  const e = STATE[j._k] || {}, f = F.stato;
+  if (!f) return !e.h;
+  if (f === "hidden") return !!e.h;
+  if (f === "tracked") return !!e.st;
+  return e.st === f;
+}
+function trk(e, j){
+  if (!e.st) return "";
+  return '<div class="trk">' + e.hist.map((h, i) => '<span>' + esc(h.s) + ' <input type="date" class="hd" data-i="' + i + '" value="' + esc(h.d) + '"><button type="button" class="x" data-i="' + i + '" title="Elimina passaggio">&times;</button></span>').join("") +
+    '<input class="note" placeholder="Note (referente, link, ...)" value="' + esc(e.note) + '">' + (j.gone ? '<span>(annuncio non piu\' online)</span>' : '') + '</div>';
+}
 function render(){
   const t = q.value.toLowerCase();
   const rows = JOBS.filter(j => (!F.country || j.countries.includes(F.country)) && (!F.company || j.company === F.company) &&
     (!F.level || (F.level === "_none" ? !j.level : j.level === F.level)) && (!F.mode || (F.mode === "_none" ? !j.mode : j.mode === F.mode)) &&
-    (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) &&
+    (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) && statoOk(j) &&
     (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
   list.innerHTML = rows.length ? rows.map(j => {
     const first = j.places[0], many = j.places.length > 1;
@@ -1486,7 +1573,8 @@ function render(){
     const places = many
       ? '<div class="places" hidden>' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join(" &middot; ") + '</div>'
       : "";
-    return '<div class="card"><div class="cols">' + logo(j) +
+    const e = STATE[j._k] || {};
+    return '<div class="card' + (e.h ? ' hid' : '') + (j.gone ? ' gone' : '') + '" data-k="' + esc(j._k) + '"><div class="cols">' + logo(j) +
       '<div class="co" title="' + esc(j.company) + '">' + esc(j.company) + '</div>' +
       '<div class="t"><a href="' + esc(first.url) + '" target="_blank" rel="noopener" title="' + esc(j.title) + '">' + esc(j.title) + '</a>' + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + '</div>' +
       '<div class="flags">' + j.countries.map(flag).join("") + '</div>' +
@@ -1495,14 +1583,46 @@ function render(){
       '<div class="cell">' + (j.level ? '<span class="pill lvl">' + esc(j.level) + '</span>' : '') + '</div>' +
       '<div class="cell">' + (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="' + esc(j.ral_note || 'Retribuzione indicata nell\'annuncio') + '">' + esc(j.ral) + '</span>' : '') + '</div>' +
       '<div class="cell">' + (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') + '</div>' +
-      '</div>' + places + '</div>';
+      '<div><select class="stsel' + (e.st ? ' on' : '') + '"><option value="">Stato...</option>' + ST.map(x => '<option' + (x === e.st ? ' selected' : '') + '>' + esc(x) + '</option>').join("") + '</select></div>' +
+      '<button type="button" class="hide" title="' + (e.h ? 'Ripristina' : 'Nascondi') + '">' + (e.h ? '&#8617;' : '&#10005;') + '</button>' +
+      '</div>' + trk(e, j) + places + '</div>';
   }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
 }
+const jobOf = el => { const k = el.closest(".card").dataset.k; return JOBS.find(j => j._k === k); };
+list.onchange = e => {
+  const j = jobOf(e.target), en = entry(j._k);
+  if (e.target.classList.contains("stsel")) {
+    const v = e.target.value;
+    if (v) { en.st = v; en.hist.push({s: v, d: today()}); } else { en.st = ""; en.hist = []; }
+    saveState(j); render();
+  } else if (e.target.classList.contains("hd")) { en.hist[+e.target.dataset.i].d = e.target.value; saveState(j); }
+  else if (e.target.classList.contains("note")) { en.note = e.target.value; saveState(j); }
+};
 list.onclick = e => {
+  const hb = e.target.closest(".hide");
+  if (hb) { const j = jobOf(hb), en = entry(j._k); en.h = en.h ? 0 : 1; saveState(j); render(); return; }
+  const xb = e.target.closest(".x");
+  if (xb) { const j = jobOf(xb), en = entry(j._k); en.hist.splice(+xb.dataset.i, 1); en.st = en.hist.length ? en.hist[en.hist.length - 1].s : ""; saveState(j); render(); return; }
   const b = e.target.closest(".sedi");
   if (b) { const pl = b.closest(".card").querySelector(".places"); pl.hidden = !pl.hidden; }
 };
 q.oninput = render; p.onchange = render; drawDropdowns(); render();
+document.getElementById("sync").onclick = () => {
+  if (LS.get("radarbi_gh")) { if (confirm("Disattivare la sincronizzazione su questo dispositivo? I dati restano nel browser.")) { LS.del("radarbi_gh"); LS.del("radarbi_gist"); setSt(""); } return; }
+  const t = prompt("Per sincronizzare tra dispositivi incolla un token GitHub classic con il solo permesso 'gist'. I dati vanno in un gist segreto del tuo account.");
+  if (t && t.trim()) { LS.set("radarbi_gh", t.trim()); sync(); }
+};
+document.getElementById("exp").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(STATE, null, 1)], {type: "application/json"}));
+  a.download = "radar-bi-candidature-" + today() + ".json"; a.click();
+};
+document.getElementById("imp").onclick = () => document.getElementById("impf").click();
+document.getElementById("impf").onchange = ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  f.text().then(t => { try { mergeState(JSON.parse(t)); saveState(); addGone(); render(); setSt("importato"); } catch (e) { setSt("file non valido"); } });
+};
+sync();
 document.getElementById("links").innerHTML = LINKS.map(l =>
   '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + ' - ricerca carriere</a>').join("");
 </script></body></html>
