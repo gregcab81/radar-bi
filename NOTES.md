@@ -93,3 +93,7 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
   aziende e le altre riusano i dati dell'ultimo `docs/index.html` (nel report: `riusato: true` e un `avvisi`). Il run pianificato
   delle 06:00 UTC e `--completo` la ignorano (run completo). Nomi sconosciuti o sito precedente illeggibile -> run completo con avviso.
   Per tornare al normale basta cancellare `PROVA.txt`. Il flag `isNew` e i conteggi `modalita_fonte` delle aziende riusate non si ricalcolano.
+- SuccessFactors classico (`ats: sfxml`): feed XML `https://<host>/career?company=<codice>&career_ns=job_listing_summary&resultType=XML` con tutti gli annunci e il testo (token = host, `sf_company` = codice). Letto con regex (il feed puo' avere caratteri non validi), limite 8 MB; sede = filtro Country, nessuna data. Attivi: Pirelli, Beiersdorf, Prada (con Versace), Coty, Dolce & Gabbana, OTB, Valentino, BMW, Intercos, Tod's, Volvo Car. Feed vuoto: Reckitt, Alstom, ATM.
+- SmartRecruiters: la RAL si legge anche dal campo `compensation` del dettaglio (cache v4 per questi annunci).
+- Workday: per gli annunci senza paese nella sede si legge il paese dal dettaglio (cache `geo:<url>`); se il dettaglio da' 429 l'annuncio resta senza paese e viene tenuto (limite noto).
+- Il report ha `scartati` (titoli scartati per le aziende con 0 annunci).

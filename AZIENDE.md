@@ -6,7 +6,7 @@ L'ATS è dedotto dall'indirizzo di esempio, salvo dove è scritto "verificato"; 
 Stati: **FUNZIONA** = attivo nel sito; **PRONTO** = l'ATS ha già un collegamento, basta aggiungere i dati; **DA VERIFICARE** = ATS non determinato o sito da guardare;
 **NON GESTITO** = ATS senza collegamento; **SENZA INDIRIZZO** = manca l'indirizzo di esempio.
 
-Conteggio: FUNZIONA 15, DA VERIFICARE 28, NON GESTITO 9, SENZA INDIRIZZO 3 (totale 55).
+Conteggio: aggiornato dopo il 10/12 (vedi le righe FUNZIONA, DA VERIFICARE). Classici con feed vuoto: Reckitt, Alstom, ATM Milano; EssilorLuxottica in timeout.
 
 ## Elenco
 
@@ -32,24 +32,24 @@ Conteggio: FUNZIONA 15, DA VERIFICARE 28, NON GESTITO 9, SENZA INDIRIZZO 3 (tota
 | Lactalis Italia (Galbani) | `jobs.lactalisvaloreitalia.it`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Zegna. |
 | Ferrero Italia | `www.ferrerocareers.com/it/it/jobs/...` | DA VERIFICARE | Probabile Phenom (da schema dell'indirizzo, non verificato). |
 | Vergani / Autogrill (Avolta) | Pagina propria `www.autogrill.it/.../search-open-positions-...` | DA VERIFICARE | ATS non determinato. |
-| Beiersdorf Italia | SuccessFactors classico (`career5.successfactors.eu/career?company=beiersdorfP`) | DA VERIFICARE | Il sito classico non ha sitemap (provato su Barilla). |
+| Beiersdorf Italia | SuccessFactors classico (`career5.successfactors.eu/career?company=beiersdorfP`) | FUNZIONA | Feed XML: 138 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Reckitt Italia | SuccessFactors classico (`career2.successfactors.eu/careers?company=reckittb01`) | DA VERIFICARE |  |
 | L'Oréal Italia | `careers-apply.loreal.com`, percorso `/Applicationmethods` | DA VERIFICARE | ATS non determinato. |
-| Coty Italia | SuccessFactors classico (`career2.successfactors.eu/careers?company=Coty`) | DA VERIFICARE |  |
-| Intercos | SuccessFactors classico (`career55.sapsf.eu/careers?company=intercosspP2`) | DA VERIFICARE |  |
-| Prada Group | SuccessFactors classico (`career5.successfactors.eu/careers?company=pradaspaP2`) | DA VERIFICARE |  |
-| Dolce & Gabbana | SuccessFactors classico (`career2.successfactors.eu/careers?company=dolcegabba`) | DA VERIFICARE |  |
+| Coty Italia | SuccessFactors classico (`career2.successfactors.eu/careers?company=Coty`) | FUNZIONA | Feed XML: 131 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
+| Intercos | SuccessFactors classico (`career55.sapsf.eu/careers?company=intercosspP2`) | FUNZIONA | Feed XML: 4 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
+| Prada Group | SuccessFactors classico (`career5.successfactors.eu/careers?company=pradaspaP2`) | FUNZIONA | Feed XML: 263 annunci, include Versace (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
+| Dolce & Gabbana | SuccessFactors classico (`career2.successfactors.eu/careers?company=dolcegabba`) | FUNZIONA | Feed XML: 97 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Versace | SuccessFactors classico, ma con `company=pradaspaP2` | DA VERIFICARE | L'indirizzo è identico a quello di Prada: probabile errore di copia, da ricontrollare. |
-| Valentino | SuccessFactors classico (`career2.successfactors.eu/careers?company=valentinos`) | DA VERIFICARE |  |
+| Valentino | SuccessFactors classico (`career2.successfactors.eu/careers?company=valentinos`) | FUNZIONA | Feed XML: 59 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Zegna Group | `careers.zegnagroup.com`, percorso `/jobs/send-cv` | DA VERIFICARE | ATS non determinato; stesso schema di Lactalis. |
-| Tod's Group | SuccessFactors classico (`career55.sapsf.eu/careers?company=todsspa`) | DA VERIFICARE |  |
-| OTB (Diesel) | SuccessFactors classico (`career2.successfactors.eu/careers?company=otbspa`) | DA VERIFICARE |  |
+| Tod's Group | SuccessFactors classico (`career55.sapsf.eu/careers?company=todsspa`) | FUNZIONA | Feed XML: 11 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
+| OTB (Diesel) | SuccessFactors classico (`career2.successfactors.eu/careers?company=otbspa`) | FUNZIONA | Feed XML: 140 annunci, 0 BI (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | EssilorLuxottica Italia | SuccessFactors classico (`career5.successfactors.eu/careers?company=LUXGRP`) | DA VERIFICARE | Su SmartRecruiters (slug `essilorluxottica`) c'erano 7 annunci nella prova iniziale: da controllare quale sia la fonte giusta. |
 | Safilo | `www.safilogroup.com/apply.html?jobId=` | DA VERIFICARE | ATS non determinato. |
-| Pirelli | SuccessFactors classico (`career5.successfactors.eu/careers?company=Pirelli`) | DA VERIFICARE |  |
+| Pirelli | SuccessFactors classico (`career5.successfactors.eu/careers?company=Pirelli`) | FUNZIONA | Feed XML: 153 annunci, 0 BI (solo stage) (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Stellantis (uffici Milano) | `jobs.groupe-psa.com` | DA VERIFICARE | ATS non determinato. |
-| BMW Italia | SuccessFactors classico (`career5.successfactors.eu/careers?company=bmwag`) | DA VERIFICARE |  |
-| Volvo Car Italia | SuccessFactors classico (`career55.sapsf.eu/careers?company=volvoinfor`) | DA VERIFICARE |  |
+| BMW Italia | SuccessFactors classico (`career5.successfactors.eu/careers?company=bmwag`) | FUNZIONA | Feed XML: 280 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
+| Volvo Car Italia | SuccessFactors classico (`career55.sapsf.eu/careers?company=volvoinfor`) | FUNZIONA | Feed XML: 371 annunci (feed `career?company=...&career_ns=job_listing_summary&resultType=XML`). |
 | Alstom Italia | SuccessFactors classico (`career5.successfactors.eu/careers?company=ALSTOM`) | DA VERIFICARE |  |
 | ATM Milano | SuccessFactors classico (`career2.successfactors.eu/careers?company=aziendatra`) | DA VERIFICARE |  |
 | ABB Italia | `careers.abb`, percorso `/global/it/job/` | DA VERIFICARE | Probabile Phenom (non verificato). |
