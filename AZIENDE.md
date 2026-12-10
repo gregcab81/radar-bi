@@ -204,3 +204,13 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 | Bauli, Fileni, ENAV | Intervieweb | NON GESTITO | |
 | Schneider Electric, SAME Deutz-Fahr | iCIMS, Workable | NON GESTITO | |
 | Altri (Eataly, Conad, Verallia, Neos, Inter, Starhotels, Emirates, Ferrarelle, Sapio, Amadori, ecc.) | portali propri | NON GESTITO | |
+
+## Quarto elenco (10/12)
+| Azienda | Sistema | Stato | Note |
+|---|---|---|---|
+| Disney | Phenom (`join.disneycareers.com`, `TWNTWDUS`) | FUNZIONA | 177 grezzi, 1 dopo il filtro, 19 fuori Europa. |
+| Idealista, Fyul | Teamtailor (RSS) | FUNZIONA | 1 e 4 annunci dopo il filtro. |
+| Rocco Forte, Volotea, Cortilia, Il Santagostino, up2you, Unobravo, Tecnica, Juventus | Teamtailor (RSS) | FUNZIONA | Nessun titolo BI. |
+| easyJet, Qatar Airways | Taleo | DA VERIFICARE | La ricerca REST risponde HTTP 400: il corpo della richiesta va corretto. |
+| Netflix | Eightfold (`explore.jobs.netflix.net`) | DA VERIFICARE | HTTP 403 dall'API. |
+| Bauli, Fileni, ENAV | Intervieweb | DA VERIFICARE | Pagine dietro schermata di accesso. |
