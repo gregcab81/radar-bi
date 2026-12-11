@@ -226,7 +226,7 @@ COMPANIES = [
     {"name": "Saint-Gobain Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Eni", "country": "IT", "ats": "altro", "token": None},
     {"name": "MSC", "domain": "msc.com", "country": "CH", "ats": "cornerstone", "token": "msc.csod.com", "cs_site": 4, "remote_required": False},
-    {"name": "Edison", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Edison", "country": "IT", "ats": "joinus", "token": "edison.join-us.it", "jus_api": "https://edison-erec-apiservice.hcms.it/api/cur/erecruiting/caricagrigliapubblicazioni", "jus_key": "54494d506f7274616c45787452656372", "remote_required": False},
     {"name": "WindTre", "country": "IT", "ats": "altro", "token": None},
     {"name": "RCS MediaGroup", "country": "IT", "ats": "altro", "token": None},
     {"name": "Carrefour Italia", "country": "IT", "ats": "altro", "token": None},
@@ -1489,6 +1489,65 @@ def fetch_company(company):
                                     f"https://{host}/ux/ats/careersite/{sid}/home/requisition/{jid}?c={corp}",
                                     posted if re.match(r"\d{4}-\d\d-\d\d", posted) else "", bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid))
                 if len(rows) < 25 or page_no * 25 >= (dd.get("totalCount") or 10**9):
+                    break
+            return out
+
+        if company["ats"] == "joinus":
+            # join-us.it (HCMS): l'app web chiama un'API JSON con chiave pubblica nell'intestazione (`x-api-key`, la stessa del sito)
+            host = token
+            hdr = {"Accept": "application/json", "Content-Type": "application/json", "User-Agent": BROWSER_UA,
+                   "Origin": f"https://{host}", "Referer": f"https://{host}/", "x-api-key": company["jus_key"], "x-api-lang": "IT"}
+            out, seen_ids = [], set()
+
+            def pick(d, names):
+                low = {k.lower(): v for k, v in d.items()}
+                for n in names:
+                    v = low.get(n.lower())
+                    if v not in (None, "", []):
+                        return v
+                return ""
+
+            for page_no in range(1, 61):
+                body = json.dumps({"PageNumber": page_no, "RecordsPerPage": 50, "CategoriaID": None, "GiorniPubblicazione": None, "Keyword": None,
+                                   "SedeID": None, "SocietaID": None, "ModalitaLavoro": None, "PersonasProfile": None,
+                                   "EsperienzaRichiesta": [], "TitoloDiStudioID": None}).encode()
+                req = urllib.request.Request(company["jus_api"], data=body, headers=hdr)
+                with open_with_retry(req) as resp:
+                    data = json.load(resp)
+                rows = None
+                if isinstance(data, list):
+                    rows = data
+                else:
+                    stack = [data]
+                    while stack and rows is None:
+                        cur = stack.pop(0)
+                        for k, v in (cur.items() if isinstance(cur, dict) else []):
+                            if isinstance(v, list) and v and isinstance(v[0], dict):
+                                rows = v
+                                break
+                            if isinstance(v, dict):
+                                stack.append(v)
+                if not rows:
+                    if page_no == 1:
+                        raise RuntimeError("join-us: nessun elenco nella risposta, chiavi: " + ",".join(list(data)[:10] if isinstance(data, dict) else []))
+                    break
+                if page_no == 1:
+                    WARNINGS.append(f"join-us {company['name']}: campi del primo annuncio: " + ",".join(list(rows[0])[:30]))
+                for r in rows:
+                    jid = str(pick(r, ["PubblicazioneID", "AnnuncioID", "ID", "Id", "IDPubblicazione"]))
+                    if not jid or jid in seen_ids:
+                        continue
+                    seen_ids.add(jid)
+                    title = pick(r, ["Titolo", "TitoloPubblicazione", "TitoloAnnuncio", "Descrizione", "Posizione", "Title"])
+                    loc = pick(r, ["Sede", "SedeDescrizione", "Localita", "Luogo", "DescrizioneSede", "Citta"])
+                    if isinstance(loc, list):
+                        loc = ", ".join(str(x.get("Descrizione") or x.get("Nome") or x) if isinstance(x, dict) else str(x) for x in loc)
+                    date = str(pick(r, ["DataPubblicazione", "DataInizioPubblicazione", "Data"]))[:10]
+                    mode = parse_mode(str(pick(r, ["ModalitaLavoro", "ModalitaLavoroDescrizione"])))
+                    out.append(norm(company, str(title), str(loc), f"https://{host}/advert/{jid}",
+                                    date if re.match(r"\d{4}-\d\d-\d\d", date) else "", bool(REMOTE_RE.search(str(loc))),
+                                    req_id=jid, ats_id=jid, mode=mode))
+                if len(rows) < 50:
                     break
             return out
 
