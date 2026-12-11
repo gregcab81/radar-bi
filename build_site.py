@@ -1539,14 +1539,14 @@ def fetch_company(company):
                         continue
                     seen_ids.add(jid)
                     title = pick(r, ["Titolo", "TitoloPubblicazione", "TitoloAnnuncio", "Descrizione", "Posizione", "Title"])
-                    loc = pick(r, ["Sede", "SedeDescrizione", "Localita", "Luogo", "DescrizioneSede", "Citta"])
+                    loc = pick(r, ["Sedi", "Sede", "SedeDescrizione", "Localita", "Luogo", "DescrizioneSede", "Citta"])
                     if isinstance(loc, list):
-                        loc = ", ".join(str(x.get("Descrizione") or x.get("Nome") or x) if isinstance(x, dict) else str(x) for x in loc)
+                        loc = "; ".join(", ".join(str(v) for v in x.values() if isinstance(v, str) and v)[:80] if isinstance(x, dict) else str(x) for x in loc[:4])
                     date = str(pick(r, ["DataPubblicazione", "DataInizioPubblicazione", "Data"]))[:10]
                     mode = parse_mode(str(pick(r, ["ModalitaLavoro", "ModalitaLavoroDescrizione"])))
                     out.append(norm(company, str(title), str(loc), f"https://{host}/advert/{jid}",
                                     date if re.match(r"\d{4}-\d\d-\d\d", date) else "", bool(REMOTE_RE.search(str(loc))),
-                                    req_id=jid, ats_id=jid, mode=mode))
+                                    req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
                     break
             return out
