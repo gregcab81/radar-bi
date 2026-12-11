@@ -1960,6 +1960,7 @@ input[type=text]{flex:1;min-width:200px;background:#151a26;border:1px solid #232
 input[type=text]::placeholder{color:#5d6781}
 label{font-size:12px;color:#9aa3b8;display:flex;gap:6px;align-items:center;cursor:pointer}
 .scroll{overflow:auto;max-height:calc(100vh - 135px)}
+main{padding-bottom:12px}
 .cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 34px;gap:10px;align-items:center}
 .scroll .cols{min-width:1420px}
 .head{position:sticky;top:0;z-index:5;background:#0b0e14;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7590;padding:8px 10px;border-bottom:1px solid #1c2230}
@@ -2095,6 +2096,18 @@ function addGone(){
   const have = new Set(JOBS.map(j => j._k));
   Object.keys(STATE).forEach(k => { const e = STATE[k]; if (e && e.st && e.snap && !have.has(k)) JOBS.push(Object.assign({}, e.snap, {_k: k, gone: true})); });
 }
+// una sola barra di scorrimento: la tabella occupa lo spazio fino al fondo della finestra (sotto resta la riga delle aziende senza feed)
+function fitTable(){
+  const sc = document.querySelector(".scroll"); if(!sc) return;
+  const de = document.documentElement, dt = document.querySelector("main details");
+  de.style.overflowY = ""; sc.style.maxHeight = "";
+  const top = sc.getBoundingClientRect().top + window.scrollY;
+  const below = de.scrollHeight - (top + sc.offsetHeight);
+  const h = window.innerHeight - top - below - 2;
+  if(h > 240){ sc.style.maxHeight = h + "px"; if(!(dt && dt.open)) de.style.overflowY = "hidden"; }
+}
+window.addEventListener("resize", fitTable); window.addEventListener("load", fitTable);
+document.addEventListener("toggle", fitTable, true);
 const q = document.getElementById("q"), p = document.getElementById("p"), list = document.getElementById("list");
 const F = {country: "", company: "", level: "", mode: "", ral: "", stato: ""};
 const regionNames = (() => { try { return new Intl.DisplayNames(["it"], {type: "region"}); } catch (e) { return null; } })();
@@ -2186,6 +2199,7 @@ function render(){
       '<button type="button" class="hide" title="' + (e.h ? 'Ripristina' : 'Nascondi') + '">' + (e.h ? '&#8617;' : '&#10005;') + '</button>' +
       '</div>' + trk(e, j) + places + '</div>';
   }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
+  fitTable();
 }
 const jobOf = el => { const k = el.closest(".card").dataset.k; return JOBS.find(j => j._k === k); };
 list.onchange = e => {
