@@ -208,6 +208,71 @@ COMPANIES = [
     {"name": "ENAV", "domain": "enav.it", "country": "IT", "ats": "sitemap_jobs", "token": "enav.intervieweb.it", "sitemap": "", "index_html": ["https://enav.intervieweb.it/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
     {"name": "Fileni", "domain": "fileni.it", "country": "IT", "ats": "sitemap_jobs", "token": "zinrec.intervieweb.it", "sitemap": "", "index_html": ["https://zinrec.intervieweb.it/fileni/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
     {"name": "Bauli", "domain": "bauli.it", "country": "IT", "ats": "sitemap_jobs", "token": "inrecruiting.intervieweb.it", "sitemap": "", "index_html": ["https://inrecruiting.intervieweb.it/bauli/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
+    {"name": "Aviapartner Italia", "domain": "aviapartner.aero", "country": "BE", "ats": "recruitee", "token": "jobs.aviapartner.aero", "remote_required": False},
+    {"name": "Beretta Holding", "domain": "berettaholding.com", "country": "IT", "ats": "adp", "token": "workforcenow.adp.com", "adp_cid": "b657ab8e-abed-48cd-a667-fb76db90b5b6", "adp_ccid": "708147819_3012", "remote_required": False},
+    {"name": "Mercedes-Benz Italia", "domain": "mercedes-benz.it", "country": "DE", "ats": "taleo", "token": "tas-daimler.taleo.net", "section": "ex", "remote_required": False},
+    {"name": "Reckitt Italia", "domain": "reckitt.com", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "reckittb01", "remote_required": False},
+    {"name": "Alstom Italia", "domain": "alstom.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "ALSTOM", "remote_required": False},
+    {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "aziendatra", "remote_required": False},
+    {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "remote_required": False},
+    {"name": "Henkel Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Moncler", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Safilo", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Stellantis (uffici Milano)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Iveco Group", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Hitachi Rail Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Saint-Gobain Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Eni", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Edison", "country": "IT", "ats": "altro", "token": None},
+    {"name": "WindTre", "country": "IT", "ats": "altro", "token": None},
+    {"name": "RCS MediaGroup", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Carrefour Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Google Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Oracle Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Fresenius Kabi Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Lilly Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Gruppo CAP", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Fiamm Energy", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Sol Group", "country": "IT", "ats": "altro", "token": None},
+    {"name": "LVMH Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Bulgari (uffici Milano)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Star (Gruppo Agrolimen)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Ferrarelle", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Eataly", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Conad / Coop Lombardia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Verallia Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Amer Sports Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Golden Goose", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Intersport Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Mandarin Oriental Milano", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Belmond Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Starhotels", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Neos", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Lufthansa Group Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Emirates Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Swissport Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "DAZN Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Sapio Group", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Bending Spoons", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Casavo", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Immobiliare.it", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Schneider Electric Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Italcementi (Heidelberg Materials)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Siad", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Coesia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Amadori", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Dainese", "country": "IT", "ats": "altro", "token": None},
+    {"name": "BasicNet (Kappa)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Bluserena Hotels & Resorts", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Aeroitalia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Open Fiber", "country": "IT", "ats": "altro", "token": None},
+    {"name": "jethr", "country": "IT", "ats": "altro", "token": None},
+    {"name": "accuracy", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Auxiell", "country": "IT", "ats": "altro", "token": None},
+    {"name": "caffeina", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Vinted", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Air France-KLM Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lindt & Sprüngli", "domain": "lindt.it", "country": "CH", "ats": "workday", "token": "lindtspruengli", "host": "lindtspruengli.wd103.myworkdayjobs.com", "site": "LindtSpruengliGroupCareers", "remote_required": False},
     {"name": "Nike", "domain": "nike.com", "country": "US", "ats": "workday", "token": "nike", "host": "nike.wd1.myworkdayjobs.com", "site": "nke", "remote_required": False},
@@ -1277,6 +1342,37 @@ def fetch_company(company):
                                 (j.get("updated_at") or "")[:10], REMOTE_RE.search(loc),
                                 req_id=j.get("requisition_id"), text=strip_html(j.get("content")),
                                 ats_id=j.get("id")))
+            return out
+
+        if company["ats"] == "recruitee":
+            # Recruitee: API pubblica `https://<host>/api/offers/` (testo gia' nel feed)
+            data = get_json(f"https://{token}/api/offers/")
+            out = []
+            for o in data.get("offers", []):
+                locs = o.get("locations") or []
+                loc = ", ".join(x for x in (o.get("city"), (locs[0].get("country") if locs else "")) if x) or o.get("location") or ""
+                url = o.get("careers_url") or f"https://{token}/o/{o.get('slug')}"
+                body = strip_html(html.unescape((o.get("description") or "") + " " + (o.get("requirements") or "")))
+                out.append(norm(company, o.get("title"), loc, url, str(o.get("created_at") or o.get("updated_at") or "")[:10],
+                                bool(o.get("remote")) or bool(REMOTE_RE.search(loc)), text=body, ats_id=o.get("id") or o.get("slug")))
+            return out
+
+        if company["ats"] == "adp":
+            # ADP Workforce Now (career center): elenco pubblico delle requisition; `adp_cid` e `adp_ccid` dall'indirizzo della pagina
+            data = get_json("https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions"
+                            f"?cid={company['adp_cid']}&ccId={company['adp_ccid']}&lang=en_US&$top=200")
+            out = []
+            for r in data.get("jobRequisitions", []):
+                locs = r.get("requisitionLocations") or []
+                addr = (locs[0].get("address") or {}) if locs else {}
+                loc = ", ".join(x for x in (addr.get("cityName"), (addr.get("countryCode") or {}).get("shortName") if isinstance(addr.get("countryCode"), dict) else addr.get("countryCode")) if x)
+                date = ""
+                for f in (r.get("customFieldGroup") or {}).get("dateFields", []):
+                    if (f.get("nameCode") or {}).get("codeValue") == "PostingDate":
+                        date = str(f.get("dateValue") or "")[:10]
+                out.append(norm(company, r.get("requisitionTitle"), loc,
+                                f"https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid={company['adp_cid']}&ccId={company['adp_ccid']}&lang=en_US&selectedMenuKey=CurrentOpenings&jobId={r.get('clientRequisitionID') or ''}",
+                                date, bool(REMOTE_RE.search(loc)), req_id=str(r.get("clientRequisitionID") or r.get("itemID") or ""), ats_id=r.get("itemID")))
             return out
 
         if company["ats"] == "careerpuck":
