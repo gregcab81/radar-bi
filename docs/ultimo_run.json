@@ -1,8 +1,8 @@
 {
- "eseguito_utc": "2026-12-11 15:52",
+ "eseguito_utc": "2026-12-11 16:06",
  "annunci_totali": 349,
  "annunci_con_power_bi": 103,
- "annunci_con_ral": 50,
+ "annunci_con_ral": 51,
  "cambi_bce": {
   "data": "2026-12-11",
   "valute": 29
@@ -97,9 +97,9 @@
    "fuori_europa": 0
   },
   "ABB": {
-   "grezzi": 321,
+   "grezzi": 322,
    "dopo_filtro": 6,
-   "fuori_europa": 11
+   "fuori_europa": 12
   },
   "Legrand": {
    "grezzi": 132,
@@ -137,7 +137,7 @@
    "fuori_europa": 0
   },
   "Dell Technologies": {
-   "grezzi": 217,
+   "grezzi": 216,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
@@ -157,7 +157,7 @@
    "fuori_europa": 13
   },
   "Kering": {
-   "grezzi": 243,
+   "grezzi": 245,
    "dopo_filtro": 13,
    "fuori_europa": 0
   },
@@ -177,12 +177,12 @@
    "fuori_europa": 4
   },
   "Roche": {
-   "grezzi": 290,
+   "grezzi": 291,
    "dopo_filtro": 21,
    "fuori_europa": 9
   },
   "Cisco": {
-   "grezzi": 253,
+   "grezzi": 267,
    "dopo_filtro": 1,
    "fuori_europa": 11
   },
@@ -287,7 +287,7 @@
    "fuori_europa": 8
   },
   "Gilead": {
-   "grezzi": 313,
+   "grezzi": 303,
    "dopo_filtro": 3,
    "fuori_europa": 14
   },
@@ -332,7 +332,7 @@
    "fuori_europa": 0
   },
   "Boehringer Ingelheim": {
-   "grezzi": 642,
+   "grezzi": 641,
    "dopo_filtro": 6,
    "fuori_europa": 9
   },
@@ -429,7 +429,7 @@
   "AbbVie": {
    "grezzi": 691,
    "dopo_filtro": 1,
-   "fuori_europa": 24
+   "fuori_europa": 25
   },
   "Kiabi": {
    "grezzi": 11,
@@ -477,7 +477,7 @@
    "fuori_europa": 1
   },
   "Heineken": {
-   "grezzi": 192,
+   "grezzi": 191,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -502,7 +502,7 @@
    "fuori_europa": 2
   },
   "Prada Group (con Versace)": {
-   "grezzi": 262,
+   "grezzi": 263,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -527,7 +527,7 @@
    "fuori_europa": 0
   },
   "BMW": {
-   "grezzi": 280,
+   "grezzi": 279,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
@@ -577,7 +577,7 @@
    "fuori_europa": 0
   },
   "Micron": {
-   "grezzi": 296,
+   "grezzi": 292,
    "dopo_filtro": 0,
    "fuori_europa": 12
   },
@@ -667,7 +667,7 @@
    "fuori_europa": 0
   },
   "Henkel Italia": {
-   "grezzi": 1038,
+   "grezzi": 1042,
    "dopo_filtro": 15,
    "fuori_europa": 3
   },
@@ -677,7 +677,7 @@
    "fuori_europa": 0
   },
   "MSC": {
-   "grezzi": 146,
+   "grezzi": 145,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -692,7 +692,7 @@
    "fuori_europa": 0
   },
   "Fresenius Kabi Italia": {
-   "grezzi": 3014,
+   "grezzi": 3013,
    "dopo_filtro": 6,
    "fuori_europa": 0
   },
@@ -772,7 +772,7 @@
    "fuori_europa": 0
   },
   "Adidas": {
-   "grezzi": 927,
+   "grezzi": 928,
    "dopo_filtro": 6,
    "fuori_europa": 0
   },
@@ -812,7 +812,7 @@
    "fuori_europa": 0
   },
   "Tetra Pak": {
-   "grezzi": 204,
+   "grezzi": 202,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -897,7 +897,7 @@
    "fuori_europa": 0
   },
   "Four Seasons": {
-   "grezzi": 202,
+   "grezzi": 212,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
@@ -1017,7 +1017,7 @@
    "fuori_europa": 0
   },
   "Disney": {
-   "grezzi": 179,
+   "grezzi": 177,
    "dopo_filtro": 1,
    "fuori_europa": 19
   },
@@ -1502,7 +1502,7 @@
     "Senior Principal Signal Integrity Engineer",
     "Consultant, Technical Program Management - AI Development & Agent Ops"
    ],
-   "altri_totale": 216
+   "altri_totale": 215
   },
   "Dolce & Gabbana": {
    "titoli_bi_scartati": [],
@@ -1652,33 +1652,33 @@
     "BI Engineer [fuori Europa: Toronto, Ontario, Canada]"
    ],
    "altri_titoli_esempi": [
-    "Storeroom Clerk",
-    "Turndown Attendant",
-    "Front Desk Receptionist - Part Time",
-    "Banquet House Attendant",
-    "Overnight Bell Attendant",
-    "In Room Dining Manager",
-    "Assistant Front Office Manager",
-    "Massage Therapist (Part-Time)",
+    "Director of Finance",
+    "Massage Therapist - Part-Time",
+    "Assistant Director of Housekeeping",
+    "Assistant Director of Food and Beverage",
+    "Commercial Director",
+    "Hair Stylist",
+    "Food & Beverage Supervisor",
+    "Housekeeping Supervisor",
+    "Food & Beverage Assistant Manager",
+    "Cook 2 for Auro",
+    "Truss Cook 3",
+    "Part-Time Turndown Attendant",
+    "CAMPO Pool Restaurant and Banquets - Cook 2",
+    "Overnight Guest Relations Agent",
+    "Maintenance/Engineer 1 (experienced)",
+    "Front Desk Agent",
+    "Luxury Hotel Sales Manager",
+    "Learning and Development Manager",
+    "Guestroom Attendant - San Francisco, Market Street-3",
+    "Guestroom Attendant",
+    "Guestroom Attendant - San Francisco, Market Street",
+    "MKT Bartender (Union Extra/On-Call)",
     "Security Officer (On-Call)",
-    "On-Call Bartender - Sky High",
-    "Sky High Cook 3",
-    "Assistant Director of Technology Innovation & Data",
-    "Chef de Cuisine (Banquets/In-Room Dining)",
-    "Vernick Coffee Bar Barista",
-    "Overnight Bell Attendant",
-    "O/C Overnight Bell Attendant",
-    "Cook 2 Butcher",
-    "In-Room Dining Server",
-    "Pastry Cook",
-    "Sky High Server Assistant",
-    "Private Bar Attendant",
-    "Credit Manager",
-    "IRD/Banquet Cook 2",
-    "Storeroom Clerk",
-    "Sky High Cook 1"
+    "Bell Attendant - San Francisco",
+    "Director of Revenue & Yield"
    ],
-   "altri_totale": 201
+   "altri_totale": 211
   },
   "GE HealthCare": {
    "titoli_bi_scartati": [
@@ -2395,8 +2395,8 @@
     "Senior/Staff Engineer – Package Health Analytics [fuori Europa: Taichung City,TW]",
     "Senior/Staff Engineer – Package Health Analytics [fuori Europa: Taichung City,TW]",
     "PE Analytics [fuori Europa: Kanagawa Prefecture,JP]",
-    "Staff/Senior Engineer -Package Health System and Analytics [fuori Europa: SG]",
     "Principal Product Engineer (AI/ML & Advanced Data Analytics Lead),  Heterogeneous Integration Group(HIG), High Bandwidth Memory (HBM) Product Engineering [fuori Europa: SG]",
+    "Staff/Senior Engineer -Package Health System and Analytics [fuori Europa: SG]",
     "Senior Director, ITP AI Data Platform and Infrastructure [fuori Europa: San Jose, CA, US]"
    ],
    "altri_titoli_esempi": [
@@ -2410,8 +2410,8 @@
     "Staff Business Development Manager",
     "Staff Sales Business Planning Analyst",
     "Learning Systems and Business Integration Lead",
-    "Senior Business Analyst",
     "Staff/Principal Business Analyst",
+    "Senior Business Analyst",
     "Lead Business Process Analyst",
     "New College Grad - Integrated Business Planning (IBP)",
     "Sr. Principal, Corporate Business Development",
@@ -2426,7 +2426,7 @@
     "Senior/Staff Engineer, Global Chemical Coordinator",
     "Senior I4.0 Product Owner"
    ],
-   "altri_totale": 282
+   "altri_totale": 278
   },
   "Moncler": {
    "titoli_bi_scartati": [],
@@ -3018,7 +3018,7 @@
     "Customs Analyst",
     "Denton Planning and Logistics Internship"
    ],
-   "altri_totale": 204
+   "altri_totale": 202
   },
   "Tod's Group": {
    "titoli_bi_scartati": [],
@@ -3208,11 +3208,11 @@
  "avvisi": [
   "Leroy Merlin: sitemap con 201 indirizzi, 76 sono annunci, nessuno con titolo BI",
   "Zegna Group: sitemap con 66 indirizzi, 65 sono annunci, nessuno con titolo BI",
-  "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
   "Lactalis Italia: sitemap con 32 indirizzi, 32 sono annunci, nessuno con titolo BI",
+  "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
   "Italgas: il feed XML non contiene annunci",
-  "Humanitas: il feed XML non contiene annunci",
   "Esselunga: il feed XML non contiene annunci",
+  "Humanitas: il feed XML non contiene annunci",
   "Decathlon Italia: sitemap con 83 indirizzi, 81 sono annunci, nessuno con titolo BI",
   "SEA Aeroporti di Milano: sitemap con 1180 indirizzi, 7 sono annunci, nessuno con titolo BI",
   "Saipem: sitemap con 1180 indirizzi, 46 sono annunci, nessuno con titolo BI",
@@ -3223,26 +3223,26 @@
   "Reckitt Italia: il feed XML non contiene annunci",
   "Alstom Italia: il feed XML non contiene annunci",
   "ATM Milano: il feed XML non contiene annunci",
-  "join-us WindTre: campi del primo annuncio: Id,Titolo,Descrizione,IdSocieta,Data,Sedi,Posizione,HaImmagine,IsCandidato,ModalitaLavoro,IsPreferita,PersonasProfile",
-  "kundenheimat Fresenius Kabi Italia: campi del primo annuncio: id,title,url,businessSegment,location,bookmarkId | {\"id\": \"b5bef545-1c5e-54be-a9a1-7fef200ac933\", \"title\": \"Filling Operator I\", \"url\": \"/job-detail/b2bdd888-7817-55d6-91b1-8055e02ff79f/filling-operator-i\", \"businessSegment\": \"FRESENIUS_KABI\", \"location\": \"Wilson, US\", \"bookmarkId\": \"WyJKIiwiYjJiZGQ4ODgtNzgxNy01NWQ2LTkxYjEtODA1NWUwMmZmNzlmIiwiZW4tVVMiXQ==\"}",
-  "join-us Edison: campi del primo annuncio: Id,Titolo,Descrizione,IdSocieta,IdCategoria,Data,Sedi,Posizione,HaImmagine,IsCandidato,ModalitaLavoro,IsPreferita,PersonasProfile",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_FRANCE: 10 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 4 annunci",
-  "Wizz Air: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
+  "join-us WindTre: campi del primo annuncio: Id,Titolo,Descrizione,IdSocieta,Data,Sedi,Posizione,HaImmagine,IsCandidato,ModalitaLavoro,IsPreferita,PersonasProfile",
+  "join-us Edison: campi del primo annuncio: Id,Titolo,Descrizione,IdSocieta,IdCategoria,Data,Sedi,Posizione,HaImmagine,IsCandidato,ModalitaLavoro,IsPreferita,PersonasProfile",
+  "kundenheimat Fresenius Kabi Italia: campi del primo annuncio: id,title,url,businessSegment,location,bookmarkId | {\"id\": \"a6d65a8b-77a7-58a8-980b-bc739e66834a\", \"title\": \"Filling Operator I\", \"url\": \"/job-detail/1199d5a2-d894-5583-9a14-b687aeceafe6/filling-operator-i\", \"businessSegment\": \"FRESENIUS_KABI\", \"location\": \"Wilson, US\", \"bookmarkId\": \"WyJKIiwiMTE5OWQ1YTItZDg5NC01NTgzLTlhMTQtYjY4N2FlY2VhZmU2IiwiZW4tVVMiXQ==\"}",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 12 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
+  "Wizz Air: il feed XML non contiene annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_POLAND: 13 annunci",
   "Zignago Vetro: sitemap con 17 indirizzi, 17 sono annunci, nessuno con titolo BI",
   "Gruppo Veronesi (AIA): sitemap con 12 indirizzi, 12 sono annunci, nessuno con titolo BI",
-  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
   "Gruppo SAVE: sitemap con 31 indirizzi, 8 sono annunci, nessuno con titolo BI",
+  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
   "Giovanni Rana: sitemap con 3 indirizzi, 3 sono annunci, nessuno con titolo BI",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
   "Autostrade per l'Italia: il feed XML non contiene annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_IRELAND: 3 annunci",
   "Trenord: sitemap con 7 indirizzi, 5 sono annunci, nessuno con titolo BI",
   "Cremonini / Inalca: sitemap con 20 indirizzi, 20 sono annunci, nessuno con titolo BI",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_POLAND: 13 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_IRELAND: 3 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SWEDEN: 5 annunci"
  ],
  "errori_feed": {
@@ -3255,18 +3255,13 @@
   "Microsoft": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "Bayer: HTTP Error 429: Too Many Requests",
-  "Bracco: HTTP Error 429: Too Many Requests",
-  "Bayer: HTTP Error 429: Too Many Requests",
-  "Fastweb + Vodafone: HTTP Error 429: Too Many Requests",
   "Gilead: HTTP Error 429: Too Many Requests",
+  "Bayer: HTTP Error 429: Too Many Requests",
   "Richemont: HTTP Error 429: Too Many Requests",
-  "Bayer: dettaglio saltato (troppi 429 consecutivi)",
-  "Bayer: HTTP Error 429: Too Many Requests",
   "Prysmian: HTTP Error 429: Too Many Requests",
-  "Gilead: HTTP Error 429: Too Many Requests",
-  "Richemont: HTTP Error 429: Too Many Requests"
+  "Bayer: HTTP Error 429: Too Many Requests",
+  "Richemont: HTTP Error 429: Too Many Requests",
+  "Bayer: HTTP Error 429: Too Many Requests"
  ],
- "errori_dettaglio_totali": 12
+ "errori_dettaglio_totali": 7
 }
