@@ -434,6 +434,8 @@ ISO_COUNTRIES = EUROPE | set(
 
 def guess_country(location, fallback="", iso=False):
     """Paese dalla localita'. iso=True: accetta anche il codice a due lettere finale (", US", ", GB")."""
+    if re.search(r"\b(?:prague|praha)\b", location or "", re.IGNORECASE):   # sedi di Praga con codice paese errato (es. "Prague, GB")
+        return "CZ"
     if iso:
         bare = (location or "").strip().upper()
         if re.fullmatch(r"[A-Z]{2}", bare) and bare in ISO_COUNTRIES:   # sede che e' solo il codice paese (es. "SG")
