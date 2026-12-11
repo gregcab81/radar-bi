@@ -1460,7 +1460,7 @@ def fetch_company(company):
             hdr = {"Authorization": "Bearer " + tk.group(1), "Content-Type": "application/json", "Accept": "application/json",
                    "User-Agent": BROWSER_UA, "Origin": f"https://{host}", "Referer": f"https://{host}/"}
             out, seen_ids = [], set()
-            for page_no in range(1, 41):
+            for page_no in range(1, 121):
                 body = json.dumps({"careerSiteId": sid, "careerSitePageId": sid, "pageNumber": page_no, "pageSize": 25, "cultureId": 1,
                                    "searchText": "", "cultureName": "en-US", "states": [], "countryCodes": [], "cities": [],
                                    "placeID": "", "radius": None, "postingsWithinDays": None, "customFieldCheckboxKeys": [],
@@ -1715,7 +1715,15 @@ def fetch_text(job):
                     raise
         elif job["ats"] == "phenom":
             # pagina dell'annuncio: il testo e' nel codice della pagina (JSON dei dati), qui basta per Power BI e RAL
-            return strip_html(get_text(job["detail_url"], ua=BROWSER_UA, limit=600_000))
+            raw = get_text(job["detail_url"], ua=BROWSER_UA, limit=600_000)
+            parts = []
+            for m in re.finditer(r'"(?:description|jobDescription|responsibilities|qualifications|jobSummary)"\s*:\s*"((?:[^"\\]|\\.)*)"', raw):
+                try:
+                    parts.append(json.loads('"' + m.group(1) + '"'))
+                except ValueError:
+                    parts.append(m.group(1))
+            # i dati sono dentro blocchi <script>, che strip_html scarta: si leggono i campi di descrizione dal JSON
+            return strip_html(" ".join(parts)) if parts else strip_html(raw)
         else:
             data = get_json(job["detail_url"], ua=BROWSER_UA if job["ats"] in ("oracle", "eightfold") else "bi-job-board/1.0")
         if job["ats"] == "oracle":
@@ -2244,7 +2252,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 10 if job["ats"] == "smartrecruiters" else 9  # v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 11 if job["ats"] == "smartrecruiters" else 10  # v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
