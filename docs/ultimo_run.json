@@ -1,38 +1,38 @@
 {
- "eseguito_utc": "2026-12-10 22:21",
+ "eseguito_utc": "2026-12-11 10:10",
  "annunci_totali": 324,
- "annunci_con_power_bi": 99,
- "annunci_con_ral": 31,
+ "annunci_con_power_bi": 100,
+ "annunci_con_ral": 30,
  "cambi_bce": {
   "data": "2026-12-10",
   "valute": 29
  },
- "annunci_senza_paese": 66,
+ "annunci_senza_paese": 65,
  "modalita_lavoro": {
-  "n.d.": 140,
-  "Hybrid": 129,
+  "n.d.": 135,
+  "Hybrid": 132,
   "Onsite": 46,
-  "Remote": 9
+  "Remote": 11
  },
  "modalita_fonte": {
-  "testo": 78,
-  "ATS": 105,
+  "testo": 82,
+  "ATS": 106,
   "località": 1
  },
  "ibridi_con_giorni": 9,
  "per_azienda": {
   "LEGO": {
-   "grezzi": 69,
-   "dopo_filtro": 4,
+   "grezzi": 68,
+   "dopo_filtro": 3,
    "fuori_europa": 0
   },
   "Mondelez": {
-   "grezzi": 179,
+   "grezzi": 183,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
   "Mars": {
-   "grezzi": 157,
+   "grezzi": 158,
    "dopo_filtro": 2,
    "fuori_europa": 13
   },
@@ -43,8 +43,8 @@
   },
   "Sanofi": {
    "grezzi": 25,
-   "dopo_filtro": 9,
-   "fuori_europa": 16
+   "dopo_filtro": 12,
+   "fuori_europa": 13
   },
   "Baxter": {
    "grezzi": 4,
@@ -52,9 +52,9 @@
    "fuori_europa": 0
   },
   "Abbott": {
-   "grezzi": 25,
-   "dopo_filtro": 2,
-   "fuori_europa": 21
+   "grezzi": 27,
+   "dopo_filtro": 3,
+   "fuori_europa": 22
   },
   "Leroy Merlin": {
    "grezzi": 0,
@@ -78,8 +78,8 @@
   },
   "Siemens": {
    "grezzi": 26,
-   "dopo_filtro": 16,
-   "fuori_europa": 10
+   "dopo_filtro": 12,
+   "fuori_europa": 14
   },
   "Coca-Cola HBC": {
    "grezzi": 4,
@@ -87,7 +87,7 @@
    "fuori_europa": 2
   },
   "Chiesi": {
-   "grezzi": 126,
+   "grezzi": 124,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
@@ -97,7 +97,7 @@
    "fuori_europa": 0
   },
   "ABB": {
-   "grezzi": 324,
+   "grezzi": 319,
    "dopo_filtro": 6,
    "fuori_europa": 11
   },
@@ -112,7 +112,7 @@
    "fuori_europa": 0
   },
   "Amazon": {
-   "grezzi": 229,
+   "grezzi": 228,
    "dopo_filtro": 17,
    "fuori_europa": 0
   },
@@ -137,7 +137,7 @@
    "fuori_europa": 0
   },
   "Dell Technologies": {
-   "grezzi": 219,
+   "grezzi": 215,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -147,17 +147,17 @@
    "fuori_europa": 0
   },
   "AstraZeneca": {
-   "grezzi": 260,
+   "grezzi": 258,
    "dopo_filtro": 5,
-   "fuori_europa": 19
+   "fuori_europa": 18
   },
   "Vodafone": {
-   "grezzi": 225,
-   "dopo_filtro": 17,
+   "grezzi": 230,
+   "dopo_filtro": 18,
    "fuori_europa": 13
   },
   "Kering": {
-   "grezzi": 248,
+   "grezzi": 242,
    "dopo_filtro": 12,
    "fuori_europa": 0
   },
@@ -172,22 +172,22 @@
    "fuori_europa": 0
   },
   "Estée Lauder": {
-   "grezzi": 207,
+   "grezzi": 210,
    "dopo_filtro": 0,
    "fuori_europa": 4
   },
   "Roche": {
-   "grezzi": 289,
+   "grezzi": 290,
    "dopo_filtro": 21,
-   "fuori_europa": 7
+   "fuori_europa": 8
   },
   "Cisco": {
-   "grezzi": 257,
+   "grezzi": 271,
    "dopo_filtro": 0,
-   "fuori_europa": 10
+   "fuori_europa": 11
   },
   "GE HealthCare": {
-   "grezzi": 269,
+   "grezzi": 262,
    "dopo_filtro": 1,
    "fuori_europa": 2
   },
@@ -197,27 +197,27 @@
    "fuori_europa": 0
   },
   "Philips": {
-   "grezzi": 286,
-   "dopo_filtro": 1,
+   "grezzi": 284,
+   "dopo_filtro": 0,
    "fuori_europa": 3
   },
   "Novartis": {
-   "grezzi": 178,
+   "grezzi": 176,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
   "Sandoz": {
-   "grezzi": 243,
+   "grezzi": 245,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
   "Pfizer": {
-   "grezzi": 316,
+   "grezzi": 321,
    "dopo_filtro": 0,
    "fuori_europa": 9
   },
   "Bayer": {
-   "grezzi": 249,
+   "grezzi": 253,
    "dopo_filtro": 5,
    "fuori_europa": 0
   },
@@ -227,17 +227,17 @@
    "fuori_europa": 0
   },
   "Takeda": {
-   "grezzi": 390,
+   "grezzi": 388,
    "dopo_filtro": 4,
    "fuori_europa": 11
   },
   "Johnson & Johnson": {
    "grezzi": 400,
-   "dopo_filtro": 6,
-   "fuori_europa": 11
+   "dopo_filtro": 8,
+   "fuori_europa": 10
   },
   "Fastweb + Vodafone": {
-   "grezzi": 33,
+   "grezzi": 27,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -247,7 +247,7 @@
    "fuori_europa": 0
   },
   "Sky": {
-   "grezzi": 34,
+   "grezzi": 33,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -262,12 +262,12 @@
    "fuori_europa": 10
   },
   "Becton Dickinson": {
-   "grezzi": 58,
+   "grezzi": 57,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
   "Medtronic": {
-   "grezzi": 65,
+   "grezzi": 63,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -282,17 +282,17 @@
    "fuori_europa": 2
   },
   "MSD": {
-   "grezzi": 379,
+   "grezzi": 380,
    "dopo_filtro": 2,
-   "fuori_europa": 7
+   "fuori_europa": 8
   },
   "Gilead": {
-   "grezzi": 313,
+   "grezzi": 314,
    "dopo_filtro": 3,
    "fuori_europa": 16
   },
   "Richemont": {
-   "grezzi": 167,
+   "grezzi": 166,
    "dopo_filtro": 5,
    "fuori_europa": 0
   },
@@ -322,7 +322,7 @@
    "fuori_europa": 0
   },
   "BASF": {
-   "grezzi": 535,
+   "grezzi": 532,
    "dopo_filtro": 5,
    "fuori_europa": 7
   },
@@ -342,7 +342,7 @@
    "fuori_europa": 0
   },
   "Zambon": {
-   "grezzi": 15,
+   "grezzi": 13,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -362,7 +362,7 @@
    "fuori_europa": 1
   },
   "Alfasigma": {
-   "grezzi": 94,
+   "grezzi": 95,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -387,22 +387,22 @@
    "fuori_europa": 0
   },
   "Marelli": {
-   "grezzi": 73,
+   "grezzi": 74,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Kimberly-Clark": {
-   "grezzi": 45,
+   "grezzi": 44,
    "dopo_filtro": 0,
    "fuori_europa": 4
   },
   "Haleon": {
-   "grezzi": 34,
+   "grezzi": 33,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Yoox Net-a-Porter": {
-   "grezzi": 19,
+   "grezzi": 18,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -417,7 +417,7 @@
    "fuori_europa": 0
   },
   "Prysmian": {
-   "grezzi": 49,
+   "grezzi": 50,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -427,9 +427,9 @@
    "fuori_europa": 17
   },
   "AbbVie": {
-   "grezzi": 691,
-   "dopo_filtro": 2,
-   "fuori_europa": 25
+   "grezzi": 690,
+   "dopo_filtro": 1,
+   "fuori_europa": 23
   },
   "Kiabi": {
    "grezzi": 11,
@@ -437,7 +437,7 @@
    "fuori_europa": 0
   },
   "Accor": {
-   "grezzi": 23,
+   "grezzi": 20,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -452,12 +452,12 @@
    "fuori_europa": 0
   },
   "Satispay": {
-   "grezzi": 80,
+   "grezzi": 79,
    "dopo_filtro": 7,
    "fuori_europa": 0
   },
   "Qonto": {
-   "grezzi": 63,
+   "grezzi": 62,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -472,12 +472,12 @@
    "fuori_europa": 0
   },
   "Campari": {
-   "grezzi": 91,
+   "grezzi": 92,
    "dopo_filtro": 1,
    "fuori_europa": 1
   },
   "Heineken": {
-   "grezzi": 177,
+   "grezzi": 184,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -487,8 +487,8 @@
    "fuori_europa": 1
   },
   "Nestlé": {
-   "grezzi": 2058,
-   "dopo_filtro": 13,
+   "grezzi": 2040,
+   "dopo_filtro": 12,
    "fuori_europa": 22
   },
   "Pirelli": {
@@ -497,27 +497,27 @@
    "fuori_europa": 0
   },
   "Beiersdorf": {
-   "grezzi": 138,
+   "grezzi": 139,
    "dopo_filtro": 0,
    "fuori_europa": 2
   },
   "Prada Group (con Versace)": {
-   "grezzi": 266,
+   "grezzi": 263,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
   "Coty": {
-   "grezzi": 130,
+   "grezzi": 131,
    "dopo_filtro": 2,
-   "fuori_europa": 2
+   "fuori_europa": 3
   },
   "Dolce & Gabbana": {
-   "grezzi": 102,
+   "grezzi": 103,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "OTB (Diesel)": {
-   "grezzi": 139,
+   "grezzi": 141,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -527,7 +527,7 @@
    "fuori_europa": 0
   },
   "BMW": {
-   "grezzi": 279,
+   "grezzi": 280,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
@@ -537,12 +537,12 @@
    "fuori_europa": 0
   },
   "Tod's Group": {
-   "grezzi": 12,
+   "grezzi": 11,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Volvo Car": {
-   "grezzi": 376,
+   "grezzi": 377,
    "dopo_filtro": 9,
    "fuori_europa": 0
   },
@@ -552,12 +552,12 @@
    "fuori_europa": 0
   },
   "Peroni (Asahi)": {
-   "grezzi": 150,
-   "dopo_filtro": 11,
+   "grezzi": 144,
+   "dopo_filtro": 9,
    "fuori_europa": 0
   },
   "Kraft Heinz": {
-   "grezzi": 213,
+   "grezzi": 215,
    "dopo_filtro": 0,
    "fuori_europa": 20
   },
@@ -572,9 +572,9 @@
    "fuori_europa": 0
   },
   "Micron": {
-   "grezzi": 297,
+   "grezzi": 295,
    "dopo_filtro": 6,
-   "fuori_europa": 7
+   "fuori_europa": 6
   },
   "Lexroom": {
    "grezzi": 59,
@@ -626,8 +626,43 @@
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
+  "Aviapartner Italia": {
+   "grezzi": 58,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "Beretta Holding": {
+   "grezzi": 4,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "Mercedes-Benz Italia": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "Reckitt Italia": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "Alstom Italia": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "ATM Milano": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "EssilorLuxottica Italia": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
   "Lindt & Sprüngli": {
-   "grezzi": 70,
+   "grezzi": 72,
    "dopo_filtro": 0,
    "fuori_europa": 2
   },
@@ -637,14 +672,14 @@
    "fuori_europa": 3
   },
   "Puma": {
-   "grezzi": 330,
+   "grezzi": 332,
    "dopo_filtro": 2,
    "fuori_europa": 2
   },
   "Columbia Sportswear": {
-   "grezzi": 61,
+   "grezzi": 56,
    "dopo_filtro": 0,
-   "fuori_europa": 3
+   "fuori_europa": 2
   },
   "Club Med": {
    "grezzi": 0,
@@ -652,17 +687,17 @@
    "fuori_europa": 0
   },
   "Dow": {
-   "grezzi": 100,
+   "grezzi": 94,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
   "Biogen": {
-   "grezzi": 41,
+   "grezzi": 40,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Viatris": {
-   "grezzi": 179,
+   "grezzi": 178,
    "dopo_filtro": 1,
    "fuori_europa": 3
   },
@@ -687,18 +722,18 @@
    "fuori_europa": 0
   },
   "Amcor": {
-   "grezzi": 147,
+   "grezzi": 146,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Mondi": {
-   "grezzi": 51,
+   "grezzi": 52,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Adidas": {
-   "grezzi": 932,
-   "dopo_filtro": 6,
+   "grezzi": 928,
+   "dopo_filtro": 7,
    "fuori_europa": 0
   },
   "Asics": {
@@ -707,7 +742,7 @@
    "fuori_europa": 1
   },
   "NH Hotel Group": {
-   "grezzi": 300,
+   "grezzi": 297,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -737,7 +772,7 @@
    "fuori_europa": 0
   },
   "Tetra Pak": {
-   "grezzi": 202,
+   "grezzi": 201,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -747,7 +782,7 @@
    "fuori_europa": 0
   },
   "Technogym": {
-   "grezzi": 109,
+   "grezzi": 108,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -762,7 +797,7 @@
    "fuori_europa": 0
   },
   "Hilton": {
-   "grezzi": 179,
+   "grezzi": 178,
    "dopo_filtro": 0,
    "fuori_europa": 6
   },
@@ -792,17 +827,17 @@
    "fuori_europa": 0
   },
   "Cargolux": {
-   "grezzi": 18,
+   "grezzi": 19,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
   "Etihad": {
-   "grezzi": 72,
+   "grezzi": 78,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
   "Glovo (Delivery Hero)": {
-   "grezzi": 552,
+   "grezzi": 555,
    "dopo_filtro": 6,
    "fuori_europa": 11
   },
@@ -817,12 +852,12 @@
    "fuori_europa": 0
   },
   "Octopus Energy": {
-   "grezzi": 166,
+   "grezzi": 165,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
   "Four Seasons": {
-   "grezzi": 202,
+   "grezzi": 201,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
@@ -862,8 +897,8 @@
    "fuori_europa": 0
   },
   "Lenovo": {
-   "grezzi": 2,
-   "dopo_filtro": 1,
+   "grezzi": 4,
+   "dopo_filtro": 3,
    "fuori_europa": 1
   },
   "Granarolo": {
@@ -882,7 +917,7 @@
    "fuori_europa": 0
   },
   "Rocco Forte Hotels": {
-   "grezzi": 26,
+   "grezzi": 25,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -942,9 +977,9 @@
    "fuori_europa": 0
   },
   "Disney": {
-   "grezzi": 178,
+   "grezzi": 175,
    "dopo_filtro": 1,
-   "fuori_europa": 20
+   "fuori_europa": 19
   },
   "Netflix": {
    "grezzi": 0,
@@ -979,7 +1014,6 @@
     "Social Media and Marketing Manager",
     "Senior Sales Manager - Jakarta Sales Office",
     "Assistant Steward Manager",
-    "Cluster Marketing Communications Executive (Sofitel Singapore Sentosa)",
     "STAGIAIRE SERVICE COMMERCIAL 2 mois maximum",
     "Bartender",
     "Cluster Director of Event Sales & Services (Raffles Sentosa Singapore)",
@@ -989,13 +1023,11 @@
     "Haustechniker",
     "Chief Engineer",
     "Servicemitarbeiter Restaurant, Bar & Bankett (m/w/d)",
-    "Cluster Marketing Communications Executive (Sofitel Singapore Sentosa)",
     "F&B Services Intern (Oriole)",
     "Cost Control Intern",
-    "Senior Sales Manager - Jakarta Sales Office",
-    "Cluster Marketing Communications Executive (Sofitel Singapore Sentosa)"
+    "Senior Sales Manager - Jakarta Sales Office"
    ],
-   "altri_totale": 23
+   "altri_totale": 20
   },
   "Alpinestars": {
    "titoli_bi_scartati": [],
@@ -1023,7 +1055,6 @@
     "Aprendiz Industrial",
     "Area Sales Manager - Poland",
     "Assistente Técnico",
-    "Assistente Técnico de Sopro",
     "Ausbildung zum Elektroniker/in für Betriebstechnik (m/w/d)",
     "Ausbildung zum Industriemechaniker (m/w/d) 2026",
     "Ausbildung zum Industriemechaniker/in (m/w/d)",
@@ -1038,9 +1069,10 @@
     "Commercial & Pricing Analyst",
     "Commercial Finance Manager",
     "Comprador Pleno | Compras Indiretas",
-    "Continuous Improvement Leader"
+    "Continuous Improvement Leader",
+    "Coordinateur Bureau d'Etudes H/F"
    ],
-   "altri_totale": 147
+   "altri_totale": 146
   },
   "Asics": {
    "titoli_bi_scartati": [
@@ -1075,6 +1107,37 @@
    ],
    "altri_totale": 81
   },
+  "Aviapartner Italia": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Airport Staff FBO AGP",
+    "Aviapartner recruits in Greece",
+    "Check-in Agent MAD",
+    "Allround platform- en bagagemedewerker -Rotterdam Airport",
+    "Operations Manager BCN",
+    "Deputy Station Director ACE",
+    "Técnico/a Superior en Prevención de riesgos profesionales",
+    "Spontaneous Job Application",
+    "QSSE Manager BCN",
+    "Airport Staff MAD",
+    "Airport Staff FBO BCN",
+    "Check-in Agent L. 68/99",
+    "Operations Agent TFS",
+    "Обслужващ аерогара-пътнически асистент (PRM Assistant)",
+    "Aviation Billing Specialist",
+    "La Palma Airport Staff SPC",
+    "Check-in Agent TFS",
+    "Ramp Agent VLC",
+    "Check-In Agent VLC",
+    "Ramp Agent TFS",
+    "Ramp Agent BCN",
+    "Airport Staff (SPAIN)",
+    "Formateur Piste et Galerie (H/F)",
+    "PRM Driver / Passenger Assistant",
+    "Operations Agent BIO"
+   ],
+   "altri_totale": 58
+  },
   "Barilla": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
@@ -1085,24 +1148,24 @@
     "Istanbul Customer Service&Demand Planning Intern Ista Istanbul",
     "Parma Pilot Plant Internship Parm Parma",
     "Parma Junior Plant Controller Parm Parma",
+    "Cologne Area Sales Manager Gebietsverkaufsleiter München West (mwd) Colo Cologne",
     "Boulogne Billancourt Stage Attaché(e) commercial(e) TOULOUSE Boul Boulogne B",
-    "Parma Senior Inventory Accounting Analyst Parm Parma",
-    "Parma Marketing Internship Bakery Innovation Parm Parma",
-    "Parma Internship in Food Safety & Quality Systems (HACCP) Parm Parma",
-    "Parma Asset Inventory Accounting Analyst fixed term Parm Parma",
-    "Baar National Key Account Manager Switzerland Baar Baar",
-    "Cologne HR Business Partner Colo Cologne",
-    "Filipstad Electrical & Automation Manager Fili Filipstad",
-    "Cologne Praktikum im Brand Management Category Condiments (Pesto) Colo Cologne",
     "Parma Mill Engineering and Technology Specialist Parm Parma",
+    "Parma Marketing Internship Bakery Innovation Parm Parma",
     "Join our Talent Community",
-    "Celle Teamleiter Elektrik Celle Cell Celle",
-    "Hamar Key Account Manager Norway Hama Hamar",
+    "Parma Senior Inventory Accounting Analyst Parm Parma",
+    "Parma Internship in Food Safety & Quality Systems (HACCP) Parm Parma",
+    "Parma Global Innovation Platforms Principal Technologist Parm Parma",
+    "Parma Jr Project Engineer Automation Parm Parma",
+    "Châteauroux Stagiaire Amélioration Continue & Digitalisation Customer Service (HF) Chât Châteaurou",
+    "Cologne Praktikum im Trade Marketing Barilla Pesto Colo Cologne",
+    "Avon, NY Maintenance Technician Avon Avon, NY",
+    "Istanbul Out of Home Regional Sales Field Executive Ista Istanbul",
+    "Cologne HR Business Partner Colo Cologne",
+    "Boulogne Billancourt Stage Chef de Produit Barilla FH (6 mois) Boul Boulogne B",
+    "Filipstad Electrical & Automation Manager Fili Filipstad",
     "Parma Digital Transformation & Business Analyst Internship Q&FS Parm Parma",
-    "Parma HR Talent Management Internship Parm Parma",
-    "Parma Internal Audit Internship Parm Parma",
-    "Novara Plant Senior Technologist Nova Novara",
-    "Cologne Praktikum Human Resources Colo Cologne"
+    "Boulogne Billancourt France Market Controller Senior Analyst Boul Boulogne B"
    ],
    "altri_totale": 55
   },
@@ -1127,6 +1190,7 @@
     "Brand Assistant Body & Sun",
     "Brand Manager",
     "Brand Manager - NIVEA",
+    "Brand Manager Baltics&Eastern Europe",
     "Business Controller (Supply Chain)",
     "Business Development Executive - GT (Hyderabad)",
     "Business Development Executive - North West (Based in Kano)",
@@ -1136,10 +1200,19 @@
     "Customer Collaboration Manager",
     "Customer Development Executive - Pharmacy",
     "Customer Operations Process Specialist",
-    "Derma Executive",
-    "Detailed Scheduler"
+    "Derma Executive"
    ],
-   "altri_totale": 135
+   "altri_totale": 136
+  },
+  "Beretta Holding": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Machine Operator I",
+    "Senior Accountant",
+    "Supplier Development Engineer",
+    "Heat Treat Finish Operator I"
+   ],
+   "altri_totale": 4
   },
   "Biogen": {
    "titoli_bi_scartati": [],
@@ -1170,7 +1243,7 @@
     "Medical Liaison Manager - Neurology (Fixed Term, 1 Year)",
     "BIR Medical Lead, Nephrology"
    ],
-   "altri_totale": 41
+   "altri_totale": 40
   },
   "Bonduelle": {
    "titoli_bi_scartati": [],
@@ -1224,18 +1297,18 @@
     "Copenhagen Student Assistant, Internal Communications (Legal & Compliance)",
     "Shah Alam, Selangor Internship, Finance (Treasury)",
     "Poznan Financial Controller",
-    "Poznan ITP Team Leader",
-    "Blackburn Class 2 Driver",
-    "Northampton Brewery Engineering Apprentice",
-    "Hemel Hempstead Finance Graduate",
-    "Milano Payroll & Admin Specialist (maternity cover)",
+    "West Thurrock Stock Administrator",
     "West Thurrock Class 2 Driver",
-    "Vetroz Brasseur Valaisanne (hfd)",
-    "Shah Alam, Selangor Automation Engineer",
-    "Induno Olona Packaging Manager",
-    "West Thurrock Class 2 Driver",
-    "Rheinfelden Lehrstelle als Brau und Getränketechnologen innen EFZ",
-    "Hemel Hempstead Category Manager Off Trade"
+    "West Thurrock Logistics Administrator",
+    "Hauts de France Chef(fe) des Ventes GMS Nord (HF)",
+    "Valby Digital Designer, Carlsberg Danmark, Barselsvikariat, Valby",
+    "Bretagne Promoteur des Marques GMS (Rennes) HF",
+    "Hemel Hempstead Commercial Finance Manager",
+    "West Thurrock Depot Manager",
+    "Bern Servicemonteur Offenausschankanlagen für die Region Oensingen (mwd)",
+    "Solna Projektledare Innovation & Portfolio",
+    "Rheinfelden Conceptual Copywriter 50 (mwd)",
+    "Shah Alam, Selangor Internship Trainee, Brewery Visit"
    ],
    "altri_totale": 110
   },
@@ -1244,54 +1317,51 @@
     "Business Intelligence Manager [fuori Europa: San Jose, California, United States of America]",
     "Software Engineer Data & AI I (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
     "Software Engineer Data & AI II (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
-    "Software Engineer Data & AI PhD (Intern) - United States [escluso: junior/stage/consulenza]",
+    "Program Manager - Data & Analytics - Components Transformation [fuori Europa: San Jose, California, United States of America]",
     "Data Engineer [fuori Europa: Bangalore, India]",
+    "Data Analyst [fuori Europa: Bangalore, India]",
     "Data Engineer [fuori Europa: Bangalore, India]",
     "Finance Analyst-Techno-Functional Financial Analyst – Finance, AI & Advanced Analytics - 6+yrs exp [fuori Europa: Bangalore, India]",
     "Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8+ years [fuori Europa: Bangalore, India]",
     "Business Operations Manager (Data & AI Strategy) [fuori Europa: Research Triangle Park, North Carolina, United States of America]",
-    "Software Data Engineer Application Development - Python/SQL/AWS/API - Redshift/Snowflake/Postgres  - React/Angular - 8 to 11 years - Bangalore [fuori Europa: Bangalore, India]",
-    "Program Manager - Data & Analytics - Components Transformation [fuori Europa: San Jose, California, United States of America]",
-    "Software Engineer Data & AI I (Intern) – United States [escluso: junior/stage/consulenza]"
+    "Software Data Engineer Application Development - Python/SQL/AWS/API - Redshift/Snowflake/Postgres  - React/Angular - 8 to 11 years - Bangalore [fuori Europa: Bangalore, India]"
    ],
    "altri_titoli_esempi": [
-    "Sales Business Development Manager",
-    "Sales Business Development Manager",
     "Leader, Solutions Engineer- Splunk PBST - Military Defense",
-    "Leader, Pre-Sales Solutions Engineer-Federal",
-    "Solutions Engineer - Federal - Splunk (Remote)",
-    "Solutions Engineer - Splunk",
-    "Solutions Engineer - Splunk",
     "Corporate Counsel: Infrastructure Product legal",
-    "Account Executive - Portfolio",
-    "IP Operations Manager",
+    "Leader, Pre-Sales Solutions Engineer-Federal",
+    "Solutions Engineer - Splunk",
+    "Solutions Engineer - Splunk",
     "Software Engineer Full Stack / Backend I (Full Time) - United States",
+    "Account Executive - Portfolio",
+    "Leader, Sales",
+    "Solutions Engineer",
+    "IP Operations Manager",
+    "Customer Experience Customer Success Specialist",
+    "Solutions Engineer - Federal - Splunk (Remote)",
+    "Principal Designer, Networking",
+    "AI Services Researcher",
+    "Customer Experience Customer Success Specialist II (Full Time) United States",
+    "Engineering Program Manager",
+    "Customer Experience Splunk (ES) TAM Leader",
+    "Software Engineer",
+    "Technical Product Manager - Ecosystem Integrations",
+    "Software Developer",
     "Solutions Engineer",
     "Integrated Photonics Technical Leader - Acacia (Hybrid)",
     "Account Executive - Intelligent Workplace Experience",
     "Account Executive - Architecture (Northeast)",
-    "AI Researcher (Remote)",
-    "Patent Agent",
-    "AI Researcher (Remote)",
-    "Principal Designer, Networking",
-    "AI Services Researcher",
-    "Supply Chain Regulatory Program Manager – Global Programs (Remote)",
-    "Mergers & Acquisition Integration Manager",
-    "Customer Experience Customer Success Specialist II (Full Time) United States",
-    "Leader, Sales",
-    "Engineering Program Manager"
+    "AI Researcher (Remote)"
    ],
-   "altri_totale": 245
+   "altri_totale": 260
   },
   "Columbia Sportswear": {
    "titoli_bi_scartati": [
     "Senior Director, Commercial Analytics & Insights [fuori Europa: Portland, Oregon, United States of America]",
     "Supply Chain & Analytics Intern [escluso: junior/stage/consulenza]",
-    "Senior Data Platform Engineer (Azure, DevOps) [fuori Europa: Bangalore, Karnataka, India]",
     "Supply Chain & Analytics Intern [escluso: junior/stage/consulenza]",
     "Senior Director, Commercial Analytics & Insights [fuori Europa: Portland, Oregon, United States of America]",
     "Digital Quality Analyst - Web Analytics and Marketing Tags/Pixels [fuori Europa: Bangalore, Karnataka, India]",
-    "Senior Data Platform Engineer (Azure, DevOps) [fuori Europa: Bangalore, Karnataka, India]",
     "Senior Director, Commercial Analytics & Insights [fuori Europa: Portland, Oregon, United States of America]",
     "Supply Chain & Analytics Intern [escluso: junior/stage/consulenza]"
    ],
@@ -1314,15 +1384,15 @@
     "Principal Omni Planning Analyst",
     "E-Commerce Senior Software Analyst",
     "Drop Ship Analyst",
-    "",
     "Manager, Software Engineering (Marketing Technology)",
     "Sr Industrial Engineer",
     "Tax Specialist - Domestic",
     "Principal Omni Planner - Replenishment Lead",
     "Senior Claims & Risk Program Manager",
-    "Associate Category Manager, Indirect Technology Procurement"
+    "Associate Category Manager, Indirect Technology Procurement",
+    "Product Marketing Manager, PFG"
    ],
-   "altri_totale": 52
+   "altri_totale": 49
   },
   "Cortilia": {
    "titoli_bi_scartati": [],
@@ -1355,6 +1425,8 @@
   "Dell Technologies": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
+    "Advisor, Data Science",
+    "Supply Management",
     "Senior Principal Software Engineer – Agentic AI Development-IT",
     "Dell Technologies Presales Academy – Inside Solution Architect",
     "Senior Systems Development Engineer",
@@ -1377,11 +1449,9 @@
     "Digital Support Self-Serve Senior Strategic Consultant",
     "Messaging and Streaming Platform Engineer",
     "Consultant, Data Science",
-    "Principal Engineer - DSE Product Services team",
-    "Senior Product Manager – Core Portfolio and Power Commodity Planner",
-    "Data Science Undergraduate Intern"
+    "Principal Engineer - DSE Product Services team"
    ],
-   "altri_totale": 219
+   "altri_totale": 215
   },
   "Dolce & Gabbana": {
    "titoli_bi_scartati": [],
@@ -1412,7 +1482,7 @@
     "Client Advisor (vacante temporal) - Buenos Aires",
     "Client Advisor - Chicago"
    ],
-   "altri_totale": 102
+   "altri_totale": 103
   },
   "Dow": {
    "titoli_bi_scartati": [
@@ -1423,7 +1493,6 @@
     "2026-2027 Campus Internship - Leadership Development Program (MBA)",
     "Customer Manager - Performance Monomers",
     "Paralegal Specialist",
-    "Technology Manager",
     "Software Engineer",
     "Executive Recruiter",
     "2026-2027 Campus Internship - Procurement",
@@ -1443,9 +1512,10 @@
     "Radiation Safety Officer",
     "EH&S Technician",
     "Associate Procure to Pay Specialist",
-    "Senior EHS&S EPS Specialist"
+    "Senior EHS&S EPS Specialist",
+    "Hazcom Specialist"
    ],
-   "altri_totale": 99
+   "altri_totale": 93
   },
   "Esprinet": {
    "titoli_bi_scartati": [],
@@ -1477,56 +1547,56 @@
     "Business Manager",
     "Regional Financial Planning & Analysis Intern",
     "Assistant Manager, Integrated Media",
+    "SEA Digital Commerce Data and Project Manager",
     "Specialist, Order Management",
     "Manager, CRM",
     "Travel Retail Beauty Planner (Dubai Based)",
     "Senior Manager, IT Audit",
     "Logistics Conformity Specialist and Learning Curator",
-    "VMO Commercial Specialist",
     "Supply Chain Apprentice",
     "Logistics Executive - Inventory Management",
-    "Demand Planning Assistant - Haircare",
-    "Retail Project Apprentice",
-    "KSA Commercial Sales Executive",
+    "VMO Commercial Specialist",
     "Demand Planning Assistant - Dr. Jart+",
-    "Italy Internship Indirect Procurement Assistant",
-    "Demand Planning Assistant - La Mer",
+    "Retail Project Apprentice",
+    "Demand Planning Assistant - Haircare",
+    "KSA Commercial Sales Executive",
+    "National Sales Manager",
     "Marketing Analyst"
    ],
-   "altri_totale": 200
+   "altri_totale": 203
   },
   "Four Seasons": {
    "titoli_bi_scartati": [
     "BI Engineer [fuori Europa: Toronto, Ontario, Canada]"
    ],
    "altri_titoli_esempi": [
-    "Storeroom Clerk",
-    "Turndown Attendant",
-    "Pastry Cook",
-    "Front Desk Receptionist - Part Time",
-    "Banquet House Attendant",
-    "Overnight Bell Attendant",
-    "In Room Dining Manager",
-    "Assistant Front Office Manager",
-    "Massage Therapist (Part-Time)",
-    "Security Officer (On-Call)",
-    "On-Call Bartender - Sky High",
-    "Sky High Cook 3",
-    "Assistant Director of Technology Innovation & Data",
-    "Chef de Cuisine (Banquets/In-Room Dining)",
-    "Vernick Coffee Bar Barista",
-    "Overnight Bell Attendant",
-    "O/C Overnight Bell Attendant",
-    "Cook 2 Butcher",
-    "In-Room Dining Server",
-    "Private Bar Attendant",
-    "Sky High Server Assistant",
-    "Credit Manager",
-    "IRD/Banquet Cook 2",
-    "Storeroom Clerk",
-    "Sky High Cook 1"
+    "Front Desk Receptionist/Concierge (On-Call)",
+    "Food & Beverage Intern (Summer 2027)",
+    "Receiving Clerk",
+    "Guest Services Intern (Summer 2027)",
+    "Valet Attendant (On-Call)",
+    "Valet Attendant (Part-Time)",
+    "Front Desk Receptionist/Concierge (Part-Time)",
+    "Banquet House Attendant (On-Call)",
+    "Mara Server Assistant/Busperson (Part-Time PM)",
+    "Mara Server Assistant/Busperson (Part-Time AM)",
+    "Massage Therapist/Esthetician",
+    "Wellness Attendant",
+    "Mara Host/ess",
+    "Massage Therapist",
+    "Building Maintenance Engineer",
+    "Part Time Room Service Coordinator (PM + Weekends))",
+    "Riva/Nordic Village Bartender",
+    "Cook",
+    "Esthetician (On-Call)",
+    "Massage Therapist (On-Call)",
+    "Wellness Attendant (On-Call)",
+    "Overnight Room Service Server/Coordinator (Part-Time)",
+    "Overnight Security Officer",
+    "Director of Catering",
+    "Staff Accountant"
    ],
-   "altri_totale": 201
+   "altri_totale": 200
   },
   "Gewiss": {
    "titoli_bi_scartati": [],
@@ -1603,6 +1673,7 @@
     "Military SkillBridge – Social Impact Data & Insights Analyst [fuori Europa: Spring, Texas, United States of America]"
    ],
    "altri_titoli_esempi": [
+    "Service desk and Managed service Transformation Lead",
     "Inside SW Tech Advisor with Italian language",
     "Inside Sales Consultant ACS - Collaboration Spain",
     "Data Scientist",
@@ -1613,7 +1684,6 @@
     "AI & Ml Engineer",
     "AI & Ml Engineer",
     "AI and Ml Engineer",
-    "Machine Learning Engineer",
     "Machine Learning Engineer",
     "Machine Learning Engineer",
     "Machine Learning Engineer",
@@ -1660,7 +1730,7 @@
     "RGM Delivery Lead",
     "Senior Customer Activation Manager"
    ],
-   "altri_totale": 34
+   "altri_totale": 33
   },
   "Hera": {
    "titoli_bi_scartati": [],
@@ -1707,10 +1777,10 @@
     "Senior Sales Manager (Luxury Consortia and Tours & Travel) - Conrad Singapore Marina Bay",
     "Assistant Director of Sales (Luxury Consortia and Tours & Travel) - Conrad Singapore Marina Bay",
     "Director of Sales - Hilton Kuala Lumpur",
-    "Interim, Analyst PTP",
-    "Senior Analyst, Global Payroll & Compliance"
+    "Senior Analyst, Global Payroll & Compliance",
+    "Director of Quality Excellence"
    ],
-   "altri_totale": 173
+   "altri_totale": 172
   },
   "IHG": {
    "titoli_bi_scartati": [
@@ -1720,6 +1790,8 @@
    ],
    "altri_titoli_esempi": [
     "Assistant Director of Sales",
+    "Cluster Director of Learning & Development and HR Operations - Human Resources - InterContinental Hotels Group® Dubai Festival City",
+    "Sr. Manager Procurement, AI & Intelligence",
     "Sales Manager - InterContinental Dominica Cabrits Resort & Spa",
     "Senior Manager, Procurement Business Partner (Technology & Product)",
     "Business Development Manager - Corporate & MICE at InterContinental Fujairah Resort",
@@ -1741,9 +1813,7 @@
     "Sales Manager",
     "Director of Sales & Marketing",
     "Concierge Team Leader - Kimpton Naluria Kuala Lumpur",
-    "セールスマネージャー Sales Manager (Sapporo)",
-    "Senior Sales Manager",
-    "Sales Manager | voco™ Amritsar"
+    "セールスマネージャー Sales Manager (Sapporo)"
    ],
    "altri_totale": 217
   },
@@ -1850,7 +1920,6 @@
    "altri_titoli_esempi": [
     "IT Business Project Manager",
     "Pasante de Logística y Servicio al Cliente LATAM",
-    "Product Lifecycle Trainee",
     "Pasante Planta San Luis",
     "Electro-Mechanical Program Manager",
     "Analista Manufactura Digital",
@@ -1872,25 +1941,26 @@
     "HR Operations Enablement Specialist",
     "Senior Scientist - Product",
     "Accounts Payable Intern",
-    "Customer Replenishment Manager Loblaw/SDM"
+    "Customer Replenishment Manager Loblaw/SDM",
+    "Credit Analyst II"
    ],
-   "altri_totale": 37
+   "altri_totale": 36
   },
   "Kraft Heinz": {
    "titoli_bi_scartati": [
     "Go to Market GMT & BI Manager [fuori Europa: México D.F., CDMX, MX]",
     "Data Architect [fuori Europa: Bengaluru, KA, IN]",
-    "Data Engineer II [fuori Europa: Bengaluru, KA, IN]",
-    "Data Engineer II [fuori Europa: Bengaluru, KA, IN]",
     "People Analytics Senior Data Scientist [fuori Europa: Chicago, IL, US]",
+    "Data Engineer II [fuori Europa: Bengaluru, KA, IN]",
+    "Data Engineer II [fuori Europa: Bengaluru, KA, IN]",
     "Senior – Data Architect [fuori Europa: Bengaluru, KA, IN]",
     "Senior Data Analyst [fuori Europa: SP,BR]",
     "Senior Analyst, GBS - Reporting & Data Subject Matter Expert [fuori Europa: México D.F., CDMX, MX]",
     "Group Lead, Data Products & Architecture - GCC India [fuori Europa: Bengaluru, KA, IN]",
     "Analyst III, Marketing Insights [fuori Europa: Ahmedabad, GJ, IN]",
-    "Associate Director, Advanced Analytics - Growth & Manufacturing [fuori Europa: Chicago, IL, US]",
-    "Principal Scientist/Manager, R&D – CX Product Insights, Global Innovation ​ [fuori Europa: Glenview, IL, US]",
     "Analyst III - Marketing Insights [fuori Europa: Bengaluru, KA, IN]",
+    "Principal Scientist/Manager, R&D – CX Product Insights, Global Innovation ​ [fuori Europa: Glenview, IL, US]",
+    "Associate Director, Advanced Analytics - Growth & Manufacturing [fuori Europa: Chicago, IL, US]",
     "Data Analyst Intern [escluso: junior/stage/consulenza]",
     "​Principal Scientist, R&D – CX Product Insights, Away From Home​ [fuori Europa: Glenview, IL, US]",
     "Sr Manager, Consumer Insights - Heinz Innovation [fuori Europa: Chicago, IL, US]",
@@ -1913,20 +1983,20 @@
     "Sales Finance Coordinator",
     "Sr. Analyst, Digital Supply Chain",
     "Senior Manager Commercialization Excellence",
-    "Executivo de Vendas I - PR",
     "Analyst I, GBS Global",
+    "Executivo de Vendas I - PR",
     "Analista de Excelência Comercial III",
     "Gerente de Transportes",
     "Manager, Digital Supply Chain",
     "Sr. Analyst - BU FP&A",
-    "Sales Finance Intern",
-    "Trade Marketing Intern",
     "Manager, GBS - Foundations",
+    "Sales Finance Intern",
     "FP&A Intern",
+    "Trade Marketing Intern",
     "Analista de Tax Transformation SR",
     "Analyst, Global Procurement Solutions"
    ],
-   "altri_totale": 192
+   "altri_totale": 194
   },
   "Lavazza": {
    "titoli_bi_scartati": [],
@@ -1954,6 +2024,7 @@
     "Data & Analytics Technical Lead [fuori Europa: West Hartford, CT, United States, US]"
    ],
    "altri_titoli_esempi": [
+    "VP, Sales – Access & Control",
     "Territory Manager - Sales (Trade)",
     "Director, New Market Development",
     "SIOP Director",
@@ -1977,8 +2048,7 @@
     "Manufacturing Method Engineer",
     "Manager - Key Account Sales",
     "Benefits Analyst",
-    "Mechanical Engineering Intern",
-    "Sr. Director Employee Benefits"
+    "Mechanical Engineering Intern"
    ],
    "altri_totale": 127
   },
@@ -1997,6 +2067,7 @@
    "altri_titoli_esempi": [
     "Commercial Finance Graduate",
     "Sr. Manager Sustainability",
+    "Brand Manager",
     "(Senior) Consumer & Market Intelligence Manager (m/w/d)",
     "Supply Chain Compliance Intern",
     "Category & Shopper Marketing Manager",
@@ -2007,21 +2078,20 @@
     "Regional Sales Manager (K/M/N)",
     "Customer Category Specialist",
     "Senior Warehouse Analyst",
-    "Sr. Manager Sustainability",
     "Facility Maintenance Helper",
+    "Sr. Manager Sustainability",
     "Global D2C eCommerce Platform Manager",
     "Quality Assurance Supervisor",
     "Assistent to the Marketing Director (m/w/d)",
     "IT Infrastructure System Engineer 100%",
     "Werkstudent (m/w/d) Vertrieb B2C",
+    "Brand Manager",
     "Chocolate Advisor Flexi Permanent 180 Hours (Gateway Boutique)",
-    "Safety & Workplace Coordinator",
     "Chocolate Advisor (Hermanus Shop in Shop Concept)",
     "Business Development Manager, Professional Products Division - Northeast",
-    "Chocolate Advisor Flexi Permanent 180 Hours (Pavilion Boutique)",
-    "Associate Brand Manager"
+    "Chocolate Advisor Flexi Permanent 180 Hours (Pavilion Boutique)"
    ],
-   "altri_totale": 61
+   "altri_totale": 63
   },
   "Mapei": {
    "titoli_bi_scartati": [
@@ -2085,7 +2155,7 @@
     "Key Suppliers Management Specialist",
     "Lead Material Planner"
    ],
-   "altri_totale": 73
+   "altri_totale": 74
   },
   "Marriott": {
    "titoli_bi_scartati": [
@@ -2100,6 +2170,7 @@
     "Intern, HR Technology & Analytics (Jan-June 2027) [escluso: junior/stage/consulenza]"
    ],
    "altri_titoli_esempi": [
+    "Director of Sales",
     "Director of Portfolio Development - Design Hotels",
     "FLEX Senior Manager, GM Recruiting",
     "Director of Sales & Marketing-B",
@@ -2123,39 +2194,38 @@
     "Multi Property Director of Sales & Marketing",
     "Senior Director, Lightyear Program, Finance Transformation Value Lead",
     "Sales Executive",
-    "Senior Sales Executive",
-    "Sales Executive"
+    "Senior Sales Executive"
    ],
    "altri_totale": 268
   },
   "MediaWorld": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
-    "Brescia Addettie Vendita Brescia e Erbusco 25125",
     "Lecce Addettie Vendita Lecce 73010",
     "Alessandria Addettie Vendita Alessandria 15121",
     "Bassano Del Grappa Addettie Vendita Bassano Del Grappa 36061",
     "Limbiate Addettie Vendita Limbiate 20812",
     "Sestu Addettie Vendita Cagliari 9028",
     "Marcianise Addettie Vendita Caserta 81025",
-    "Caselle Torinese Addettie Vendita Torino Caselle 10072",
     "Montebello Della Battaglia Addettie Vendita Montebello della Battaglia (Pavia) 27051",
-    "Vignate Addettie Vendita Vignate 20060",
     "Teramo Addettie Vendita Teramo 64100",
     "Genova Addettie Vendita Genova 16149",
     "Chivasso Addettie Vendita Chivasso 10034",
-    "Roma Addettie Vendita Roma 172",
     "Torino Addettie Vendita Torino (Corso Giulio Cesare) 10154",
     "La Spezia Addettie Vendita La Spezia 19125",
     "Torino Addettie Vendita Torino (Via Nizza) 10126",
-    "Mantova Addettie Vendita Mantova 46100",
-    "Castelletto Sopra Ticino Addettie Vendita Castelletto Ticino 28053",
-    "Venezia Addettie Vendita Mestre 30174",
-    "Verano Brianza Addettie Vendita Verano Brianza 20843",
     "Rescaldina Addettie Vendita Rescaldina 20027",
-    "San Biagio Di Callalta Addettie Vendita Treviso 31048",
-    "Vicenza Addettie Vendita Vicenza 36100",
-    "Pordenone Addettie Vendita Pordenone 33080"
+    "Pordenone Addettie Vendita Pordenone 33080",
+    "Verano Brianza Junior Buyer Stage 20843",
+    "Bolzano Addettie Vendita Bolzano Smart 39100",
+    "Vercelli VC Addettie Vendita Vercelli 13100",
+    "Colonnella Addettie Vendita Ascoli Piceno 64010",
+    "Vaprio D’Adda (MI) Addettie Vendita Vaprio Xpress 7",
+    "Tavagnacco Addettie Vendita Pradamano 33010",
+    "Catania Addettie Vendita Catania 95121",
+    "Carmagnola Addettie Vendita Carmagnola Xpress 10022",
+    "Napoli Addettie Vendita Napoli 80026",
+    "Brugherio MB Addettie Vendita Brugherio 20861"
    ],
    "altri_totale": 90
   },
@@ -2182,7 +2252,6 @@
     "Senior Principal Product Manager",
     "Principal Marketing Specialist - DS",
     "Sales Representative II Diabetes (Małopolskie)",
-    "Tirocinio extracurriculare: Procurement Intern",
     "Inside Sales Representative",
     "Principal Firmware/FPGA Engineer",
     "Global Marketing Manager - AI and Data Commercialisation",
@@ -2190,9 +2259,10 @@
     "Business Support Intern Benelux",
     "Auditor",
     "Senior Auditor",
-    "(Senior) Manager, Commercial Enablement"
+    "(Senior) Manager, Commercial Enablement",
+    "Intercompany Export Specialist"
    ],
-   "altri_totale": 62
+   "altri_totale": 60
   },
   "Menarini": {
    "titoli_bi_scartati": [
@@ -2260,7 +2330,7 @@
     "Material Handler",
     "MMS Manager (f/m/x)"
    ],
-   "altri_totale": 51
+   "altri_totale": 52
   },
   "Mundys": {
    "titoli_bi_scartati": [],
@@ -2289,16 +2359,16 @@
     "Assistant Front Office Manager - Full-time - Tivoli Doelen Amsterdam",
     "Assistant Housekeeping Manager - Full-time - nhow Amsterdam RAI hotel",
     "Assistant Spa & Wellness Manager - Anantara the Marker Dublin Hotel",
-    "Associate Product Manager - Ecommerce - Minor Hotels Eu&Am - Madrid",
     "AUDITOR NOCTURNO NH STUDIOS",
     "B2B Digital Sales Specialist - Minor Hotels Eu&Am - Madrid",
     "Banqueting Employee - Anantara Grand Hotel Krasnapolsky Amsterdam",
     "Banqueting Management Trainee - Anantara Grand Hotel Krasnapolsky Amsterdam",
     "Banqueting Trainee - Anantara Grand Hotel Krasnapolsky Amsterdam",
     "Bar Manager - moana bar - nhow Amsterdam",
-    "Barman - Akwa Bar - Anantara Palazzo Naiadi Rome Hotel"
+    "Barman - Akwa Bar - Anantara Palazzo Naiadi Rome Hotel",
+    "Barman- Anantara Convento di Amalfi Grand Hotel"
    ],
-   "altri_totale": 300
+   "altri_totale": 297
   },
   "Nike": {
    "titoli_bi_scartati": [
@@ -2329,7 +2399,6 @@
     "Global Intelligence Analyst II",
     "Senior Administrative Assistant - Jordan Global Marketplace",
     "Software Engineer I",
-    "Senior Software Engineer",
     "Lead Designer, Golf Apparel Product Design",
     "Principal Software Engineer, ITC",
     "Senior Designer, GFB Apparel Product Design",
@@ -2337,7 +2406,6 @@
     "Senior Principal Software Engineer",
     "Lead, Apparel Designer, NSW, Create, Local Creation NA",
     "Lead, Apparel Designer, Jordan, Local Creation NA",
-    "Senior Manager, Sourcing & Manufacturing, APP/ACC, Converse",
     "Senior Manager, Product Line Manager, APP/ACC, Converse",
     "Senior Manager, Manufacturing Engineering, Indonesia",
     "Director, Footwear Standards Engineering (Vietnam / Indonesia)",
@@ -2347,7 +2415,9 @@
     "Principal, Procurement, Marketing & Places",
     "Principal, Procurement Category Management, Technology",
     "Senior Manufacturing Engineer",
-    "Lead, Procurement, Marketing & Places, NA"
+    "Lead, Procurement, Marketing & Places, NA",
+    "Lead, Footwear Costing Data & Operations",
+    "Lead Machine Learning Engineer"
    ],
    "altri_totale": 218
   },
@@ -2397,6 +2467,7 @@
     "Addetto al montaggio - calzatura",
     "Addetto/a Ufficio Acquisti Produzione e Campionario",
     "Assistant Showroom Presse Intern",
+    "Assistant Store Manager - Corso Garibaldi Milano [New Store Opening]",
     "Assistant Store Manager - Diesel King of Prussia",
     "Assistant Store Manager - Diesel Orlando Vineland Outlet",
     "Assistant Store Manager - Diesel Waikiki",
@@ -2410,10 +2481,9 @@
     "Client Advisor (m/f/d)",
     "Client Advisor (m/f/d)",
     "Client Advisor (m/f/d)",
-    "Client Advisor (m/f/d)",
     "Client Advisor (m/f/d)"
    ],
-   "altri_totale": 139
+   "altri_totale": 141
   },
   "Oberalp Group": {
    "titoli_bi_scartati": [],
@@ -2488,11 +2558,60 @@
     "电商客户互动负责人-京东",
     "（高级）市场经理",
     "市场经理",
+    "Health Representative – Oncology",
     "GH&B Portfolio Management Lead (LATAM)",
-    "Vaccine Implementation Associate",
-    "Manager AI/ML Engineer"
+    "Oncology Product Specialist- Breast Cancer"
    ],
-   "altri_totale": 276
+   "altri_totale": 281
+  },
+  "Philips": {
+   "titoli_bi_scartati": [
+    "Full Time- Graduate Development Program-AI & Analytics Associate-Nashville, TN or Cambridge, MA-2027 [escluso: junior/stage/consulenza]",
+    "Senior Data Analytics Lead-Quality",
+    "IT Data & Analytics DevSecOps Manager [fuori Europa: Bangalore]",
+    "Full Time- Graduate Development Program-AI & Analytics Associate-Nashville, TN or Cambridge, MA-2027 [escluso: junior/stage/consulenza]",
+    "RGM Analytics Lead [fuori Europa: Bangalore]",
+    "Senior Data Analytics Lead-Quality",
+    "Co-op-Data Engineering-Reedsville, PA-July-December 2027 [fuori Europa: Reedsville, Pennsylvania, United States]",
+    "RGM Analytics Lead [fuori Europa: Bangalore]",
+    "IT Data & Analytics DevSecOps Manager [fuori Europa: Bangalore]",
+    "Senior Data Analytics Lead-Quality",
+    "Internship: Sports Analytics from 3D Video (Master) [escluso: junior/stage/consulenza]",
+    "Full Time- Graduate Development Program-AI & Analytics Associate-Nashville, TN or Cambridge, MA-2027 [escluso: junior/stage/consulenza]",
+    "Co-op-Data Engineering-Reedsville, PA-July-December 2027 [fuori Europa: Reedsville, Pennsylvania, United States]",
+    "RGM Analytics Lead [fuori Europa: Bangalore]",
+    "Full Time- Graduate Development Program-AI & Analytics Associate-Nashville, TN or Cambridge, MA-2027 [escluso: junior/stage/consulenza]",
+    "Senior Data Analytics Lead-Quality",
+    "IT Data & Analytics DevSecOps Manager [fuori Europa: Bangalore]"
+   ],
+   "altri_titoli_esempi": [
+    "Director, Business Development (Federal Government)",
+    "PMO Business Project Manager (Office: Nashville, TN or Cambridge, MA)",
+    "Senior Regulatory Affairs Specialist-Ultrasound",
+    "Assistant RA Manager",
+    "Regulatory Affairs Manager",
+    "Risk Management Quality Engineer",
+    "Internship: Commercial Strategy & Sales (Dutch speaking)",
+    "Marketing Manager",
+    "Marketing Manager Professional OralHealthcare (All genders)",
+    "Senior Program Manager",
+    "Domain Specialist - MR Imaging",
+    "Senior Consumer Marketing Manager Shaving",
+    "Scientist, Advanced Clinical Innovation Partnerships (ACIP), IGTS, West",
+    "AI & Electronics Senior Engineer",
+    "Product Designer (Haircare)",
+    "Key Account Manager (All genders) Food/Drug/Mass Switzerland",
+    "Senior Systems Engineer (RAMS & Systems Engineering)",
+    "Area Sales Manager - Bangalore",
+    "Strategist - Sleep & Respiratory Care (S&RC)",
+    "GenAI Solutions & Prompt Engineer",
+    "Global PMS Technology Specialist",
+    "Head of AI Philips China",
+    "AI Clinical Solutions Engineer, Azurion Eye (Asheville, NC or Nashville, TN)",
+    "Sr Program Manager - Quality Transformation",
+    "Senior Software Design Quality Engineer - AI"
+   ],
+   "altri_totale": 267
   },
   "Pirelli": {
    "titoli_bi_scartati": [
@@ -2569,7 +2688,7 @@
     "Global Talent Community",
     "Head of Global Planning Franchise Portfolio",
     "Head of HQ Compliance Centre of Expertise",
-    "Head of Marketing (Ped)"
+    "Human Resources Manager"
    ],
    "altri_totale": 94
   },
@@ -2580,7 +2699,6 @@
     "Spa Therapist",
     "Guest Relations Agent",
     "Assistant F&B Operation Manager",
-    "Marketing Manager",
     "Area IT Manager",
     "Director of Sales - Verdura Resort",
     "Assistant Hotel Controller",
@@ -2600,9 +2718,10 @@
     "F&B Operations Manager",
     "Executive Housekeeper",
     "Personnel Administration Supervisor",
-    "Commis de Bar"
+    "Commis de Bar",
+    "Guest Relations Agent"
    ],
-   "altri_totale": 26
+   "altri_totale": 25
   },
   "SEW-Eurodrive": {
    "titoli_bi_scartati": [],
@@ -2734,14 +2853,14 @@
     "Commercial Contract Manager",
     "Commissioning Engineer",
     "Commissioning Engineer",
-    "Commissioning Specialist Tetra Pak Services",
     "Communications Manager - Focus Digital Marketing",
     "CSO Trainee - Maintenance Engineer Trainee Portugal",
     "Customer Service Representative",
     "Customs Analyst",
-    "Denton Planning and Logistics Internship"
+    "Denton Planning and Logistics Internship",
+    "Digital Communications Strategy Manager"
    ],
-   "altri_totale": 202
+   "altri_totale": 201
   },
   "Tod's Group": {
    "titoli_bi_scartati": [],
@@ -2749,7 +2868,6 @@
     "Addetto Preparazione/Scarnitura  Tolentino",
     "Bottega dei Mestieri",
     "Collection Merchandising Intern",
-    "Modellista Abbigliamento Donna",
     "Sales Assistant Full Time DEV Verona",
     "Sales Assistant Full Time Fay Milano",
     "Sales Assistant Full Time Tod's Montenapoleone",
@@ -2759,7 +2877,7 @@
     "Stockiste St-Tropez (mai à octobre 2026)",
     "Store Manager Venezia Roger Vivier"
    ],
-   "altri_totale": 12
+   "altri_totale": 11
   },
   "Unilever": {
    "titoli_bi_scartati": [
@@ -2852,28 +2970,28 @@
     "Manager, AI (Artificial Intelligence) Strategy & Demand",
     "Senior Analyst, CX Consumer Care",
     "Credit Risk Manager",
-    "Commercial Finance Analyst",
     "Senior Finance Manager - KitchenAid Small Appliances (Latin America)",
+    "Commercial Finance Analyst",
     "Finance Manager",
     "Specialist, Payroll",
     "Senior Analyst, Finance General",
+    "Estágio em Desenvolvimento de Produtos - PDT",
+    "Junior E-commerce Webmaster",
     "Intern, Engineering",
     "Estágio em Desenvolvimento de Produto - Sensores, Atuadores, Iluminação & Redes Elétricass",
-    "Junior E-commerce Webmaster",
-    "Estágio em Desenvolvimento de Produtos - PDT",
     "Salesforce Delivery Architect",
     "NPI (New Product Introduction) Merchandising Manager",
     "Sr. Analyst System Information",
     "Senior Strategist - Brand Management",
+    "Senior Cost Analyst, Extended Service Plans",
     "Integrated Brand Manager",
     "Analyst, Operations / Engineering",
     "Program Manager, Brand Management",
-    "Senior Cost Analyst, Extended Service Plans",
-    "Environmental Health and Safety  (Senior Analyst EH&S) - Ottawa",
     "Manager -  Network Architect",
     "Global Supply Chain Leadership Development Program Intern",
-    "KitchenAid Brand Media Manager",
-    "Senior Manager, Business HR (KitchenAid Small Appliances)"
+    "Environmental Health and Safety  (Senior Analyst EH&S) - Ottawa",
+    "Senior Manager, Business HR (KitchenAid Small Appliances)",
+    "KitchenAid Brand Media Manager"
    ],
    "altri_totale": 64
   },
@@ -2898,10 +3016,9 @@
     "Assistant Finance Manager @NET-A-PORTER @MR PORTER",
     "Style Advisor @NET-A-PORTER",
     "Personal Shopping Operations @NET-A-PORTER",
-    "Buyer @YOOX",
     "Style Advisor @NET-A-PORTER"
    ],
-   "altri_totale": 14
+   "altri_totale": 13
   },
   "illycaffè": {
    "titoli_bi_scartati": [],
@@ -2920,34 +3037,37 @@
   }
  },
  "avvisi": [
-  "Leroy Merlin: sitemap con 200 indirizzi, 75 sono annunci, nessuno con titolo BI",
   "Zegna Group: sitemap con 66 indirizzi, 65 sono annunci, nessuno con titolo BI",
-  "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
   "Lactalis Italia: sitemap con 32 indirizzi, 32 sono annunci, nessuno con titolo BI",
+  "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
+  "Leroy Merlin: sitemap con 200 indirizzi, 75 sono annunci, nessuno con titolo BI",
   "Italgas: il feed XML non contiene annunci",
   "Humanitas: il feed XML non contiene annunci",
   "Esselunga: il feed XML non contiene annunci",
-  "Decathlon Italia: sitemap con 83 indirizzi, 81 sono annunci, nessuno con titolo BI",
   "SEA Aeroporti di Milano: sitemap con 1180 indirizzi, 7 sono annunci, nessuno con titolo BI",
   "Saipem: sitemap con 1180 indirizzi, 46 sono annunci, nessuno con titolo BI",
   "Gruppo San Donato: sitemap con 1180 indirizzi, 75 sono annunci, nessuno con titolo BI",
+  "Decathlon Italia: sitemap con 83 indirizzi, 81 sono annunci, nessuno con titolo BI",
   "ENAV: sitemap con 57 indirizzi, 7 sono annunci, nessuno con titolo BI",
   "Fileni: sitemap con 56 indirizzi, 2 sono annunci, nessuno con titolo BI",
   "Bauli: sitemap con 35 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
+  "Reckitt Italia: il feed XML non contiene annunci",
+  "Alstom Italia: il feed XML non contiene annunci",
+  "ATM Milano: il feed XML non contiene annunci",
   "Wizz Air: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_FRANCE: 10 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
   "Zignago Vetro: sitemap con 17 indirizzi, 17 sono annunci, nessuno con titolo BI",
   "Gruppo Veronesi (AIA): sitemap con 12 indirizzi, 12 sono annunci, nessuno con titolo BI",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
   "Gruppo SAVE: sitemap con 31 indirizzi, 8 sono annunci, nessuno con titolo BI",
   "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
   "Giovanni Rana: sitemap con 3 indirizzi, 3 sono annunci, nessuno con titolo BI",
   "Autostrade per l'Italia: il feed XML non contiene annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 13 annunci",
   "Trenord: sitemap con 7 indirizzi, 5 sono annunci, nessuno con titolo BI",
   "Cremonini / Inalca: sitemap con 20 indirizzi, 20 sono annunci, nessuno con titolo BI",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 14 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_POLAND: 13 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_IRELAND: 3 annunci",
@@ -2957,31 +3077,32 @@
   "A2A": "HTTP Error 403: Forbidden",
   "Teva Italia": "HTTP Error 403: FORBIDDEN",
   "Enel (uffici Milano)": "HTTP Error 404: Not Found",
+  "EssilorLuxottica Italia": "The read operation timed out",
   "Netflix": "HTTP Error 403: FORBIDDEN",
-  "Microsoft": "HTTP Error 429: Too Many Requests",
-  "STMicroelectronics": "HTTP Error 422: Unprocessable Entity"
+  "STMicroelectronics": "HTTP Error 422: Unprocessable Entity",
+  "Microsoft": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [
-  "Sanofi: IncompleteRead(287791 bytes read)",
-  "Sanofi: IncompleteRead(235826 bytes read)",
-  "Sanofi: IncompleteRead(233413 bytes read)",
-  "Sanofi: IncompleteRead(200828 bytes read)",
   "LEGO: HTTP Error 429: Too Many Requests",
-  "Bayer: HTTP Error 429: Too Many Requests",
-  "Novartis: HTTP Error 429: Too Many Requests",
-  "Fastweb + Vodafone: HTTP Error 429: Too Many Requests",
+  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
+  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
+  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
+  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
   "Mars: HTTP Error 429: Too Many Requests",
-  "Sandoz: HTTP Error 429: Too Many Requests",
+  "Novartis: HTTP Error 429: Too Many Requests",
   "Bayer: HTTP Error 429: Too Many Requests",
+  "Fastweb + Vodafone: HTTP Error 429: Too Many Requests",
   "Iliad: HTTP Error 429: Too Many Requests",
-  "Leonardo: HTTP Error 429: Too Many Requests",
-  "Sandoz: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests",
   "Richemont: HTTP Error 429: Too Many Requests",
+  "Leonardo: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
   "Bayer: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
-  "Richemont: HTTP Error 429: Too Many Requests",
-  "Thales: HTTP Error 429: Too Many Requests"
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)"
  ],
- "errori_dettaglio_totali": 27
+ "errori_dettaglio_totali": 23
 }
