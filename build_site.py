@@ -191,7 +191,7 @@ COMPANIES = [
      "token": "careersasahiinternational.jobs.hr.cloud.sap",
      "remote_required": False},   # tutto il gruppo Asahi International (Birra Peroni e altri marchi)
     {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
-    {"name": "Danone", "country": "FR", "ats": "icims", "token": None},
+    {"name": "Danone", "domain": "danone.com", "country": "FR", "ats": "sitemap_jobs", "token": "careers.danone.com", "sitemap": "https://careers.danone.com/sitemap.xml", "job_re": r"/jobs/(?P<title>[^/]+?)-(?P<id>\d+)-[a-z]{2}-[a-z]{2}\.html$", "max_pages": 120, "remote_required": False},
     {"name": "Kraft Heinz", "domain": "kraftheinzcompany.com", "country": "US", "ats": "eightfold", "token": "jobs.kraftheinz.com", "ef_domain": "kraftheinz.com", "remote_required": False},
     {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
@@ -216,7 +216,7 @@ COMPANIES = [
     {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "aziendatra", "remote_required": False},
     {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "remote_required": False},
     {"name": "Henkel Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "sitemap_jobs", "token": "jobs.monclergroup.com", "sitemap": "https://jobs.monclergroup.com/sitemap.xml", "job_re": r"/jobs/(?P<id>\d+)\?lang=en-gb$", "max_pages": 250, "remote_required": False},
+    {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "jibe", "token": "jobs.monclergroup.com", "remote_required": False},
     {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
     {"name": "Safilo", "country": "IT", "ats": "altro", "token": None},
     {"name": "Stellantis (uffici Milano)", "country": "IT", "ats": "altro", "token": None},
@@ -257,7 +257,7 @@ COMPANIES = [
     {"name": "Bending Spoons", "country": "IT", "ats": "altro", "token": None},
     {"name": "Casavo", "country": "IT", "ats": "altro", "token": None},
     {"name": "Immobiliare.it", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Schneider Electric Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Schneider Electric Italia", "domain": "se.com", "country": "FR", "ats": "jibe", "token": "careers.se.com", "remote_required": False},
     {"name": "Italcementi (Heidelberg Materials)", "country": "IT", "ats": "altro", "token": None},
     {"name": "Siad", "country": "IT", "ats": "altro", "token": None},
     {"name": "Coesia", "country": "IT", "ats": "altro", "token": None},
@@ -1353,6 +1353,37 @@ def fetch_company(company):
                                 (j.get("updated_at") or "")[:10], REMOTE_RE.search(loc),
                                 req_id=j.get("requisition_id"), text=strip_html(j.get("content")),
                                 ats_id=j.get("id")))
+            return out
+
+        if company["ats"] == "jibe":
+            # Jibe (siti carriere iCIMS su dominio proprio, es. Moncler, Schneider): API pubblica `/api/jobs?keywords=..&limit=..&page=..`
+            out, seen_ids = [], set()
+            for query in company.get("queries", QUERIES):
+                for page_no in range(1, 4):
+                    data = get_json(f"https://{token}/api/jobs?keywords={urllib.parse.quote(query)}&limit=100&page={page_no}", ua=BROWSER_UA)
+                    time.sleep(0.5)
+                    rows = data.get("jobs") or []
+                    for r in rows:
+                        d = r.get("data") or {}
+                        jid = str(d.get("req_id") or d.get("slug") or "")
+                        if not jid or jid in seen_ids:
+                            continue
+                        seen_ids.add(jid)
+                        loc = ", ".join(x for x in (d.get("city"), d.get("state"), d.get("country")) if x) or d.get("location_name") or ""
+                        if d.get("country_code") and not guess_country(loc):
+                            loc = f"{loc}, {d['country_code']}" if loc else d["country_code"]
+                        body = strip_html(" ".join(str(d.get(k) or "") for k in ("description", "responsibilities", "qualifications")))
+                        posted = str(d.get("posted_date") or d.get("create_date") or "")
+                        date = posted[:10] if re.match(r"\d{4}-\d\d-\d\d", posted) else ""
+                        if not date and posted:
+                            try:
+                                date = datetime.datetime.strptime(posted, "%B %d, %Y").date().isoformat()
+                            except ValueError:
+                                pass
+                        out.append(norm(company, d.get("title"), loc, f"https://{token}/jobs/{d.get('slug') or jid}?lang=en-us", date,
+                                        d.get("location_type") == "REMOTE" or bool(REMOTE_RE.search(loc)), req_id=jid, text=body, ats_id=jid))
+                    if len(rows) < 100 or page_no * 100 >= (data.get("totalCount") or 0):
+                        break
             return out
 
         if company["ats"] == "recruitee":
