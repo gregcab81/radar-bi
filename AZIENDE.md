@@ -261,3 +261,9 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 - Segnaposto senza connettore (58): Henkel, Moncler, Herno, Safilo, Stellantis, Iveco, Hitachi Rail, Saint-Gobain, Eni, Edison, WindTre, RCS, Carrefour, Google, Oracle, Fresenius Kabi, Lilly, CAP, Fiamm, Sol, LVMH, Bulgari, Star, Ferrarelle, Eataly, Conad, Verallia, Amer Sports, Golden Goose, Intersport, Mandarin Oriental, Belmond, Starhotels, Neos, Lufthansa, Emirates, Swissport (iCIMS), DAZN, Sapio, Bending Spoons, Casavo, Immobiliare.it, Schneider, Italcementi, Siad, Coesia, Amadori, Dainese, BasicNet, Bluserena, Aeroitalia, Open Fiber, jethr, accuracy, Auxiell, caffeina, Vinted, Air France-KLM.
 - Coperte da altri feed: Marni (OTB, `otbspa`), Parmalat (sito Lactalis Italia).
 - Provate e non corrispondenti: Vinted (non Greenhouse), DAZN (non Lever), Mandarin Oriental (non Teamtailor), Golden Goose (non Oracle API), Ferrarelle/Sapio/Amadori (pagine di reindirizzamento).
+
+## 11/12 pomeriggio
+- Funzionanti: Henkel e MSC (Cornerstone), Edison e WindTre (join-us.it), Moncler/Schneider (Jibe), Danone (AEM). Fresenius (kundenheimat): da verificare nel run.
+- Sol Group: nessuna posizione aperta, ignorata. Gruppo CAP: solo 2 annunci HumanValue nella pagina "altre opportunita'", non letti.
+- In sospeso: Carrefour (serve la richiesta dell'elenco; il sito e' dietro Cloudflare), Stellantis (elenco caricato via JavaScript, nessuna richiesta utile), altri iCIMS (servono gli indirizzi di marca), STMicroelectronics (422), Enel (404), A2A/Teva/Netflix/L'Oreal/Ferrero (403).
+- RAL vuota da capire: Bracco "Data Scientist - Industrial Analytics", Angelini "Cash Flow Planning", Sanofi "KPI & Performance Analytics Lead" (Geel, Belgio).

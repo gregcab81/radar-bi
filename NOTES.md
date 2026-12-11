@@ -130,3 +130,15 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - `COUNTRY_HINTS` include ~30 paesi extra-europei (HK, TW, IN, SA, QA, IL...) per escludere gli annunci fuori Europa.
 - RAL: `_NUM`/`_amount` accettano decimali ("31.053,60 - 46.580,40 €"); il RAL e' nella cache dettagli, quindi ogni modifica a `extract_ral` richiede di alzare `ver` in `check()` (ora 5, SmartRecruiters 6).
 - Grafica: tema scuro denso; Sync/Esporta/Importa sono icone con tooltip (`data-tip`); l'intestazione e' sticky dentro `.scroll`; la riga con candidatura ha pannello compatto (chip per passaggio, accento verde).
+
+## Connettori aggiunti il 10-11/12 (dettagli tecnici)
+- `careerpuck` (`api.careerpuck.com/v1/public/job-boards/<token>`), `recruitee` (`https://<host>/api/offers/`), `adp` (`adp_cid`, `adp_ccid`), `jibe` (`/api/jobs?keywords=&limit=100&page=`), `aemcf` (AEM `cfsearch`, `cf_path`), `kundenheimat` (`kh_api`: `<api>/job-search`, Fresenius).
+- `cornerstone` (`<host>/ux/ats/careersite/<cs_site>/home?c=<corp>`): la pagina pubblica contiene un token anonimo e l'indirizzo cloud; si chiama `rec-job-search/external/jobs` (25 per pagina, fino a 120 pagine). `cs_site` va preso dall'indirizzo reale (MSC = 4).
+- `joinus` (join-us.it / HCMS): POST su `jus_api` con `x-api-key` (`jus_key`, la chiave pubblica che usa il sito); annuncio = `https://<host>/advert/<Id>`; campi `Titolo`, `Sedi` (lista), `Descrizione`, `Data`, `ModalitaLavoro`.
+- `sitemap_jobs`: opzione `index_html` (pagine elenco da cui prendere i link) e modalita' senza `title` nel `job_re` (si aprono le pagine e si filtra sul titolo).
+- `no_geo_filter: True` salta il filtro Europa (Qatar Airways, Etihad). `infer_country` deduce il paese da titolo/testo quando la sede e' vuota (cache `geo2:`).
+- TLS: i server con catena incompleta (join-us.it) si aprono con `tlsfix.py`: l'intermedio si scarica dall'indirizzo AIA del certificato e si aggiunge solo per quella richiesta; la verifica non e' mai disattivata.
+- Cache `docs/pbi_cache.json`: ogni modifica a `extract_ral` o all'estrazione del testo richiede un aumento di `ver` in `check()`. Se la lettura del dettaglio fallisce (429, troncamento) si tiene il vecchio dato; i testi vuoti di `sitemap_jobs` non si salvano.
+- Phenom: la descrizione si legge dai campi JSON della pagina (`description`...), perche' `strip_html` scarta i blocchi `<script>`.
+- RAL: oltre agli intervalli, si legge un importo unico dopo parole come salary/compensation/retribuzione/RAL (valuta obbligatoria, anche "euro", CA$/US$, "68.6K").
+- Regola: non si usano cookie di sessione/anti-bot (es. `cf_clearance`) ne' intestazioni da browser per superare blocchi 403/405.
