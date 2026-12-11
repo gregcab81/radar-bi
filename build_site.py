@@ -1890,7 +1890,7 @@ def group_jobs(jobs):
         key = (j["company"], j["req_id"] or j["title"].lower())
         g = groups.get(key)
         place = {"loc": j["location"], "url": j["url"],
-                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold", "amazon")))}
+                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold", "amazon", "kundenheimat")))}
         if g is None:
             j = dict(j)
             j["places"] = [place]
