@@ -1640,6 +1640,31 @@ def group_jobs(jobs):
     return list(groups.values())
 
 
+US_STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC"
+
+
+def infer_country(title, text):
+    """Paese di un annuncio senza sede nel feed: caratteri cinesi/giapponesi/coreani nel titolo, riga "Location(s) ...",
+    oppure "Citta', ST" con sigla di uno stato USA nel testo. Restituisce il codice paese o ''."""
+    if re.search(r"[\u3040-\u30ff]", title or ""):
+        return "JP"
+    if re.search(r"[\uac00-\ud7af]", title or ""):
+        return "KR"
+    if re.search(r"[\u4e00-\u9fff]{2,}", title or ""):
+        return "CN"
+    t = (text or "")[:20000]
+    for m in re.finditer(r"\bLocations?(?:\(s\))?\s*:?\s*[*\u2022-]?\s*([A-Z][^|\n]{2,90}?)(?=\s{2,}|\s+(?:About|Job|Responsib|Description|Who|Our|The|What|Why|Organi[sz]ation|Company|Contract|Posted|Apply|Salary)\b|$)", t):
+        cand = m.group(1)
+        code = guess_country(cand, iso=True)
+        if code:
+            return code
+        if re.search(r",\s*(?:%s)\b" % US_STATES, cand):
+            return "US"
+    if re.search(r"\b[A-Z][a-z]{2,}(?: [A-Z][a-z]+)*, (?:%s)\b(?!\w)" % US_STATES, t):
+        return "US"
+    return ""
+
+
 NO_GEO_FILTER = {c["name"] for c in COMPANIES if c.get("no_geo_filter")}
 
 
@@ -2035,6 +2060,28 @@ def main():
         code = guess_country(hit["country"])
         if code:
             j["places"][0]["country"] = code
+            j["countries"] = sorted({p["country"] for p in j["places"] if p["country"]})
+    # Annunci rimasti senza paese: lo si ricava dal titolo (caratteri cinesi...) o dal testo del dettaglio ("Location(s) * Beijing ... China",
+    # "Morristown, NJ"); il risultato e' in cache ("geo2:") e poi si rifa' il filtro geografico.
+    for j in jobs:
+        if j["countries"]:
+            continue
+        gkey = "geo2:" + j["places"][0]["url"]
+        hit = cache.get(gkey)
+        if not hit:
+            code = infer_country(j["title"], "")
+            if not code:
+                body = fetch_text(j) if (j["text"] or j["detail_url"]) else ""
+                if not body:
+                    continue    # testo non letto: resta senza paese, si riprova al prossimo run
+                j["text"] = body
+                code = infer_country(j["title"], body)
+            hit = {"v": "geo2", "country": code}
+            cache[gkey] = hit
+        if hit.get("country"):
+            for pl in j["places"]:
+                if not pl["country"]:
+                    pl["country"] = hit["country"]
             j["countries"] = sorted({p["country"] for p in j["places"] if p["country"]})
     jobs = [j for j in jobs if in_scope(j)]
 
