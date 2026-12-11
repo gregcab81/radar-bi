@@ -674,7 +674,13 @@ def open_with_retry(req, attempts=None):
     attempts = attempts or MAX_ATTEMPTS
     for attempt in range(1, attempts + 1):
         try:
-            return urllib.request.urlopen(req, timeout=25)
+            try:
+                return urllib.request.urlopen(req, timeout=25)
+            except urllib.error.URLError as exc:
+                import tlsfix
+                if not tlsfix.is_chain_error(exc):
+                    raise
+                return tlsfix.urlopen_fixed(req)   # catena incompleta: intermedio da AIA, verifica sempre attiva
         except urllib.error.HTTPError as exc:
             if exc.code not in RETRY_STATUS or attempt == attempts:
                 raise

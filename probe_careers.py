@@ -50,7 +50,14 @@ SIGNATURES = {
 def fetch(url, accept="text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Accept-Language": "en-US,en;q=0.9"})
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        try:
+            resp_cm = urllib.request.urlopen(req, timeout=20)
+        except urllib.error.URLError as exc:
+            import tlsfix
+            if not tlsfix.is_chain_error(exc):
+                raise
+            resp_cm = tlsfix.urlopen_fixed(req, timeout=20)   # catena incompleta: intermedio da AIA, verifica attiva
+        with resp_cm as resp:
             body = resp.read(MAX_BYTES).decode("utf-8", errors="replace")
             return {"status": resp.status, "url": resp.geturl(), "ctype": resp.headers.get("Content-Type", ""),
                     "server": resp.headers.get("Server", ""), "text": body}
