@@ -434,6 +434,9 @@ ISO_COUNTRIES = EUROPE | set(
 def guess_country(location, fallback="", iso=False):
     """Paese dalla localita'. iso=True: accetta anche il codice a due lettere finale (", US", ", GB")."""
     if iso:
+        bare = (location or "").strip().upper()
+        if re.fullmatch(r"[A-Z]{2}", bare) and bare in ISO_COUNTRIES:   # sede che e' solo il codice paese (es. "SG")
+            return "UK" if bare == "GB" else bare
         for code in reversed(re.findall(r",\s*([A-Za-z]{2})\s*(?=,|$)", location or "")):
             code = code.upper()
             if code in ISO_COUNTRIES:
@@ -470,6 +473,10 @@ RANGE_RE = re.compile(
     re.IGNORECASE)
 SALARY_WORD_RE = re.compile(r"(RAL|salary|salario|stipendio|retribuzione|compensation|pay range|gross annual)", re.IGNORECASE)
 SINGLE_RAL_RE = re.compile(rf"\bRAL\b\D{{0,20}}({_CUR})?\s*({_NUM})", re.IGNORECASE)
+# importo unico dichiarato come "Indicative Starting Salary: 55.000€", "Minimum Gross Annual Salary: € 60.000", "Minimum annual salary: €36.000,00"
+SINGLE_SAL_RE = re.compile(
+    rf"\b(?:minimum|starting|indicative|base|gross|annual)\b(?:\s+[a-z]+){{0,4}}?\s+(?:salary|compensation|pay)\b\s*[:\-–]?\s*[^\d€£$]{{0,15}}?({_CUR})?\s*({_NUM})\s*({_CUR})?",
+    re.IGNORECASE)
 CUR_SYMBOL = {"EUR": "€", "GBP": "£", "USD": "$", "CHF": "CHF "}
 
 
@@ -506,6 +513,16 @@ def extract_ral(text):
         if (1000 if monthly else 15000) <= lo <= hi <= 600000 and hi <= lo * 3:
             sym = _cur_symbol(cur)
             return f"{sym}{round(lo / 1000)}–{round(hi / 1000)}k" + ("/m" if monthly else "")
+    for m in SINGLE_SAL_RE.finditer(text or ""):
+        cur = m.group(1) or m.group(3)
+        if not cur:
+            continue
+        try:
+            v = _amount(m.group(2))
+        except ValueError:
+            continue
+        if 15000 <= v <= 600000 and not MONTHLY_RE.search((text or "")[m.start():m.end() + 40]):
+            return f"{_cur_symbol(cur)}{round(v / 1000)}k"
     m = SINGLE_RAL_RE.search(text or "")
     if m:
         try:
@@ -2175,7 +2192,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 7 if job["ats"] == "smartrecruiters" else 6  # v6: testo senza script (RAL falsa su Sanofi)
+        ver = 8 if job["ats"] == "smartrecruiters" else 7  # v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
