@@ -216,7 +216,7 @@ COMPANIES = [
     {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "aziendatra", "remote_required": False},
     {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "remote_required": False},
     {"name": "Henkel Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Moncler", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "sitemap_jobs", "token": "jobs.monclergroup.com", "sitemap": "https://jobs.monclergroup.com/sitemap.xml", "job_re": r"/jobs/(?P<id>\d+)\?lang=en-gb$", "max_pages": 250, "remote_required": False},
     {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
     {"name": "Safilo", "country": "IT", "ats": "altro", "token": None},
     {"name": "Stellantis (uffici Milano)", "country": "IT", "ats": "altro", "token": None},
@@ -1273,6 +1273,9 @@ def fetch_sitemap_jobs(company):
         m = pat.search(u)
         if not m:
             continue
+        if "title" not in m.groupdict():     # indirizzi senza titolo (Moncler): si aprono tutte le pagine e si filtra sul titolo letto
+            cands.append((u, m.group("id")))
+            continue
         title = urllib.parse.unquote(m.group("title")).replace("-", " ").replace("_", " ")
         if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
             cands.append((u, m.group("id")))
@@ -1314,6 +1317,8 @@ def fetch_sitemap_jobs(company):
             if cm:
                 ctry = cm.group(1).replace("-", " ")
                 loc = f"{loc}, {ctry}" if loc and ctry.lower() not in loc.lower() else (loc or ctry)
+        if "title" not in pat.groupindex and not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+            continue
         out.append(norm(company, title, loc, u, date, False, req_id=jid, text=text))
     return out
 
