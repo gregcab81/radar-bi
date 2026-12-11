@@ -191,7 +191,7 @@ COMPANIES = [
      "token": "careersasahiinternational.jobs.hr.cloud.sap",
      "remote_required": False},   # tutto il gruppo Asahi International (Birra Peroni e altri marchi)
     {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
-    {"name": "Danone", "domain": "danone.com", "country": "FR", "ats": "sitemap_jobs", "token": "careers.danone.com", "sitemap": "https://careers.danone.com/sitemap.xml", "job_re": r"/jobs/(?P<title>[^/]+?)-(?P<id>\d+)-[a-z]{2}-[a-z]{2}\.html$", "max_pages": 120, "remote_required": False},
+    {"name": "Danone", "domain": "danone.com", "country": "FR", "ats": "aemcf", "token": "careers.danone.com", "cf_path": "/content/corp/global/career-rebrand/global/en/jobs.cfsearch.json/_jcr_content/root/container/cfsearch", "remote_required": False},
     {"name": "Kraft Heinz", "domain": "kraftheinzcompany.com", "country": "US", "ats": "eightfold", "token": "jobs.kraftheinz.com", "ef_domain": "kraftheinz.com", "remote_required": False},
     {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
@@ -1353,6 +1353,38 @@ def fetch_company(company):
                                 (j.get("updated_at") or "")[:10], REMOTE_RE.search(loc),
                                 req_id=j.get("requisition_id"), text=strip_html(j.get("content")),
                                 ats_id=j.get("id")))
+            return out
+
+        if company["ats"] == "aemcf":
+            # Adobe Experience Manager (Danone): ricerca `.../cfsearch?fulltext=..&resultsOffset=..` che restituisce i content fragment degli annunci
+            out, seen_ids = [], set()
+            api = f"https://{token}{company['cf_path']}"
+            for query in company.get("queries", QUERIES):
+                offset = 0
+                while offset < 300:
+                    data = get_json(f"{api}?fulltext={urllib.parse.quote(query)}&resultsOffset={offset}", ua=BROWSER_UA)
+                    time.sleep(0.5)
+                    rows = data.get("contentFragments") or []
+                    for r in rows:
+                        e = r.get("elements") or {}
+                        jid = str(e.get("jobID") or e.get("key") or "")
+                        if not jid or jid in seen_ids:
+                            continue
+                        seen_ids.add(jid)
+                        loc = ", ".join(x for x in (e.get("city"), e.get("state"), e.get("country")) if x)
+                        body = strip_html(" ".join(str(e.get(k) or "") for k in ("descriptionHeader", "description", "descriptionFooter")))
+                        try:
+                            if e.get("minimumSalary") and e.get("maximumSalary") and e.get("currency"):
+                                body += f" Compensation: {e['currency']} {int(float(e['minimumSalary'])):,} - {e['currency']} {int(float(e['maximumSalary'])):,} yearly".replace(",", ".")
+                        except ValueError:
+                            pass
+                        date = _iso_date_ts(int(e["posted"]) // 1000) if str(e.get("posted") or "").isdigit() else ""
+                        out.append(norm(company, e.get("title"), loc, f"https://{token}{r.get('url') or ''}", date,
+                                        str(e.get("workFromHome") or "").lower() == "remote", req_id=jid, text=body, ats_id=jid,
+                                        mode=parse_mode(e.get("workFromHome"))))
+                    offset += len(rows) or 10
+                    if not rows or offset >= (data.get("total") or 0):
+                        break
             return out
 
         if company["ats"] == "jibe":
