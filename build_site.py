@@ -253,7 +253,7 @@ COMPANIES = [
     {"name": "Neos", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lufthansa Group Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Emirates Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Swissport Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Swissport Italia", "domain": "swissport.com", "country": "IT", "ats": "jibe", "token": "careers.swissport.com", "remote_required": False},
     {"name": "DAZN Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Sapio Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "Bending Spoons", "country": "IT", "ats": "altro", "token": None},
