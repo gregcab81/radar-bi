@@ -1,22 +1,22 @@
 {
- "eseguito_utc": "2026-12-11 10:49",
- "annunci_totali": 316,
- "annunci_con_power_bi": 85,
- "annunci_con_ral": 23,
+ "eseguito_utc": "2026-12-11 10:57",
+ "annunci_totali": 321,
+ "annunci_con_power_bi": 87,
+ "annunci_con_ral": 28,
  "cambi_bce": {
   "data": "2026-12-10",
   "valute": 29
  },
- "annunci_senza_paese": 59,
+ "annunci_senza_paese": 63,
  "modalita_lavoro": {
-  "n.d.": 150,
-  "Hybrid": 110,
-  "Onsite": 45,
+  "n.d.": 147,
+  "Hybrid": 112,
+  "Onsite": 51,
   "Remote": 11
  },
  "modalita_fonte": {
-  "testo": 60,
-  "ATS": 105,
+  "testo": 61,
+  "ATS": 112,
   "località": 1
  },
  "ibridi_con_giorni": 8,
@@ -137,9 +137,9 @@
    "fuori_europa": 0
   },
   "Dell Technologies": {
-   "grezzi": 216,
+   "grezzi": 215,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 1
   },
   "Hera": {
    "grezzi": 6,
@@ -167,9 +167,9 @@
    "fuori_europa": 2
   },
   "Microsoft": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
-   "fuori_europa": 0
+   "grezzi": 271,
+   "dopo_filtro": 6,
+   "fuori_europa": 11
   },
   "Estée Lauder": {
    "grezzi": 210,
@@ -182,7 +182,7 @@
    "fuori_europa": 8
   },
   "Cisco": {
-   "grezzi": 263,
+   "grezzi": 271,
    "dopo_filtro": 0,
    "fuori_europa": 11
   },
@@ -207,7 +207,7 @@
    "fuori_europa": 0
   },
   "Sandoz": {
-   "grezzi": 245,
+   "grezzi": 244,
    "dopo_filtro": 2,
    "fuori_europa": 0
   },
@@ -222,7 +222,7 @@
    "fuori_europa": 0
   },
   "Bracco": {
-   "grezzi": 73,
+   "grezzi": 72,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -233,7 +233,7 @@
   },
   "Johnson & Johnson": {
    "grezzi": 400,
-   "dopo_filtro": 7,
+   "dopo_filtro": 6,
    "fuori_europa": 10
   },
   "Fastweb + Vodafone": {
@@ -292,7 +292,7 @@
    "fuori_europa": 16
   },
   "Richemont": {
-   "grezzi": 166,
+   "grezzi": 165,
    "dopo_filtro": 5,
    "fuori_europa": 0
   },
@@ -487,7 +487,7 @@
    "fuori_europa": 1
   },
   "Nestlé": {
-   "grezzi": 2040,
+   "grezzi": 2037,
    "dopo_filtro": 12,
    "fuori_europa": 22
   },
@@ -537,12 +537,12 @@
    "fuori_europa": 0
   },
   "Tod's Group": {
-   "grezzi": 11,
+   "grezzi": 12,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Volvo Car": {
-   "grezzi": 377,
+   "grezzi": 378,
    "dopo_filtro": 9,
    "fuori_europa": 0
   },
@@ -552,7 +552,7 @@
    "fuori_europa": 0
   },
   "Peroni (Asahi)": {
-   "grezzi": 144,
+   "grezzi": 145,
    "dopo_filtro": 10,
    "fuori_europa": 0
   },
@@ -657,6 +657,11 @@
    "fuori_europa": 0
   },
   "EssilorLuxottica Italia": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "Moncler": {
    "grezzi": 0,
    "dopo_filtro": 0,
    "fuori_europa": 0
@@ -1361,17 +1366,19 @@
     "Software Data Engineer Application Development - Python/SQL/AWS/API - Redshift/Snowflake/Postgres  - React/Angular - 8 to 11 years - Bangalore [fuori Europa: Bangalore, India]"
    ],
    "altri_titoli_esempi": [
+    "Leader, Solutions Engineer- Splunk PBST - Military Defense",
     "Corporate Counsel: Infrastructure Product legal",
     "Leader, Pre-Sales Solutions Engineer-Federal",
-    "Leader, Solutions Engineer- Splunk PBST - Military Defense",
-    "Leader, Sales",
+    "Solutions Engineer - Splunk",
+    "Solutions Engineer - Splunk",
     "Software Engineer Full Stack / Backend I (Full Time) - United States",
     "Account Executive - Portfolio",
+    "Leader, Sales",
     "Solutions Engineer",
-    "Solutions Engineer - Federal - Splunk (Remote)",
-    "Solutions Engineer - Splunk",
-    "Solutions Engineer - Splunk",
     "IP Operations Manager",
+    "Customer Experience Customer Success Specialist",
+    "Solutions Engineer - Federal - Splunk (Remote)",
+    "Principal Designer, Networking",
     "AI Services Researcher",
     "Customer Experience Customer Success Specialist II (Full Time) United States",
     "Engineering Program Manager",
@@ -1383,11 +1390,9 @@
     "Integrated Photonics Technical Leader - Acacia (Hybrid)",
     "Account Executive - Intelligent Workplace Experience",
     "Account Executive - Architecture (Northeast)",
-    "AI Researcher (Remote)",
-    "Patent Agent",
     "AI Researcher (Remote)"
    ],
-   "altri_totale": 252
+   "altri_totale": 260
   },
   "Columbia Sportswear": {
    "titoli_bi_scartati": [
@@ -1457,7 +1462,9 @@
    "altri_totale": 14
   },
   "Dell Technologies": {
-   "titoli_bi_scartati": [],
+   "titoli_bi_scartati": [
+    "Advisor, Data Engineering [fuori Europa: Gurugram, Haryana, India, IN]"
+   ],
    "altri_titoli_esempi": [
     "Advisor, Data Science",
     "Supply Management",
@@ -1485,7 +1492,7 @@
     "Consultant, Data Science",
     "Principal Engineer - DSE Product Services team"
    ],
-   "altri_totale": 216
+   "altri_totale": 214
   },
   "Dolce & Gabbana": {
    "titoli_bi_scartati": [],
@@ -1604,23 +1611,6 @@
     "BI Engineer [fuori Europa: Toronto, Ontario, Canada]"
    ],
    "altri_titoli_esempi": [
-    "Director of Sales",
-    "Private Events Manager",
-    "Adorn Bar & Restaurant General Manager",
-    "Executive Chef",
-    "Director, Security and Safety",
-    "Guest Services Manager",
-    "Massage Therapist",
-    "Housekeeping House Attendant",
-    "Guestroom Attendant",
-    "Overnight Front Desk Supervisor",
-    "Spa Receptionist (Part-Time)",
-    "Conference Services Coordinator",
-    "Cook 3 (On Call)",
-    "Adorn Bar and Restaurant Chef",
-    "Cook 3",
-    "Director of Catering",
-    "Staff Accountant",
     "Front Desk Receptionist/Concierge (On-Call)",
     "Food & Beverage Intern (Summer 2027)",
     "Receiving Clerk",
@@ -1628,7 +1618,24 @@
     "Valet Attendant (On-Call)",
     "Valet Attendant (Part-Time)",
     "Front Desk Receptionist/Concierge (Part-Time)",
-    "Banquet House Attendant (On-Call)"
+    "Banquet House Attendant (On-Call)",
+    "Mara Server Assistant/Busperson (Part-Time PM)",
+    "Mara Server Assistant/Busperson (Part-Time AM)",
+    "Massage Therapist/Esthetician",
+    "Wellness Attendant",
+    "Mara Host/ess",
+    "Massage Therapist",
+    "Building Maintenance Engineer",
+    "Part Time Room Service Coordinator (PM + Weekends))",
+    "Riva/Nordic Village Bartender",
+    "Cook",
+    "Esthetician (On-Call)",
+    "Massage Therapist (On-Call)",
+    "Wellness Attendant (On-Call)",
+    "Overnight Room Service Server/Coordinator (Part-Time)",
+    "Overnight Security Officer",
+    "Director of Catering",
+    "Staff Accountant"
    ],
    "altri_totale": 200
   },
@@ -2900,6 +2907,7 @@
   "Tod's Group": {
    "titoli_bi_scartati": [],
    "altri_titoli_esempi": [
+    "Addetto Orlatura Hogan",
     "Addetto Preparazione/Scarnitura  Tolentino",
     "Bottega dei Mestieri",
     "Collection Merchandising Intern",
@@ -2912,7 +2920,7 @@
     "Stockiste St-Tropez (mai à octobre 2026)",
     "Store Manager Venezia Roger Vivier"
    ],
-   "altri_totale": 11
+   "altri_totale": 12
   },
   "Unilever": {
    "titoli_bi_scartati": [
@@ -3073,12 +3081,12 @@
  },
  "avvisi": [
   "Zegna Group: sitemap con 66 indirizzi, 65 sono annunci, nessuno con titolo BI",
+  "Leroy Merlin: sitemap con 201 indirizzi, 76 sono annunci, nessuno con titolo BI",
   "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
   "Lactalis Italia: sitemap con 32 indirizzi, 32 sono annunci, nessuno con titolo BI",
-  "Leroy Merlin: sitemap con 201 indirizzi, 76 sono annunci, nessuno con titolo BI",
   "Italgas: il feed XML non contiene annunci",
-  "Esselunga: il feed XML non contiene annunci",
   "Humanitas: il feed XML non contiene annunci",
+  "Esselunga: il feed XML non contiene annunci",
   "SEA Aeroporti di Milano: sitemap con 1180 indirizzi, 7 sono annunci, nessuno con titolo BI",
   "Saipem: sitemap con 1180 indirizzi, 46 sono annunci, nessuno con titolo BI",
   "Gruppo San Donato: sitemap con 1180 indirizzi, 75 sono annunci, nessuno con titolo BI",
@@ -3086,24 +3094,24 @@
   "ENAV: sitemap con 57 indirizzi, 7 sono annunci, nessuno con titolo BI",
   "Fileni: sitemap con 56 indirizzi, 2 sono annunci, nessuno con titolo BI",
   "Bauli: sitemap con 35 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
-  "Alstom Italia: il feed XML non contiene annunci",
   "Reckitt Italia: il feed XML non contiene annunci",
+  "Alstom Italia: il feed XML non contiene annunci",
   "ATM Milano: il feed XML non contiene annunci",
   "Wizz Air: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_FRANCE: 10 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
   "Zignago Vetro: sitemap con 17 indirizzi, 17 sono annunci, nessuno con titolo BI",
   "Gruppo Veronesi (AIA): sitemap con 12 indirizzi, 12 sono annunci, nessuno con titolo BI",
-  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
   "Gruppo SAVE: sitemap con 31 indirizzi, 8 sono annunci, nessuno con titolo BI",
+  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
   "Giovanni Rana: sitemap con 3 indirizzi, 3 sono annunci, nessuno con titolo BI",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 13 annunci",
   "Autostrade per l'Italia: il feed XML non contiene annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
   "Trenord: sitemap con 7 indirizzi, 5 sono annunci, nessuno con titolo BI",
   "Cremonini / Inalca: sitemap con 20 indirizzi, 20 sono annunci, nessuno con titolo BI",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 13 annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_POLAND: 13 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_IRELAND: 3 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SWEDEN: 5 annunci"
@@ -3114,17 +3122,11 @@
   "Enel (uffici Milano)": "HTTP Error 404: Not Found",
   "EssilorLuxottica Italia": "The read operation timed out",
   "Netflix": "HTTP Error 403: FORBIDDEN",
-  "STMicroelectronics": "HTTP Error 422: Unprocessable Entity",
-  "Microsoft": "HTTP Error 429: Too Many Requests"
+  "STMicroelectronics": "HTTP Error 422: Unprocessable Entity"
  },
  "errori_dettaglio": [
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
-  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Richemont: HTTP Error 429: Too Many Requests",
   "Richemont: HTTP Error 429: Too Many Requests",
-  "Richemont: HTTP Error 429: Too Many Requests",
-  "Leonardo: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
   "Thales: HTTP Error 429: Too Many Requests",
@@ -3137,7 +3139,12 @@
   "Thales: dettaglio saltato (troppi 429 consecutivi)",
   "Prysmian: HTTP Error 429: Too Many Requests",
   "Prysmian: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests"
+  "Novartis: HTTP Error 429: Too Many Requests",
+  "Candy Hoover (Haier Europe): HTTP Error 429: Too Many Requests",
+  "Bayer: HTTP Error 429: Too Many Requests",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)"
  ],
- "errori_dettaglio_totali": 62
+ "errori_dettaglio_totali": 34
 }
