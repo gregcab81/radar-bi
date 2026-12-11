@@ -10,6 +10,7 @@ import datetime
 import email.utils
 import concurrent.futures
 import html
+import http.client
 import json
 import os
 import pathlib
@@ -224,7 +225,7 @@ COMPANIES = [
     {"name": "Hitachi Rail Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Saint-Gobain Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Eni", "country": "IT", "ats": "altro", "token": None},
-    {"name": "MSC", "domain": "msc.com", "country": "CH", "ats": "cornerstone", "token": "msc.csod.com", "remote_required": False},
+    {"name": "MSC", "domain": "msc.com", "country": "CH", "ats": "cornerstone", "token": "msc.csod.com", "cs_site": 4, "remote_required": False},
     {"name": "Edison", "country": "IT", "ats": "altro", "token": None},
     {"name": "WindTre", "country": "IT", "ats": "altro", "token": None},
     {"name": "RCS MediaGroup", "country": "IT", "ats": "altro", "token": None},
@@ -710,7 +711,11 @@ def get_json(url, ua="bi-job-board/1.0", attempts=None):
 def get_text(url, ua=None, limit=1_500_000):
     req = urllib.request.Request(url, headers={"User-Agent": ua or BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
     with open_with_retry(req) as resp:
-        return resp.read(limit).decode("utf-8", errors="replace")
+        try:
+            data = resp.read(limit)
+        except http.client.IncompleteRead as exc:   # risposta troncata dal server: si usa la parte arrivata (di solito basta)
+            data = exc.partial
+        return data.decode("utf-8", errors="replace")
 
 
 SF_JOB_RE = re.compile(r"/job/([^/?#]+)/(\d+)/?(?:[?#]|$)")
@@ -2252,13 +2257,13 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 11 if job["ats"] == "smartrecruiters" else 10  # v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 12 if job["ats"] == "smartrecruiters" else 11  # v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
-        ok = bool(body) or not (job["detail_url"] or job["ats"] in ("successfactors", "listing"))
+        ok = bool(body) or not (job["detail_url"] or job["ats"] in ("successfactors", "listing", "sitemap_jobs"))
         if not ok and isinstance(hit, dict) and "pbi" in hit:
             # lettura fallita (es. 429): si tiene il dato vecchio in cache, verra' ritentata al prossimo run
             return key, hit, True
