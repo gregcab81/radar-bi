@@ -215,7 +215,7 @@ COMPANIES = [
     {"name": "Alstom Italia", "domain": "alstom.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "ALSTOM", "remote_required": False},
     {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "aziendatra", "remote_required": False},
     {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "remote_required": False},
-    {"name": "Henkel Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Henkel Italia", "country": "IT", "ats": "cornerstone", "token": "henkel.csod.com", "remote_required": False},
     {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "jibe", "token": "jobs.monclergroup.com", "remote_required": False},
     {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
     {"name": "Safilo", "country": "IT", "ats": "altro", "token": None},
@@ -224,6 +224,7 @@ COMPANIES = [
     {"name": "Hitachi Rail Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Saint-Gobain Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Eni", "country": "IT", "ats": "altro", "token": None},
+    {"name": "MSC", "domain": "msc.com", "country": "CH", "ats": "cornerstone", "token": "msc.csod.com", "remote_required": False},
     {"name": "Edison", "country": "IT", "ats": "altro", "token": None},
     {"name": "WindTre", "country": "IT", "ats": "altro", "token": None},
     {"name": "RCS MediaGroup", "country": "IT", "ats": "altro", "token": None},
@@ -1434,6 +1435,48 @@ def fetch_company(company):
                                         d.get("location_type") == "REMOTE" or bool(REMOTE_RE.search(loc)), req_id=jid, text=body, ats_id=jid))
                     if len(rows) < 100 or page_no * 100 >= (data.get("totalCount") or 0):
                         break
+            return out
+
+        if company["ats"] == "cornerstone":
+            # Cornerstone OnDemand (career site pubblico `<host>/ux/ats/careersite/<id>/home?c=<corp>`): la pagina stessa fornisce
+            # al visitatore anonimo un token e l'indirizzo dell'API di ricerca, che usa il sito per elencare le posizioni
+            host = token
+            corp = company.get("cs_corp") or host.split(".")[0]
+            sid = company.get("cs_site", 1)
+            page = get_text(f"https://{host}/ux/ats/careersite/{sid}/home?c={corp}")
+            tk = re.search(r'"token"\s*:\s*"([^"]+)"', page)
+            cl = re.search(r'"cloud"\s*:\s*"([^"]+)"', page)
+            if not tk or not cl:
+                raise RuntimeError("Cornerstone: token o endpoint non trovati nella pagina")
+            cloud = cl.group(1).rstrip("/") + "/"
+            hdr = {"Authorization": "Bearer " + tk.group(1), "Content-Type": "application/json", "Accept": "application/json",
+                   "User-Agent": BROWSER_UA, "Origin": f"https://{host}", "Referer": f"https://{host}/"}
+            out, seen_ids = [], set()
+            for page_no in range(1, 41):
+                body = json.dumps({"careerSiteId": sid, "careerSitePageId": sid, "pageNumber": page_no, "pageSize": 25, "cultureId": 1,
+                                   "searchText": "", "cultureName": "en-US", "states": [], "countryCodes": [], "cities": [],
+                                   "placeID": "", "radius": None, "postingsWithinDays": None, "customFieldCheckboxKeys": [],
+                                   "customFieldDropdowns": [], "customFieldRadios": []}).encode()
+                req = urllib.request.Request(cloud + "rec-job-search/external/jobs", data=body, headers=hdr)
+                with open_with_retry(req) as resp:
+                    data = json.load(resp)
+                dd = data.get("data") or data
+                rows = dd.get("requisitions") or []
+                if not rows and page_no == 1:
+                    raise RuntimeError("Cornerstone: nessuna requisition, chiavi risposta: " + ",".join(list(dd)[:8]))
+                for r in rows:
+                    jid = str(r.get("requisitionId") or r.get("id") or "")
+                    if not jid or jid in seen_ids:
+                        continue
+                    seen_ids.add(jid)
+                    locs = r.get("locations") or []
+                    loc = "; ".join(", ".join(x for x in (l.get("city"), l.get("state"), l.get("country")) if x) for l in locs[:3]) or ""
+                    posted = str(r.get("postingEffectiveDate") or r.get("postingDate") or "")[:10]
+                    out.append(norm(company, r.get("displayJobTitle") or r.get("title"), loc,
+                                    f"https://{host}/ux/ats/careersite/{sid}/home/requisition/{jid}?c={corp}",
+                                    posted if re.match(r"\d{4}-\d\d-\d\d", posted) else "", bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid))
+                if len(rows) < 25 or page_no * 25 >= (dd.get("totalCount") or 10**9):
+                    break
             return out
 
         if company["ats"] == "recruitee":
