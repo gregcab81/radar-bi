@@ -1,25 +1,25 @@
 {
- "eseguito_utc": "2026-12-11 13:53",
- "annunci_totali": 313,
- "annunci_con_power_bi": 85,
- "annunci_con_ral": 22,
+ "eseguito_utc": "2026-12-11 14:01",
+ "annunci_totali": 332,
+ "annunci_con_power_bi": 90,
+ "annunci_con_ral": 29,
  "cambi_bce": {
   "data": "2026-12-10",
   "valute": 29
  },
- "annunci_senza_paese": 58,
+ "annunci_senza_paese": 64,
  "modalita_lavoro": {
-  "n.d.": 145,
-  "Hybrid": 111,
-  "Onsite": 46,
+  "n.d.": 151,
+  "Hybrid": 117,
+  "Onsite": 53,
   "Remote": 11
  },
  "modalita_fonte": {
-  "testo": 57,
-  "ATS": 110,
+  "testo": 62,
+  "ATS": 118,
   "località": 1
  },
- "ibridi_con_giorni": 7,
+ "ibridi_con_giorni": 8,
  "per_azienda": {
   "LEGO": {
    "grezzi": 67,
@@ -47,8 +47,8 @@
    "fuori_europa": 15
   },
   "Baxter": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
+   "grezzi": 4,
+   "dopo_filtro": 4,
    "fuori_europa": 0
   },
   "Abbott": {
@@ -77,9 +77,9 @@
    "fuori_europa": 0
   },
   "Siemens": {
-   "grezzi": 25,
+   "grezzi": 24,
    "dopo_filtro": 12,
-   "fuori_europa": 12
+   "fuori_europa": 11
   },
   "Coca-Cola HBC": {
    "grezzi": 4,
@@ -97,9 +97,9 @@
    "fuori_europa": 0
   },
   "ABB": {
-   "grezzi": 322,
+   "grezzi": 320,
    "dopo_filtro": 6,
-   "fuori_europa": 12
+   "fuori_europa": 11
   },
   "Legrand": {
    "grezzi": 132,
@@ -167,9 +167,9 @@
    "fuori_europa": 2
   },
   "Microsoft": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
-   "fuori_europa": 0
+   "grezzi": 273,
+   "dopo_filtro": 6,
+   "fuori_europa": 11
   },
   "Estée Lauder": {
    "grezzi": 215,
@@ -182,8 +182,8 @@
    "fuori_europa": 8
   },
   "Cisco": {
-   "grezzi": 266,
-   "dopo_filtro": 1,
+   "grezzi": 271,
+   "dopo_filtro": 0,
    "fuori_europa": 11
   },
   "GE HealthCare": {
@@ -332,7 +332,7 @@
    "fuori_europa": 0
   },
   "Boehringer Ingelheim": {
-   "grezzi": 643,
+   "grezzi": 642,
    "dopo_filtro": 6,
    "fuori_europa": 9
   },
@@ -357,12 +357,12 @@
    "fuori_europa": 0
   },
   "Dentsply Sirona": {
-   "grezzi": 169,
+   "grezzi": 170,
    "dopo_filtro": 1,
    "fuori_europa": 1
   },
   "Alfasigma": {
-   "grezzi": 94,
+   "grezzi": 93,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -447,7 +447,7 @@
    "fuori_europa": 0
   },
   "Deliveroo": {
-   "grezzi": 182,
+   "grezzi": 181,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -487,7 +487,7 @@
    "fuori_europa": 1
   },
   "Nestlé": {
-   "grezzi": 2038,
+   "grezzi": 2039,
    "dopo_filtro": 12,
    "fuori_europa": 22
   },
@@ -557,9 +557,9 @@
    "fuori_europa": 0
   },
   "Danone": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
-   "fuori_europa": 0
+   "grezzi": 31,
+   "dopo_filtro": 3,
+   "fuori_europa": 4
   },
   "Kraft Heinz": {
    "grezzi": 214,
@@ -672,9 +672,9 @@
    "fuori_europa": 0
   },
   "Schneider Electric Italia": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
-   "fuori_europa": 0
+   "grezzi": 797,
+   "dopo_filtro": 7,
+   "fuori_europa": 19
   },
   "Lindt & Sprüngli": {
    "grezzi": 69,
@@ -852,7 +852,7 @@
    "fuori_europa": 0
   },
   "Glovo (Delivery Hero)": {
-   "grezzi": 554,
+   "grezzi": 553,
    "dopo_filtro": 6,
    "fuori_europa": 11
   },
@@ -872,7 +872,7 @@
    "fuori_europa": 0
   },
   "Four Seasons": {
-   "grezzi": 212,
+   "grezzi": 201,
    "dopo_filtro": 0,
    "fuori_europa": 1
   },
@@ -992,7 +992,7 @@
    "fuori_europa": 0
   },
   "Disney": {
-   "grezzi": 176,
+   "grezzi": 175,
    "dopo_filtro": 1,
    "fuori_europa": 19
   },
@@ -1044,7 +1044,6 @@
   },
   "Alfasigma": {
    "titoli_bi_scartati": [
-    "Senior Director, Commercial Analytics & Operations- Rare Disease",
     "Sr. Manager, Commercial Analytics IC & Sales Force Alignment- Rare Disease"
    ],
    "altri_titoli_esempi": [
@@ -1379,6 +1378,49 @@
    ],
    "altri_totale": 108
   },
+  "Cisco": {
+   "titoli_bi_scartati": [
+    "Business Intelligence Manager [fuori Europa: San Jose, California, United States of America]",
+    "Software Engineer Data & AI I (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
+    "Software Engineer Data & AI II (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
+    "Program Manager - Data & Analytics - Components Transformation [fuori Europa: San Jose, California, United States of America]",
+    "Data Engineer [fuori Europa: Bangalore, India]",
+    "Data Analyst [fuori Europa: Bangalore, India]",
+    "Data Engineer [fuori Europa: Bangalore, India]",
+    "Finance Analyst-Techno-Functional Financial Analyst – Finance, AI & Advanced Analytics - 6+yrs exp [fuori Europa: Bangalore, India]",
+    "Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8+ years [fuori Europa: Bangalore, India]",
+    "Business Operations Manager (Data & AI Strategy) [fuori Europa: Research Triangle Park, North Carolina, United States of America]",
+    "Software Data Engineer Application Development - Python/SQL/AWS/API - Redshift/Snowflake/Postgres  - React/Angular - 8 to 11 years - Bangalore [fuori Europa: Bangalore, India]"
+   ],
+   "altri_titoli_esempi": [
+    "Leader, Solutions Engineer- Splunk PBST - Military Defense",
+    "Corporate Counsel: Infrastructure Product legal",
+    "Leader, Pre-Sales Solutions Engineer-Federal",
+    "Solutions Engineer - Splunk",
+    "Solutions Engineer - Splunk",
+    "Software Engineer Full Stack / Backend I (Full Time) - United States",
+    "Account Executive - Portfolio",
+    "Leader, Sales",
+    "Solutions Engineer",
+    "IP Operations Manager",
+    "Customer Experience Customer Success Specialist",
+    "Solutions Engineer - Federal - Splunk (Remote)",
+    "Principal Designer, Networking",
+    "AI Services Researcher",
+    "Customer Experience Customer Success Specialist II (Full Time) United States",
+    "Engineering Program Manager",
+    "Customer Experience Splunk (ES) TAM Leader",
+    "Technical Product Manager - Ecosystem Integrations",
+    "Software Engineer",
+    "Software Developer",
+    "Solutions Engineer",
+    "Integrated Photonics Technical Leader - Acacia (Hybrid)",
+    "Account Executive - Intelligent Workplace Experience",
+    "Account Executive - Architecture (Northeast)",
+    "AI Researcher (Remote)"
+   ],
+   "altri_totale": 260
+  },
   "Columbia Sportswear": {
    "titoli_bi_scartati": [
     "Senior Director, Commercial Analytics & Insights [fuori Europa: Portland, Oregon, United States of America]",
@@ -1597,33 +1639,33 @@
     "BI Engineer [fuori Europa: Toronto, Ontario, Canada]"
    ],
    "altri_titoli_esempi": [
-    "Director of Finance",
-    "Massage Therapist - Part-Time",
-    "Assistant Director of Housekeeping",
-    "Assistant Director of Food and Beverage",
-    "Commercial Director",
-    "Hair Stylist",
-    "Food & Beverage Supervisor",
-    "Housekeeping Supervisor",
-    "Food & Beverage Assistant Manager",
-    "Cook 2 for Auro",
-    "Truss Cook 3",
-    "Part-Time Turndown Attendant",
-    "CAMPO Pool Restaurant and Banquets - Cook 2",
-    "Overnight Guest Relations Agent",
-    "Maintenance/Engineer 1 (experienced)",
-    "Front Desk Agent",
-    "Luxury Hotel Sales Manager",
-    "Learning and Development Manager",
-    "Guestroom Attendant - San Francisco, Market Street-3",
-    "Guestroom Attendant",
-    "Guestroom Attendant - San Francisco, Market Street",
-    "MKT Bartender (Union Extra/On-Call)",
-    "Security Officer (On-Call)",
-    "Bell Attendant - San Francisco",
-    "Director of Revenue & Yield"
+    "Front Desk Receptionist/Concierge (On-Call)",
+    "Food & Beverage Intern (Summer 2027)",
+    "Receiving Clerk",
+    "Guest Services Intern (Summer 2027)",
+    "Valet Attendant (On-Call)",
+    "Valet Attendant (Part-Time)",
+    "Front Desk Receptionist/Concierge (Part-Time)",
+    "Banquet House Attendant (On-Call)",
+    "Mara Server Assistant/Busperson (Part-Time PM)",
+    "Mara Server Assistant/Busperson (Part-Time AM)",
+    "Massage Therapist/Esthetician",
+    "Wellness Attendant",
+    "Mara Host/ess",
+    "Massage Therapist",
+    "Building Maintenance Engineer",
+    "Part Time Room Service Coordinator (PM + Weekends))",
+    "Riva/Nordic Village Bartender",
+    "Cook",
+    "Esthetician (On-Call)",
+    "Massage Therapist (On-Call)",
+    "Wellness Attendant (On-Call)",
+    "Overnight Room Service Server/Coordinator (Part-Time)",
+    "Overnight Security Officer",
+    "Director of Catering",
+    "Staff Accountant"
    ],
-   "altri_totale": 211
+   "altri_totale": 200
   },
   "Gewiss": {
    "titoli_bi_scartati": [],
@@ -3065,45 +3107,41 @@
   "Italgas: il feed XML non contiene annunci",
   "Humanitas: il feed XML non contiene annunci",
   "Esselunga: il feed XML non contiene annunci",
-  "Danone: sitemap con 824 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
+  "Decathlon Italia: sitemap con 83 indirizzi, 81 sono annunci, nessuno con titolo BI",
   "SEA Aeroporti di Milano: sitemap con 1180 indirizzi, 7 sono annunci, nessuno con titolo BI",
   "Saipem: sitemap con 1180 indirizzi, 46 sono annunci, nessuno con titolo BI",
   "Gruppo San Donato: sitemap con 1180 indirizzi, 75 sono annunci, nessuno con titolo BI",
   "ENAV: sitemap con 57 indirizzi, 7 sono annunci, nessuno con titolo BI",
-  "Decathlon Italia: sitemap con 83 indirizzi, 81 sono annunci, nessuno con titolo BI",
-  "Bauli: sitemap con 35 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
   "Fileni: sitemap con 56 indirizzi, 2 sono annunci, nessuno con titolo BI",
+  "Bauli: sitemap con 35 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
   "Reckitt Italia: il feed XML non contiene annunci",
   "Alstom Italia: il feed XML non contiene annunci",
   "ATM Milano: il feed XML non contiene annunci",
-  "Wizz Air: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_FRANCE: 10 annunci",
+  "Wizz Air: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
-  "Zignago Vetro: sitemap con 17 indirizzi, 17 sono annunci, nessuno con titolo BI",
-  "Gruppo Veronesi (AIA): sitemap con 12 indirizzi, 12 sono annunci, nessuno con titolo BI",
-  "Gruppo SAVE: sitemap con 31 indirizzi, 8 sono annunci, nessuno con titolo BI",
-  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
-  "Giovanni Rana: sitemap con 3 indirizzi, 3 sono annunci, nessuno con titolo BI",
-  "Autostrade per l'Italia: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 13 annunci",
+  "Zignago Vetro: sitemap con 17 indirizzi, 17 sono annunci, nessuno con titolo BI",
+  "Gruppo Veronesi (AIA): sitemap con 12 indirizzi, 12 sono annunci, nessuno con titolo BI",
+  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
+  "Giovanni Rana: sitemap con 3 indirizzi, 3 sono annunci, nessuno con titolo BI",
+  "Gruppo SAVE: sitemap con 31 indirizzi, 8 sono annunci, nessuno con titolo BI",
+  "Autostrade per l'Italia: il feed XML non contiene annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
   "Trenord: sitemap con 7 indirizzi, 5 sono annunci, nessuno con titolo BI",
   "Cremonini / Inalca: sitemap con 20 indirizzi, 20 sono annunci, nessuno con titolo BI",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_POLAND: 13 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_IRELAND: 3 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SWEDEN: 5 annunci"
  ],
  "errori_feed": {
-  "Baxter": "HTTP Error 403: Forbidden",
   "A2A": "HTTP Error 403: Forbidden",
   "Teva Italia": "HTTP Error 403: FORBIDDEN",
   "Enel (uffici Milano)": "HTTP Error 404: Not Found",
-  "Schneider Electric Italia": "HTTP Error 403: Forbidden",
   "EssilorLuxottica Italia": "The read operation timed out",
   "Netflix": "HTTP Error 403: FORBIDDEN",
-  "Microsoft": "HTTP Error 429: Too Many Requests",
   "STMicroelectronics": "HTTP Error 422: Unprocessable Entity"
  },
  "errori_dettaglio": [
