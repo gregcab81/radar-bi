@@ -465,7 +465,7 @@ def guess_level(title):
     return ""
 
 
-_CODES = "EUR|GBP|USD|CHF|PLN|CZK|HUF|RON|SEK|NOK|DKK|BGN|INR|AUD|CAD|JPY|CNY|BRL|MXN|ZAR|SGD"
+_CODES = "EUROS?|EUR|GBP|USD|CHF|PLN|CZK|HUF|RON|SEK|NOK|DKK|BGN|INR|AUD|CAD|JPY|CNY|BRL|MXN|ZAR|SGD"
 _CUR = rf"(?:€|£|(?<![A-Za-z])(?:CA|US|AU|SG|NZ)\$|\$|(?<![A-Za-z])(?:{_CODES})(?![A-Za-z]))"
 _SEP = "[.,'\u2019\u02bc`\u202f\u00a0 ]"   # separatori delle migliaia: . , ' ’ spazio (anche non separabile)
 _NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+(?:[.,]\d{{1,2}}(?!\d))?|\d{{2,3}}(?:\.\d)?\s?[kK]\b|\d{{5,6}}(?:[.,]\d{{1,2}}(?!\d))?"
@@ -476,7 +476,7 @@ SALARY_WORD_RE = re.compile(r"(RAL|salary|salario|stipendio|retribuzione|compens
 SINGLE_RAL_RE = re.compile(rf"\bRAL\b\D{{0,20}}({_CUR})?\s*({_NUM})", re.IGNORECASE)
 # importo unico dichiarato come "Indicative Starting Salary: 55.000€", "Minimum Gross Annual Salary: € 60.000", "Minimum annual salary: €36.000,00"
 SINGLE_SAL_RE = re.compile(
-    rf"(?:\b(?:minimum|starting|indicative|base|gross|annual)\b(?:\s+[a-z]+){{0,4}}?\s+)?\b(?:salary|compensation)\b\s*[:\-–]?\s*[^\d€£$]{{0,15}}?({_CUR})?\s*({_NUM})\s*({_CUR})?",
+    rf"\b(?:salary|compensation|retribuzione|stipendio|compenso|RAL|pay)\b[^\d€£$]{{0,90}}?({_CUR})?\s*({_NUM})\s*({_CUR})?",
     re.IGNORECASE)
 CUR_SYMBOL = {"EUR": "€", "GBP": "£", "USD": "$", "CHF": "CHF "}
 
@@ -491,7 +491,7 @@ def _amount(token):
 
 def _cur_symbol(code):
     code = (code or "€").upper()
-    code = {"CA$": "CAD", "US$": "USD", "AU$": "AUD", "SG$": "SGD", "NZ$": "NZD"}.get(code, code)
+    code = {"EURO": "EUR", "EUROS": "EUR", "CA$": "CAD", "US$": "USD", "AU$": "AUD", "SG$": "SGD", "NZ$": "NZD"}.get(code, code)
     return CUR_SYMBOL.get(code, code)
 
 
@@ -2236,7 +2236,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 9 if job["ats"] == "smartrecruiters" else 8  # v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 10 if job["ats"] == "smartrecruiters" else 9  # v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
