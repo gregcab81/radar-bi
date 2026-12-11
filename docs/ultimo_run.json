@@ -1,22 +1,22 @@
 {
- "eseguito_utc": "2026-12-11 10:39",
- "annunci_totali": 327,
- "annunci_con_power_bi": 87,
- "annunci_con_ral": 29,
+ "eseguito_utc": "2026-12-11 10:49",
+ "annunci_totali": 316,
+ "annunci_con_power_bi": 85,
+ "annunci_con_ral": 23,
  "cambi_bce": {
   "data": "2026-12-10",
   "valute": 29
  },
- "annunci_senza_paese": 69,
+ "annunci_senza_paese": 59,
  "modalita_lavoro": {
-  "n.d.": 152,
-  "Hybrid": 114,
-  "Onsite": 50,
+  "n.d.": 150,
+  "Hybrid": 110,
+  "Onsite": 45,
   "Remote": 11
  },
  "modalita_fonte": {
-  "testo": 62,
-  "ATS": 112,
+  "testo": 60,
+  "ATS": 105,
   "località": 1
  },
  "ibridi_con_giorni": 8,
@@ -42,8 +42,8 @@
    "fuori_europa": 5
   },
   "Sanofi": {
-   "grezzi": 24,
-   "dopo_filtro": 9,
+   "grezzi": 25,
+   "dopo_filtro": 10,
    "fuori_europa": 15
   },
   "Baxter": {
@@ -78,7 +78,7 @@
   },
   "Siemens": {
    "grezzi": 26,
-   "dopo_filtro": 13,
+   "dopo_filtro": 12,
    "fuori_europa": 13
   },
   "Coca-Cola HBC": {
@@ -137,7 +137,7 @@
    "fuori_europa": 0
   },
   "Dell Technologies": {
-   "grezzi": 215,
+   "grezzi": 216,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -167,9 +167,9 @@
    "fuori_europa": 2
   },
   "Microsoft": {
-   "grezzi": 269,
-   "dopo_filtro": 5,
-   "fuori_europa": 11
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
   },
   "Estée Lauder": {
    "grezzi": 210,
@@ -177,17 +177,17 @@
    "fuori_europa": 4
   },
   "Roche": {
-   "grezzi": 289,
+   "grezzi": 288,
    "dopo_filtro": 21,
    "fuori_europa": 8
   },
   "Cisco": {
-   "grezzi": 254,
-   "dopo_filtro": 1,
+   "grezzi": 263,
+   "dopo_filtro": 0,
    "fuori_europa": 11
   },
   "GE HealthCare": {
-   "grezzi": 261,
+   "grezzi": 263,
    "dopo_filtro": 1,
    "fuori_europa": 2
   },
@@ -233,7 +233,7 @@
   },
   "Johnson & Johnson": {
    "grezzi": 400,
-   "dopo_filtro": 8,
+   "dopo_filtro": 7,
    "fuori_europa": 10
   },
   "Fastweb + Vodafone": {
@@ -253,7 +253,7 @@
   },
   "Salesforce": {
    "grezzi": 400,
-   "dopo_filtro": 4,
+   "dopo_filtro": 3,
    "fuori_europa": 4
   },
   "HP": {
@@ -292,7 +292,7 @@
    "fuori_europa": 16
   },
   "Richemont": {
-   "grezzi": 164,
+   "grezzi": 166,
    "dopo_filtro": 5,
    "fuori_europa": 0
   },
@@ -332,7 +332,7 @@
    "fuori_europa": 0
   },
   "Boehringer Ingelheim": {
-   "grezzi": 643,
+   "grezzi": 642,
    "dopo_filtro": 6,
    "fuori_europa": 9
   },
@@ -363,7 +363,7 @@
   },
   "Alfasigma": {
    "grezzi": 95,
-   "dopo_filtro": 2,
+   "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "Novo Nordisk": {
@@ -447,7 +447,7 @@
    "fuori_europa": 0
   },
   "Deliveroo": {
-   "grezzi": 184,
+   "grezzi": 183,
    "dopo_filtro": 1,
    "fuori_europa": 0
   },
@@ -572,7 +572,7 @@
    "fuori_europa": 0
   },
   "Micron": {
-   "grezzi": 299,
+   "grezzi": 294,
    "dopo_filtro": 6,
    "fuori_europa": 6
   },
@@ -733,7 +733,7 @@
   },
   "Adidas": {
    "grezzi": 929,
-   "dopo_filtro": 7,
+   "dopo_filtro": 6,
    "fuori_europa": 0
   },
   "Asics": {
@@ -757,7 +757,7 @@
    "fuori_europa": 0
   },
   "Gewiss": {
-   "grezzi": 23,
+   "grezzi": 24,
    "dopo_filtro": 0,
    "fuori_europa": 0
   },
@@ -852,7 +852,7 @@
    "fuori_europa": 0
   },
   "Octopus Energy": {
-   "grezzi": 165,
+   "grezzi": 164,
    "dopo_filtro": 3,
    "fuori_europa": 0
   },
@@ -977,7 +977,7 @@
    "fuori_europa": 0
   },
   "Disney": {
-   "grezzi": 179,
+   "grezzi": 175,
    "dopo_filtro": 1,
    "fuori_europa": 19
   },
@@ -1028,6 +1028,40 @@
     "Senior Sales Manager - Jakarta Sales Office"
    ],
    "altri_totale": 20
+  },
+  "Alfasigma": {
+   "titoli_bi_scartati": [
+    "Senior Director, Commercial Analytics & Operations- Rare Disease",
+    "Sr. Manager, Commercial Analytics IC & Sales Force Alignment- Rare Disease"
+   ],
+   "altri_titoli_esempi": [
+    "Apothekenaußendienst (m/w/d) OTC/CHC Freiburg - Karlsruhe",
+    "Apothekenaußendienst (m/w/d) OTC/CHC München",
+    "Associate, Production Support",
+    "Associate, Quality Assurance Temporary 6 Months",
+    "Associate, Quality Control, Temporary 6 months",
+    "Asystent/ Asystentka Sprzedaży i Marketingu",
+    "Brand Manager",
+    "Commercial & Business Support Associate",
+    "Cost Accountant- Plant Support",
+    "Director, Biostatistics",
+    "Director, Clinical and Safety Quality",
+    "Director, Clinical Operations",
+    "Director, Global Value & Market Access HEOR - 1 year temporary contract",
+    "Director, Market Access & Reimbursement- West Region",
+    "Director, Medical Affairs- Nutrition",
+    "Director, Patient Advocacy- Rare Disease",
+    "FP&A Analyst",
+    "Global Procurement Category Manager",
+    "Internship, Marketing CHC",
+    "Key Account Manager",
+    "Key Account Manager",
+    "Maintenance Technician",
+    "Manager (m/f/d) Commercial HCP Engagement & Activation",
+    "Manager, Business Development",
+    "Manager, E-Commerce"
+   ],
+   "altri_totale": 93
   },
   "Alpinestars": {
    "titoli_bi_scartati": [],
@@ -1312,6 +1346,49 @@
    ],
    "altri_totale": 110
   },
+  "Cisco": {
+   "titoli_bi_scartati": [
+    "Business Intelligence Manager [fuori Europa: San Jose, California, United States of America]",
+    "Software Engineer Data & AI I (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
+    "Software Engineer Data & AI II (Full Time) – United States [fuori Europa: San Jose, California, United States of America]",
+    "Program Manager - Data & Analytics - Components Transformation [fuori Europa: San Jose, California, United States of America]",
+    "Data Engineer [fuori Europa: Bangalore, India]",
+    "Data Analyst [fuori Europa: Bangalore, India]",
+    "Data Engineer [fuori Europa: Bangalore, India]",
+    "Finance Analyst-Techno-Functional Financial Analyst – Finance, AI & Advanced Analytics - 6+yrs exp [fuori Europa: Bangalore, India]",
+    "Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8+ years [fuori Europa: Bangalore, India]",
+    "Business Operations Manager (Data & AI Strategy) [fuori Europa: Research Triangle Park, North Carolina, United States of America]",
+    "Software Data Engineer Application Development - Python/SQL/AWS/API - Redshift/Snowflake/Postgres  - React/Angular - 8 to 11 years - Bangalore [fuori Europa: Bangalore, India]"
+   ],
+   "altri_titoli_esempi": [
+    "Corporate Counsel: Infrastructure Product legal",
+    "Leader, Pre-Sales Solutions Engineer-Federal",
+    "Leader, Solutions Engineer- Splunk PBST - Military Defense",
+    "Leader, Sales",
+    "Software Engineer Full Stack / Backend I (Full Time) - United States",
+    "Account Executive - Portfolio",
+    "Solutions Engineer",
+    "Solutions Engineer - Federal - Splunk (Remote)",
+    "Solutions Engineer - Splunk",
+    "Solutions Engineer - Splunk",
+    "IP Operations Manager",
+    "AI Services Researcher",
+    "Customer Experience Customer Success Specialist II (Full Time) United States",
+    "Engineering Program Manager",
+    "Customer Experience Splunk (ES) TAM Leader",
+    "Technical Product Manager - Ecosystem Integrations",
+    "Software Engineer",
+    "Software Developer",
+    "Solutions Engineer",
+    "Integrated Photonics Technical Leader - Acacia (Hybrid)",
+    "Account Executive - Intelligent Workplace Experience",
+    "Account Executive - Architecture (Northeast)",
+    "AI Researcher (Remote)",
+    "Patent Agent",
+    "AI Researcher (Remote)"
+   ],
+   "altri_totale": 252
+  },
   "Columbia Sportswear": {
    "titoli_bi_scartati": [
     "Senior Director, Commercial Analytics & Insights [fuori Europa: Portland, Oregon, United States of America]",
@@ -1408,7 +1485,7 @@
     "Consultant, Data Science",
     "Principal Engineer - DSE Product Services team"
    ],
-   "altri_totale": 215
+   "altri_totale": 216
   },
   "Dolce & Gabbana": {
    "titoli_bi_scartati": [],
@@ -1527,31 +1604,31 @@
     "BI Engineer [fuori Europa: Toronto, Ontario, Canada]"
    ],
    "altri_titoli_esempi": [
-    "Storeroom Clerk",
-    "Turndown Attendant",
-    "Front Desk Receptionist - Part Time",
-    "Banquet House Attendant",
-    "Overnight Bell Attendant",
-    "In Room Dining Manager",
-    "Assistant Front Office Manager",
-    "Massage Therapist (Part-Time)",
-    "Security Officer (On-Call)",
-    "On-Call Bartender - Sky High",
-    "Sky High Cook 3",
-    "Assistant Director of Technology Innovation & Data",
-    "Chef de Cuisine (Banquets/In-Room Dining)",
-    "Vernick Coffee Bar Barista",
-    "Overnight Bell Attendant",
-    "O/C Overnight Bell Attendant",
-    "Cook 2 Butcher",
-    "In-Room Dining Server",
-    "Private Bar Attendant",
-    "Pastry Cook",
-    "Credit Manager",
-    "IRD/Banquet Cook 2",
-    "Storeroom Clerk",
-    "Sky High Cook 1",
-    "Sommelier - Vernick Fish"
+    "Director of Sales",
+    "Private Events Manager",
+    "Adorn Bar & Restaurant General Manager",
+    "Executive Chef",
+    "Director, Security and Safety",
+    "Guest Services Manager",
+    "Massage Therapist",
+    "Housekeeping House Attendant",
+    "Guestroom Attendant",
+    "Overnight Front Desk Supervisor",
+    "Spa Receptionist (Part-Time)",
+    "Conference Services Coordinator",
+    "Cook 3 (On Call)",
+    "Adorn Bar and Restaurant Chef",
+    "Cook 3",
+    "Director of Catering",
+    "Staff Accountant",
+    "Front Desk Receptionist/Concierge (On-Call)",
+    "Food & Beverage Intern (Summer 2027)",
+    "Receiving Clerk",
+    "Guest Services Intern (Summer 2027)",
+    "Valet Attendant (On-Call)",
+    "Valet Attendant (Part-Time)",
+    "Front Desk Receptionist/Concierge (Part-Time)",
+    "Banquet House Attendant (On-Call)"
    ],
    "altri_totale": 200
   },
@@ -1578,11 +1655,12 @@
     "Sell-Out Officer - Lombardia",
     "Sell-Out Officer - Triveneto",
     "Stage operatore macchine utensili",
+    "Supply Chain Excellence Sr. Analyst",
     "System Architect",
     "Test Laboratory",
     "Trade Marketing Specialist Cluster NEU"
    ],
-   "altri_totale": 23
+   "altri_totale": 24
   },
   "Giorgio Armani": {
    "titoli_bi_scartati": [],
@@ -2995,35 +3073,35 @@
  },
  "avvisi": [
   "Zegna Group: sitemap con 66 indirizzi, 65 sono annunci, nessuno con titolo BI",
-  "Leroy Merlin: sitemap con 201 indirizzi, 76 sono annunci, nessuno con titolo BI",
-  "Lactalis Italia: sitemap con 32 indirizzi, 32 sono annunci, nessuno con titolo BI",
   "Mediaset (MFE): sitemap con 16 indirizzi, 16 sono annunci, nessuno con titolo BI",
+  "Lactalis Italia: sitemap con 32 indirizzi, 32 sono annunci, nessuno con titolo BI",
+  "Leroy Merlin: sitemap con 201 indirizzi, 76 sono annunci, nessuno con titolo BI",
   "Italgas: il feed XML non contiene annunci",
-  "Humanitas: il feed XML non contiene annunci",
   "Esselunga: il feed XML non contiene annunci",
-  "Decathlon Italia: sitemap con 83 indirizzi, 81 sono annunci, nessuno con titolo BI",
+  "Humanitas: il feed XML non contiene annunci",
   "SEA Aeroporti di Milano: sitemap con 1180 indirizzi, 7 sono annunci, nessuno con titolo BI",
   "Saipem: sitemap con 1180 indirizzi, 46 sono annunci, nessuno con titolo BI",
   "Gruppo San Donato: sitemap con 1180 indirizzi, 75 sono annunci, nessuno con titolo BI",
-  "Fileni: sitemap con 56 indirizzi, 2 sono annunci, nessuno con titolo BI",
+  "Decathlon Italia: sitemap con 83 indirizzi, 81 sono annunci, nessuno con titolo BI",
   "ENAV: sitemap con 57 indirizzi, 7 sono annunci, nessuno con titolo BI",
+  "Fileni: sitemap con 56 indirizzi, 2 sono annunci, nessuno con titolo BI",
   "Bauli: sitemap con 35 indirizzi, 0 sono annunci, nessuno con titolo BI (controlla job_re: nessun annuncio riconosciuto)",
-  "Reckitt Italia: il feed XML non contiene annunci",
   "Alstom Italia: il feed XML non contiene annunci",
+  "Reckitt Italia: il feed XML non contiene annunci",
   "ATM Milano: il feed XML non contiene annunci",
   "Wizz Air: il feed XML non contiene annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_FRANCE: 10 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_ITALY: 1 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
   "Zignago Vetro: sitemap con 17 indirizzi, 17 sono annunci, nessuno con titolo BI",
   "Gruppo Veronesi (AIA): sitemap con 12 indirizzi, 12 sono annunci, nessuno con titolo BI",
+  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
   "Gruppo SAVE: sitemap con 31 indirizzi, 8 sono annunci, nessuno con titolo BI",
   "Giovanni Rana: sitemap con 3 indirizzi, 3 sono annunci, nessuno con titolo BI",
-  "Mutti: sitemap con 19 indirizzi, 13 sono annunci, nessuno con titolo BI",
   "Autostrade per l'Italia: il feed XML non contiene annunci",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_GERMANY: 8 annunci",
+  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
   "Trenord: sitemap con 7 indirizzi, 5 sono annunci, nessuno con titolo BI",
   "Cremonini / Inalca: sitemap con 20 indirizzi, 20 sono annunci, nessuno con titolo BI",
-  "Becton Dickinson: sito EXTERNAL_CAREER_SITE_SPAIN: 3 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_UK: 13 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_NETHERLANDS: 1 annunci",
   "Becton Dickinson: sito EXTERNAL_CAREER_SITE_POLAND: 13 annunci",
@@ -3036,29 +3114,30 @@
   "Enel (uffici Milano)": "HTTP Error 404: Not Found",
   "EssilorLuxottica Italia": "The read operation timed out",
   "Netflix": "HTTP Error 403: FORBIDDEN",
-  "STMicroelectronics": "HTTP Error 422: Unprocessable Entity"
+  "STMicroelectronics": "HTTP Error 422: Unprocessable Entity",
+  "Microsoft": "HTTP Error 429: Too Many Requests"
  },
  "errori_dettaglio": [
-  "Sanofi: IncompleteRead(200677 bytes read)",
   "LEGO: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
   "Johnson & Johnson: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "Mars: HTTP Error 429: Too Many Requests",
-  "Candy Hoover (Haier Europe): HTTP Error 429: Too Many Requests",
-  "Novartis: HTTP Error 429: Too Many Requests",
-  "LEGO: HTTP Error 429: Too Many Requests",
-  "LEGO: dettaglio saltato (troppi 429 consecutivi)",
-  "Sandoz: HTTP Error 429: Too Many Requests",
-  "Mars: HTTP Error 429: Too Many Requests",
-  "Bayer: HTTP Error 429: Too Many Requests",
-  "Sandoz: HTTP Error 429: Too Many Requests",
-  "Bracco: HTTP Error 429: Too Many Requests",
-  "Bayer: HTTP Error 429: Too Many Requests",
-  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
-  "Johnson & Johnson: HTTP Error 429: Too Many Requests",
-  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)",
-  "Johnson & Johnson: dettaglio saltato (troppi 429 consecutivi)"
+  "Richemont: HTTP Error 429: Too Many Requests",
+  "Richemont: HTTP Error 429: Too Many Requests",
+  "Richemont: HTTP Error 429: Too Many Requests",
+  "Leonardo: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Thales: HTTP Error 429: Too Many Requests",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Thales: dettaglio saltato (troppi 429 consecutivi)",
+  "Prysmian: HTTP Error 429: Too Many Requests",
+  "Prysmian: HTTP Error 429: Too Many Requests",
+  "LEGO: HTTP Error 429: Too Many Requests"
  ],
- "errori_dettaglio_totali": 53
+ "errori_dettaglio_totali": 62
 }
