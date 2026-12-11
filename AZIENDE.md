@@ -254,3 +254,10 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 - Feed XML SuccessFactors vuoti: Italgas, Humanitas, Esselunga, Wizz Air, Autostrade, Reckitt, Alstom, ATM.
 - Altri senza fonte leggibile: Sol (Allibo, serve il parametro azienda), Gruppo CAP (HumanValue, sitemap con indirizzi vuoti), Stellantis (TalentSoft: RSS da trovare), Fresenius (sitemap vuota), Carrefour (sitemap senza titoli: serve aprire ogni pagina), Safilo, Saint-Gobain, Lilly, Bulgari, RCS, LVMH, Fiamm, Google.
 **Senza indirizzo:** Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, STMicroelectronics (Workday risponde 422: nome sito sbagliato).
+
+## 11/12: aggiunte dalla lista completa
+- Funzionanti: Aviapartner (Recruitee, 58 annunci grezzi, 0 BI), Beretta Holding (ADP, 4 grezzi, solo titolo/sede/data), Mercedes-Benz (Taleo `ex`: 0 grezzi, servono altri parametri).
+- Feed SuccessFactors vuoti: Reckitt, Alstom, ATM; EssilorLuxottica: timeout della lettura.
+- Segnaposto senza connettore (58): Henkel, Moncler, Herno, Safilo, Stellantis, Iveco, Hitachi Rail, Saint-Gobain, Eni, Edison, WindTre, RCS, Carrefour, Google, Oracle, Fresenius Kabi, Lilly, CAP, Fiamm, Sol, LVMH, Bulgari, Star, Ferrarelle, Eataly, Conad, Verallia, Amer Sports, Golden Goose, Intersport, Mandarin Oriental, Belmond, Starhotels, Neos, Lufthansa, Emirates, Swissport (iCIMS), DAZN, Sapio, Bending Spoons, Casavo, Immobiliare.it, Schneider, Italcementi, Siad, Coesia, Amadori, Dainese, BasicNet, Bluserena, Aeroitalia, Open Fiber, jethr, accuracy, Auxiell, caffeina, Vinted, Air France-KLM.
+- Coperte da altri feed: Marni (OTB, `otbspa`), Parmalat (sito Lactalis Italia).
+- Provate e non corrispondenti: Vinted (non Greenhouse), DAZN (non Lever), Mandarin Oriental (non Teamtailor), Golden Goose (non Oracle API), Ferrarelle/Sapio/Amadori (pagine di reindirizzamento).
