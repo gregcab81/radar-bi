@@ -366,7 +366,7 @@ REMOTE_RE = re.compile(
 )
 # Paese dedotto dalla localita' dell'annuncio (euristica: nomi di paesi e alcune citta').
 COUNTRY_HINTS = [
-    ("IT", r"italy|italia|parma|foggia|cremona|ascoli|melfi|milan|milano|roma\b|rome\b|torino|turin|bologna|assago|rozzano|bergamo|varese|monza|brescia|verona|padova|napoli|firenze"),
+    ("IT", r"\b(?:italy|italia|parma|foggia|cremona|ascoli|melfi|milan|milano|roma\b|rome\b|torino|turin|bologna|assago|rozzano|bergamo|varese|monza|brescia|verona|padova|napoli|firenze)"),
     ("CH", r"switzerland|svizzera|schweiz|suisse|zurich|zürich|lugano|vevey|geneva|ginevra|basel"),
     ("DK", r"denmark|danmark|billund|copenhagen|k.benhavn|aarhus"),
     ("DE", r"germany|deutschland|cologne|k.ln|berlin|munich|m.nchen|hamburg|frankfurt"),
@@ -475,7 +475,7 @@ SALARY_WORD_RE = re.compile(r"(RAL|salary|salario|stipendio|retribuzione|compens
 SINGLE_RAL_RE = re.compile(rf"\bRAL\b\D{{0,20}}({_CUR})?\s*({_NUM})", re.IGNORECASE)
 # importo unico dichiarato come "Indicative Starting Salary: 55.000€", "Minimum Gross Annual Salary: € 60.000", "Minimum annual salary: €36.000,00"
 SINGLE_SAL_RE = re.compile(
-    rf"\b(?:minimum|starting|indicative|base|gross|annual)\b(?:\s+[a-z]+){{0,4}}?\s+(?:salary|compensation|pay)\b\s*[:\-–]?\s*[^\d€£$]{{0,15}}?({_CUR})?\s*({_NUM})\s*({_CUR})?",
+    rf"(?:\b(?:minimum|starting|indicative|base|gross|annual)\b(?:\s+[a-z]+){{0,4}}?\s+)?\b(?:salary|compensation)\b\s*[:\-–]?\s*[^\d€£$]{{0,15}}?({_CUR})?\s*({_NUM})\s*({_CUR})?",
     re.IGNORECASE)
 CUR_SYMBOL = {"EUR": "€", "GBP": "£", "USD": "$", "CHF": "CHF "}
 
