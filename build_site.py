@@ -636,6 +636,7 @@ def decide_mode(job, body):
 
 def strip_html(s):
     s = html.unescape(s or "")
+    s = re.sub(r"<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", s, flags=re.S | re.I)  # il codice delle pagine non e' testo dell'annuncio
     s = re.sub(r"<[^>]+>", " ", s)
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
@@ -1306,8 +1307,13 @@ def fetch_sitemap_jobs(company):
             tt = re.search(r"<title>(.*?)</title>", page, re.S)
             title = html.unescape(strip_html((h1 or tt).group(1))) if (h1 or tt) else ""
             plain = strip_html(page)
-            lm = re.search(r"Location\s+(.+?)\s+(?:Contract|Job Category)", plain) or re.search(r"\bSede\s+(.+?)\s+Professione", plain)  # Intervieweb: "Sede Roma, Italia Professione/ Funzione"
+            lm = (re.search(r"Location\s+(.+?)\s+(?:Contract|Job Category)", plain) or re.search(r"\bSede\s+(.+?)\s+Professione", plain)  # Intervieweb: "Sede Roma, Italia Professione/ Funzione"
+                  or re.search(r"\bLocation:\s*([A-Z][^:]{2,60}?)\s+(?:About|Job|Responsib|Description|Who|Our|The|What|Why)\b", plain))  # Radancy (Sanofi): "Location: Morristown, NJ About the Job"
             loc, date, text = (lm.group(1) if lm else ""), "", plain
+            cm = re.search(r"LocationCountry-([A-Za-z-]{3,40})", page)   # Radancy: classe `custom_fields.LocationCountry-United-States-of-America`
+            if cm:
+                ctry = cm.group(1).replace("-", " ")
+                loc = f"{loc}, {ctry}" if loc and ctry.lower() not in loc.lower() else (loc or ctry)
         out.append(norm(company, title, loc, u, date, False, req_id=jid, text=text))
     return out
 
@@ -2054,7 +2060,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 6 if job["ats"] == "smartrecruiters" else 5  # v5: RAL con decimali (es. "31.053,60")
+        ver = 7 if job["ats"] == "smartrecruiters" else 6  # v6: testo senza script (RAL falsa su Sanofi)
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
