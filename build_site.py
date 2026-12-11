@@ -465,9 +465,9 @@ def guess_level(title):
 
 
 _CODES = "EUR|GBP|USD|CHF|PLN|CZK|HUF|RON|SEK|NOK|DKK|BGN|INR|AUD|CAD|JPY|CNY|BRL|MXN|ZAR|SGD"
-_CUR = rf"(?:€|£|\$|(?<![A-Za-z])(?:{_CODES})(?![A-Za-z]))"
+_CUR = rf"(?:€|£|(?<![A-Za-z])(?:CA|US|AU|SG|NZ)\$|\$|(?<![A-Za-z])(?:{_CODES})(?![A-Za-z]))"
 _SEP = "[.,'\u2019\u02bc`\u202f\u00a0 ]"   # separatori delle migliaia: . , ' ’ spazio (anche non separabile)
-_NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+(?:[.,]\d{{1,2}}(?!\d))?|\d{{2,3}}\s?[kK]\b|\d{{5,6}}(?:[.,]\d{{1,2}}(?!\d))?"
+_NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+(?:[.,]\d{{1,2}}(?!\d))?|\d{{2,3}}(?:\.\d)?\s?[kK]\b|\d{{5,6}}(?:[.,]\d{{1,2}}(?!\d))?"
 RANGE_RE = re.compile(
     rf"({_CUR})?\s*({_NUM})\s*({_CUR})?(?:\s*[-–—]\s*|\s+(?:to|and|a|e)\s+)({_CUR})?\s*({_NUM})\s*({_CUR})?",
     re.IGNORECASE)
@@ -483,13 +483,14 @@ CUR_SYMBOL = {"EUR": "€", "GBP": "£", "USD": "$", "CHF": "CHF "}
 def _amount(token):
     t = token.strip().lower()
     if t.endswith("k"):
-        return int(t[:-1].strip()) * 1000
+        return round(float(t[:-1].strip()) * 1000)
     t = re.sub(r"[.,]\d{1,2}$", "", t)  # decimali (es. "31.053,60")
     return int(re.sub(_SEP, "", t))
 
 
 def _cur_symbol(code):
     code = (code or "€").upper()
+    code = {"CA$": "CAD", "US$": "USD", "AU$": "AUD", "SG$": "SGD", "NZ$": "NZD"}.get(code, code)
     return CUR_SYMBOL.get(code, code)
 
 
@@ -2192,7 +2193,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 8 if job["ats"] == "smartrecruiters" else 7  # v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 9 if job["ats"] == "smartrecruiters" else 8  # v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
