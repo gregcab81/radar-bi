@@ -227,7 +227,7 @@ COMPANIES = [
     {"name": "Eni", "country": "IT", "ats": "altro", "token": None},
     {"name": "MSC", "domain": "msc.com", "country": "CH", "ats": "cornerstone", "token": "msc.csod.com", "cs_site": 4, "remote_required": False},
     {"name": "Edison", "country": "IT", "ats": "joinus", "token": "edison.join-us.it", "jus_api": "https://edison-erec-apiservice.hcms.it/api/cur/erecruiting/caricagrigliapubblicazioni", "jus_key": "54494d506f7274616c45787452656372", "remote_required": False},
-    {"name": "WindTre", "country": "IT", "ats": "altro", "token": None},
+    {"name": "WindTre", "country": "IT", "ats": "joinus", "token": "windtregroup.join-us.it", "jus_api": "https://w3timeline-erec-apiservice.prod.hcms.it/api/cur/erecruiting/caricagrigliapubblicazioni", "jus_key": "54494d506f7274616c45787452656372", "remote_required": False},
     {"name": "RCS MediaGroup", "country": "IT", "ats": "altro", "token": None},
     {"name": "Carrefour Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Google Italia", "country": "IT", "ats": "altro", "token": None},
