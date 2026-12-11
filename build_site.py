@@ -15,6 +15,7 @@ import json
 import os
 import pathlib
 import re
+import socket
 import sys
 import threading
 import time
@@ -93,7 +94,7 @@ COMPANIES = [
     {"name": "Vodafone", "domain": "vodafone.com", "country": "GB", "ats": "eightfold", "token": "jobs.vodafone.com", "ef_domain": "vodafone.com", "remote_required": False},
     {"name": "Kering", "domain": "kering.com", "country": "FR", "ats": "eightfold", "token": "careers.kering.com", "ef_domain": "kering.com", "remote_required": False},
     {"name": "Whirlpool", "domain": "whirlpool.com", "country": "US", "ats": "eightfold", "token": "jobs.whirlpool.com", "ef_domain": "whirlpool.com", "remote_required": False},
-    {"name": "Microsoft", "domain": "microsoft.com", "country": "US", "ats": "eightfold", "token": "apply.careers.microsoft.com", "ef_domain": "microsoft.com", "remote_required": False},
+    {"name": "Microsoft", "domain": "microsoft.com", "country": "US", "ats": "eightfold", "token": "apply.careers.microsoft.com", "ef_domain": "microsoft.com", "pause": 2.5, "remote_required": False},
     {"name": "Estée Lauder", "domain": "elcompanies.com", "country": "US", "ats": "eightfold", "token": "careers.elcompanies.com", "ef_domain": "elcompanies.com", "remote_required": False},
     {"name": "Roche", "domain": "roche.com", "country": "CH", "ats": "phenom", "token": "careers.roche.com", "refnum": "ROCHGLOBAL", "remote_required": False},
     {"name": "Cisco", "domain": "cisco.com", "country": "US", "ats": "phenom", "token": "careers.cisco.com", "refnum": "CISCISGLOBAL", "remote_required": False},
@@ -197,11 +198,11 @@ COMPANIES = [
     {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
     {"name": "Giorgio Armani", "domain": "armani.com", "country": "IT", "ats": "careerpuck", "token": "armani-corporate", "remote_required": False},
-    {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "workday", "token": "st", "host": "st.wd3.myworkdayjobs.com", "site": "STCareers", "remote_required": False},
+    {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "eightfold", "token": "stmicroelectronics.eightfold.ai", "ef_domain": "st.com", "remote_required": False},
     {"name": "Micron", "domain": "micron.com", "country": "US", "ats": "eightfold", "token": "careers.micron.com", "ef_domain": "micron.com", "remote_required": False},
     {"name": "Lexroom", "domain": "lexroom.ai", "country": "IT", "ats": "ashby", "token": "lexroom", "remote_required": False},
-    {"name": "Teva Italia", "domain": "teva.it", "country": "IL", "ats": "eightfold", "token": "www.careers.teva", "ef_domain": "tevapharm.com", "remote_required": False},
-    {"name": "Enel (uffici Milano)", "domain": "enel.com", "country": "IT", "ats": "avature", "token": "jobs.enel.com", "av_path": "/en_US/careers", "av_offset": "jobOffset", "av_page": 12, "remote_required": False},
+    {"name": "Teva Italia", "domain": "teva.it", "country": "IL", "ats": "eightfold", "token": "www.careers.teva", "ef_domain": "tevapharm.com", "ef_api": "apply", "remote_required": False},
+    {"name": "Enel (uffici Milano)", "domain": "enel.com", "country": "IT", "ats": "avature", "token": "jobs.enel.com", "av_path": "/it_IT/careers", "av_list": "JobOpenings", "max_pages": 60, "av_offset": "jobOffset", "av_page": 12, "remote_required": False},
     {"name": "Decathlon Italia", "domain": "decathlon.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoraconnoi.decathlon-careers.it", "sitemap": "https://lavoraconnoi.decathlon-careers.it/sitemap.xml", "job_re": r"/it/annonce/(?P<id>\d+)-(?P<title>[^/]+)$", "remote_required": False},
     {"name": "SEA Aeroporti di Milano", "domain": "seamilano.eu", "country": "IT", "ats": "sitemap_jobs", "token": "app.ncoreplat.com", "sitemap": "https://app.ncoreplat.com/sitemap.xml", "job_re": r"/jobposition/(?P<id>\d+)/(?P<title>[^/]+)/sea-milan-airports$", "remote_required": False},
     {"name": "Saipem", "domain": "saipem.com", "country": "IT", "ats": "sitemap_jobs", "token": "app.ncoreplat.com", "sitemap": "https://app.ncoreplat.com/sitemap.xml", "job_re": r"/jobposition/(?P<id>\d+)/(?P<title>[^/]+)/saipem[^/]*$", "remote_required": False},
@@ -340,7 +341,7 @@ COMPANIES = [
     {"name": "easyJet", "domain": "easyjet.com", "country": "UK", "ats": "taleo", "token": "easyjet.taleo.net", "section": "2", "portal": "101430233", "remote_required": False},
     {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "avature", "token": "careers.qatarairways.com", "av_path": "/global", "av_offset": "folderOffset", "av_page": 6, "av_loc_text": True, "no_geo_filter": True, "remote_required": False},
     {"name": "Disney", "domain": "disney.com", "country": "US", "ats": "phenom", "token": "join.disneycareers.com", "refnum": "TWNTWDUS", "remote_required": False},
-    {"name": "Netflix", "domain": "netflix.com", "country": "US", "ats": "eightfold", "token": "explore.jobs.netflix.net", "ef_domain": "netflix.com", "remote_required": False},
+    {"name": "Netflix", "domain": "netflix.com", "country": "US", "ats": "eightfold", "token": "explore.jobs.netflix.net", "ef_domain": "netflix.com", "ef_api": "apply", "remote_required": False},
     {"name": "SAME Deutz-Fahr", "domain": "sdfgroup.com", "country": "IT", "ats": "workable", "token": "sdfgroup", "remote_required": False},
     {"name": "Trenord", "domain": "trenord.it", "country": "IT", "ats": "sitemap_jobs", "token": "trenord.altamiraweb.com", "sitemap": "https://trenord.altamiraweb.com/sitemap.xml", "job_re": r"/(?:jobs|Annunci)/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Cremonini / Inalca", "domain": "cremonini.it", "country": "IT", "ats": "sitemap_jobs", "token": "careerstaffservicesrlgruppocremonini.sites.altamiraweb.com", "sitemap": "https://careerstaffservicesrlgruppocremonini.sites.altamiraweb.com/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
@@ -684,6 +685,11 @@ def open_with_retry(req, attempts=None):
                 if not tlsfix.is_chain_error(exc):
                     raise
                 return tlsfix.urlopen_fixed(req)   # catena incompleta: intermedio da AIA, verifica sempre attiva
+        except (TimeoutError, socket.timeout) as exc:
+            if attempt >= min(attempts, 3):
+                raise
+            print(f"[retry] {req.full_url}: timeout, nuovo tentativo ({attempt})", file=sys.stderr)
+            time.sleep(5)
         except urllib.error.HTTPError as exc:
             if exc.code not in RETRY_STATUS or attempt == attempts:
                 raise
@@ -987,10 +993,15 @@ def fetch_eightfold(company):
     for query in company.get("queries", QUERIES):
         start = 0
         while start < MAX_RESULTS:
-            data = get_json(f"https://{host}/api/pcsx/search?domain={urllib.parse.quote(dom)}&query={urllib.parse.quote(query)}"
-                            f"&location=&start={start}&sort_by=relevance", ua=BROWSER_UA)
-            time.sleep(0.5)
-            d = data.get("data") or {}
+            if company.get("ef_api") == "apply":   # vecchia API pubblica `apply/v2/jobs` (Teva, Netflix: la `pcsx` risponde 403)
+                data = get_json(f"https://{host}/api/apply/v2/jobs?domain={urllib.parse.quote(dom)}&query={urllib.parse.quote(query)}"
+                                f"&start={start}&num=10&sort_by=relevance", ua=BROWSER_UA)
+                d = {"positions": data.get("positions") or [], "count": data.get("count") or 0}
+            else:
+                data = get_json(f"https://{host}/api/pcsx/search?domain={urllib.parse.quote(dom)}&query={urllib.parse.quote(query)}"
+                                f"&location=&start={start}&sort_by=relevance", ua=BROWSER_UA)
+                d = data.get("data") or {}
+            time.sleep(company.get("pause", 0.5))
             positions = d.get("positions") or []
             for r in positions:
                 pid = str(r.get("id") or "")
@@ -1000,9 +1011,14 @@ def fetch_eightfold(company):
                 locs = r.get("standardizedLocations") or r.get("locations") or []
                 # piu' sedi: si preferisce quella europea (il codice paese e' l'ultimo pezzo, es. "Lisbon, Lisbon, PT")
                 pick = next((x for x in locs if guess_country(x, iso=True) in EUROPE), locs[0] if locs else (r.get("location") or ""))
-                out.append(norm(company, r.get("name"), pick, f"https://{host}{r.get('positionUrl') or '/careers/job/' + pid}",
-                                _iso_date_ts(r.get("postedTs")), False, req_id=str(r.get("displayJobId") or pid),
-                                detail_url=f"https://{host}/api/pcsx/position_details?position_id={pid}&domain={urllib.parse.quote(dom)}&hl=en",
+                apply_api = company.get("ef_api") == "apply"
+                purl = r.get("positionUrl") or ("" if apply_api else "/careers/job/" + pid)
+                if apply_api:
+                    purl = r.get("canonical_positionUrl") or f"https://{host}/careers/job/{pid}"
+                out.append(norm(company, r.get("name"), pick, purl if purl.startswith("http") else f"https://{host}{purl}",
+                                _iso_date_ts(r.get("postedTs") or r.get("t_create")), False, req_id=str(r.get("displayJobId") or r.get("display_job_id") or pid),
+                                detail_url=(f"https://{host}/api/apply/v2/jobs/{pid}?domain={urllib.parse.quote(dom)}" if apply_api else
+                                            f"https://{host}/api/pcsx/position_details?position_id={pid}&domain={urllib.parse.quote(dom)}&hl=en"),
                                 mode=parse_mode(r.get("workLocationOption"))))
             start += 10
             if not positions or start >= (d.get("count") or 0):
@@ -1018,9 +1034,12 @@ def fetch_avature(company):
     host, base = company["token"], company.get("av_path", "/en_US/careers")
     off_param, step = company.get("av_offset", "folderOffset"), company.get("av_page", 6)
     seen, cands = set(), []
-    for query in company.get("queries", ("business intelligence", "power bi", "data analyst", "analytics", "reporting")):
+    for query in ((None,) if company.get("av_list") else company.get("queries", ("business intelligence", "power bi", "data analyst", "analytics", "reporting"))):
         for page_no in range(company.get("max_pages", 8)):
-            url = f"https://{host}{base}/SearchJobs/{urllib.parse.quote(query)}?jobRecordsPerPage={step}"
+            if query is None:   # `av_list`: pagina elenco completo (es. Enel: /JobOpenings), senza ricerca per parola chiave
+                url = f"https://{host}{base}/{company['av_list']}?jobRecordsPerPage={step}"
+            else:
+                url = f"https://{host}{base}/SearchJobs/{urllib.parse.quote(query)}?jobRecordsPerPage={step}"
             if page_no:
                 url += f"&{off_param}={page_no * step}"
             page = get_text(url, ua=BROWSER_UA, limit=1_500_000)
@@ -1848,7 +1867,7 @@ def fetch_text(job):
             item = (data.get("items") or [{}])[0]
             return strip_html(" ".join(str(v) for k, v in item.items() if k.endswith("Str") and isinstance(v, str)))
         if job["ats"] == "eightfold":
-            return strip_html(((data.get("data") or {}).get("jobDescription")) or "")
+            return strip_html(((data.get("data") or {}).get("jobDescription")) or data.get("job_description") or "")
         if job["ats"] == "workday":
             info = data.get("jobPostingInfo") or {}
             job["detail_mode"] = parse_mode(info.get("remoteType"))
