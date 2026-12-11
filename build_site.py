@@ -232,7 +232,7 @@ COMPANIES = [
     {"name": "Carrefour Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Google Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Oracle Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Fresenius Kabi Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Fresenius Kabi Italia", "country": "IT", "ats": "kundenheimat", "token": "careers.fresenius.com", "kh_api": "https://fse-int-api.kundenheimat.de", "remote_required": False},
     {"name": "Lilly Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Gruppo CAP", "country": "IT", "ats": "altro", "token": None},
     {"name": "Fiamm Energy", "country": "IT", "ats": "altro", "token": None},
@@ -704,6 +704,13 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHT
 
 def get_json(url, ua="bi-job-board/1.0", attempts=None):
     req = urllib.request.Request(url, headers={"User-Agent": ua})
+    with open_with_retry(req, attempts) as resp:
+        return json.load(resp)
+
+
+def get_json_h(url, headers, attempts=None):
+    """GET JSON con intestazioni proprie (la stessa richiesta che fa la pagina pubblica)."""
+    req = urllib.request.Request(url, headers=headers)
     with open_with_retry(req, attempts) as resp:
         return json.load(resp)
 
@@ -1549,6 +1556,53 @@ def fetch_company(company):
                                     req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
                     break
+            return out
+
+        if company["ats"] == "kundenheimat":
+            # Kundenheimat (career site Next.js, es. Fresenius): API pubblica `<api>/job-search`, la stessa che usa la pagina
+            hdr = {"Accept": "application/json", "Accept-Language": "en-US", "User-Agent": BROWSER_UA,
+                   "Origin": f"https://{token}", "Referer": f"https://{token}/"}
+            out, seen_ids, offset = [], set(), 0
+            for _ in range(60):
+                data = get_json_h(f"{company['kh_api']}/job-search?termIds=%7E%28%7E%29&limit=100&offset={offset}&includeTermCounts=false", hdr)
+                rows, stack = None, [data]
+                if isinstance(data, list):
+                    rows = data
+                while stack and rows is None:
+                    cur = stack.pop(0)
+                    for k, v in (cur.items() if isinstance(cur, dict) else []):
+                        if isinstance(v, list) and v and isinstance(v[0], dict):
+                            rows = v
+                            break
+                        if isinstance(v, dict):
+                            stack.append(v)
+                if not rows:
+                    if offset == 0:
+                        raise RuntimeError("kundenheimat: nessun elenco, chiavi: " + ",".join(list(data)[:10] if isinstance(data, dict) else []))
+                    break
+                if offset == 0:
+                    WARNINGS.append(f"kundenheimat {company['name']}: campi del primo annuncio: " + ",".join(list(rows[0])[:30]) + " | " + json.dumps(rows[0], ensure_ascii=False)[:600])
+                new = 0
+                for r in rows:
+                    low = {k.lower(): v for k, v in r.items()}
+                    jid = str(low.get("id") or low.get("jobadid") or low.get("slug") or "")
+                    if not jid or jid in seen_ids:
+                        continue
+                    seen_ids.add(jid)
+                    new += 1
+                    title = low.get("title") or low.get("jobtitle") or low.get("name") or ""
+                    locv = low.get("locations") or low.get("location") or low.get("city") or ""
+                    if isinstance(locv, list):
+                        locv = "; ".join(", ".join(str(v) for v in x.values() if isinstance(v, str) and v)[:80] if isinstance(x, dict) else str(x) for x in locv[:4])
+                    elif isinstance(locv, dict):
+                        locv = ", ".join(str(v) for v in locv.values() if isinstance(v, str) and v)
+                    date = str(low.get("publishdate") or low.get("publishedat") or low.get("createdat") or low.get("date") or "")[:10]
+                    url = low.get("url") or low.get("link") or f"https://{token}/job-search/{jid}"
+                    out.append(norm(company, str(title), str(locv), url if str(url).startswith("http") else f"https://{token}{url}",
+                                    date if re.match(r"\d{4}-\d\d-\d\d", date) else "", bool(REMOTE_RE.search(str(locv))), req_id=jid, ats_id=jid))
+                if not new or len(rows) < 100:
+                    break
+                offset += 100
             return out
 
         if company["ats"] == "recruitee":
