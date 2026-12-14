@@ -1074,7 +1074,7 @@ def fetch_avature(company):
                 link = link if link.startswith("http") else f"https://{host}{link}"
                 if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
                     cands.append((link, jid, title, loc, date))
-            if new == 0 or len(anchors) < step:
+            if new == 0 or (len(anchors) < step and not company.get("av_list")):   # av_list: la pagina puo' avere meno annunci di `step`
                 break
     out = []
     for link, jid, title, loc, date in cands:
