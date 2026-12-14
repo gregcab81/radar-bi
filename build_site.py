@@ -28,6 +28,7 @@ OUT_DIR = ROOT / "docs"
 OUT_HTML = OUT_DIR / "index.html"
 SEEN_FILE = OUT_DIR / "seen.json"
 CACHE_FILE = OUT_DIR / "pbi_cache.json"
+TEXTS_FILE = OUT_DIR / "jobs_text.json"   # testo degli annunci (pubblico come gli annunci): serve a valutare l'idoneita' in modo automatico
 REPORT_FILE = OUT_DIR / "ultimo_run.json"
 ERRORS = {}          # azienda -> messaggio di errore del feed
 DETAIL_ERRORS = []   # errori nella lettura del corpo degli annunci
@@ -2542,6 +2543,24 @@ def main():
         mode_count[j["mode"] or "n.d."] = mode_count.get(j["mode"] or "n.d.", 0) + 1
         if j["mode"] and j.get("mode_src"):
             mode_src_count[j["mode_src"]] = mode_src_count.get(j["mode_src"], 0) + 1
+    # Testi degli annunci: si conservano tra un run e l'altro; i mancanti si leggono (al massimo TEXT_BUDGET a run, per non
+    # sovraccaricare i siti) e quelli degli annunci spariti si eliminano.
+    try:
+        texts = json.loads(TEXTS_FILE.read_text(encoding="utf-8")) if TEXTS_FILE.exists() else {}
+    except (ValueError, OSError):
+        texts = {}
+    TEXT_BUDGET, spent, kept_texts = 80, 0, {}
+    for j in jobs:
+        tkey = j["places"][0]["url"]
+        body = texts.get(tkey) or ""
+        if not body:
+            body = j.get("text") or ""
+            if not body and j.get("detail_url") and spent < TEXT_BUDGET and not j.get("_reuse"):
+                spent += 1
+                body = fetch_text(j)
+        if body:
+            kept_texts[tkey] = body[:7000]
+    TEXTS_FILE.write_text(json.dumps(kept_texts, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for j in jobs:
         j["level"] = guess_level(j["title"])
         if not j.pop("_reuse", False):
