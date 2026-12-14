@@ -234,7 +234,7 @@ COMPANIES = [
     {"name": "RCS MediaGroup", "country": "IT", "ats": "altro", "token": None},
     {"name": "Carrefour Italia", "domain": "carrefour.it", "country": "IT", "ats": "talentry", "token": "carrefour-italia.talentry.com", "ty_tenant": 1709, "ty_site": "https://lavoraconnoi.carrefour.it/offertedilavoro", "remote_required": False},
     {"name": "Google Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Oracle Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Oracle Italia", "domain": "oracle.com", "country": "US", "ats": "oracle", "token": "eeho.fa.us2.oraclecloud.com", "site": "CX_45001", "remote_required": False},
     {"name": "Fresenius Kabi Italia", "country": "IT", "ats": "kundenheimat", "token": "careers.fresenius.com", "kh_api": "https://fse-int-api.kundenheimat.de", "remote_required": False},
     {"name": "Lilly Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Gruppo CAP", "country": "IT", "ats": "altro", "token": None},
@@ -2063,9 +2063,10 @@ def in_scope(job):
 
 
 def career_search_links():
+    working = {c["name"].split(" (")[0] for c in COMPANIES if c["token"]}
     return [{"name": c["name"],
              "url": "https://www.google.com/search?q=" + urllib.parse.quote(f"{c['name']} business intelligence careers")}
-            for c in COMPANIES if not c["token"]]
+            for c in COMPANIES if not c["token"] and c["name"] not in working]
 
 
 HTML_TEMPLATE = r"""<!doctype html>
