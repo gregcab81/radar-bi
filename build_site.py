@@ -198,7 +198,7 @@ COMPANIES = [
     {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
     {"name": "Giorgio Armani", "domain": "armani.com", "country": "IT", "ats": "careerpuck", "token": "armani-corporate", "remote_required": False},
-    {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "eightfold", "token": "stmicroelectronics.eightfold.ai", "ef_domain": "st.com", "remote_required": False},
+    {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "eightfold", "token": "stmicroelectronics.eightfold.ai", "ef_domain": "stmicroelectronics.com", "remote_required": False},
     {"name": "Micron", "domain": "micron.com", "country": "US", "ats": "eightfold", "token": "careers.micron.com", "ef_domain": "micron.com", "remote_required": False},
     {"name": "Lexroom", "domain": "lexroom.ai", "country": "IT", "ats": "ashby", "token": "lexroom", "remote_required": False},
     {"name": "Teva Italia", "domain": "teva.it", "country": "IL", "ats": "eightfold", "token": "www.careers.teva", "ef_domain": "tevapharm.com", "ef_api": "apply", "remote_required": False},
@@ -221,7 +221,7 @@ COMPANIES = [
     {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "jibe", "token": "jobs.monclergroup.com", "remote_required": False},
     {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
     {"name": "Safilo", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Stellantis (uffici Milano)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Stellantis (uffici Milano)", "domain": "stellantis.com", "country": "IT", "ats": "mcloud", "token": "careers.stellantis.com", "mc_company": "companies/16115603-6c1b-4c45-b544-238a4e6c51b3", "remote_required": False},
     {"name": "Iveco Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "Hitachi Rail Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Saint-Gobain Italia", "country": "IT", "ats": "altro", "token": None},
@@ -230,7 +230,7 @@ COMPANIES = [
     {"name": "Edison", "country": "IT", "ats": "joinus", "token": "edison.join-us.it", "jus_api": "https://edison-erec-apiservice.hcms.it/api/cur/erecruiting/caricagrigliapubblicazioni", "jus_key": "54494d506f7274616c45787452656372", "remote_required": False},
     {"name": "WindTre", "country": "IT", "ats": "joinus", "token": "windtregroup.join-us.it", "jus_api": "https://w3timeline-erec-apiservice.prod.hcms.it/api/cur/erecruiting/caricagrigliapubblicazioni", "jus_key": "54494d506f7274616c45787452656372", "remote_required": False},
     {"name": "RCS MediaGroup", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Carrefour Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Carrefour Italia", "domain": "carrefour.it", "country": "IT", "ats": "talentry", "token": "carrefour-italia.talentry.com", "ty_tenant": 1709, "ty_site": "https://lavoraconnoi.carrefour.it/offertedilavoro", "remote_required": False},
     {"name": "Google Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Oracle Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Fresenius Kabi Italia", "country": "IT", "ats": "kundenheimat", "token": "careers.fresenius.com", "kh_api": "https://fse-int-api.kundenheimat.de", "remote_required": False},
@@ -1363,6 +1363,9 @@ def fetch_sitemap_jobs(company):
             if isinstance(val, dict) and val.get("minValue") and val.get("maxValue") and "YEAR" in str(val.get("unitText", "")).upper():
                 cur = sal.get("currency") or "EUR"
                 text += f" Compensation: {cur} {int(float(val['minValue'])):,} - {cur} {int(float(val['maxValue'])):,} yearly".replace(",", ".")
+            sm = re.search(r"Salary Range\s*[\xa0 ]*([A-Z]{3}[\xa0 ]*[\d.,]+[\xa0 ]*[-\u2013][\xa0 ]*[\d.,]+)", strip_html(page))
+            if sm:   # Radancy (Sanofi): lo stipendio e' nell'intestazione HTML, non nel JSON-LD
+                text += " Salary Range " + sm.group(1)
         else:
             h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
             tt = re.search(r"<title>(.*?)</title>", page, re.S)
@@ -1624,6 +1627,67 @@ def fetch_company(company):
                 offset += 100
             return out
 
+        if company["ats"] == "talentry":
+            # Talentry (es. Carrefour Italia): API pubblica `<host>/api/v1/tenants/<id>/jobs/list`, la stessa del sito carriere
+            host, tid = token, company["ty_tenant"]
+            out, seen_ids, offset = [], set(), 0
+            for _ in range(60):
+                data = get_json(f"https://{host}/api/v1/tenants/{tid}/jobs/list?sort=lastChangeDate&desc=1&pageSize=100&offset={offset}")
+                rows = data.get("list") or []
+                for r in rows:
+                    jid = str(r.get("id") or "")
+                    if not jid or jid in seen_ids:
+                        continue
+                    seen_ids.add(jid)
+                    tr = r.get("translations") or {}
+                    title = ((tr.get("it") or tr.get("en") or next(iter(tr.values()), {})) or {}).get("name") or ""
+                    places = []
+                    for l in (r.get("locations") or [])[:4]:
+                        ltr = l.get("translations") or {}
+                        nm = ((ltr.get("it") or ltr.get("en") or next(iter(ltr.values()), {})) or {}).get("name") or ""
+                        places.append(f"{nm}, {l.get('country')}" if l.get("country") else nm)
+                    out.append(norm(company, title, "; ".join(x for x in places if x),
+                                    f"{company['ty_site']}?id={jid}", str(r.get("creationDate") or "")[:10], False, req_id=jid, ats_id=jid))
+                if len(rows) < 100:
+                    break
+                offset += 100
+            return out
+
+        if company["ats"] == "mcloud":
+            # Google Cloud Talent / m-cloud (es. Stellantis): `jobsapi-google.m-cloud.io/api/job/search`, la stessa API del sito carriere
+            out, seen_ids, offset = [], set(), 0
+            for _ in range(40):
+                data = get_json(f"https://jobsapi-google.m-cloud.io/api/job/search?pageSize=50&offset={offset}"
+                                f"&companyName={urllib.parse.quote(company['mc_company'], safe='')}&orderBy=posting_publish_time%20desc"
+                                f"&queryLanguageCode=en-US&disableSpellCheck=true&enableBroadening=true")
+                rows = data.get("searchResults") or []
+                if not rows and offset == 0:
+                    raise RuntimeError("m-cloud: nessun risultato, chiavi: " + ",".join(list(data)[:8]))
+                if offset == 0:
+                    WARNINGS.append(f"m-cloud {company['name']}: campi del primo annuncio: " + json.dumps(rows[0].get("job"), ensure_ascii=False)[:700])
+                for r in rows:
+                    j = r.get("job") or {}
+                    jid = str(j.get("ref") or j.get("requisition_id") or j.get("name") or "")
+                    if not jid or jid in seen_ids:
+                        continue
+                    seen_ids.add(jid)
+                    locs = j.get("google_locations") or []
+                    loc = "; ".join(str(l.get("address") or ", ".join(x for x in (l.get("city"), l.get("country")) if x)) for l in locs[:4])
+                    url = j.get("url") or j.get("apply_url") or ""
+                    if not url:
+                        for u in (j.get("application_info") or {}).get("uris") or []:
+                            url = u
+                            break
+                    url = url or f"https://careers.stellantis.com/job/?ref={jid}"
+                    date = str(j.get("posting_publish_time") or j.get("create_date") or "")[:10]
+                    out.append(norm(company, j.get("title") or j.get("job_title") or "", loc, url,
+                                    date if re.match(r"\d{4}-\d\d-\d\d", date) else "", False, req_id=jid, ats_id=jid,
+                                    text=strip_html(str(j.get("description") or ""))))
+                if len(rows) < 1 or offset + len(rows) >= (data.get("totalHits") or 0):
+                    break
+                offset += len(rows)
+            return out
+
         if company["ats"] == "recruitee":
             # Recruitee: API pubblica `https://<host>/api/offers/` (testo gia' nel feed)
             data = get_json(f"https://{token}/api/offers/")
@@ -1882,6 +1946,9 @@ def fetch_text(job):
             if comp.get("min") and comp.get("max") and str(comp.get("period", "")).upper() == "YEARLY":
                 cur = comp.get("currency") or "EUR"
                 text += f" Compensation: {cur} {int(comp['min']):,} - {cur} {int(comp['max']):,} yearly".replace(",", ".")
+            elif comp.get("min") and str(comp.get("period", "")).upper() == "YEARLY":   # solo minimo: "from EUR 64.000 - yearly"
+                cur = comp.get("currency") or "EUR"
+                text += f" Compensation: from {cur} {int(comp['min']):,} yearly".replace(",", ".")
             return text
     except Exception as exc:
         print(f"[detail] {job['company']} {job['title']}: {exc}", file=sys.stderr)
@@ -2403,7 +2470,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 12 if job["ats"] == "smartrecruiters" else 11  # v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 13 if job["ats"] == "smartrecruiters" else 12  # v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
