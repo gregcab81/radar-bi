@@ -28,6 +28,7 @@ OUT_DIR = ROOT / "docs"
 OUT_HTML = OUT_DIR / "index.html"
 SEEN_FILE = OUT_DIR / "seen.json"
 CACHE_FILE = OUT_DIR / "pbi_cache.json"
+VERDICTS_FILE = OUT_DIR / "verdetti.json"   # giudizio di idoneita' (solo etichetta + categoria), scritto dalla sessione pianificata, non dal run
 TEXTS_FILE = OUT_DIR / "jobs_text.json"   # testo degli annunci (pubblico come gli annunci): serve a valutare l'idoneita' in modo automatico
 REPORT_FILE = OUT_DIR / "ultimo_run.json"
 ERRORS = {}          # azienda -> messaggio di errore del feed
@@ -2138,6 +2139,7 @@ main{padding-bottom:12px}
 .places a{font-weight:400;margin-right:10px;color:#9fb4e0}
 .pbi{vertical-align:-2px}
 .tag{font-size:10px;background:#1a2132;color:#9aa3b8;padding:2px 6px;border-radius:4px;margin-left:6px;font-weight:600}
+.tag.fit-c{background:#14532d;color:#bbf7d0}.tag.fit-r{background:#713f12;color:#fde68a}.tag.fit-s{background:#7f1d1d;color:#fecaca}
 .new{background:#f2c811;color:#0b0e14;font-weight:700}
 details{margin-top:28px;background:#0e121b;border:1px solid #1c2230;padding:12px 16px;border-radius:10px;font-size:13px;color:#8b95ad}
 details a{display:block;padding:3px 0;color:#9fb4e0}
@@ -2231,7 +2233,7 @@ function fitTable(){
 window.addEventListener("resize", fitTable); window.addEventListener("load", fitTable);
 document.addEventListener("toggle", fitTable, true);
 const q = document.getElementById("q"), p = document.getElementById("p"), list = document.getElementById("list");
-const F = {country: "", company: "", level: "", mode: "", ral: "", stato: ""};
+const F = {country: "", company: "", level: "", mode: "", ral: "", fit: "", stato: ""};
 const regionNames = (() => { try { return new Intl.DisplayNames(["it"], {type: "region"}); } catch (e) { return null; } })();
 function countryName(code){ try { return regionNames ? regionNames.of(code === "UK" ? "GB" : code) : code; } catch (e) { return code; } }
 function flag(code){
@@ -2261,6 +2263,9 @@ const DEFS = [
       {v: "yellow", html: '<span class="pill ral-yellow">' + RALTXT.yellow + '</span>', n: count(j => j.ral_c === "yellow")},
       {v: "red", html: '<span class="pill ral-red">' + RALTXT.red + '</span>', n: count(j => j.ral_c === "red")}, {v: "none", html: "Senza RAL", n: count(j => !j.ral)}]}
 ];
+const FIT = {C: ["candidabile", "fit-c"], R: ["con riserve", "fit-r"], S: ["scarto", "fit-s"]};
+if (JOBS.some(j => j.fit)) DEFS.push({key: "fit", label: "Idoneità", opts: [{v: "keep", html: "Nascondi gli scarti", n: count(j => !j.fit || j.fit.v !== "S")}, {v: "C", html: "Candidabile", n: count(j => j.fit && j.fit.v === "C")},
+  {v: "R", html: "Con riserve", n: count(j => j.fit && j.fit.v === "R")}, {v: "S", html: "Scarto", n: count(j => j.fit && j.fit.v === "S")}, {v: "none", html: "Non ancora valutati", n: count(j => !j.fit)}]});
 DEFS.push({key: "stato", label: "Stato", opts: [{v: "tracked", html: "Con candidatura (tutte)", n: 0}].concat(ST.map(x => ({v: x, html: esc(x), n: 0})), [{v: "hidden", html: "Nascosti", n: 0}])});
 const dds = document.getElementById("dds");
 function drawDropdowns(){
@@ -2299,6 +2304,7 @@ function render(){
   const rows = JOBS.filter(j => (!F.country || j.countries.includes(F.country)) && (!F.company || j.company === F.company) &&
     (!F.level || (F.level === "_none" ? !j.level : j.level === F.level)) && (!F.mode || (F.mode === "_none" ? !j.mode : j.mode === F.mode)) &&
     (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) && statoOk(j) &&
+    (!F.fit || (F.fit === "keep" ? (!j.fit || j.fit.v !== "S") : F.fit === "none" ? !j.fit : (j.fit && j.fit.v === F.fit))) &&
     (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
   list.innerHTML = rows.length ? rows.map(j => {
     const first = j.places[0], many = j.places.length > 1;
@@ -2310,7 +2316,7 @@ function render(){
     const e = STATE[j._k] || {};
     return '<div class="card' + (e.st ? ' trkd' : '') + (e.h ? ' hid' : '') + (j.gone ? ' gone' : '') + '" data-k="' + esc(j._k) + '"><div class="cols">' + logo(j) +
       '<div class="co" title="' + esc(j.company) + '">' + esc(j.company) + '</div>' +
-      '<div class="t"><a href="' + esc(first.url) + '" target="_blank" rel="noopener" title="' + esc(j.title) + '">' + esc(j.title) + '</a>' + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + '</div>' +
+      '<div class="t"><a href="' + esc(first.url) + '" target="_blank" rel="noopener" title="' + esc(j.title) + '">' + esc(j.title) + '</a>' + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + (j.fit && FIT[j.fit.v] ? '<span class="tag ' + FIT[j.fit.v][1] + '" title="Giudizio automatico: ' + FIT[j.fit.v][0] + (j.fit.c ? ' (' + esc(j.fit.c) + ')' : '') + '">' + FIT[j.fit.v][0] + '</span>' : '') + '</div>' +
       '<div class="flags">' + j.countries.map(flag).join("") + '</div>' +
       '<div class="bi">' + (j.powerbi ? '<span title="Power BI citato nell\'annuncio">' + PBI + '</span>' : '') + '</div>' +
       '<div class="loc" title="' + esc(first.loc) + '">' + where + '</div><div class="dt">' + esc(j.updated) + '</div>' +
@@ -2601,6 +2607,14 @@ def main():
         "errori_dettaglio_totali": len(DETAIL_ERRORS),
     }
     REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:
+        verdicts = json.loads(VERDICTS_FILE.read_text(encoding="utf-8")) if VERDICTS_FILE.exists() else {}
+    except Exception:
+        verdicts = {}
+    for j in jobs:
+        v = verdicts.get(j["places"][0]["url"])
+        if isinstance(v, dict) and v.get("v") in ("C", "R", "S"):
+            j["fit"] = {"v": v["v"], "c": str(v.get("c", ""))[:40]}
     data_js = json.dumps(jobs, ensure_ascii=False).replace("</", "<\\/")
     links_js = json.dumps(career_search_links(), ensure_ascii=False).replace("</", "<\\/")
     page = (HTML_TEMPLATE
