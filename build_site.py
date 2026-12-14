@@ -253,7 +253,7 @@ COMPANIES = [
     {"name": "Starhotels", "country": "IT", "ats": "altro", "token": None},
     {"name": "Neos", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lufthansa Group Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Emirates Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Emirates Italia", "domain": "emiratesgroupcareers.com", "country": "AE", "ats": "emirates", "token": "www.emiratesgroupcareers.com", "no_geo_filter": True, "remote_required": False},
     {"name": "Swissport Italia", "domain": "swissport.com", "country": "IT", "ats": "jibe", "token": "careers.swissport.com", "remote_required": False},
     {"name": "DAZN Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Sapio Group", "country": "IT", "ats": "altro", "token": None},
@@ -1686,6 +1686,22 @@ def fetch_company(company):
                 if len(rows) < 1 or offset + len(rows) >= (data.get("totalHits") or 0):
                     break
                 offset += len(rows)
+            return out
+
+        if company["ats"] == "emirates":
+            # Emirates Group Careers: API pubblica `/api/v1/jobs` (elenco completo con descrizione); stessa chiamata della pagina "Search and apply"
+            data = get_json(f"https://{token}/api/v1/jobs?title=&brand=&category=&location=&jobcategory=&showAll=false", ua=BROWSER_UA)
+            out, seen_ids = [], set()
+            for r in data.get("data") or []:
+                jid = str(r.get("reqid") or r.get("reqno") or "")
+                if not jid or jid in seen_ids:
+                    continue
+                seen_ids.add(jid)
+                loc = ", ".join(x for x in (r.get("city"), r.get("country")) if x) or r.get("location") or ""
+                ts = r.get("postingdate")
+                date = _iso_date_ts(int(ts) // 1000) if isinstance(ts, (int, float)) else ""
+                out.append(norm(company, r.get("title"), loc, f"https://{token}/search-and-apply/{jid}", date, False,
+                                req_id=jid, ats_id=jid, text=strip_html(str(r.get("jobdescription") or ""))))
             return out
 
         if company["ats"] == "recruitee":
