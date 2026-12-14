@@ -2143,6 +2143,9 @@ main{padding-bottom:12px}
 .new{background:#f2c811;color:#0b0e14;font-weight:700}
 details{margin-top:28px;background:#0e121b;border:1px solid #1c2230;padding:12px 16px;border-radius:10px;font-size:13px;color:#8b95ad}
 details a{display:block;padding:3px 0;color:#9fb4e0}
+#dash{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:12px;color:#8b95ad}
+#dash .k{background:#0e121b;border:1px solid #1c2230;border-radius:8px;padding:6px 10px;cursor:pointer;color:#c9d1e6}
+#dash .k b{font-size:15px;margin-right:5px;color:#fff}#dash .k.on{border-color:#f2c811}#dash .k.z{opacity:.45}
 .empty{color:#6b7590;padding:30px;text-align:center}
 </style></head><body>
 <div class="top"><div class="brand">Radar<i>BI</i></div>
@@ -2153,6 +2156,7 @@ details a{display:block;padding:3px 0;color:#9fb4e0}
 </div>
 <main>
 <div class="cnt">__COUNT__ annunci &middot; <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg> = Power BI citato nell'annuncio &middot; aggiornato __UPDATED__ (UTC)</div>
+<div id="dash"></div>
 <div class="scroll"><div class="cols head" id="head"></div><div id="list"></div></div>
 <details><summary>Aziende senza feed automatico: cerca sul loro sito carriere</summary><div id="links"></div></details>
 </main>
@@ -2299,7 +2303,18 @@ function trk(e, j){
   return '<div class="trk">' + e.hist.map((h, i) => '<span class="step">' + esc(h.s) + ' <input type="date" class="hd" data-i="' + i + '" value="' + esc(h.d) + '"><button type="button" class="x" data-i="' + i + '" title="Elimina passaggio">&times;</button></span>').join("") +
     '<input class="note" placeholder="Note (referente, link, ...)" value="' + esc(e.note) + '">' + (j.gone ? '<span>(annuncio non piu\' online)</span>' : '') + '</div>';
 }
+function drawDash(){
+  const el = document.getElementById("dash"), es = Object.values(STATE).filter(e => e && e.st);
+  if (!es.length) { el.innerHTML = ""; return; }
+  const wk = new Date(Date.now() - 7 * 864e5), lim = wk.getFullYear() + "-" + String(wk.getMonth() + 1).padStart(2, "0") + "-" + String(wk.getDate()).padStart(2, "0");
+  const recent = es.filter(e => (e.hist[0] || {}).d >= lim).length;
+  el.innerHTML = '<span class="k' + (F.stato === "tracked" ? ' on' : '') + '" data-s="tracked"><b>' + es.length + '</b>candidature</span>' +
+    ST.map(x => { const n = es.filter(e => e.st === x).length; return '<span class="k' + (n ? '' : ' z') + (F.stato === x ? ' on' : '') + '" data-s="' + esc(x) + '"><b>' + n + '</b>' + esc(x.replace("Candidatura inviata", "Inviate")) + '</span>'; }).join("") +
+    '<span>' + recent + ' negli ultimi 7 giorni</span>';
+}
+document.getElementById("dash").onclick = e => { const k = e.target.closest(".k"); if (!k) return; F.stato = F.stato === k.dataset.s ? "" : k.dataset.s; drawDropdowns(); render(); };
 function render(){
+  drawDash();
   const t = q.value.toLowerCase();
   const rows = JOBS.filter(j => (!F.country || j.countries.includes(F.country)) && (!F.company || j.company === F.company) &&
     (!F.level || (F.level === "_none" ? !j.level : j.level === F.level)) && (!F.mode || (F.mode === "_none" ? !j.mode : j.mode === F.mode)) &&
