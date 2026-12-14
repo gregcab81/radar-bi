@@ -357,7 +357,8 @@ TITLE_RE = re.compile(
 # Esclude consulenza, stage, freelance.
 EXCLUDE_RE = re.compile(
     r"(consult|consulenza|advisory|freelance|contractor|intern\b|stage\b|tirocin|working student|werkstudent"
-    r"|junior|\bjr\b|entry.level|graduate|trainee|apprentice|stagista|internship|stagiaire|praktikum|praktikant)",
+    r"|junior|\bjr\b|entry.level|graduate|trainee|apprentice|stagista|internship|stagiaire|praktikum|praktikant"
+    r"|fixed[\s-]?term|\bftc\b|tempo determinato|contratto a termine|\bcdd\b|befristet|maternity (?:cover|leave)|\bmat(?:ernity)? cover\b|\btemporary\b|\btemp\b)",
     re.IGNORECASE,
 )
 # Power BI e varianti, cercato nel corpo dell'annuncio (non DAX: e' anche un indice di borsa).
@@ -1975,6 +1976,24 @@ def fetch_text(job):
 CONSULTANT_IS_GRADE = {"Dell Technologies"}
 
 
+FTC_RE = re.compile(
+    r"(?:contract(?:ual)? type|type of contract|tipo(?:logia)? (?:di )?contratt\w*|worker type|employment type|job type|contratto)\W{0,8}(?:fixed[\s-]?term|temporary|tempo determinato|a termine)"
+    r"|(?:fixed[\s-]?term|temporary) (?:contract|position|role|assignment|employment)"
+    r"|contratt\w* (?:di lavoro )?a tempo determinato|assunzione a tempo determinato|tempo determinato"
+    r"|maternity (?:cover|leave replacement)|sostituzione (?:di )?maternit",
+    re.IGNORECASE)
+PERMANENT_RE = re.compile(r"permanent|indeterminat|open[\s-]?ended|unlimited|regular", re.IGNORECASE)
+
+
+def is_fixed_term(text):
+    """True se il testo dichiara un contratto a termine (e non lo presenta come alternativa a uno stabile)."""
+    for m in FTC_RE.finditer(text or ""):
+        near = (text or "")[max(0, m.start() - 70):m.end() + 70]
+        if not PERMANENT_RE.search(near):
+            return True
+    return False
+
+
 def is_bi(job):
     check = job["title"]
     if job["company"] in CONSULTANT_IS_GRADE:  # es. Dell: "Consultant" e' un livello, non una consulenza
@@ -2486,7 +2505,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 13 if job["ats"] == "smartrecruiters" else 12  # v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 14 if job["ats"] == "smartrecruiters" else 13  # v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
@@ -2498,7 +2517,7 @@ def main():
             return key, hit, True
         mode, days, derived, src = decide_mode(job, body)
         return key, {"v": ver, "pbi": bool(PBI_RE.search(text)), "ral": extract_ral(body),
-                     "mode": mode, "days": days, "derived": derived, "src": src}, ok
+                     "mode": mode, "days": days, "derived": derived, "src": src, "ftc": is_fixed_term(body)}, ok
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for job, (key, res, ok) in zip(jobs, pool.map(check, jobs)):
@@ -2509,11 +2528,14 @@ def main():
             job["remote_days"] = res["days"]
             job["days_derived"] = res["derived"]
             job["mode_src"] = res["src"]
+            job["ftc"] = bool(res.get("ftc"))
             if ok:
                 cache[key] = res
             else:
                 cache.pop(key, None)
 
+    ftc_dropped = [j for j in jobs if j.get("ftc")]
+    jobs = [j for j in jobs if not j.get("ftc")]     # contratti a termine: esclusi
     jobs.extend(reused)
     mode_count, mode_src_count = {}, {}
     for j in jobs:
@@ -2525,7 +2547,7 @@ def main():
         if not j.pop("_reuse", False):
             j["isNew"] = j["places"][0]["url"] not in seen
         for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id",
-                  "mode_raw", "detail_mode", "mode_src", "geo_eu"):
+                  "mode_raw", "detail_mode", "mode_src", "geo_eu", "ftc"):
             j.pop(k, None)
     jobs.sort(key=lambda j: j["updated"], reverse=True)
     jobs.sort(key=lambda j: not j["powerbi"])
@@ -2544,6 +2566,7 @@ def main():
         "annunci_con_ral": sum(1 for j in jobs if j["ral"]),
         "cambi_bce": {"data": FX_DATE, "valute": len(FX_RATES)},
         "annunci_senza_paese": sum(1 for j in jobs if not j["countries"]),
+        "scartati_tempo_determinato": [f"{j['company']}: {j['title']}" for j in ftc_dropped][:40],
         "modalita_lavoro": mode_count,
         "modalita_fonte": mode_src_count,
         "ibridi_con_giorni": sum(1 for j in jobs if j["mode"] == "Hybrid" and j["remote_days"]),
