@@ -662,6 +662,7 @@ def decide_mode(job, body):
 
 def strip_html(s):
     s = html.unescape(s or "")
+    s = re.sub(r"data:[\w/+.\-]+;base64,[A-Za-z0-9+/=]+", " ", s)   # immagini incorporate (Siemens): riempivano il testo e nascondevano la sede
     s = re.sub(r"<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", s, flags=re.S | re.I)  # il codice delle pagine non e' testo dell'annuncio
     s = re.sub(r"<[^>]+>", " ", s)
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
@@ -2486,7 +2487,7 @@ def main():
     for j in jobs:
         if j["countries"]:
             continue
-        gkey = "geo2:" + j["places"][0]["url"]
+        gkey = "geo3:" + j["places"][0]["url"]
         hit = cache.get(gkey)
         if not hit:
             code = infer_country(j["title"], "")
@@ -2574,6 +2575,8 @@ def main():
     for j in jobs:
         tkey = j["places"][0]["url"]
         body = texts.get(tkey) or ""
+        if "base64," in body[:7000]:
+            body = ""     # testo salvato pieno di immagini incorporate: si rilegge
         if not body:
             body = j.get("text") or ""
             if not body and j.get("detail_url") and spent < TEXT_BUDGET and not j.get("_reuse"):
