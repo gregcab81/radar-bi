@@ -2481,7 +2481,7 @@ details a{display:block;padding:3px 0;color:#9fb4e0}
 <div class="top"><div class="brand">Radar<i>BI</i></div>
   <input type="text" id="q" placeholder="Cerca titolo, azienda, localita...">
   <div id="dds" class="bar" style="margin:0"></div>
-  <label title="Annunci comparsi nell'ultimo run"><input type="checkbox" id="nw"> Solo nuovi</label>
+  <label title="Annunci comparsi negli ultimi 3 giorni"><input type="checkbox" id="nw"> Solo nuovi</label>
   <label><input type="checkbox" id="p"> Solo Power BI <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg></label>
   <button type="button" class="tool" id="sync" data-tip="Sincronizza le candidature tra dispositivi" aria-label="Sincronizza"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></button><button type="button" class="tool" id="exp" data-tip="Esporta candidature (file JSON)" aria-label="Esporta"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button><button type="button" class="tool" id="imp" data-tip="Importa candidature (file JSON)" aria-label="Importa"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg></button><input type="file" id="impf" accept=".json" hidden><span id="syncst"></span>
 </div>
@@ -2737,7 +2737,11 @@ def previous_jobs():
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     load_fx()
-    seen = set(json.loads(SEEN_FILE.read_text())) if SEEN_FILE.exists() else set()
+    # seen.json: {indirizzo: data di prima comparsa}. Il vecchio formato (lista) vale "gia' visto da prima" (2000-01-01).
+    raw_seen = json.loads(SEEN_FILE.read_text()) if SEEN_FILE.exists() else {}
+    seen = raw_seen if isinstance(raw_seen, dict) else {u: "2000-01-01" for u in raw_seen}
+    today = datetime.date.today()
+    NEW_DAYS = 3        # un annuncio resta "nuovo" per 3 giorni dalla prima comparsa
     cache = json.loads(CACHE_FILE.read_text()) if CACHE_FILE.exists() else {}
 
     active = [c for c in COMPANIES if c["token"]]
@@ -2931,15 +2935,17 @@ def main():
     TEXTS_FILE.write_text(json.dumps(kept_texts, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for j in jobs:
         j["level"] = guess_level(j["title"])
-        if not j.pop("_reuse", False):
-            j["isNew"] = j["places"][0]["url"] not in seen
+        j.pop("_reuse", None)
+        first = seen.setdefault(j["places"][0]["url"], today.isoformat())
+        j["isNew"] = (today - datetime.date.fromisoformat(first)).days < NEW_DAYS
         for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id",
                   "mode_raw", "detail_mode", "mode_src", "geo_eu", "ftc"):
             j.pop(k, None)
     jobs.sort(key=lambda j: j["updated"], reverse=True)
     jobs.sort(key=lambda j: not j["powerbi"])
 
-    SEEN_FILE.write_text(json.dumps(sorted(j["places"][0]["url"] for j in jobs), ensure_ascii=False, indent=0))
+    cur = {j["places"][0]["url"] for j in jobs}
+    SEEN_FILE.write_text(json.dumps({u: d for u, d in sorted(seen.items()) if u in cur}, ensure_ascii=False, indent=0))
     CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False))
 
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
