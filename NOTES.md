@@ -175,3 +175,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 
 - Regola: AZIENDE.md, sezione "SITUAZIONE AGGIORNATA", va riscritta a ogni verifica o run (e' la fonte per capire cosa configurare). `get_text` e `open_with_retry` accettano `timeout`; per i feed sfxml enormi si usano `sf_limit` e `sf_timeout` (EssilorLuxottica: 40 MB, 120 s).
 - Diagnosi 15/12: i feed XML SuccessFactors vuoti sono 69 byte (`<Job-Listing></Job-Listing>`), non un errore di rete; avature con `SearchJobs` che rimanda a `/Profile` = login richiesto.
+- 16/12: `sf_rss` (Alstom: `sitemap.xml` e' un feed RSS Google Jobs, 25 MB); Italgas/Humanitas/Esselunga/Reckitt/ATM/Wizz Air passati da `sfxml` a `successfactors` (sitemap); Club Med = `sitemap_jobs` con `index_html` sulle ricerche Radancy (`job_re` con `/2748/<id>`); Bauli = `index_html` sul sito `bauligroup.com`. `TITLE_RE`: `\bBI\b(?!-)` per evitare "BI-LINGUAL". Hilti: 403 Cloudflare, non aggirato.

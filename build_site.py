@@ -131,12 +131,12 @@ COMPANIES = [
     {"name": "SAP Italia", "domain": "sap.com", "country": "DE", "ats": "smartrecruiters", "token": "SAPITBusinessSysteme", "remote_required": False},
     {"name": "Angelini Pharma", "domain": "angelinipharma.com", "country": "IT", "ats": "smartrecruiters", "token": "AngeliniPharmaSpa", "remote_required": False},
     {"name": "BASF", "domain": "basf.com", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "C0000159936P", "remote_required": False},
-    {"name": "Italgas", "domain": "italgas.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "italgasret", "remote_required": False},
+    {"name": "Italgas", "domain": "italgas.it", "country": "IT", "ats": "successfactors", "token": "carriere.italgas.it", "remote_required": False},
     {"name": "Boehringer Ingelheim", "domain": "boehringer-ingelheim.com", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "BoehringerPRD", "remote_required": False},
     {"name": "Recordati", "domain": "recordati.com", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "recordatii", "remote_required": False},
     {"name": "Zambon", "domain": "zambon.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "zambonspa", "remote_required": False},
-    {"name": "Humanitas", "domain": "humanitas.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "humanitasm", "remote_required": False},
-    {"name": "Esselunga", "domain": "esselunga.it", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "esselungasP", "remote_required": False},
+    {"name": "Humanitas", "domain": "humanitas.it", "country": "IT", "ats": "successfactors", "token": "jobs.humanitas.it", "remote_required": False},
+    {"name": "Esselunga", "domain": "esselunga.it", "country": "IT", "ats": "successfactors", "token": "esselungajob.it", "remote_required": False},
     {"name": "Dentsply Sirona", "domain": "dentsplysirona.com", "country": "US", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "DENTSPLY", "remote_required": False},
     {"name": "Alfasigma", "domain": "alfasigma.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "alfasigmas", "remote_required": False},
     {"name": "Novo Nordisk", "domain": "novonordisk.com", "country": "DK", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "novonordisk", "remote_required": False},
@@ -211,13 +211,13 @@ COMPANIES = [
     {"name": "Gruppo San Donato", "domain": "grupposandonato.it", "country": "IT", "ats": "sitemap_jobs", "token": "app.ncoreplat.com", "sitemap": "https://app.ncoreplat.com/sitemap.xml", "job_re": r"/jobposition/(?P<id>\d+)/(?P<title>[^/]+)/gsd[^/]*$", "remote_required": False},
     {"name": "ENAV", "domain": "enav.it", "country": "IT", "ats": "sitemap_jobs", "token": "enav.intervieweb.it", "sitemap": "", "index_html": ["https://enav.intervieweb.it/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
     {"name": "Fileni", "domain": "fileni.it", "country": "IT", "ats": "sitemap_jobs", "token": "zinrec.intervieweb.it", "sitemap": "", "index_html": ["https://zinrec.intervieweb.it/fileni/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
-    {"name": "Bauli", "domain": "bauli.it", "country": "IT", "ats": "sitemap_jobs", "token": "inrecruiting.intervieweb.it", "sitemap": "", "index_html": ["https://inrecruiting.intervieweb.it/bauli/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
+    {"name": "Bauli", "domain": "bauli.it", "country": "IT", "ats": "sitemap_jobs", "token": "inrecruiting.intervieweb.it", "sitemap": "", "index_html": ["https://www.bauligroup.com/job-opportunities"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
     {"name": "Aviapartner Italia", "domain": "aviapartner.aero", "country": "BE", "ats": "recruitee", "token": "jobs.aviapartner.aero", "remote_required": False},
     {"name": "Beretta Holding", "domain": "berettaholding.com", "country": "IT", "ats": "adp", "token": "workforcenow.adp.com", "adp_cid": "b657ab8e-abed-48cd-a667-fb76db90b5b6", "adp_ccid": "708147819_3012", "remote_required": False},
     {"name": "Mercedes-Benz Italia", "domain": "mercedes-benz.it", "country": "DE", "ats": "taleo", "token": "tas-daimler.taleo.net", "section": "ex", "remote_required": False},
-    {"name": "Reckitt Italia", "domain": "reckitt.com", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "reckittb01", "remote_required": False},
-    {"name": "Alstom Italia", "domain": "alstom.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "ALSTOM", "remote_required": False},
-    {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "aziendatra", "remote_required": False},
+    {"name": "Reckitt Italia", "domain": "reckitt.com", "country": "IT", "ats": "successfactors", "token": "careers.reckitt.com", "remote_required": False},
+    {"name": "Alstom Italia", "domain": "alstom.com", "country": "IT", "ats": "sf_rss", "token": "jobsearch.alstom.com", "sf_limit": 25_000_000, "sf_timeout": 90, "remote_required": False},
+    {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "successfactors", "token": "carriere.atm.it", "remote_required": False},
     {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "sf_limit": 40_000_000, "sf_timeout": 120, "remote_required": False},
     {"name": "Henkel Italia", "country": "IT", "ats": "cornerstone", "token": "henkel.csod.com", "remote_required": False},
     {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "jibe", "token": "jobs.monclergroup.com", "remote_required": False},
@@ -283,7 +283,7 @@ COMPANIES = [
     {"name": "Nike", "domain": "nike.com", "country": "US", "ats": "workday", "token": "nike", "host": "nike.wd1.myworkdayjobs.com", "site": "nke", "remote_required": False},
     {"name": "Puma", "domain": "puma.com", "country": "DE", "ats": "workday", "token": "puma", "host": "puma.wd502.myworkdayjobs.com", "site": "Jobs_at_Puma", "remote_required": False},
     {"name": "Columbia Sportswear", "domain": "columbia.com", "country": "US", "ats": "workday", "token": "columbiasportswearcompany", "host": "columbiasportswearcompany.wd5.myworkdayjobs.com", "site": "CSC_Careers", "remote_required": False},
-    {"name": "Club Med", "domain": "clubmed.it", "country": "FR", "ats": "workday", "token": "clubmed", "host": "clubmed.wd3.myworkdayjobs.com", "site": "External_Career_Site_2024", "remote_required": False},
+    {"name": "Club Med", "domain": "clubmed.it", "country": "FR", "ats": "sitemap_jobs", "token": "www.clubmedjobs.com", "sitemap": "", "index_html": ["https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=business+intelligence&orgIds=2619&p=1", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=business+intelligence&orgIds=2619&p=2", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=data&orgIds=2619&p=1", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=data&orgIds=2619&p=2", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=data&orgIds=2619&p=3", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=data&orgIds=2619&p=4", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=analytics&orgIds=2619&p=1", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=reporting&orgIds=2619&p=1", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=reporting&orgIds=2619&p=2", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=reporting&orgIds=2619&p=3", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=reporting&orgIds=2619&p=4", "https://www.clubmedjobs.com/en/search-jobs?campaign=Office&k=reporting&orgIds=2619&p=5"], "job_re": r"/en/job/(?P<city>[^/]+)/(?P<title>[^/]+)/2748/(?P<id>\d+)$", "remote_required": False},
     {"name": "Dow", "domain": "dow.com", "country": "US", "ats": "workday", "token": "dow", "host": "dow.wd1.myworkdayjobs.com", "site": "ExternalCareers", "remote_required": False},
     {"name": "Biogen", "domain": "biogen.com", "country": "US", "ats": "workday", "token": "biibhr", "host": "biibhr.wd3.myworkdayjobs.com", "site": "external", "remote_required": False},
     {"name": "Viatris", "domain": "viatris.com", "country": "US", "ats": "workday", "token": "viatris", "host": "viatris.wd5.myworkdayjobs.com", "site": "External", "remote_required": False},
@@ -296,7 +296,7 @@ COMPANIES = [
     {"name": "Adidas", "domain": "adidas.it", "country": "DE", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "AdidasP", "sf_limit": 30_000_000, "remote_required": False},
     {"name": "Asics", "domain": "asics.com", "country": "JP", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "S003910448P", "remote_required": False},
     {"name": "NH Hotel Group", "domain": "nh-hotels.it", "country": "ES", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "2732424P", "remote_required": False},
-    {"name": "Wizz Air", "domain": "wizzair.com", "country": "HU", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "wizzairhun", "remote_required": False},
+    {"name": "Wizz Air", "domain": "wizzair.com", "country": "HU", "ats": "successfactors", "token": "careers.wizzair.com", "remote_required": False},
     {"name": "Tenaris", "domain": "tenaris.com", "country": "LU", "ats": "sfxml", "token": "career4.successfactors.com", "sf_company": "Tenaris", "remote_required": False},
     {"name": "Gewiss", "domain": "gewiss.com", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "gewissspa", "remote_required": False},
     {"name": "Radici Group", "domain": "radicigroup.com", "country": "IT", "ats": "sfxml", "token": "career55.sapsf.eu", "sf_company": "radicipart", "remote_required": False},
@@ -351,7 +351,7 @@ COMPANIES = [
 
 # Titoli BI / analytics / data / insights (solo titolo annuncio).
 TITLE_RE = re.compile(
-    r"(business intelligence|\bBI\b|power ?bi|analytics|insights|"
+    r"(business intelligence|\bBI\b(?!-)|power ?bi|analytics|insights|"
     r"data (engineer|analyst|architect|platform|governance|product)"
     r"|reporting|head of data|data & ai|data and ai)",
     re.IGNORECASE,
@@ -780,7 +780,7 @@ def parse_sf_page(html_text):
 def fetch_successfactors(company):
     """Sitemap con tutti gli annunci; si aprono solo le pagine il cui titolo (nell'indirizzo) passa il filtro BI."""
     base = f"https://{company['token']}"
-    urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(base + "/sitemap.xml"))
+    urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get_text(base + "/sitemap.xml", limit=company.get("sf_limit", 1_500_000), timeout=company.get("sf_timeout", 25)))
     if urls and all(u.endswith(".xml") or "sitemap" in u for u in urls[:5]):      # indice di sitemap
         children, urls = urls[:5], []
         for ch in children:
@@ -1097,6 +1097,26 @@ def fetch_avature(company):
         node = _jsonld_job(page) if page else None
         text = strip_html(str((node or {}).get("description") or "")) if node else strip_html(page)
         out.append(norm(company, title, loc, link, date, False, req_id=jid, text=text))
+    return out
+
+
+def fetch_sf_rss(company):
+    """SuccessFactors con `/sitemap.xml` che e' un feed RSS (Google Jobs) con tutti gli annunci e il testo (Alstom).
+    token = host. Campi per annuncio: title, link, guid, g:location, description (HTML in CDATA). Si tengono solo i titoli BI."""
+    raw = get_text(f"https://{company['token']}/sitemap.xml", ua=BROWSER_UA, limit=company.get("sf_limit", 25_000_000),
+                   timeout=company.get("sf_timeout", 90))
+    out = []
+    items = re.findall(r"<item>(.*?)</item>", raw, re.S)
+    for item in items:
+        def tag(name):
+            m = re.search(rf"<{name}[^>]*>(.*?)</{name}>", item, re.S)
+            return html.unescape(re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())) if m else ""
+        title = tag("title")
+        if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+            continue
+        out.append(norm(company, title, tag("g:location"), tag("link"), "", False, req_id=tag("guid"),
+                        text=strip_html(tag("description"))))
+    print(f"[sf-rss] {company['name']}: {len(items)} annunci nel feed, {len(out)} con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2193,6 +2213,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "sf_rss":
+            return fetch_sf_rss(company)
 
         if company["ats"] == "teamtailor":
             return fetch_teamtailor(company)
