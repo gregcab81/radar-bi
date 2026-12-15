@@ -259,7 +259,7 @@ COMPANIES = [
     {"name": "Swissport Italia", "domain": "swissport.com", "country": "IT", "ats": "jibe", "token": "careers.swissport.com", "remote_required": False},
     {"name": "DAZN Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Sapio Group", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Bending Spoons", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Bending Spoons", "domain": "bendingspoons.com", "country": "IT", "ats": "bendingspoons", "token": "jobs.bendingspoons.com", "remote_required": False},
     {"name": "Casavo", "country": "IT", "ats": "altro", "token": None},
     {"name": "Immobiliare.it", "country": "IT", "ats": "altro", "token": None},
     {"name": "Schneider Electric Italia", "domain": "se.com", "country": "FR", "ats": "jibe", "token": "careers.se.com", "remote_required": False},
@@ -1582,6 +1582,37 @@ def fetch_company(company):
                                     req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
                     break
+            return out
+
+        if company["ats"] == "bendingspoons":
+            # Bending Spoons (Next.js): l'elenco completo e' nel `__NEXT_DATA__` della home (props.pageProps.list)
+            page = get_text(f"https://{token}/")
+            m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page, re.S)
+            if not m:
+                raise RuntimeError("bendingspoons: __NEXT_DATA__ non trovato")
+            rows = (((json.loads(m.group(1)).get("props") or {}).get("pageProps") or {}).get("list")) or []
+
+            def flat(x):
+                if isinstance(x, str):
+                    return strip_html(x)
+                if isinstance(x, dict):
+                    return " ".join(flat(v) for v in x.values() if isinstance(v, (str, dict, list)))
+                if isinstance(x, list):
+                    return " ".join(flat(v) for v in x)
+                return ""
+            out = []
+            for r in rows:
+                jid, title = str(r.get("id") or ""), (r.get("jobTitle") or "").strip()
+                if not jid or not title or r.get("status") not in (None, "active"):
+                    continue
+                locs = r.get("officeLocations") or []
+                loc = "; ".join(dict.fromkeys(
+                    (x if isinstance(x, str) else str(x.get("title") or ((x.get("country") or {}).get("name") if isinstance(x.get("country"), dict) else "") or "")) for x in locs
+                    if isinstance(x, (str, dict))))
+                body = " ".join(flat(r.get(k)) for k in ("highLevelDescription", "responsibilities", "requirements", "typesOfContract", "typesOfWork"))
+                out.append(norm(company, title, loc, f"https://{token}/positions/{jid}", "", bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid, text=body))
+            if not out:
+                raise RuntimeError("bendingspoons: nessun annuncio")
             return out
 
         if company["ats"] == "cardlist":
