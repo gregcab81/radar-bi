@@ -167,3 +167,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 ## Aggiornamento 15/12 (tardo pomeriggio)
 - Ultimo run (13:45 UTC): Workday ancora in 429 (30 aziende), 308 annunci, 32 errori feed. Nessun nuovo run lanciato: si attende il run delle 06:00 UTC del 16/12.
 - Siemens "Product Owner Data Factory Analytics": non era un problema di filtro. Le sedi reali sono Amadora e Porto (Portogallo, quindi Europa: giusto tenerlo). L'elenco dava "Multiple Locations" e il dettaglio (pagina > 1 MB) era troncato a 600 kB. `fetch_avature` ora legge fino a 2,5 MB e, con sede "Multiple/Various" o vuota, prende le sedi da `<ul class="list--locations">` del dettaglio. Da verificare nel prossimo run.
+- Filtro "Solo nuovi" (casella `#nw`, accanto a "Solo Power BI"): mostra gli annunci con `isNew`, cioè comparsi rispetto al run precedente (`seen.json` si riscrive a ogni run: dopo un secondo run ravvicinato il flag si perde).

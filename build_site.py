@@ -2481,6 +2481,7 @@ details a{display:block;padding:3px 0;color:#9fb4e0}
 <div class="top"><div class="brand">Radar<i>BI</i></div>
   <input type="text" id="q" placeholder="Cerca titolo, azienda, localita...">
   <div id="dds" class="bar" style="margin:0"></div>
+  <label title="Annunci comparsi nell'ultimo run"><input type="checkbox" id="nw"> Solo nuovi</label>
   <label><input type="checkbox" id="p"> Solo Power BI <svg class="pbi" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg></label>
   <button type="button" class="tool" id="sync" data-tip="Sincronizza le candidature tra dispositivi" aria-label="Sincronizza"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></button><button type="button" class="tool" id="exp" data-tip="Esporta candidature (file JSON)" aria-label="Esporta"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button><button type="button" class="tool" id="imp" data-tip="Importa candidature (file JSON)" aria-label="Importa"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg></button><input type="file" id="impf" accept=".json" hidden><span id="syncst"></span>
 </div>
@@ -2566,7 +2567,7 @@ function fitTable(){
 }
 window.addEventListener("resize", fitTable); window.addEventListener("load", fitTable);
 document.addEventListener("toggle", fitTable, true);
-const q = document.getElementById("q"), p = document.getElementById("p"), list = document.getElementById("list");
+const q = document.getElementById("q"), p = document.getElementById("p"), nw = document.getElementById("nw"), list = document.getElementById("list");
 const F = {country: "", company: "", level: "", mode: "", ral: "", fit: "", stato: ""};
 const regionNames = (() => { try { return new Intl.DisplayNames(["it"], {type: "region"}); } catch (e) { return null; } })();
 function countryName(code){ try { return regionNames ? regionNames.of(code === "UK" ? "GB" : code) : code; } catch (e) { return code; } }
@@ -2648,7 +2649,7 @@ function render(){
   const t = q.value.toLowerCase();
   const rows = JOBS.filter(j => (!F.country || j.countries.includes(F.country)) && (!F.company || j.company === F.company) &&
     (!F.level || (F.level === "_none" ? !j.level : j.level === F.level)) && (!F.mode || (F.mode === "_none" ? !j.mode : j.mode === F.mode)) &&
-    (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) && statoOk(j) &&
+    (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) && (!nw.checked || j.isNew) && statoOk(j) &&
     (!F.fit || (F.fit === "keep" ? (!j.fit || j.fit.v !== "S") : F.fit === "none" ? !j.fit : (j.fit && j.fit.v === F.fit))) &&
     (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
   list.innerHTML = rows.length ? rows.map(j => {
@@ -2692,7 +2693,7 @@ list.onclick = e => {
   const b = e.target.closest(".sedi");
   if (b) { const pl = b.closest(".card").querySelector(".places"); pl.hidden = !pl.hidden; }
 };
-q.oninput = render; p.onchange = render; drawDropdowns(); render();
+q.oninput = render; p.onchange = render; nw.onchange = render; drawDropdowns(); render();
 document.getElementById("sync").onclick = () => {
   if (LS.get("radarbi_gh")) { if (confirm("Disattivare la sincronizzazione su questo dispositivo? I dati restano nel browser.")) { LS.del("radarbi_gh"); LS.del("radarbi_gist"); setSt(""); } return; }
   const t = prompt("Per sincronizzare tra dispositivi incolla un token GitHub classic con il solo permesso 'gist'. I dati vanno in un gist segreto del tuo account.");
