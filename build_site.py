@@ -242,7 +242,7 @@ COMPANIES = [
     {"name": "Sol Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "LVMH Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Bulgari (uffici Milano)", "domain": "bulgari.com", "country": "IT", "ats": "lumesse", "token": "bulgari.recruitmentplatform.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "PCAFK026203F3VBQB798N7V11:guest:FO", "remote_required": False},
-    {"name": "Star (Gruppo Agrolimen)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Star (Gruppo Agrolimen)", "domain": "thegbfoodseurope.com", "country": "IT", "ats": "gbfoods", "token": "www.thegbfoodseurope.com", "card_url": "https://www.thegbfoodseurope.com/it/career/", "remote_required": False},
     {"name": "Ferrarelle", "country": "IT", "ats": "altro", "token": None},
     {"name": "Eataly", "country": "IT", "ats": "altro", "token": None},
     {"name": "Conad / Coop Lombardia", "country": "IT", "ats": "altro", "token": None},
@@ -1763,6 +1763,31 @@ def fetch_company(company):
                                 req_id=pid.group(1) if pid else None, ats_id=pid.group(1) if pid else None, text=f"{strip_html(soc)} {area}"))
             if not out:
                 raise RuntimeError("siad: nessun annuncio nella pagina")
+            return out
+
+        if company["ats"] == "gbfoods":
+            # GBfoods (Star): la pagina carriere del sito elenca tutti gli annunci (schede `career-card-style`, link a talentclue)
+            page = get_text(company["card_url"])
+            en = {"Belgio": "Belgium", "Francia": "France", "Germania": "Germany", "Italia": "Italy", "Olanda": "Netherlands", "Spagna": "Spain"}
+            out, seen_ids = [], set()
+            for blk in page.split('career-card-style')[1:]:
+                m = re.search(r'href="(https://[^"]+talentclue[^"]+)"', blk)
+                t = re.search(r'<h3[^>]*title="([^"]+)"', blk)
+                if not m or not t or m.group(1) in seen_ids:
+                    continue
+                seen_ids.add(m.group(1))
+                loc = strip_html((re.search(r'<p class="body_3[^>]*>(.*?)</p>', blk, re.S) or [None, ""])[1])
+                for it, e in en.items():
+                    loc = loc.replace(it, e)
+                dm = re.search(r"(\d{2})/(\d{2})/(\d{4})", blk)
+                date = f"{dm.group(3)}-{dm.group(2)}-{dm.group(1)}" if dm else ""
+                wm = re.search(r"\b(Ibrida|Sul posto|Remoto)\b", strip_html(blk))
+                mode = {"Ibrida": "Hybrid", "Sul posto": "Onsite", "Remoto": "Remote"}.get(wm.group(1)) if wm else None
+                jid = m.group(1).rstrip("/").rsplit("/", 2)
+                out.append(norm(company, html.unescape(t.group(1)).strip(), loc, m.group(1), date, mode == "Remote",
+                                req_id="-".join(jid[-2:]), mode=mode))
+            if not out:
+                raise RuntimeError("gbfoods: nessun annuncio nella pagina")
             return out
 
         if company["ats"] == "cardlist":
