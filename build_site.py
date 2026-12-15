@@ -1083,11 +1083,17 @@ def fetch_avature(company):
     out = []
     for link, jid, title, loc, date in cands:
         try:
-            page = get_text(link, ua=BROWSER_UA, limit=600_000)
+            page = get_text(link, ua=BROWSER_UA, limit=2_500_000)   # le pagine Siemens superano 1 MB: con 600 kB il testo veniva troncato
         except Exception as exc:
             DETAIL_ERRORS.append(f"{company['name']}: {exc}")
             page = ""
         time.sleep(SF_PAGE_PAUSE)
+        if page and (not loc or re.search(r"multiple|various|more locations", loc, re.I)):
+            # "Multiple Locations" nell'elenco: le sedi vere stanno nella pagina di dettaglio (<ul class="list--locations">)
+            lm = re.search(r'list--locations[^>]*>(.*?)</ul>', page, re.S)
+            dloc = " | ".join(dict.fromkeys(html.unescape(strip_html(x)).strip() for x in re.findall(r"<li[^>]*>(.*?)</li>", lm.group(1), re.S) if strip_html(x).strip())) if lm else ""
+            if dloc:
+                loc = dloc
         node = _jsonld_job(page) if page else None
         text = strip_html(str((node or {}).get("description") or "")) if node else strip_html(page)
         out.append(norm(company, title, loc, link, date, False, req_id=jid, text=text))

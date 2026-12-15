@@ -275,3 +275,5 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 **Bloccate dal sito (403), non aggirate:** Saint-Gobain, A2A. (Ferrero ora risponde 200: collegamento scritto.)
 **In attesa di dati dall'utente:** Heidelberg Materials (serve la chiamata che da' la chiave Typesense di `api.my-job-shop.com`, la chiave scade in circa un'ora), Verallia (chiamata Aura con l'elenco annunci), Ferrarelle (`jobs.php` risponde solo uno script: serve la chiamata dell'elenco), LVMH e Google (nessuna chiamata Fetch/XHR vista; Google solo con curl da incognito), Autogrill/Avolta, Air France-KLM, Immobiliare.it, RCS, Fiamm, Gruppo CAP.
 **Ignorate:** Eataly (chiude la connessione), Intersport (curl di reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol, e il gruppo hotel/ristorazione/startup senza indirizzo.
+
+**Siemens (15/12 tardo pomeriggio):** annuncio "Product Owner Data Factory Analytics" = Amadora e Porto (PT); sede corretta dal dettaglio, da verificare nel prossimo run.
