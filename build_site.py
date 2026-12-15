@@ -1650,8 +1650,8 @@ def fetch_company(company):
 
         if company["ats"] == "gh_careers":
             # Sito carriere Next.js su Greenhouse (es. Vinted): `/_next/data/<buildId>/en/jobs.json` contiene `jobs.dataMap` con tutte le bacheche
-            page = get_text(f"https://{token}/en/jobs")
-            m = re.search(r'"buildId":"([^"]+)"', page)
+            page = get_text(f"https://{token}/jobs", limit=8_000_000)    # il buildId sta in fondo a una pagina da oltre 1 MB
+            m = re.search(r'"buildId":"([^"]+)"', page) or re.search(r"/_next/static/([\w-]{8,})/_buildManifest", page)
             if not m:
                 raise RuntimeError("gh_careers: buildId non trovato")
             data = get_json_h(f"https://{token}/_next/data/{m.group(1)}/en/jobs.json",
@@ -2721,6 +2721,19 @@ def main():
         for j in raw[:60]:
             print(f"[debug] {j['company']} | {j['title']} | {j['location']} | req={j['req_id']}", file=sys.stderr)
 
+    # Aziende il cui feed e' andato in errore in questo run (429, timeout...): si tengono gli annunci del run precedente,
+    # cosi' non spariscono dal sito e le candidature seguite non risultano "non piu' online".
+    kept_on_error = []
+    err_names = {c["name"] for c in active if c["name"] in ERRORS}
+    if err_names:
+        old_jobs = previous_jobs() or []
+        kept_on_error = [j for j in old_jobs if j.get("company") in err_names]
+        for j in kept_on_error:
+            j["_reuse"] = True
+            j["isNew"] = False
+        if kept_on_error:
+            WARNINGS.append(f"Feed in errore ({len(err_names)} aziende): tenuti {len(kept_on_error)} annunci del run precedente")
+
     raw_count = {}
     for j in raw:
         raw_count[j["company"]] = raw_count.get(j["company"], 0) + 1
@@ -2827,6 +2840,7 @@ def main():
     ftc_dropped = [j for j in jobs if j.get("ftc")]
     jobs = [j for j in jobs if not j.get("ftc")]     # contratti a termine: esclusi
     jobs.extend(reused)
+    jobs.extend(kept_on_error)
     mode_count, mode_src_count = {}, {}
     for j in jobs:
         mode_count[j["mode"] or "n.d."] = mode_count.get(j["mode"] or "n.d.", 0) + 1
