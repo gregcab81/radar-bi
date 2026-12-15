@@ -247,8 +247,8 @@ COMPANIES = [
     {"name": "Eataly", "country": "IT", "ats": "altro", "token": None},
     {"name": "Conad / Coop Lombardia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Verallia Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Amer Sports Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Golden Goose", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Amer Sports Italia", "domain": "amersports.com", "country": "IT", "ats": "talentadore", "token": "amersports.careers.talentadore.com", "ta_id": "mwRcjSn", "remote_required": False},
+    {"name": "Golden Goose", "domain": "goldengoose.com", "country": "IT", "ats": "oracle", "token": "iaagmj.fa.ocs.oraclecloud.com", "site": "CX_1", "remote_required": False},
     {"name": "Intersport Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Mandarin Oriental Milano", "country": "IT", "ats": "altro", "token": None},
     {"name": "Belmond Italia", "country": "IT", "ats": "altro", "token": None},
@@ -1584,6 +1584,22 @@ def fetch_company(company):
                     break
             return out
 
+        if company["ats"] == "talentadore":
+            # Talentadore (es. Amer Sports): elenco JSON pubblico `ats.talentadore.com/positions/<id>/json`, con la descrizione
+            data = get_json_h(f"https://ats.talentadore.com/positions/{company['ta_id']}/json?v=2&language=&display_description=job_description&categories=tags_and_extras",
+                              {"Accept": "application/json", "User-Agent": BROWSER_UA, "Origin": f"https://{token}", "Referer": f"https://{token}/"})
+            out = []
+            for r in data.get("jobs") or []:
+                jid, title = str(r.get("id") or ""), (r.get("name") or "").strip()
+                if not jid or not title:
+                    continue
+                loc = ", ".join(x for x in (r.get("city"), r.get("country")) if x)
+                out.append(norm(company, title, loc, r.get("link") or f"https://{token}/#{jid}", str(r.get("start_date") or r.get("updated") or "")[:10],
+                                bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid, text=str(r.get("description_text") or "")))
+            if not out:
+                raise RuntimeError("talentadore: nessun annuncio nella risposta")
+            return out
+
         if company["ats"] == "lumesse":
             # Lumesse TalentLink (es. Bulgari): REST `<api>/fo/rest/jobs` con l'utente ospite pubblico del front-end (`lm_user`)
             hdr = {"Accept": "application/json", "Content-Type": "application/json", "User-Agent": BROWSER_UA, "username": company["lm_user"],
@@ -1607,7 +1623,7 @@ def fetch_company(company):
                     date = time.strftime("%Y-%m-%d", time.gmtime(ms / 1000)) if isinstance(ms, (int, float)) else ""
                     body = " ".join(strip_html(str(c.get("content") or "")) for c in (r.get("customFields") or []) if isinstance(c, dict))
                     wm = f.get("WorkMode")
-                    out.append(norm(company, title, loc, f"https://{token}/#/job/{jid}", date, bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid,
+                    out.append(norm(company, title, loc, f"https://{token}/FO/{company['lm_user'].split(':')[0]}/details.html?jobId={jid}", date, bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid,
                                     text=body, mode=parse_mode(wm[0] if isinstance(wm, list) and wm else None)))
                 first += len(rows)
                 if len(rows) < 100:
