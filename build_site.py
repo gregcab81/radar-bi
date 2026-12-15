@@ -257,7 +257,7 @@ COMPANIES = [
     {"name": "Lufthansa Group Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Emirates Italia", "domain": "emiratesgroupcareers.com", "country": "AE", "ats": "emirates", "token": "www.emiratesgroupcareers.com", "no_geo_filter": True, "remote_required": False},
     {"name": "Swissport Italia", "domain": "swissport.com", "country": "IT", "ats": "jibe", "token": "careers.swissport.com", "remote_required": False},
-    {"name": "DAZN Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "DAZN Italia", "domain": "dazn.com", "country": "UK", "ats": "pinpoint", "token": "careers.dazn.com", "remote_required": False},
     {"name": "Sapio Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "Bending Spoons", "domain": "bendingspoons.com", "country": "IT", "ats": "bendingspoons", "token": "jobs.bendingspoons.com", "remote_required": False},
     {"name": "Casavo", "country": "IT", "ats": "altro", "token": None},
@@ -1582,6 +1582,27 @@ def fetch_company(company):
                                     req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
                     break
+            return out
+
+        if company["ats"] == "pinpoint":
+            # Pinpoint (es. DAZN): elenco JSON pubblico `<sito>/postings.json`, con descrizione, compenso e tipo di sede
+            data = get_json_h(f"https://{token}/postings.json", {"Accept": "application/json", "User-Agent": BROWSER_UA, "X-Requested-With": "XMLHttpRequest",
+                                                                  "Referer": f"https://{token}/"})
+            out = []
+            for r in data.get("data") or []:
+                jid, title = str(r.get("id") or ""), (r.get("title") or "").strip()
+                if not jid or not title:
+                    continue
+                lc = r.get("location") or {}
+                loc = ", ".join(x for x in (lc.get("city"), lc.get("province"), lc.get("name")) if x)
+                url = r.get("url") or (f"https://{token}{r['path']}" if r.get("path") else f"https://{token}/#{jid}")
+                body = " ".join(strip_html(str(r.get(k) or "")) for k in ("description", "key_responsibilities", "skills_knowledge_expertise", "benefits"))
+                if r.get("compensation_minimum") or r.get("compensation_maximum"):
+                    body += f" Salary {r.get('compensation_currency') or ''} {r.get('compensation_minimum') or ''} - {r.get('compensation_maximum') or ''} {r.get('compensation_frequency') or ''}"
+                out.append(norm(company, title, loc, url, "", bool(REMOTE_RE.search(loc)) or r.get("workplace_type") == "remote", req_id=jid, ats_id=jid,
+                                text=body, mode=parse_mode(r.get("workplace_type_text") or r.get("workplace_type"))))
+            if not out:
+                raise RuntimeError("pinpoint: nessun annuncio")
             return out
 
         if company["ats"] == "bendingspoons":
