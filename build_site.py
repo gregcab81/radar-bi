@@ -236,7 +236,7 @@ COMPANIES = [
     {"name": "Google Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Oracle Italia", "domain": "oracle.com", "country": "US", "ats": "oracle", "token": "eeho.fa.us2.oraclecloud.com", "site": "CX_45001", "remote_required": False},
     {"name": "Fresenius Kabi Italia", "country": "IT", "ats": "kundenheimat", "token": "careers.fresenius.com", "kh_api": "https://fse-int-api.kundenheimat.de", "remote_required": False},
-    {"name": "Lilly Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Lilly Italia", "domain": "lilly.com", "country": "US", "ats": "phenom", "token": "careers.lilly.com", "refnum": "LILLUS", "ph_path": "us/en", "ph_lang": "en_us", "remote_required": False},
     {"name": "Gruppo CAP", "country": "IT", "ats": "altro", "token": None},
     {"name": "Fiamm Energy", "country": "IT", "ats": "altro", "token": None},
     {"name": "Sol Group", "country": "IT", "ats": "altro", "token": None},
