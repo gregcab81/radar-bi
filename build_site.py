@@ -227,7 +227,7 @@ COMPANIES = [
     {"name": "Iveco Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "Hitachi Rail Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Saint-Gobain Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Eni", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Eni", "domain": "eni.com", "country": "IT", "ats": "oracle", "token": "fa-evkm-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1004", "remote_required": False},
     {"name": "MSC", "domain": "msc.com", "country": "CH", "ats": "cornerstone", "token": "msc.csod.com", "cs_site": 4, "remote_required": False},
     {"name": "Edison", "country": "IT", "ats": "joinus", "token": "edison.join-us.it", "jus_api": "https://edison-erec-apiservice.hcms.it/api/cur/erecruiting/caricagrigliapubblicazioni", "jus_key": "54494d506f7274616c45787452656372", "remote_required": False},
     {"name": "WindTre", "country": "IT", "ats": "joinus", "token": "windtregroup.join-us.it", "jus_api": "https://w3timeline-erec-apiservice.prod.hcms.it/api/cur/erecruiting/caricagrigliapubblicazioni", "jus_key": "54494d506f7274616c45787452656372", "remote_required": False},
@@ -264,7 +264,7 @@ COMPANIES = [
     {"name": "Immobiliare.it", "country": "IT", "ats": "altro", "token": None},
     {"name": "Schneider Electric Italia", "domain": "se.com", "country": "FR", "ats": "jibe", "token": "careers.se.com", "remote_required": False},
     {"name": "Italcementi (Heidelberg Materials)", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Siad", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Siad", "domain": "thesiadgroup.com", "country": "IT", "ats": "siad", "token": "careers.thesiadgroup.com", "remote_required": False},
     {"name": "Coesia", "domain": "coesia.com", "country": "IT", "ats": "lumesse", "token": "emea3.recruitmentplatform.com", "lm_origin": "https://www.coesia.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "Q4GFK026203F3VBQB7VV4F6SL:guest:FO", "remote_required": False},
     {"name": "Amadori", "country": "IT", "ats": "altro", "token": None},
     {"name": "Dainese", "domain": "dainese.com", "country": "IT", "ats": "cardlist", "token": "www.dainese.com", "card_url": "https://www.dainese.com/ch/it/careers/", "remote_required": False},
@@ -1736,6 +1736,33 @@ def fetch_company(company):
                 out.append(norm(company, title, loc, f"https://{token}/positions/{jid}", "", bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid, text=body))
             if not out:
                 raise RuntimeError("bendingspoons: nessun annuncio")
+            return out
+
+        if company["ats"] == "siad":
+            # SIAD (portale Liferay "lavoraconnoi"): elenco completo con macroAreaId=-1, una riga per annuncio
+            inst = "it_sorintlab_liferay_lavoraconnoi_web_portlet_LavoraConNoiPortlet_INSTANCE_0KBFGBOnsvlG"
+            url = (f"https://{token}/home?p_p_id={inst}&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_{inst}_macroAreaId=-1"
+                   f"&_{inst}_mvcPath=%2Flavoraconnoi%2Flavoraconnoi.jsp&_{inst}_viewLavoraConNoi=true")
+            page = get_text(url)
+            out = []
+            for blk in page.split('class="lavoraconnoi-row"')[1:]:
+                m = re.search(r'lavoraconnoi-titolo"><a href="([^"]+)"[^>]*>(.*?)</a>', blk, re.S)
+                if not m:
+                    continue
+                href, title = html.unescape(m.group(1)), strip_html(m.group(2))
+                loc = (re.search(r'lavoraconnoi-luogo">(.*?)</div>', blk, re.S) or [None, ""])[1]
+                soc = (re.search(r'lavoraconnoi-societa">(.*?)</div>', blk, re.S) or [None, ""])[1]
+                area = " ".join(strip_html(a) for a in re.findall(r'lavoraconnoi-area">(.*?)</div>', blk, re.S))
+                dm = re.search(r'lavoraconnoi-data">([A-Za-z]{3} \d{1,2}, \d{4})<', blk)
+                try:
+                    date = time.strftime("%Y-%m-%d", time.strptime(dm.group(1), "%b %d, %Y")) if dm else ""
+                except ValueError:
+                    date = ""
+                pid = re.search(r"profiloId=(\d+)", href)
+                out.append(norm(company, title, strip_html(loc), href, date, bool(REMOTE_RE.search(loc)),
+                                req_id=pid.group(1) if pid else None, ats_id=pid.group(1) if pid else None, text=f"{strip_html(soc)} {area}"))
+            if not out:
+                raise RuntimeError("siad: nessun annuncio nella pagina")
             return out
 
         if company["ats"] == "cardlist":
