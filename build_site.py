@@ -241,7 +241,7 @@ COMPANIES = [
     {"name": "Fiamm Energy", "country": "IT", "ats": "altro", "token": None},
     {"name": "Sol Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "LVMH Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Bulgari (uffici Milano)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Bulgari (uffici Milano)", "domain": "bulgari.com", "country": "IT", "ats": "lumesse", "token": "bulgari.recruitmentplatform.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "PCAFK026203F3VBQB798N7V11:guest:FO", "remote_required": False},
     {"name": "Star (Gruppo Agrolimen)", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrarelle", "country": "IT", "ats": "altro", "token": None},
     {"name": "Eataly", "country": "IT", "ats": "altro", "token": None},
@@ -1581,6 +1581,36 @@ def fetch_company(company):
                                     date if re.match(r"\d{4}-\d\d-\d\d", date) else "", bool(REMOTE_RE.search(str(loc))),
                                     req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
+                    break
+            return out
+
+        if company["ats"] == "lumesse":
+            # Lumesse TalentLink (es. Bulgari): REST `<api>/fo/rest/jobs` con l'utente ospite pubblico del front-end (`lm_user`)
+            hdr = {"Accept": "application/json", "Content-Type": "application/json", "User-Agent": BROWSER_UA, "username": company["lm_user"],
+                   "password": "guest", "lumesse-language": "EN", "Origin": f"https://{token}", "Referer": f"https://{token}/"}
+            out, seen_ids, first = [], set(), 0
+            for _ in range(20):
+                req = urllib.request.Request(f"{company['lm_api']}/fo/rest/jobs?firstResult={first}&maxResults=100&sortBy=DPOSTINGSTART&sortOrder=desc",
+                                             data=b'{"searchCriteria":{}}', headers=hdr)
+                with open_with_retry(req) as resp:
+                    data = json.load(resp)
+                rows = data.get("jobs") or []
+                for r in rows:
+                    f = r.get("jobFields") or {}
+                    jid = str(r.get("id") or f.get("id") or "")
+                    title = (f.get("jobTitle") or f.get("sJobTitle") or "").strip()
+                    if not jid or not title or jid in seen_ids:
+                        continue
+                    seen_ids.add(jid)
+                    loc = str(f.get("FFIELD005_001") or "")
+                    ms = f.get("DPOSTINGSTART")
+                    date = time.strftime("%Y-%m-%d", time.gmtime(ms / 1000)) if isinstance(ms, (int, float)) else ""
+                    body = " ".join(strip_html(str(c.get("content") or "")) for c in (r.get("customFields") or []) if isinstance(c, dict))
+                    wm = f.get("WorkMode")
+                    out.append(norm(company, title, loc, f"https://{token}/#/job/{jid}", date, bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid,
+                                    text=body, mode=parse_mode(wm[0] if isinstance(wm, list) and wm else None)))
+                first += len(rows)
+                if len(rows) < 100:
                     break
             return out
 
