@@ -222,7 +222,7 @@ COMPANIES = [
     {"name": "Henkel Italia", "country": "IT", "ats": "cornerstone", "token": "henkel.csod.com", "remote_required": False},
     {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "jibe", "token": "jobs.monclergroup.com", "remote_required": False},
     {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Safilo", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Safilo", "domain": "safilogroup.com", "country": "IT", "ats": "safilo", "token": "www.safilogroup.com", "remote_required": False},
     {"name": "Stellantis (uffici Milano)", "domain": "stellantis.com", "country": "IT", "ats": "mcloud", "token": "careers.stellantis.com", "mc_company": "companies/16115603-6c1b-4c45-b544-238a4e6c51b3", "remote_required": False},
     {"name": "Iveco Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "Hitachi Rail Italia", "country": "IT", "ats": "altro", "token": None},
@@ -1582,6 +1582,27 @@ def fetch_company(company):
                                     req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
                     break
+            return out
+
+        if company["ats"] == "safilo":
+            # Safilo (Lumesse TalentLink dietro un'API propria del sito): elenco pubblico `/api/job-offers`
+            data = get_json_h("https://www.safilogroup.com/api/job-offers",
+                              {"Accept": "application/json", "Accept-Language": "en-US", "User-Agent": BROWSER_UA,
+                               "Referer": "https://www.safilogroup.com/en/people/work"})
+            rows = data if isinstance(data, list) else []
+            out = []
+            for r in rows:
+                jid = str(r.get("id") or "")
+                title = (r.get("jobAdTitle") or "").strip()
+                if not jid or not title:
+                    continue
+                dl = ((r.get("opening") or {}).get("defaultJobLocation") or {})
+                loc = ", ".join(x for x in (dl.get("city"), dl.get("country")) if x)
+                lov = " ".join(str(x.get("value") or "") for x in (r.get("lovs") or []) if isinstance(x, dict))
+                out.append(norm(company, title, loc, f"https://www.safilogroup.com/apply.html?jobId={jid}", "", bool(REMOTE_RE.search(loc)),
+                                req_id=jid, ats_id=jid, text=f"{r.get('areaFunzionale') or ''} {lov}".strip()))
+            if not out:
+                raise RuntimeError("safilo: nessun annuncio nella risposta")
             return out
 
         if company["ats"] == "kundenheimat":
