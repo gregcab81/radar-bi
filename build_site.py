@@ -267,7 +267,7 @@ COMPANIES = [
     {"name": "Siad", "country": "IT", "ats": "altro", "token": None},
     {"name": "Coesia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Amadori", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Dainese", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Dainese", "domain": "dainese.com", "country": "IT", "ats": "cardlist", "token": "www.dainese.com", "card_url": "https://www.dainese.com/ch/it/careers/", "remote_required": False},
     {"name": "BasicNet (Kappa)", "country": "IT", "ats": "altro", "token": None},
     {"name": "Bluserena Hotels & Resorts", "country": "IT", "ats": "altro", "token": None},
     {"name": "Aeroitalia", "country": "IT", "ats": "altro", "token": None},
@@ -1582,6 +1582,24 @@ def fetch_company(company):
                                     req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
                     break
+            return out
+
+        if company["ats"] == "cardlist":
+            # Pagina carriere in HTML con un blocco per annuncio (`job-single-position-container`, es. Dainese): titolo, sede, area
+            page = get_text(company["card_url"])
+            out, seen_ids = [], set()
+            for blk in page.split("job-single-position-container")[1:]:
+                m = re.search(r'<a[^>]+href="([^"]+)"[^>]*title="([^"]+)"', blk)
+                if not m or m.group(1) in seen_ids:
+                    continue
+                seen_ids.add(m.group(1))
+                lm = re.search(r'location_on[^>]*></span>\s*([^<]+)<', blk)
+                area = re.search(r'data-functional-area="([^"]*)"', blk)
+                loc = html.unescape(lm.group(1)).strip() if lm else ""
+                out.append(norm(company, html.unescape(m.group(2)).strip(), loc, html.unescape(m.group(1)), "", bool(REMOTE_RE.search(loc)),
+                                req_id=m.group(1).rsplit("-", 1)[-1].replace(".html", ""), text=html.unescape(area.group(1)) if area else ""))
+            if not out:
+                raise RuntimeError("cardlist: nessun annuncio nella pagina")
             return out
 
         if company["ats"] == "talentadore":
