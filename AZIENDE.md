@@ -277,3 +277,5 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 **Ignorate:** Eataly (chiude la connessione), Intersport (curl di reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol, e il gruppo hotel/ristorazione/startup senza indirizzo.
 
 **Siemens (15/12 tardo pomeriggio):** annuncio "Product Owner Data Factory Analytics" = Amadora e Porto (PT); sede corretta dal dettaglio, da verificare nel prossimo run.
+
+**Run di prova 15/12 14:53 UTC:** Ferrero, Vinted, Eni, Siad, Star, Neos funzionano (0 errori feed). Link Coesia 404 (da correggere, serve un link reale); Bulgari, Lufthansa, Ferrero ok.
