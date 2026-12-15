@@ -267,3 +267,11 @@ Prova del 10/12 (grezzi → dopo filtro). FUNZIONA = connettore ok, anche con 0 
 - Sol Group: nessuna posizione aperta, ignorata. Gruppo CAP: solo 2 annunci HumanValue nella pagina "altre opportunita'", non letti.
 - In sospeso: Carrefour (serve la richiesta dell'elenco; il sito e' dietro Cloudflare), Stellantis (elenco caricato via JavaScript, nessuna richiesta utile), altri iCIMS (servono gli indirizzi di marca), STMicroelectronics (422), Enel (404), A2A/Teva/Netflix/L'Oreal/Ferrero (403).
 - RAL vuota da capire: Bracco "Data Scientist - Industrial Analytics", Angelini "Cash Flow Planning", Sanofi "KPI & Performance Analytics Lead" (Geel, Belgio).
+
+### Aggiornamento 15/12 (sera)
+
+**Funzionano (verificati in un run):** Lilly (249 letti, 0 tenuti), Safilo (21/0), Bulgari (98/1), Amer Sports (49/2), Golden Goose (36/0), Dainese (7/0), Bending Spoons (88/0), DAZN (51/0), Lufthansa Group (209/7), BasicNet (43/0), Coesia (113/2), Oracle (288/0).
+**Scritti ma non ancora provati in un run:** Eni, Siad, Neos, Vinted (corretto), GBfoods/Star, Ferrero.
+**Bloccate dal sito (403), non aggirate:** Saint-Gobain, A2A. (Ferrero ora risponde 200: collegamento scritto.)
+**In attesa di dati dall'utente:** Heidelberg Materials (serve la chiamata che da' la chiave Typesense di `api.my-job-shop.com`, la chiave scade in circa un'ora), Verallia (chiamata Aura con l'elenco annunci), Ferrarelle (`jobs.php` risponde solo uno script: serve la chiamata dell'elenco), LVMH e Google (nessuna chiamata Fetch/XHR vista; Google solo con curl da incognito), Autogrill/Avolta, Air France-KLM, Immobiliare.it, RCS, Fiamm, Gruppo CAP.
+**Ignorate:** Eataly (chiude la connessione), Intersport (curl di reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol, e il gruppo hotel/ristorazione/startup senza indirizzo.
