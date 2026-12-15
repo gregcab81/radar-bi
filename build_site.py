@@ -198,7 +198,7 @@ COMPANIES = [
     {"name": "Danone", "domain": "danone.com", "country": "FR", "ats": "aemcf", "token": "careers.danone.com", "cf_path": "/content/corp/global/career-rebrand/global/en/jobs.cfsearch.json/_jcr_content/root/container/cfsearch", "remote_required": False},
     {"name": "Kraft Heinz", "domain": "kraftheinzcompany.com", "country": "US", "ats": "eightfold", "token": "jobs.kraftheinz.com", "ef_domain": "kraftheinz.com", "remote_required": False},
     {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Ferrero", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Ferrero", "domain": "ferrero.com", "country": "IT", "ats": "ferrero", "token": "www.ferrerocareers.com", "remote_required": False},
     {"name": "Giorgio Armani", "domain": "armani.com", "country": "IT", "ats": "careerpuck", "token": "armani-corporate", "remote_required": False},
     {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "eightfold", "token": "stmicroelectronics.eightfold.ai", "ef_domain": "stmicroelectronics.com", "remote_required": False},
     {"name": "Micron", "domain": "micron.com", "country": "US", "ats": "eightfold", "token": "careers.micron.com", "ef_domain": "micron.com", "remote_required": False},
@@ -1765,6 +1765,37 @@ def fetch_company(company):
                 raise RuntimeError("siad: nessun annuncio nella pagina")
             return out
 
+        if company["ats"] == "ferrero":
+            # Ferrero Careers (Drupal): elenco paginato `/<paese>/<lingua>/jobs?page=N`, una scheda `views-row` per annuncio (tutti i paesi)
+            base = f"https://{token}{company.get('fr_path', '/it/it/jobs')}"
+            out, seen_ids = [], set()
+            for n in range(60):
+                page = get_text(f"{base}?page={n}")
+                new_n = 0
+                for blk in page.split('class="views-row"')[1:]:
+                    m = re.search(r'<a href="(/[^"]+/jobs/[^"?#]+)"[^>]*rel="bookmark"', blk)
+                    t = re.search(r'field--name-title[^>]*>(.*?)</span>', blk, re.S)
+                    if not m or not t or m.group(1) in seen_ids:
+                        continue
+                    seen_ids.add(m.group(1))
+                    new_n += 1
+                    loc_raw = strip_html((re.search(r'class="location">(.*?)</div>', blk, re.S) or [None, ""])[1])
+                    pm = re.search(r"\(([^)]*)\)\s*$", loc_raw)
+                    loc = re.sub(r"\s*\([^)]*\)\s*$", "", loc_raw)
+                    wm = (pm.group(1) if pm else "").lower()
+                    mode = "Hybrid" if "ibrid" in wm or "hybrid" in wm else ("Remote" if "remot" in wm else None)
+                    func = strip_html((re.search(r'field--name-field-job-function[^>]*>(.*?)</div>', blk, re.S) or [None, ""])[1])
+                    ctr = strip_html((re.search(r'field--name-field-type-of-contract[^>]*>(.*?)</div>', blk, re.S) or [None, ""])[1])
+                    jid = strip_html((re.search(r'field--name-field-id[^>]*>(.*?)</div>', blk, re.S) or [None, ""])[1])
+                    out.append(norm(company, strip_html(t.group(1)), loc, f"https://{token}{m.group(1)}", "", mode == "Remote",
+                                    req_id=jid or None, ats_id=jid or None, mode=mode, text=f"{func} {ctr} {pm.group(1) if pm else ''}"))
+                if not new_n:
+                    break
+                time.sleep(0.4)
+            if not out:
+                raise RuntimeError("ferrero: nessun annuncio nella pagina")
+            return out
+
         if company["ats"] == "gbfoods":
             # GBfoods (Star): la pagina carriere del sito elenca tutti gli annunci (schede `career-card-style`, link a talentclue)
             page = get_text(company["card_url"])
@@ -2305,7 +2336,7 @@ def group_jobs(jobs):
         key = (j["company"], j["req_id"] or j["title"].lower())
         g = groups.get(key)
         place = {"loc": j["location"], "url": j["url"],
-                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold", "amazon", "kundenheimat")))}
+                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold", "amazon", "kundenheimat", "ferrero", "lufthansa")))}
         if g is None:
             j = dict(j)
             j["places"] = [place]
