@@ -237,6 +237,9 @@ def api_call(spec):
     headers = {"User-Agent": UA_BROWSER, "Accept": "application/json, text/plain, */*"}
     if body:
         headers["Content-Type"] = "application/json"
+    if "recruitmentplatform.com/fo/rest" in rest:   # Lumesse TalentLink: utente ospite pubblico del front-end (Bulgari)
+        headers.update({"username": "PCAFK026203F3VBQB798N7V11:guest:FO", "password": "guest", "lumesse-language": "EN",
+                        "Origin": "https://bulgari.recruitmentplatform.com", "Referer": "https://bulgari.recruitmentplatform.com/"})
     opener = urllib.request.urlopen
     if "taleo.net" in rest and body:  # Taleo vuole i cookie di sessione (pagina di ricerca) e le intestazioni da browser
         import http.cookiejar
