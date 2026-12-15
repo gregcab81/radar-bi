@@ -276,7 +276,7 @@ COMPANIES = [
     {"name": "accuracy", "country": "IT", "ats": "altro", "token": None},
     {"name": "Auxiell", "country": "IT", "ats": "altro", "token": None},
     {"name": "caffeina", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Vinted", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Vinted", "domain": "vinted.com", "country": "LT", "ats": "gh_careers", "token": "careers.vinted.com", "remote_required": False},
     {"name": "Air France-KLM Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lindt & Sprüngli", "domain": "lindt.it", "country": "CH", "ats": "workday", "token": "lindtspruengli", "host": "lindtspruengli.wd103.myworkdayjobs.com", "site": "LindtSpruengliGroupCareers", "remote_required": False},
@@ -1582,6 +1582,44 @@ def fetch_company(company):
                                     req_id=jid, ats_id=jid, mode=mode, text=strip_html(str(pick(r, ["Descrizione"])))))
                 if len(rows) < 50:
                     break
+            return out
+
+        if company["ats"] == "gh_careers":
+            # Sito carriere Next.js su Greenhouse (es. Vinted): `/_next/data/<buildId>/en/jobs.json` contiene `jobs.dataMap` con tutte le bacheche
+            page = get_text(f"https://{token}/en/jobs")
+            m = re.search(r'"buildId":"([^"]+)"', page)
+            if not m:
+                raise RuntimeError("gh_careers: buildId non trovato")
+            data = get_json_h(f"https://{token}/_next/data/{m.group(1)}/en/jobs.json",
+                              {"Accept": "*/*", "User-Agent": BROWSER_UA, "x-nextjs-data": "1", "Referer": f"https://{token}/jobs"})
+            stack, dmap = [data], None
+            while stack and dmap is None:
+                cur = stack.pop(0)
+                if isinstance(cur, dict):
+                    if isinstance(cur.get("dataMap"), dict):
+                        dmap = cur["dataMap"]
+                        break
+                    stack.extend(v for v in cur.values() if isinstance(v, (dict, list)))
+                elif isinstance(cur, list):
+                    stack.extend(v for v in cur if isinstance(v, (dict, list)))
+            if dmap is None:
+                raise RuntimeError("gh_careers: dataMap non trovato")
+            out, seen_ids = [], set()
+            for board in dmap.values():
+                for r in (board.get("jobs") if isinstance(board, dict) else None) or []:
+                    jid, title = str(r.get("id") or ""), (r.get("title") or "").strip()
+                    if not jid or not title or jid in seen_ids:
+                        continue
+                    seen_ids.add(jid)
+                    lc = r.get("location")
+                    loc = (lc.get("name") if isinstance(lc, dict) else lc) or ""
+                    if not loc:
+                        loc = r.get("company_name") or ""
+                    out.append(norm(company, title, str(loc), r.get("absolute_url") or f"https://{token}/jobs/{jid}",
+                                    str(r.get("first_published") or r.get("updated_at") or "")[:10], bool(REMOTE_RE.search(str(loc))),
+                                    req_id=str(r.get("requisition_id") or jid), ats_id=jid, text=strip_html(str(r.get("content") or ""))))
+            if not out:
+                raise RuntimeError("gh_careers: nessun annuncio")
             return out
 
         if company["ats"] == "pinpoint":
