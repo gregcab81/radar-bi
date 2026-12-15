@@ -8,7 +8,44 @@ Stati: **FUNZIONA** = attivo nel sito; **PRONTO** = l'ATS ha già un collegament
 
 Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SENZA INDIRIZZO 3; secondo elenco (95 righe, 10/12): vedi la sezione dedicata. Classici con feed vuoto: Reckitt, Alstom, ATM Milano; EssilorLuxottica in timeout.
 
-## Da chiudere (aggiornato 10/12)
+## SITUAZIONE AGGIORNATA (15/12 sera) - da tenere aggiornata a ogni verifica o run
+Legenda: l'elenco completo delle aziende e' `COMPANIES` in `build_site.py` (260). "0 BI" = il feed funziona ma nessun titolo passa il filtro (non e' un errore).
+La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, vale questa.
+
+### A. Da configurare (nessun feed)
+- **Aspettano dati dall'utente:** Heidelberg Materials (chiamata con la chiave Typesense di `api.my-job-shop.com`), Verallia (chiamata Aura), Ferrarelle (chiamata dell'elenco), LVMH, Google (curl da incognito), Autogrill/Avolta, Air France-KLM, Immobiliare.it, RCS, Fiamm, Gruppo CAP.
+- **Bloccata dal sito (403), non aggirata:** Saint-Gobain.
+- **Ignorate per ora:** Eataly (chiude la connessione), Intersport (reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol.
+- **Senza indirizzo carriere (hotel/ristorazione/startup):** Mandarin Oriental, Belmond, Starhotels, Bluserena, Aeroitalia, jethr, accuracy, Auxiell, caffeina, Conad/Coop, Sapio, Amadori.
+
+### B. Configurate ma da risolvere
+| Azienda | Problema verificato il 15/12 | Cosa serve |
+|---|---|---|
+| Italgas, Humanitas, Esselunga, Reckitt, Alstom, ATM Milano, Wizz Air, Autostrade | feed SuccessFactors XML con codice `sf_company` valido ma **vuoto** (risposta 200 di 69 byte: `<Job-Listing></Job-Listing>`) | l'indirizzo reale della pagina carriere (puo' essere un altro ATS o un altro codice azienda) |
+| Hilti | `SearchJobs` rimanda alla pagina di login (`/Profile`), `JobOpenings` risponde 404 | l'indirizzo reale dell'elenco annunci |
+| Bauli | `inrecruiting.intervieweb.it/bauli/it/career` e' una pagina di login | l'indirizzo pubblico dei posti aperti |
+| Club Med | Workday risponde `total: 0` (sito `External_Career_Site_2024`) | l'indirizzo reale del sito carriere |
+| SAME Deutz-Fahr | Workable `sdfgroup` risponde 404 | l'indirizzo reale (account Workable o altro ATS) |
+| A2A | 403 (WAF) da GitHub | niente da fare senza aggirare il blocco |
+| Mercedes-Benz Italia, easyJet | Taleo: HTTP 400 | richiesta reale copiata dal browser (header e body, senza cookie) |
+| EssilorLuxottica Italia | il feed XML pesa 28 MB (4017 annunci) e il timeout era 25 s: **corretto nel codice** (`sf_limit` 40 MB, `sf_timeout` 120 s), da verificare nel prossimo run | - |
+| Moncler, Swissport Italia | 404 transitorio nel run del 15/12: oggi le API rispondono 200 (237 e 387 annunci; Swissport ha "Power BI Reporting & Data Analyst") | solo un run completo |
+| Mondadori | Oracle risponde 200 (sito `CX`): 0 grezzi nel run, causa non ancora capita | controllare titoli e filtro al prossimo run |
+| Coesia | link agli annunci 404 (segmento `FO/<codice>` sbagliato) | un annuncio reale preso dal sito coesia.com |
+| Siemens | sede "Multiple Locations" corretta nel codice (Amadora e Porto) | verifica nel prossimo run |
+| Bulgari | link 200 ma pagina JavaScript, contenuto non verificabile | solo un'occhiata a mano |
+| Neos | sitemap letta (15 annunci), 0 titoli BI | niente (verificare ogni tanto) |
+
+### C. Workday in 429 (limite per IP, run del 15/12)
+LEGO, Mars, Microsoft, Philips, Candy Hoover, Pfizer, Novartis, Bayer, J&J, Fastweb+Vodafone, Bracco, Sandoz, Iliad, Sky, HP, Medtronic, MSD, Richemont, Swarovski, Thales, Prysmian, Gilead, Leonardo, Nike, Biogen, Viatris, Davines (+ Becton Dickinson in parte). Connettore ok: si ricontrolla col run delle 06:00 UTC del 16/12. Non lanciare run ravvicinati.
+
+### D. Feed funzionanti ma con 0 BI al momento (non da fare nulla)
+Enel (130 annunci), Leroy Merlin, Zegna, Lactalis, Mediaset, Decathlon, SEA, Saipem, Gruppo San Donato, ENAV, Fileni, Zignago Vetro, Gruppo Veronesi, Giovanni Rana, Mutti, Gruppo SAVE, Trenord, Cremonini/Inalca, Eni (solo "Reporting Analyst" negli Emirati), Siad, Star, BasicNet.
+
+### E. Funzionano con annunci tenuti (ultimo run)
+Ferrero 5, Vinted 5, Lufthansa 7, Coesia 2, Bulgari 1, Siemens 8, Lilly, Safilo, Amer Sports, Golden Goose, Dainese, Bending Spoons, DAZN, Oracle e le altre aziende dei connettori standard (vedi NOTES.md).
+
+## Storico 10/12: da chiudere (superato dalla sezione sopra)
 1. **Connettore ok, problema da risolvere:** Taleo easyJet e Qatar Airways (HTTP 400), Netflix (403), Intervieweb Bauli/Fileni/ENAV, Club Med (0 annunci), feed XML vuoti (Wizz Air, Autostrade, Italgas, Humanitas, Esselunga, Reckitt, Alstom, ATM), Hilti, Gruppo SAVE, Enel, L'Oréal.
 2. **Bloccate da GitHub:** A2A, Ferrero, Eni, Teva, EssilorLuxottica.
 3. **Senza connettore:** iCIMS (Danone, Moncler, Schneider), Cornerstone (Henkel, MSC), Workable (SAME), PCRecruiter (Armani), Taleo Mercedes, NCore (SEA, Saipem, San Donato), join-us.it (Edison, WindTre), Allibo (Sol), HumanValue (CAP), Altamira (Trenord, Cremonini), Oracle Italia.

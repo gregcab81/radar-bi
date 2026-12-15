@@ -218,7 +218,7 @@ COMPANIES = [
     {"name": "Reckitt Italia", "domain": "reckitt.com", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "reckittb01", "remote_required": False},
     {"name": "Alstom Italia", "domain": "alstom.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "ALSTOM", "remote_required": False},
     {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "sfxml", "token": "career2.successfactors.eu", "sf_company": "aziendatra", "remote_required": False},
-    {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "remote_required": False},
+    {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "sf_limit": 40_000_000, "sf_timeout": 120, "remote_required": False},
     {"name": "Henkel Italia", "country": "IT", "ats": "cornerstone", "token": "henkel.csod.com", "remote_required": False},
     {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "jibe", "token": "jobs.monclergroup.com", "remote_required": False},
     {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
@@ -676,14 +676,14 @@ WORKDAY_DETAIL_PAUSE = 1.2  # pausa tra due dettagli Workday (si leggono uno all
 WORKDAY_PAUSE = 1.5         # pausa tra due pagine Workday consecutive
 
 
-def open_with_retry(req, attempts=None):
+def open_with_retry(req, attempts=None, timeout=25):
     """Apre la richiesta con retry su 429/503: rispetta Retry-After, altrimenti backoff esponenziale."""
     delay = BACKOFF_SECONDS
     attempts = attempts or MAX_ATTEMPTS
     for attempt in range(1, attempts + 1):
         try:
             try:
-                return urllib.request.urlopen(req, timeout=25)
+                return urllib.request.urlopen(req, timeout=timeout)
             except urllib.error.URLError as exc:
                 import tlsfix
                 if not tlsfix.is_chain_error(exc):
@@ -725,9 +725,9 @@ def get_json_h(url, headers, attempts=None):
         return json.load(resp)
 
 
-def get_text(url, ua=None, limit=1_500_000):
+def get_text(url, ua=None, limit=1_500_000, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": ua or BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
-    with open_with_retry(req) as resp:
+    with open_with_retry(req, timeout=timeout) as resp:
         try:
             data = resp.read(limit)
         except http.client.IncompleteRead as exc:   # risposta troncata dal server: si usa la parte arrivata (di solito basta)
@@ -902,7 +902,7 @@ def fetch_sf_xml(company):
     (Country, Function, ...) ma non data ne' indirizzo dell'annuncio: l'indirizzo si costruisce dal ReqId."""
     host, code = company["token"], company["sf_company"]
     raw = get_text(f"https://{host}/career?company={urllib.parse.quote(code)}&career_ns=job_listing_summary&resultType=XML",
-                   ua=BROWSER_UA, limit=company.get("sf_limit", 8_000_000))
+                   ua=BROWSER_UA, limit=company.get("sf_limit", 8_000_000), timeout=company.get("sf_timeout", 25))
     if len(raw) >= company.get("sf_limit", 8_000_000) - 100_000:
         WARNINGS.append(f"{company['name']}: feed XML troncato al limite di lettura (annunci in coda non letti)")
 

@@ -172,3 +172,6 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 ## Run di prova 15/12 14:53 UTC (PROVA.txt, ora rimosso)
 - Nuovi connettori: Ferrero 398 grezzi/5 dopo filtro; Vinted 104/5 (corretto); Eni 25/0 (unico BI: "Reporting Analyst (UAE nationals only)", Abu Dhabi); Siad 42/0; Star 47/0 (scartato "Junior Data Engineer"); Neos 0/0 (sitemap 65 indirizzi, 15 annunci, nessun titolo BI). Nessun errore feed.
 - Link: Lufthansa 200, Ferrero 200, Bulgari 200 (pagina JS, titolo "Bulgari"); **Coesia 404** (`emea3.recruitmentplatform.com/FO/<lm_user>/details.html?jobId=N`: il segmento FO di Coesia non e' quello giusto, serve un link reale dal sito coesia.com); BasicNet: 44 grezzi, 0 dopo filtro, nessun link da verificare.
+
+- Regola: AZIENDE.md, sezione "SITUAZIONE AGGIORNATA", va riscritta a ogni verifica o run (e' la fonte per capire cosa configurare). `get_text` e `open_with_retry` accettano `timeout`; per i feed sfxml enormi si usano `sf_limit` e `sf_timeout` (EssilorLuxottica: 40 MB, 120 s).
+- Diagnosi 15/12: i feed XML SuccessFactors vuoti sono 69 byte (`<Job-Listing></Job-Listing>`), non un errore di rete; avature con `SearchJobs` che rimanda a `/Profile` = login richiesto.
