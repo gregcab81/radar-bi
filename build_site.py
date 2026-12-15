@@ -253,7 +253,7 @@ COMPANIES = [
     {"name": "Mandarin Oriental Milano", "country": "IT", "ats": "altro", "token": None},
     {"name": "Belmond Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Starhotels", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Neos", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Neos", "domain": "neosair.com", "country": "IT", "ats": "sitemap_jobs", "token": "neosair.intervieweb.it", "sitemap": "", "index_html": ["https://neosair.intervieweb.it/neosair/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/(?:it|en)/$", "remote_required": False},
     {"name": "Lufthansa Group Italia", "domain": "lufthansagroup.com", "country": "DE", "ats": "lufthansa", "token": "apply.lufthansagroup.careers", "remote_required": False},
     {"name": "Emirates Italia", "domain": "emiratesgroupcareers.com", "country": "AE", "ats": "emirates", "token": "www.emiratesgroupcareers.com", "no_geo_filter": True, "remote_required": False},
     {"name": "Swissport Italia", "domain": "swissport.com", "country": "IT", "ats": "jibe", "token": "careers.swissport.com", "remote_required": False},
