@@ -254,7 +254,7 @@ COMPANIES = [
     {"name": "Belmond Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Starhotels", "country": "IT", "ats": "altro", "token": None},
     {"name": "Neos", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Lufthansa Group Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Lufthansa Group Italia", "domain": "lufthansagroup.com", "country": "DE", "ats": "lufthansa", "token": "apply.lufthansagroup.careers", "remote_required": False},
     {"name": "Emirates Italia", "domain": "emiratesgroupcareers.com", "country": "AE", "ats": "emirates", "token": "www.emiratesgroupcareers.com", "no_geo_filter": True, "remote_required": False},
     {"name": "Swissport Italia", "domain": "swissport.com", "country": "IT", "ats": "jibe", "token": "careers.swissport.com", "remote_required": False},
     {"name": "DAZN Italia", "domain": "dazn.com", "country": "UK", "ats": "pinpoint", "token": "careers.dazn.com", "remote_required": False},
@@ -265,10 +265,10 @@ COMPANIES = [
     {"name": "Schneider Electric Italia", "domain": "se.com", "country": "FR", "ats": "jibe", "token": "careers.se.com", "remote_required": False},
     {"name": "Italcementi (Heidelberg Materials)", "country": "IT", "ats": "altro", "token": None},
     {"name": "Siad", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Coesia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Coesia", "domain": "coesia.com", "country": "IT", "ats": "lumesse", "token": "emea3.recruitmentplatform.com", "lm_origin": "https://www.coesia.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "Q4GFK026203F3VBQB7VV4F6SL:guest:FO", "remote_required": False},
     {"name": "Amadori", "country": "IT", "ats": "altro", "token": None},
     {"name": "Dainese", "domain": "dainese.com", "country": "IT", "ats": "cardlist", "token": "www.dainese.com", "card_url": "https://www.dainese.com/ch/it/careers/", "remote_required": False},
-    {"name": "BasicNet (Kappa)", "country": "IT", "ats": "altro", "token": None},
+    {"name": "BasicNet (Kappa)", "domain": "basicnet.com", "country": "IT", "ats": "strapi_basic", "token": "careers.basic.net", "sb_api": "https://hr-recruitment-strapi.azurewebsites.net", "remote_required": False},
     {"name": "Bluserena Hotels & Resorts", "country": "IT", "ats": "altro", "token": None},
     {"name": "Aeroitalia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Open Fiber", "country": "IT", "ats": "altro", "token": None},
@@ -1584,6 +1584,70 @@ def fetch_company(company):
                     break
             return out
 
+        if company["ats"] == "lufthansa":
+            # Lufthansa Group: API di ricerca `api-apply.lufthansagroup.careers/search/?data=<json>` (pubblica, a pagine di 100)
+            out, first = [], 1
+            for _ in range(15):
+                crit = {"SearchParameters": {"FirstItem": first, "CountItem": 100},
+                        "SearchCriteria": [{"CriterionName": "PublicationChannel.Code", "CriterionValue": ["12"]},
+                                           {"CriterionName": "TargetGroup.Code", "CriterionValue": ["4"]}], "LanguageCode": "EN"}
+                data = get_json_h("https://api-apply.lufthansagroup.careers/search/?data=" + urllib.parse.quote(json.dumps(crit, separators=(",", ":"))),
+                                  {"Accept": "application/json", "User-Agent": BROWSER_UA, "Origin": "https://apply.lufthansagroup.careers",
+                                   "Referer": "https://apply.lufthansagroup.careers/"})
+                res = data.get("SearchResult") or {}
+                items = res.get("SearchResultItems") or []
+
+                def strs(x, depth=0):
+                    if isinstance(x, str):
+                        return [x]
+                    if isinstance(x, dict) and depth < 3:
+                        return [t for k, v in x.items() if re.search(r"city|country|name|region", k, re.I) for t in strs(v, depth + 1)]
+                    if isinstance(x, list) and depth < 3:
+                        return [t for v in x for t in strs(v, depth + 1)]
+                    return []
+                for it in items:
+                    d = it.get("MatchedObjectDescriptor") or {}
+                    jid, title = str(it.get("MatchedObjectId") or d.get("ID") or ""), (d.get("PositionTitle") or "").strip()
+                    if not jid or not title:
+                        continue
+                    loc = "; ".join(dict.fromkeys(strs(d.get("PositionLocation"))))[:200]
+                    uri = d.get("PositionURI") or d.get("ApplyURI")
+                    if isinstance(uri, list):
+                        uri = uri[0] if uri else ""
+                    extra = " ".join(" ".join(strs(d.get(k))) for k in ("JobCategory", "CareerLevel", "PositionOfferingType", "PositionSchedule"))
+                    out.append(norm(company, title, loc, uri or f"https://apply.lufthansagroup.careers/#/{jid}", str(d.get("PublicationStartDate") or "")[:10],
+                                    bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid, text=extra))
+                first += len(items)
+                if len(items) < 100 or first > int(res.get("SearchResultCountAll") or 0):
+                    break
+            if not out:
+                raise RuntimeError("lufthansa: nessun annuncio")
+            return out
+
+        if company["ats"] == "strapi_basic":
+            # BasicNet (Kappa, Sebago...): API Strapi pubblica `<api>/api/front-end/job-posts`
+            out, page_n = [], 1
+            while page_n <= 20:
+                data = get_json_h(f"{company['sb_api']}/api/front-end/job-posts?sort[0]=createdAt%3Adesc&pageSize=100&page={page_n}",
+                                  {"Accept": "application/json", "User-Agent": BROWSER_UA, "Origin": f"https://{token}", "Referer": f"https://{token}/"})
+                rows = data.get("results") or []
+                for r in rows:
+                    jid, title = str(r.get("id") or ""), (r.get("title") or "").strip()
+                    if not jid or not title or r.get("archived"):
+                        continue
+                    body = " ".join(strip_html(str(r.get(k) or "")) for k in ("description", "responsabilities", "benefits", "payDetails"))
+                    out.append(norm(company, title, str(r.get("location") or ""), f"https://{token}/jobs/{r.get('slug') or jid}",
+                                    str(r.get("publishedAt") or r.get("createdAt") or "")[:10], r.get("contractMode") == "remote", req_id=jid, ats_id=jid,
+                                    text=body + " " + str(r.get("contractType") or "") + " " + str(r.get("contractTime") or ""),
+                                    mode=parse_mode(r.get("contractMode"))))
+                pg = data.get("pagination") or {}
+                if not rows or page_n >= int(pg.get("pageCount") or 1):
+                    break
+                page_n += 1
+            if not out:
+                raise RuntimeError("strapi_basic: nessun annuncio")
+            return out
+
         if company["ats"] == "gh_careers":
             # Sito carriere Next.js su Greenhouse (es. Vinted): `/_next/data/<buildId>/en/jobs.json` contiene `jobs.dataMap` con tutte le bacheche
             page = get_text(f"https://{token}/en/jobs")
@@ -1711,7 +1775,7 @@ def fetch_company(company):
         if company["ats"] == "lumesse":
             # Lumesse TalentLink (es. Bulgari): REST `<api>/fo/rest/jobs` con l'utente ospite pubblico del front-end (`lm_user`)
             hdr = {"Accept": "application/json", "Content-Type": "application/json", "User-Agent": BROWSER_UA, "username": company["lm_user"],
-                   "password": "guest", "lumesse-language": "EN", "Origin": f"https://{token}", "Referer": f"https://{token}/"}
+                   "password": "guest", "lumesse-language": "EN", "Origin": company.get("lm_origin", f"https://{token}"), "Referer": company.get("lm_origin", f"https://{token}") + "/"}
             out, seen_ids, first = [], set(), 0
             for _ in range(20):
                 req = urllib.request.Request(f"{company['lm_api']}/fo/rest/jobs?firstResult={first}&maxResults=100&sortBy=DPOSTINGSTART&sortOrder=desc",
