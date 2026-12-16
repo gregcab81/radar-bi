@@ -2661,12 +2661,13 @@ input[type=text]::placeholder{color:#5d6781}
 label{font-size:12px;color:#9aa3b8;display:flex;gap:6px;align-items:center;cursor:pointer}
 .scroll{overflow:auto;max-height:calc(100vh - 135px)}
 main{padding-bottom:12px}
-.cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 34px;gap:10px;align-items:center}
-.scroll .cols{min-width:1420px}
+.cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 118px 34px;gap:10px;align-items:center}
+.scroll .cols{min-width:1550px}
 .head{position:sticky;top:0;z-index:5;background:#0b0e14;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7590;padding:8px 10px;border-bottom:1px solid #1c2230}
 .card{padding:8px 10px;border-bottom:1px solid #151b28}
 .card:hover{background:#11161f}
 .card.hid{opacity:.45}
+.card.trkd{background:#0f1520;box-shadow:inset 3px 0 0 #2e8b57}
 .card.gone .t a{text-decoration:line-through}
 .logo{width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff;padding:2px}
 .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -2702,17 +2703,11 @@ main{padding-bottom:12px}
 .stsel{width:100%;font-size:12px;padding:5px;border:1px solid #232b3d;border-radius:6px;background:#151a26;color:#9aa3b8}
 .stsel.on{background:#10301f;border-color:#2e8b57;color:#4ade80}
 .stsel option{background:#151a26}
+.sedi{border:0;background:none;color:#f2c811;cursor:pointer;font-size:13px;padding:0}
+.cell input.hd{width:100%;font-size:12px;padding:4px 6px;border:1px solid #232b3d;border-radius:6px;background:#151a26;color:#d7dbe6;color-scheme:dark}
 .hide{border:0;background:none;cursor:pointer;font-size:14px;color:#5d6781}
 .hide:hover{color:#f87171}
-.card.trkd{background:#0f1520;box-shadow:inset 3px 0 0 #2e8b57}
-.trk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 44px 2px 178px;font-size:12px;color:#8b95ad}
-.trk .step{display:inline-flex;align-items:center;gap:6px;background:#141c2b;border:1px solid #232b3d;border-radius:999px;padding:2px 4px 2px 10px;color:#b9c2d8}
-.trk input[type=date]{font-size:12px;padding:1px 2px;border:0;background:transparent;color:#d7dbe6;color-scheme:dark}
-.trk .note{flex:1 1 240px;min-width:160px;font-size:12px;padding:4px 2px;border:0;border-bottom:1px solid #232b3d;border-radius:0;background:transparent;color:#d7dbe6;outline:0}
-.trk .note:focus{border-bottom-color:#f2c811}
-.trk .x{border:0;background:none;color:#5d6781;cursor:pointer;font-size:14px;padding:0 4px}
-.trk .x:hover{color:#f87171}
-.sedi{border:0;background:none;color:#f2c811;cursor:pointer;font-size:13px;padding:0}
+.card.sedi{border:0;background:none;color:#f2c811;cursor:pointer;font-size:13px;padding:0}
 .places{font-size:12px;padding:6px 0 4px 40px;color:#8b95ad}
 .places a{font-weight:400;margin-right:10px;color:#9fb4e0}
 .pbi{vertical-align:-2px}
@@ -2871,18 +2866,13 @@ dds.onclick = e => {
   if (b) { const panel = b.nextElementSibling, open = panel.hidden; document.querySelectorAll(".ddp").forEach(x => x.hidden = true); panel.hidden = !open; }
 };
 document.addEventListener("click", () => document.querySelectorAll(".ddp").forEach(x => x.hidden = true));
-document.getElementById("head").innerHTML = ["", "Azienda", "Annuncio", "Paese", "BI", "Sede", "Data", "Livello", "RAL", "Modalit\u00e0", "Stato", ""].map(h => "<div>" + h + "</div>").join("");
+document.getElementById("head").innerHTML = ["", "Azienda", "Annuncio", "Paese", "BI", "Sede", "Data", "Livello", "RAL", "Modalit\u00e0", "Stato", "Candidatura", ""].map(h => "<div>" + h + "</div>").join("");
 function statoOk(j){
   const e = STATE[j._k] || {}, f = F.stato;
   if (!f) return !e.h;
   if (f === "hidden") return !!e.h;
   if (f === "tracked") return !!e.st;
   return e.st === f;
-}
-function trk(e, j){
-  if (!e.st) return "";
-  return '<div class="trk">' + e.hist.map((h, i) => '<span class="step">' + esc(h.s) + ' <input type="date" class="hd" data-i="' + i + '" value="' + esc(h.d) + '"><button type="button" class="x" data-i="' + i + '" title="Elimina passaggio">&times;</button></span>').join("") +
-    '<input class="note" placeholder="Note (referente, link, ...)" value="' + esc(e.note) + '">' + (j.gone ? '<span>(annuncio non piu\' online)</span>' : '') + '</div>';
 }
 function drawDash(){
   const el = document.getElementById("dash"), es = Object.values(STATE).filter(e => e && e.st);
@@ -2920,8 +2910,9 @@ function render(){
       '<div class="cell">' + (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="' + esc(j.ral_note || 'Retribuzione indicata nell\'annuncio') + '">' + esc(j.ral) + '</span>' : '') + '</div>' +
       '<div class="cell">' + (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') + '</div>' +
       '<div><select class="stsel' + (e.st ? ' on' : '') + '" style="' + stStyle(e.st) + '"><option value="">Stato...</option>' + ST.map(x => '<option style="color:' + STC[x] + '"' + (x === e.st ? ' selected' : '') + '>' + esc(x) + '</option>').join("") + '</select></div>' +
+      '<div class="cell">' + (e.st && e.hist.length ? '<input type="date" class="hd" data-i="' + (e.hist.length - 1) + '" value="' + esc(e.hist[e.hist.length - 1].d) + '" title="Data: ' + esc(e.st) + (e.hist.length > 1 ? ' | Storico: ' + esc(e.hist.map(h => h.s + ' ' + h.d).join(', ')) : '') + (j.gone ? ' | annuncio non piu\' online' : '') + '">' : '') + '</div>' +
       '<button type="button" class="hide" title="' + (e.h ? 'Ripristina' : 'Nascondi') + '">' + (e.h ? '&#8617;' : '&#10005;') + '</button>' +
-      '</div>' + trk(e, j) + places + '</div>';
+      '</div>' + places + '</div>';
   }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
   fitTable();
 }
@@ -2933,7 +2924,6 @@ list.onchange = e => {
     if (v) { en.st = v; en.hist.push({s: v, d: today()}); } else { en.st = ""; en.hist = []; }
     saveState(j); render();
   } else if (e.target.classList.contains("hd")) { en.hist[+e.target.dataset.i].d = e.target.value; saveState(j); }
-  else if (e.target.classList.contains("note")) { en.note = e.target.value; saveState(j); }
 };
 list.onclick = e => {
   const hb = e.target.closest(".hide");
