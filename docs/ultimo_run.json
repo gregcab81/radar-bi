@@ -1,5 +1,5 @@
 {
- "eseguito_utc": "2026-12-16 15:59",
+ "eseguito_utc": "2026-12-16 16:06",
  "annunci_totali": 346,
  "annunci_con_power_bi": 96,
  "annunci_con_ral": 59,
@@ -878,7 +878,8 @@
   "Coesia": {
    "grezzi": 107,
    "dopo_filtro": 2,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Bulgari (uffici Milano)": {
    "grezzi": 99,
@@ -1021,7 +1022,8 @@
   "Air France-KLM Italia": {
    "grezzi": 1,
    "dopo_filtro": 1,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Lindt & Sprüngli": {
    "grezzi": 0,
@@ -1434,7 +1436,7 @@
  },
  "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo Coesia, Lactalis Italia, Air France-KLM Italia; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo Lactalis Italia; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
  "errori_dettaglio": [],
