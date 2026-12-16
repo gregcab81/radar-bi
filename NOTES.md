@@ -190,3 +190,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - 16/12 UI: colori per stato candidatura (`STC` in JS): Candidatura inviata blu, Colloquio HR viola, Colloquio tecnico ciano, Offerta verde, Rifiutato rosso, Ritirato grigio; applicati al menu a tendina nella scheda e ai contatori della dashboard. Immobiliare.it: 403 con verifica JS, non aggirata.
 
 - 16/12: candidature su una sola riga: tolto il campo Note e la seconda riga; nuova colonna "Candidatura" (data dell'ultimo stato, modificabile; storico nel tooltip). Per azzerare: Stato -> "Stato...". Visibile dopo il prossimo run.
+- 16/12: scrollbar nascoste (orizzontale e verticale); si scorre con rotella/trackpad/touch.

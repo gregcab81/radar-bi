@@ -2660,6 +2660,10 @@ input[type=text]{flex:1;min-width:200px;background:#151a26;border:1px solid #232
 input[type=text]::placeholder{color:#5d6781}
 label{font-size:12px;color:#9aa3b8;display:flex;gap:6px;align-items:center;cursor:pointer}
 .scroll{overflow:auto;max-height:calc(100vh - 135px)}
+.scroll{scrollbar-width:none;-ms-overflow-style:none}
+.scroll::-webkit-scrollbar{display:none}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 main{padding-bottom:12px}
 .cols{display:grid;grid-template-columns:28px 130px minmax(240px,1fr) 74px 24px 170px 80px 92px 100px 136px 150px 118px 34px;gap:10px;align-items:center}
 .scroll .cols{min-width:1550px}
