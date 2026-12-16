@@ -16,7 +16,12 @@ La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, v
 - **Aspettano dati dall'utente:** Heidelberg Materials (chiamata con la chiave Typesense di `api.my-job-shop.com`), Verallia (chiamata Aura), Ferrarelle (chiamata dell'elenco), LVMH, Google (curl da incognito), Autogrill/Avolta, Air France-KLM, Immobiliare.it, RCS, Fiamm, Gruppo CAP.
 - **Bloccata dal sito (403), non aggirata:** Saint-Gobain.
 - **Ignorate per ora:** Eataly (chiude la connessione), Intersport (reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol.
-- **Senza indirizzo carriere (hotel/ristorazione/startup):** Mandarin Oriental, Belmond, Starhotels, Bluserena, Aeroitalia, jethr, accuracy, Auxiell, caffeina, Conad/Coop, Sapio, Amadori.
+- **Indirizzi ricevuti il 16/12:**
+  - Funzionano (connettore nuovo `arca24` per Amadori e Sapio, `sitemap_jobs` per Caffeina e Jet HR): Amadori (33 annunci in elenco, 0 BI), Gruppo Sapio (14, 0 BI), Caffeina (11, 0 BI), Jet HR (1 BI: "Data Scientist - GTM Analytics", sede non indicata). Da confermare nel prossimo run.
+  - Pagina JavaScript, serve la chiamata Fetch/XHR dell'elenco: Mandarin Oriental (`careers.mandarinoriental.com/jobs/search`), Belmond (`careers.belmond.com/jobs`, "Loading jobs..."), Starhotels (nessun elenco nella pagina), Accuracy (`app-accuracy.bc.direct`, app JS).
+  - Bluserena: Zoho Recruit (`bluserena.zohorecruit.eu/jobs/Careers`), pagina da 2 MB con i dati incorporati: da implementare un connettore.
+  - Aeroitalia: 403 con verifica Cloudflare, blocco anti-bot non aggirato.
+  - Ancora senza indirizzo: Auxiell, Conad/Coop Lombardia.
 
 ### B. Configurate ma da risolvere
 Run del 16/12 02:54 UTC: 260 aziende, 226 con feed, 34 senza feed; 79 con annunci tenuti, 116 con feed ok ma 0 annunci BI, 31 in errore (30 Workday 429 + A2A 403).

@@ -258,7 +258,7 @@ COMPANIES = [
     {"name": "Emirates Italia", "domain": "emiratesgroupcareers.com", "country": "AE", "ats": "emirates", "token": "www.emiratesgroupcareers.com", "no_geo_filter": True, "remote_required": False},
     {"name": "Swissport Italia", "domain": "swissport.com", "country": "IT", "ats": "jibe", "token": "careers.swissport.com", "remote_required": False},
     {"name": "DAZN Italia", "domain": "dazn.com", "country": "UK", "ats": "pinpoint", "token": "careers.dazn.com", "remote_required": False},
-    {"name": "Sapio Group", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Sapio Group", "country": "IT", "ats": "arca24", "token": "careers.grupposapio.it"},
     {"name": "Bending Spoons", "domain": "bendingspoons.com", "country": "IT", "ats": "bendingspoons", "token": "jobs.bendingspoons.com", "remote_required": False},
     {"name": "Casavo", "country": "IT", "ats": "altro", "token": None},
     {"name": "Immobiliare.it", "country": "IT", "ats": "altro", "token": None},
@@ -266,16 +266,16 @@ COMPANIES = [
     {"name": "Italcementi (Heidelberg Materials)", "country": "IT", "ats": "altro", "token": None},
     {"name": "Siad", "domain": "thesiadgroup.com", "country": "IT", "ats": "siad", "token": "careers.thesiadgroup.com", "remote_required": False},
     {"name": "Coesia", "domain": "coesia.com", "country": "IT", "ats": "lumesse", "token": "emea3.recruitmentplatform.com", "lm_origin": "https://www.coesia.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "Q4GFK026203F3VBQB7VV4F6SL:guest:FO", "remote_required": False},
-    {"name": "Amadori", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Amadori", "country": "IT", "ats": "arca24", "token": "selezione.amadori.it"},
     {"name": "Dainese", "domain": "dainese.com", "country": "IT", "ats": "cardlist", "token": "www.dainese.com", "card_url": "https://www.dainese.com/ch/it/careers/", "remote_required": False},
     {"name": "BasicNet (Kappa)", "domain": "basicnet.com", "country": "IT", "ats": "strapi_basic", "token": "careers.basic.net", "sb_api": "https://hr-recruitment-strapi.azurewebsites.net", "remote_required": False},
     {"name": "Bluserena Hotels & Resorts", "country": "IT", "ats": "altro", "token": None},
     {"name": "Aeroitalia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Open Fiber", "country": "IT", "ats": "altro", "token": None},
-    {"name": "jethr", "country": "IT", "ats": "altro", "token": None},
+    {"name": "jethr", "country": "IT", "ats": "sitemap_jobs", "token": "www.jethr.com", "sitemap": "", "index_html": ["https://www.jethr.com/join"], "job_re": r"/join/(?P<title>(?P<id>[^/?#]+))$"},
     {"name": "accuracy", "country": "IT", "ats": "altro", "token": None},
     {"name": "Auxiell", "country": "IT", "ats": "altro", "token": None},
-    {"name": "caffeina", "country": "IT", "ats": "altro", "token": None},
+    {"name": "caffeina", "country": "IT", "ats": "sitemap_jobs", "token": "caffeina.com", "sitemap": "", "index_html": ["https://caffeina.com/jobs"], "job_re": r"/jobs/(?P<title>(?P<id>[^/?#]+))$"},
     {"name": "Vinted", "domain": "vinted.com", "country": "LT", "ats": "gh_careers", "token": "careers.vinted.com", "remote_required": False},
     {"name": "Air France-KLM Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
@@ -1121,6 +1121,47 @@ def fetch_sf_rss(company):
         out.append(norm(company, title, tag("g:location"), tag("link"), "", False, req_id=tag("guid"),
                         text=strip_html(tag("description"))))
     print(f"[sf-rss] {company['name']}: {len(items)} annunci nel feed, {len(out)} con titolo BI", file=sys.stderr)
+    return out
+
+
+def fetch_arca24(company):
+    """Portali Arca24 (Amadori, Gruppo Sapio, ...): elenco HTML `https://<host>/jobs.php?page=N` con blocchi `singleResult`
+    (titolo, "Luogo di lavoro: Italia, Regione, Citta'", data gg/mm/aaaa) e pagina `job/view-job.php?id=...`. token = host.
+    Si apre la pagina solo per i titoli BI."""
+    host = company["token"]
+    ARCA_UA = "Python-urllib/3.12"   # il sito serve una pagina quasi vuota agli User-Agent sconosciuti (bi-job-board, radar-bi) ma non a quello standard di urllib
+    seen, cands = set(), []
+    for page_no in range(1, company.get("max_pages", 30) + 1):
+        page = get_text(f"https://{host}/jobs.php?page={page_no}", ua=ARCA_UA, limit=2_000_000)
+        blocks = page.split('class="singleResult')[1:]
+        new = 0
+        for blk in blocks:
+            m = re.search(r'href="([^"]*view-job\.php\?id=([^"&]+)[^"]*)"[^>]*>\s*<h3[^>]*>(.*?)</h3>', blk, re.S)
+            if not m or m.group(2) in seen:
+                continue
+            seen.add(m.group(2))
+            new += 1
+            title = html.unescape(strip_html(m.group(3))).strip()
+            lm = re.search(r"Luogo di lavoro:(.*?)(?:Settore:|Ruolo:)", blk, re.S)
+            loc = re.sub(r"\s*,\s*", ", ", html.unescape(strip_html(lm.group(1)))).strip(" -,") if lm else ""
+            loc = re.sub(r"\s*-\s*[^,-]*$", "", loc).strip(" ,") if " - " in loc else loc
+            dm = re.search(r"(\d{2})/(\d{2})/(\d{4})", blk)
+            date = f"{dm.group(3)}-{dm.group(2)}-{dm.group(1)}" if dm else ""
+            link = urllib.parse.urljoin(f"https://{host}/jobs.php", html.unescape(m.group(1)))
+            if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
+                cands.append((link, m.group(2), title, loc, date))
+        if new == 0:
+            break
+    out = []
+    for link, jid, title, loc, date in cands:
+        try:
+            text = strip_html(get_text(link, ua=ARCA_UA, limit=600_000))
+        except Exception as exc:
+            DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            text = ""
+        time.sleep(SF_PAGE_PAUSE)
+        out.append(norm(company, title, loc, link, date, False, req_id=jid, text=text))
+    print(f"[arca24] {company['name']}: {len(seen)} annunci in elenco, {len(out)} con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2217,6 +2258,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "arca24":
+            return fetch_arca24(company)
 
         if company["ats"] == "sf_rss":
             return fetch_sf_rss(company)
