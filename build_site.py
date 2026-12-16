@@ -236,6 +236,7 @@ COMPANIES = [
     {"name": "Gruppo CAP", "country": "IT", "ats": "altro", "token": None},
     {"name": "Fiamm Energy", "country": "IT", "ats": "altro", "token": None},
     {"name": "LVMH Italia", "country": "IT", "ats": "lvmh", "token": "www.lvmh.com", "remote_required": False},
+    {"name": "Coesia", "domain": "coesia.com", "country": "IT", "ats": "lumesse", "token": "emea3.recruitmentplatform.com", "lm_origin": "https://www.coesia.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "Q4GFK026203F3VBQB7VV4F6SL:guest:FO", "lm_link": "https://www.coesia.com/modules/custom/coesia_talentlink/vendor/fo/details.html?jobId={id}&jobTitle={title}", "remote_required": False},
     {"name": "Bulgari (uffici Milano)", "domain": "bulgari.com", "country": "IT", "ats": "lumesse", "token": "bulgari.recruitmentplatform.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "PCAFK026203F3VBQB798N7V11:guest:FO", "remote_required": False},
     {"name": "Star (Gruppo Agrolimen)", "domain": "thegbfoodseurope.com", "country": "IT", "ats": "gbfoods", "token": "www.thegbfoodseurope.com", "card_url": "https://www.thegbfoodseurope.com/it/career/", "remote_required": False},
     {"name": "Amer Sports Italia", "domain": "amersports.com", "country": "IT", "ats": "talentadore", "token": "amersports.careers.talentadore.com", "ta_id": "mwRcjSn", "remote_required": False},
@@ -2097,7 +2098,7 @@ def fetch_company(company):
                     date = time.strftime("%Y-%m-%d", time.gmtime(ms / 1000)) if isinstance(ms, (int, float)) else ""
                     body = " ".join(strip_html(str(c.get("content") or "")) for c in (r.get("customFields") or []) if isinstance(c, dict))
                     wm = f.get("WorkMode")
-                    out.append(norm(company, title, loc, f"https://{token}/FO/{company['lm_user'].split(':')[0]}/details.html?jobId={jid}", date, bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid,
+                    out.append(norm(company, title, loc, (company["lm_link"].format(id=jid, title=urllib.parse.quote(title)) if company.get("lm_link") else f"https://{token}/FO/{company['lm_user'].split(':')[0]}/details.html?jobId={jid}"), date, bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid,
                                     text=body, mode=parse_mode(wm[0] if isinstance(wm, list) and wm else None)))
                 first += len(rows)
                 if len(rows) < 100:

@@ -17,6 +17,7 @@ Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SE
 - KLM (careers.klm.com/api/v1/jobs): senza cookie la connessione viene chiusa/scade (protezione Akamai), non la aggiro. Air France-KLM resta senza feed.
 - Heidelberg, Verallia, Ferrarelle, RCS, Coesia: indirizzi ricevuti ma l'ambiente non ha potuto abilitare i loro host (aggiunta rifiutata dal servizio); da riprovare.
 - A2A: restano le 3 business unit note, va bene cosi'.
+- Coesia (16/12, dopo): ripristinata; il feed lumesse funziona (108 annunci, 3 con titolo BI nel test locale), il problema era il link, ora nel formato del sito coesia.com. Sede assente nel feed. Da confermare in un run.
 Legenda: l'elenco completo delle aziende e' `COMPANIES` in `build_site.py` (260). "0 BI" = il feed funziona ma nessun titolo passa il filtro (non e' un errore).
 La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, vale questa.
 
