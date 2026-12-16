@@ -1,13 +1,13 @@
 {
- "eseguito_utc": "2026-12-16 14:42",
+ "eseguito_utc": "2026-12-16 15:17",
  "annunci_totali": 345,
  "annunci_con_power_bi": 95,
  "annunci_con_ral": 59,
  "cambi_bce": {
-  "data": "2026-12-15",
+  "data": "2026-12-16",
   "valute": 29
  },
- "annunci_senza_paese": 64,
+ "annunci_senza_paese": 63,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
   "n.d.": 182,
@@ -15,9 +15,7 @@
   "Onsite": 47,
   "Remote": 7
  },
- "modalita_fonte": {
-  "testo": 1
- },
+ "modalita_fonte": {},
  "ibridi_con_giorni": 7,
  "per_azienda": {
   "LEGO": {
@@ -143,7 +141,8 @@
   "A2A": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Mondadori": {
    "grezzi": 0,
@@ -772,7 +771,8 @@
   "Mercedes-Benz Italia": {
    "grezzi": 9,
    "dopo_filtro": 8,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Reckitt Italia": {
    "grezzi": 469,
@@ -873,7 +873,8 @@
   "LVMH Italia": {
    "grezzi": 16,
    "dopo_filtro": 7,
-   "fuori_europa": 9
+   "fuori_europa": 9,
+   "riusato": true
   },
   "Bulgari (uffici Milano)": {
    "grezzi": 99,
@@ -902,12 +903,14 @@
   "Mandarin Oriental Milano": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Belmond Italia": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Neos": {
    "grezzi": 0,
@@ -918,7 +921,8 @@
   "Lufthansa Group Italia": {
    "grezzi": 211,
    "dopo_filtro": 7,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Emirates Italia": {
    "grezzi": 86,
@@ -962,12 +966,6 @@
    "fuori_europa": 0,
    "riusato": true
   },
-  "Coesia": {
-   "grezzi": 113,
-   "dopo_filtro": 2,
-   "fuori_europa": 0,
-   "riusato": true
-  },
   "Amadori": {
    "grezzi": 0,
    "dopo_filtro": 0,
@@ -989,7 +987,8 @@
   "Bluserena Hotels & Resorts": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "jethr": {
    "grezzi": 1,
@@ -1383,8 +1382,7 @@
   "easyJet": {
    "grezzi": 1,
    "dopo_filtro": 1,
-   "fuori_europa": 0,
-   "riusato": true
+   "fuori_europa": 0
   },
   "Qatar Airways": {
    "grezzi": 0,
@@ -1425,7 +1423,7 @@
  },
  "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo A2A, Mercedes-Benz Italia, LVMH Italia, Mandarin Oriental Milano, Belmond Italia, Lufthansa Group Italia, Bluserena Hotels & Resorts, accuracy; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo easyJet, accuracy; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
  "errori_dettaglio": [],
