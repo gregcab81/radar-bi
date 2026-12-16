@@ -1245,8 +1245,8 @@ def fetch_lvmh(company):
                 ts = h.get("publicationTimestamp")
                 date = datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).date().isoformat() if str(ts).isdigit() else ""
                 text = strip_html(" ".join(str(h.get(k) or "") for k in ("description", "profile", "jobResponsabilities", "additionalInformation") if h.get(k) not in (None, "None")))
-                out.append(norm(company, f"{title} ({h.get('maison')})" if h.get("maison") else title, loc, str(h.get("link") or ""), date, False,
-                                req_id=oid, text=text))
+                out.append(norm(company, f"{title} ({h.get('maison')})" if h.get("maison") else title, loc, f"https://{company['token']}/en/join-us/our-job-offers/{oid}", date, False,
+                                req_id=oid, text=text))   # pagina di dettaglio (la `link` dell'API porta al modulo di candidatura)
             if page_no + 1 >= (res.get("nbPages") or 0):
                 break
             time.sleep(0.5)
