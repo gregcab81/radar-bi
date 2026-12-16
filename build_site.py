@@ -472,12 +472,12 @@ def guess_level(title):
     return ""
 
 
-_CODES = "EUROS?|EUR|GBP|USD|CHF|PLN|CZK|HUF|RON|SEK|NOK|DKK|BGN|INR|AUD|CAD|JPY|CNY|BRL|MXN|ZAR|SGD"
+_CODES = "EUROS?|EUR|GBP|USD|CHF|PLN|zł|zl|CZK|HUF|RON|SEK|NOK|DKK|BGN|INR|AUD|CAD|JPY|CNY|BRL|MXN|ZAR|SGD"
 _CUR = rf"(?:€|£|(?<![A-Za-z])(?:CA|US|AU|SG|NZ)\$|\$|(?<![A-Za-z])(?:{_CODES})(?![A-Za-z]))"
 _SEP = "[.,'\u2019\u02bc`\u202f\u00a0 ]"   # separatori delle migliaia: . , ' ’ spazio (anche non separabile)
-_NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+(?:[.,]\d{{1,2}}(?!\d))?|\d{{2,3}}(?:\.\d)?\s?[kK]\b|\d{{5,6}}(?:[.,]\d{{1,2}}(?!\d))?"
+_NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+(?:[.,]\d{{1,2}}(?!\d))?|\d{{1,3}}(?:\.\d)?\s?[kK]\b|\d{{5,6}}(?:[.,]\d{{1,2}}(?!\d))?"
 RANGE_RE = re.compile(
-    rf"({_CUR})?\s*({_NUM})\s*({_CUR})?(?:\s*[-–—]\s*|\s+(?:to|and|a|e)\s+)({_CUR})?\s*({_NUM})\s*({_CUR})?",
+    rf"({_CUR})?\s*({_NUM}|\d{{1,3}}(?=\s*(?:{_CUR})?\s*[-–—]\s*(?:{_CUR})?\s*\d{{1,3}}(?:\.\d)?\s?[kK]\b))\s*({_CUR})?(?:\s*[-–—]\s*|\s+(?:to|and|a|e)\s+)({_CUR})?\s*({_NUM})\s*({_CUR})?",
     re.IGNORECASE)
 SALARY_WORD_RE = re.compile(r"(RAL|salary|salario|stipendio|retribuzione|compensation|pay range|gross annual)", re.IGNORECASE)
 SINGLE_RAL_RE = re.compile(rf"\bRAL\b\D{{0,20}}({_CUR})?\s*({_NUM})", re.IGNORECASE)
@@ -498,7 +498,7 @@ def _amount(token):
 
 def _cur_symbol(code):
     code = (code or "€").upper()
-    code = {"EURO": "EUR", "EUROS": "EUR", "CA$": "CAD", "US$": "USD", "AU$": "AUD", "SG$": "SGD", "NZ$": "NZD"}.get(code, code)
+    code = {"EURO": "EUR", "EUROS": "EUR", "CA$": "CAD", "US$": "USD", "AU$": "AUD", "SG$": "SGD", "NZ$": "NZD", "ZŁ": "PLN", "ZL": "PLN"}.get(code, code)
     return CUR_SYMBOL.get(code, code)
 
 
@@ -517,8 +517,12 @@ def extract_ral(text):
             lo, hi = _amount(m.group(2)), _amount(m.group(5))
         except ValueError:
             continue
+        if lo < 1000 <= hi and re.search(r"[kK]\s*$", m.group(5)):
+            lo *= 1000      # "9-22k": la k vale anche per il primo numero
         around = (text or "")[max(0, m.start() - 60):m.end() + 60]
         monthly = bool(MONTHLY_RE.search(around))  # importi mensili: si segnano con "/m" e si portano ad anno nella conversione
+        if not monthly and _cur_symbol(cur) == "PLN" and 1000 <= lo and hi <= 60000:
+            monthly = True      # in Polonia "9-22k zl gross" e' al mese (annuo sarebbe sopra 60k)
         if (1000 if monthly else 15000) <= lo <= hi <= 600000 and hi <= lo * 3:
             sym = _cur_symbol(cur)
             return f"{sym}{round(lo / 1000)}–{round(hi / 1000)}k" + ("/m" if monthly else "")
@@ -2898,7 +2902,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 14 if job["ats"] == "smartrecruiters" else 13  # v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 15 if job["ats"] == "smartrecruiters" else 14  # v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
