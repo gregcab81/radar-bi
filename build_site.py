@@ -87,7 +87,7 @@ COMPANIES = [
      "sitemap": "https://jobs.zalando.com/sitemap.xml", "job_re": r"/en/jobs/(?P<id>\d+)-(?P<title>[^/?#]+)$", "remote_required": False},
     {"name": "Amazon", "domain": "amazon.jobs", "country": "US", "ats": "amazon", "token": "amazon.jobs", "remote_required": False},
     {"name": "Mapei", "domain": "mapei.com", "country": "IT", "ats": "oracle", "token": "fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX", "remote_required": False},
-    {"name": "A2A", "domain": "a2a.eu", "country": "IT", "ats": "oracle", "token": "hdeh.fa.em3.oraclecloud.com", "site": "CX_1", "remote_required": False},
+        {"name": "A2A", "domain": "a2a.eu", "country": "IT", "ats": "a2a_hr", "token": "www.gruppoa2a.it", "a2a_bus": ["300000002559852", "300000002560084", "300000002559796"], "remote_required": False},
     {"name": "Mondadori", "domain": "mondadori.it", "country": "IT", "ats": "oracle", "token": "eizj.fa.em2.oraclecloud.com", "site": "CX", "remote_required": False},
     {"name": "Nexi", "domain": "nexi.it", "country": "IT", "ats": "oracle", "token": "fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1", "remote_required": False},
     {"name": "Dell Technologies", "domain": "dell.com", "country": "US", "ats": "oracle", "token": "enterpriseplatform.dell.com", "site": "careers", "remote_required": False},
@@ -1204,6 +1204,26 @@ def fetch_jobs_json(company):
         out.append(norm(company, title, loc, str(d.get("url") or ""), str(d.get("created_at") or "")[:10], False,
                         req_id=str(d.get("id") or d.get("shortcode") or ""), text="", mode=parse_mode(str(lo.get("workplace_type") or "").replace("_", " "))))
     print(f"[jobs-json] {company['name']}: {len(rows)} annunci, {len(out)} con titolo BI", file=sys.stderr)
+    return out
+
+
+def fetch_a2a(company):
+    """A2A: l'API del sito `https://www.gruppoa2a.it/api/hr-list?bu=<id business unit>` (JSON `finalResult`: id, title, sede, societa,
+    startDate, requisitionNumber, directLink verso il sito Oracle) risponde senza cookie; il sito Oracle diretto da' 403 (WAF).
+    `a2a_bus` = id delle business unit note (Ambiente, Mercato, Corporate...). Senza testo: si usa il titolo."""
+    out, seen = [], set()
+    for bu in company["a2a_bus"]:
+        data = get_json(f"https://{company['token']}/api/hr-list?bu={bu}", ua="bi-job-board/1.0")
+        for d in data.get("finalResult") or []:
+            title = str(d.get("title") or "").strip()
+            key = (d.get("requisitionNumber"), d.get("sede"))
+            if key in seen or not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+                continue
+            seen.add(key)
+            loc = ", ".join(x for x in (str(d.get("sede") or "").title(), "IT") if x)
+            out.append(norm(company, title, loc, str(d.get("directLink") or ""), str(d.get("startDate") or "")[:10], False,
+                            req_id=str(d.get("requisitionNumber") or d.get("id")), text=""))
+    print(f"[a2a] {len(company['a2a_bus'])} business unit, {len(out)} annunci con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2361,6 +2381,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "a2a_hr":
+            return fetch_a2a(company)
 
         if company["ats"] == "jobs_json":
             return fetch_jobs_json(company)

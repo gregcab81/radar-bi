@@ -185,3 +185,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - 16/12: connettore `zoho` (Bluserena: JSON `Posting_Title`... in un campo nascosto della pagina `/jobs/Careers`, link `/jobs/Careers/<id>`). Auxiell e Conad/Coop Lombardia eliminate da `COMPANIES` su richiesta esplicita dell'utente.
 - 16/12: connettore `jobs_json` (Belmond: lista JSON pubblica con title/url/created_at/location, senza testo).
 - 16/12: Aeroitalia eliminata da `COMPANIES` su richiesta esplicita dell'utente (blocco Cloudflare).
+- 16/12: A2A passa da `oracle` (403) a `a2a_hr`: `https://www.gruppoa2a.it/api/hr-list?bu=<id>` (JSON `finalResult`, senza testo). Business unit note: Ambiente 300000002559852, Mercato 300000002560084, Corporate 300000002559796 (l'id si legge da `field_business_unit` nella pagina `/it/carriere/opportunita-lavoro-nostre-career-areas/bu-<nome>`). Senza `bu` l'API risponde vuoto.

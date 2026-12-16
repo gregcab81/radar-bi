@@ -32,7 +32,7 @@ Run del 16/12 02:54 UTC: 260 aziende, 226 con feed, 34 senza feed; 79 con annunc
 |---|---|---|
 | Hilti | `careers.hilti.group` risponde 403 (verifica Cloudflare): blocco anti-bot | niente, non lo aggiro (serve un'API pubblica o un altro indirizzo) |
 | Autostrade per l'Italia | sito SuccessFactors solo JavaScript, feed XML vuoto, nessuna sitemap | chiamata Fetch/XHR dell'elenco (o forse non ha annunci) |
-| A2A | 403 (WAF) | niente senza aggirare il blocco |
+| A2A | ora via API `www.gruppoa2a.it/api/hr-list?bu=<id>` (senza cookie, 403 solo sul sito Oracle): 3 business unit note (Ambiente 300000002559852, Mercato 300000002560084, Corporate 300000002559796), 7 annunci in tutto, 0 con titolo BI | gli id delle altre business unit (Reti, Generazione...) o l'elenco delle loro pagine |
 | Mercedes-Benz Italia | Taleo: mancava il numero `portal` (101430233, preso dalla pagina): ora la ricerca risponde (195 annunci globali, diversi titoli BI). Limite: la sede non e' nei dati della lista, quindi gli annunci non hanno paese e passano il filtro Europa (i titoli in cinese sono scartati) | verificare nel prossimo run; sede dal dettaglio da implementare |
 | easyJet | Taleo: HTTP 400 | richiesta reale copiata dal browser (header e body, senza cookie) |
 | Coesia | link agli annunci 404 (segmento `FO/<codice>` sbagliato) | un annuncio reale da coesia.com |
