@@ -379,7 +379,7 @@ COUNTRY_HINTS = [
     ("LU", r"luxembourg"),
     ("US", r"united states|\busa\b|\bu\.s\.|america"),
     # fuori Europa: servono per riconoscerli ed escluderli
-    ("CN", r"china|shanghai|beijing"),
+    ("CN", r"china|chinese mainland|shanghai|beijing"),
     ("PH", r"philippines|manila"),
     ("IN", r"india\b|bangalore|bengaluru|mumbai|hyderabad"),
     ("JP", r"japan|tokyo"),
@@ -402,7 +402,7 @@ COUNTRY_HINTS = [
     ("VN", r"vietnam|viet nam"), ("KH", r"cambodia"), ("MY", r"malaysia"), ("ID", r"indonesia"),
     ("TH", r"thailand"), ("KR", r"korea"), ("NZ", r"new zealand"), ("LK", r"sri lanka"), ("TR", r"turkey|t.rkiye"),
     ("RU", r"russia"), ("KZ", r"kazakhstan"),
-    ("HK", r"hong kong"), ("TW", r"taiwan|taipei"), ("UY", r"uruguay"), ("PK", r"pakistan"), ("BD", r"bangladesh"),
+    ("MC", r"\bmonaco\b"), ("HK", r"hong kong"), ("TW", r"taiwan|taipei"), ("UY", r"uruguay"), ("PK", r"pakistan"), ("BD", r"bangladesh"),
     ("SA", r"saudi"), ("QA", r"\bqatar\b"), ("IL", r"israel"), ("KW", r"kuwait"), ("OM", r"\boman\b"), ("BH", r"bahrain"),
     ("JO", r"jordan"), ("LB", r"lebanon"), ("EC", r"ecuador"), ("BO", r"bolivia"), ("VE", r"venezuela"), ("CR", r"costa rica"),
     ("GT", r"guatemala"), ("HN", r"honduras"), ("SV", r"el salvador"), ("PR", r"puerto rico"), ("NP", r"nepal"), ("UZ", r"uzbekistan"),
