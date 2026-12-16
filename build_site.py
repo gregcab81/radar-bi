@@ -68,9 +68,8 @@ COMPANIES = [
      "sitemap": "https://www.jobs.abbott/sitemap.xml", "job_re": r"/job/(?P<id>\d+)/(?P<title>[^/?#]+)$", "max_sitemaps": 12, "remote_required": False},
     {"name": "Leroy Merlin", "domain": "leroymerlin.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoro.leroymerlin.it",
      "sitemap": "https://lavoro.leroymerlin.it/sitemap.xml", "job_re": r"/jobs/(?P<id>\d+)-(?P<title>[^/?#]+)$", "remote_required": False},
-    {"name": "Lactalis Italia", "domain": "lactalis.it", "country": "IT", "ats": "sitemap_jobs", "token": "jobs.lactalisvaloreitalia.it",
-     "sitemap": "https://jobs.lactalisvaloreitalia.it/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
-    {"name": "Zegna Group", "domain": "zegnagroup.com", "country": "IT", "ats": "sitemap_jobs", "token": "careers.zegnagroup.com",
+    {"name": "Lactalis Italia", "domain": "lactalis.it", "country": "IT", "ats": "altamira", "token": "jobs.lactalisvaloreitalia.it", "remote_required": False},
+     {"name": "Zegna Group", "domain": "zegnagroup.com", "country": "IT", "ats": "sitemap_jobs", "token": "careers.zegnagroup.com",
      "sitemap": "https://careers.zegnagroup.com/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
     {"name": "Mediaset (MFE)", "domain": "mediaset.it", "country": "IT", "ats": "sitemap_jobs", "token": "lavoraconnoi.mediaset.it",
      "sitemap": "https://lavoraconnoi.mediaset.it/sitemap.xml", "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)\.htm$", "remote_required": False},
@@ -194,10 +193,8 @@ COMPANIES = [
     {"name": "Peroni (Asahi)", "domain": "birraperoni.it", "country": "IT", "ats": "successfactors",
      "token": "careersasahiinternational.jobs.hr.cloud.sap",
      "remote_required": False},   # tutto il gruppo Asahi International (Birra Peroni e altri marchi)
-    {"name": "Unilever", "country": "UK", "ats": "talentbrew", "token": None},
     {"name": "Danone", "domain": "danone.com", "country": "FR", "ats": "aemcf", "token": "careers.danone.com", "cf_path": "/content/corp/global/career-rebrand/global/en/jobs.cfsearch.json/_jcr_content/root/container/cfsearch", "remote_required": False},
     {"name": "Kraft Heinz", "domain": "kraftheinzcompany.com", "country": "US", "ats": "eightfold", "token": "jobs.kraftheinz.com", "ef_domain": "kraftheinz.com", "remote_required": False},
-    {"name": "Lactalis Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Ferrero", "domain": "ferrero.com", "country": "IT", "ats": "ferrero", "token": "www.ferrerocareers.com", "remote_required": False},
     {"name": "Giorgio Armani", "domain": "armani.com", "country": "IT", "ats": "careerpuck", "token": "armani-corporate", "remote_required": False},
     {"name": "STMicroelectronics", "domain": "st.com", "country": "CH", "ats": "eightfold", "token": "stmicroelectronics.eightfold.ai", "ef_domain": "stmicroelectronics.com", "remote_required": False},
@@ -264,7 +261,7 @@ COMPANIES = [
     {"name": "accuracy", "country": "IT", "ats": "bcdirect", "token": "app-accuracy.bc.direct", "bc_api": "api-accuracy.bc.direct", "bc_firm": "5ee62d016b800f0fc8e70d1c", "remote_required": False},
     {"name": "caffeina", "country": "IT", "ats": "sitemap_jobs", "token": "caffeina.com", "sitemap": "", "index_html": ["https://caffeina.com/jobs"], "job_re": r"/jobs/(?P<title>(?P<id>[^/?#]+))$", "remote_required": False},
     {"name": "Vinted", "domain": "vinted.com", "country": "LT", "ats": "gh_careers", "token": "careers.vinted.com", "remote_required": False},
-    {"name": "Air France-KLM Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Air France-KLM Italia", "domain": "airfrance.com", "country": "FR", "ats": "talentsoft_rss", "token": "recrutement.airfrance.com", "remote_required": False},
     {"name": "Autogrill / Avolta", "country": "IT", "ats": "altro", "token": None},
     {"name": "Lindt & Sprüngli", "domain": "lindt.it", "country": "CH", "ats": "workday", "token": "lindtspruengli", "host": "lindtspruengli.wd103.myworkdayjobs.com", "site": "LindtSpruengliGroupCareers", "remote_required": False},
     {"name": "Nike", "domain": "nike.com", "country": "US", "ats": "workday", "token": "nike", "host": "nike.wd1.myworkdayjobs.com", "site": "nke", "remote_required": False},
@@ -1310,6 +1307,63 @@ def fetch_arca24(company):
         time.sleep(SF_PAGE_PAUSE)
         out.append(norm(company, title, loc, link, date, False, req_id=jid, text=text))
     print(f"[arca24] {company['name']}: {len(seen)} annunci in elenco, {len(out)} con titolo BI", file=sys.stderr)
+    return out
+
+
+def fetch_altamira(company):
+    """Portali Altamira (Lactalis Italia): elenco HTML `https://<host>/default-cards?...&PagerAnnunci=N`, schede `list_card`
+    (reparto, titolo h2, sede, data gg/mm/aaaa, link `/jobs/job-details?JobID=...`). Si apre la pagina solo per i titoli BI."""
+    host = company["token"]
+    seen, cands = set(), []
+    for page_no in range(1, company.get("max_pages", 30) + 1):
+        url = f"https://{host}/default-cards" + (f"?ctl130={page_no}&StartupViewID=TableView&RunDefaultAction=true&PagerAnnunci={page_no}" if page_no > 1 else "")
+        page = get_text(url, ua="bi-job-board/1.0", limit=2_000_000)
+        new = 0
+        for blk in page.split('class="list_card"')[1:]:
+            m = re.search(r'<h2[^>]*>(.*?)</h2>.*?href="(/jobs/job-details\?JobID=(\d+))"', blk, re.S)
+            if not m or m.group(3) in seen:
+                continue
+            seen.add(m.group(3))
+            new += 1
+            title = html.unescape(strip_html(m.group(1))).strip()
+            lm = re.search(r'class="location"[^>]*>(.*?)</span>', blk, re.S)
+            loc = html.unescape(strip_html(lm.group(1))).strip() if lm else ""
+            dm = re.search(r"(\d{2})/(\d{2})/(\d{4})", blk)
+            date = f"{dm.group(3)}-{dm.group(2)}-{dm.group(1)}" if dm else ""
+            if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
+                cands.append((f"https://{host}{m.group(2)}", m.group(3), title, loc, date))
+        if new == 0:
+            break
+    out = []
+    for link, jid, title, loc, date in cands:
+        try:
+            text = strip_html(get_text(link, ua="bi-job-board/1.0", limit=600_000))
+        except Exception as exc:
+            DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            text = ""
+        time.sleep(SF_PAGE_PAUSE)
+        out.append(norm(company, title, loc, link, date, False, req_id=jid, text=text))
+    print(f"[altamira] {company['name']}: {len(seen)} annunci in elenco, {len(out)} con titolo BI", file=sys.stderr)
+    return out
+
+
+def fetch_talentsoft_rss(company):
+    """Talentsoft (Air France): feed RSS `https://<host>/handlers/offerRss.ashx?LCID=1036` (solo le ultime ~20 offerte per feed:
+    limite del sito). Titolo "<rif> - <titolo>", categorie: mestiere, contratto, sede. token = host."""
+    raw = get_text(f"https://{company['token']}/handlers/offerRss.ashx?LCID=1036", ua="bi-job-board/1.0", limit=3_000_000)
+    out = []
+    for item in re.findall(r"<item>(.*?)</item>", raw, re.S):
+        def tag(name):
+            m = re.search(rf"<{name}[^>]*>(.*?)</{name}>", item, re.S)
+            return html.unescape(re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())) if m else ""
+        title, link = re.sub(r"^\d{4}-\d+\s*-\s*", "", tag("title")), tag("link")
+        cats = [html.unescape(x).strip() for x in re.findall(r"<category[^>]*>(.*?)</category>", item, re.S)]
+        loc = cats[2] if len(cats) > 2 else ""
+        if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+            continue
+        jid = (re.search(r"idOffre=(\d+)", link) or [None, link])[1]
+        out.append(norm(company, title, loc, link, "", False, req_id=str(jid), text=strip_html(tag("description"))))
+    print(f"[talentsoft_rss] {company['name']}: {len(out)} con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2428,6 +2482,12 @@ def fetch_company(company):
 
         if company["ats"] == "arca24":
             return fetch_arca24(company)
+
+        if company["ats"] == "altamira":
+            return fetch_altamira(company)
+
+        if company["ats"] == "talentsoft_rss":
+            return fetch_talentsoft_rss(company)
 
         if company["ats"] == "sf_rss":
             return fetch_sf_rss(company)

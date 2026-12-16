@@ -194,3 +194,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - 16/12 sera: tolte 5 aziende ignorate; easyJet loc_col=2; link Accuracy /<id>; KLM bloccata (Akamai).
 - 16/12 sera: tolte Iveco, RCS, Ferrarelle, Verallia, Italcementi/Heidelberg, Coesia su richiesta (Coesia era il connettore lumesse: recuperabile da git, commit 64da0e8). Prova easyJet+accuracy lanciata.
 - 16/12: Coesia ripristinata. Problema era solo il LINK (usava emea3.recruitmentplatform.com/FO/..., 404): nuovo campo `lm_link` (template con {id} e {title}) -> www.coesia.com/modules/custom/coesia_talentlink/vendor/fo/details.html?jobId=<id>&jobTitle=<titolo>; ID confermato dall'esempio dell'utente (12805). Sede vuota nel feed. Da confermare in un run.
+- 16/12: connettori altamira (Lactalis) e talentsoft_rss (Air France); rimossi duplicati placeholder Unilever/Lactalis. KLM ancora bloccata (Akamai).
