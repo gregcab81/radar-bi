@@ -240,7 +240,7 @@ COMPANIES = [
     {"name": "Gruppo CAP", "country": "IT", "ats": "altro", "token": None},
     {"name": "Fiamm Energy", "country": "IT", "ats": "altro", "token": None},
     {"name": "Sol Group", "country": "IT", "ats": "altro", "token": None},
-    {"name": "LVMH Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "LVMH Italia", "country": "IT", "ats": "lvmh", "token": "www.lvmh.com", "remote_required": False},
     {"name": "Bulgari (uffici Milano)", "domain": "bulgari.com", "country": "IT", "ats": "lumesse", "token": "bulgari.recruitmentplatform.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "PCAFK026203F3VBQB798N7V11:guest:FO", "remote_required": False},
     {"name": "Star (Gruppo Agrolimen)", "domain": "thegbfoodseurope.com", "country": "IT", "ats": "gbfoods", "token": "www.thegbfoodseurope.com", "card_url": "https://www.thegbfoodseurope.com/it/career/", "remote_required": False},
     {"name": "Ferrarelle", "country": "IT", "ats": "altro", "token": None},
@@ -1224,6 +1224,41 @@ def fetch_a2a(company):
             out.append(norm(company, title, loc, str(d.get("directLink") or ""), str(d.get("startDate") or "")[:10], False,
                             req_id=str(d.get("requisitionNumber") or d.get("id")), text=""))
     print(f"[a2a] {len(company['a2a_bus'])} business unit, {len(out)} annunci con titolo BI", file=sys.stderr)
+    return out
+
+
+def fetch_lvmh(company):
+    """LVMH: POST `https://www.lvmh.com/api/search` (stile Algolia multi-query, senza cookie) con `filters: category:job` e `query`.
+    Campi: name, link, maison, city, country, publicationTimestamp, profile, description, workingMode, contract.
+    Si cerca per parola chiave (come gli altri connettori) con pagine da 100."""
+    out, seen = [], set()
+    index = company.get("lvmh_index", "PRD-en-us-timestamp-desc")
+    for query in company.get("queries", ("business intelligence", "power bi", "data analyst", "analytics", "reporting")):
+        for page_no in range(company.get("max_pages", 5)):
+            body = json.dumps({"queries": [{"indexName": index, "params": {
+                "filters": "category:job", "hitsPerPage": 100, "page": page_no, "query": query}}]}).encode()
+            req = urllib.request.Request(f"https://{company['token']}/api/search", data=body,
+                                         headers={"User-Agent": "bi-job-board/1.0", "Content-Type": "application/json", "Accept": "*/*"})
+            with open_with_retry(req) as resp:
+                res = (json.load(resp).get("results") or [{}])[0]
+            for h in res.get("hits") or []:
+                title = str(h.get("name") or "").strip()
+                oid = str(h.get("objectID") or "")
+                if oid in seen:
+                    continue
+                seen.add(oid)
+                if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+                    continue
+                loc = ", ".join(x for x in (str(h.get("city") or ""), str(h.get("country") or "")) if x and x != "None")
+                ts = h.get("publicationTimestamp")
+                date = datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).date().isoformat() if str(ts).isdigit() else ""
+                text = strip_html(" ".join(str(h.get(k) or "") for k in ("description", "profile", "jobResponsabilities", "additionalInformation") if h.get(k) not in (None, "None")))
+                out.append(norm(company, f"{title} ({h.get('maison')})" if h.get("maison") else title, loc, str(h.get("link") or ""), date, False,
+                                req_id=oid, text=text))
+            if page_no + 1 >= (res.get("nbPages") or 0):
+                break
+            time.sleep(0.5)
+    print(f"[lvmh] {len(seen)} annunci visti, {len(out)} con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2381,6 +2416,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "lvmh":
+            return fetch_lvmh(company)
 
         if company["ats"] == "a2a_hr":
             return fetch_a2a(company)

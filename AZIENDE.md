@@ -44,6 +44,9 @@ Run del 16/12 02:54 UTC: 260 aziende, 226 con feed, 34 senza feed; 79 con annunc
 
 **Risolte il 15-16/12 (confermate dal run del 16/12):** Italgas (27 letti), Humanitas (153 letti, 1 BI), Esselunga (46), Reckitt (469 letti, 1 dopo filtro), ATM (35), Wizz Air (60) ora via sitemap; Alstom con il nuovo `sf_rss` (12 grezzi, 6 dopo filtro); EssilorLuxottica (4021 letti, 5 dopo filtro: timeout risolto); Moncler (38) e Swissport (13) tornati ok; Club Med (letto, 0 BI); Bauli (letto, 0 BI); Siemens (5 dopo filtro); Eni, Siad, Star, Ferrero (5), Vinted (5) funzionano. RAL: corrette zł/PLN e intervalli "9–22k" (si vedono dal prossimo run).
 
+**LVMH (16/12):** connettore nuovo `lvmh` (POST `www.lvmh.com/api/search`, stile Algolia, senza cookie): 4294 annunci nel catalogo mondiale, ricerca per parole BI: 1151 visti, 16 con titolo BI (es. Bulgari "HJ Planner & Business Intelligence Specialist" a Roma, Louis Vuitton "Client Insights Data Analyst" a Parigi, Rimowa, Givenchy, Dior). Il filtro Europa tiene solo quelli europei. Da confermare in un run.
+**Saint-Gobain:** la curl ricevuta il 16/12 aveva cookie Cloudflare (`cf_clearance`, `__cf_bm`): non usati; la pagina e' protetta da Cloudflare, resta bloccata.
+
 ### C. Workday in 429 (limite per IP, run del 15/12)
 LEGO, Mars, Microsoft, Philips, Candy Hoover, Pfizer, Novartis, Bayer, J&J, Fastweb+Vodafone, Bracco, Sandoz, Iliad, Sky, HP, Medtronic, MSD, Richemont, Swarovski, Thales, Prysmian, Gilead, Leonardo, Nike, Biogen, Viatris, Davines (+ Becton Dickinson in parte). Connettore ok: si ricontrolla col run delle 06:00 UTC del 16/12. Non lanciare run ravvicinati.
 
