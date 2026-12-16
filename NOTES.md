@@ -196,3 +196,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - 16/12: Coesia ripristinata. Problema era solo il LINK (usava emea3.recruitmentplatform.com/FO/..., 404): nuovo campo `lm_link` (template con {id} e {title}) -> www.coesia.com/modules/custom/coesia_talentlink/vendor/fo/details.html?jobId=<id>&jobTitle=<titolo>; ID confermato dall'esempio dell'utente (12805). Sede vuota nel feed. Da confermare in un run.
 - 16/12: connettori altamira (Lactalis) e talentsoft_rss (Air France); rimossi duplicati placeholder Unilever/Lactalis. KLM ancora bloccata (Akamai).
 - 16/12: Workday 429: WORKDAY_PARALLEL=2 e secondo passaggio (run_workday_all: WAIT 180s, GAP 20s, BUDGET 30min, MAX_BAD 4). Testato con funzioni finte (recupero, errore non-429 non ritentato, stop dopo 4 fallimenti); non testato su Workday reale.
+- 16/12: colonne piu' strette (min-width 1330 invece di 1550): il tasto Nascondi finiva fuori schermo, irraggiungibile senza scrollbar.
