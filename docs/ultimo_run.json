@@ -1,21 +1,23 @@
 {
- "eseguito_utc": "2026-12-16 16:06",
- "annunci_totali": 346,
- "annunci_con_power_bi": 96,
- "annunci_con_ral": 59,
+ "eseguito_utc": "2026-12-16 16:26",
+ "annunci_totali": 339,
+ "annunci_con_power_bi": 95,
+ "annunci_con_ral": 60,
  "cambi_bce": {
   "data": "2026-12-16",
   "valute": 29
  },
- "annunci_senza_paese": 63,
+ "annunci_senza_paese": 54,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
-  "n.d.": 183,
+  "n.d.": 176,
   "Hybrid": 109,
   "Onsite": 47,
   "Remote": 7
  },
- "modalita_fonte": {},
+ "modalita_fonte": {
+  "testo": 1
+ },
  "ibridi_con_giorni": 7,
  "per_azienda": {
   "LEGO": {
@@ -69,7 +71,8 @@
   "Lactalis Italia": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Zegna Group": {
    "grezzi": 0,
@@ -769,9 +772,8 @@
   },
   "Mercedes-Benz Italia": {
    "grezzi": 9,
-   "dopo_filtro": 8,
-   "fuori_europa": 0,
-   "riusato": true
+   "dopo_filtro": 2,
+   "fuori_europa": 7
   },
   "Reckitt Italia": {
    "grezzi": 469,
@@ -871,9 +873,8 @@
   },
   "LVMH Italia": {
    "grezzi": 16,
-   "dopo_filtro": 7,
-   "fuori_europa": 9,
-   "riusato": true
+   "dopo_filtro": 6,
+   "fuori_europa": 10
   },
   "Coesia": {
    "grezzi": 107,
@@ -1022,8 +1023,7 @@
   "Air France-KLM Italia": {
    "grezzi": 1,
    "dopo_filtro": 1,
-   "fuori_europa": 0,
-   "riusato": true
+   "fuori_europa": 0
   },
   "Lindt & Sprüngli": {
    "grezzi": 0,
@@ -1436,7 +1436,7 @@
  },
  "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo Lactalis Italia; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo LVMH Italia, Air France-KLM Italia, Mercedes-Benz Italia; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
  "errori_dettaglio": [],
