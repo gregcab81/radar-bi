@@ -661,6 +661,11 @@ MAX_ATTEMPTS = 5            # tentativi totali per richiesta
 BACKOFF_SECONDS = 10        # attesa iniziale; raddoppia a ogni tentativo (10, 20, 40, 80s)
 WORKDAY_MAX_OFFSET = 100   # al massimo 100 risultati per ricerca (i titoli BI sono in cima per rilevanza)
 WORKDAY_DETAIL_PAUSE = 1.2  # pausa tra due dettagli Workday (si leggono uno alla volta)
+WORKDAY_PARALLEL = 2        # siti Workday scaricati insieme
+WORKDAY_RETRY_WAIT = 180    # pausa prima del secondo passaggio sulle aziende in 429 (secondi)
+WORKDAY_RETRY_GAP = 20      # pausa tra due aziende nel secondo passaggio
+WORKDAY_RETRY_BUDGET = 30 * 60  # tempo massimo del secondo passaggio (secondi)
+WORKDAY_RETRY_MAX_BAD = 4   # ci si ferma dopo tanti fallimenti di fila nel secondo passaggio
 WORKDAY_PAUSE = 1.5         # pausa tra due pagine Workday consecutive
 
 
@@ -3029,6 +3034,35 @@ def previous_jobs():
         return None
 
 
+def run_workday_all(workday):
+    res = []
+    # siti diversi in parallelo (2 alla volta: meno richieste ravvicinate); ogni sito ha le sue pause
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKDAY_PARALLEL) as wp:
+        for r in wp.map(fetch_company, workday):
+            res.extend(r)
+    # secondo passaggio: le aziende saltate per 429 si riprovano una alla volta, dopo una pausa lunga (limite per IP).
+    # Si ferma se il tempo a disposizione finisce o se troppe riprove falliscono di fila.
+    failed = [c for c in workday if "429" in ERRORS.get(c["name"], "")]
+    if failed:
+        print(f"[workday] secondo passaggio: {len(failed)} aziende in 429, pausa {WORKDAY_RETRY_WAIT}s", file=sys.stderr)
+        time.sleep(WORKDAY_RETRY_WAIT)
+        t0, bad = time.time(), 0
+        for c in failed:
+            if time.time() - t0 > WORKDAY_RETRY_BUDGET or bad >= WORKDAY_RETRY_MAX_BAD:
+                print("[workday] secondo passaggio interrotto (tempo o troppi errori)", file=sys.stderr)
+                break
+            old = ERRORS.pop(c["name"], None)
+            r = fetch_company(c)
+            if c["name"] in ERRORS:
+                bad += 1
+            else:
+                bad = 0
+                res.extend(r)
+                print(f"[workday] {c['name']}: recuperata al secondo passaggio ({len(r)} annunci)", file=sys.stderr)
+            time.sleep(WORKDAY_RETRY_GAP)
+    return res
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     load_fx()
@@ -3064,16 +3098,9 @@ def main():
     workday = [c for c in active if c["ats"] == "workday"]
     others = [c for c in active if c["ats"] != "workday"]
     raw = []
-    def run_workday():
-        res = []
-        # siti diversi in parallelo (4 alla volta); ogni sito ha le sue pause
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as wp:
-            for r in wp.map(fetch_company, workday):
-                res.extend(r)
-        return res
     # le aziende Workday (lente, una alla volta) girano in parallelo a tutte le altre
     with concurrent.futures.ThreadPoolExecutor(max_workers=9) as pool:
-        wd_future = pool.submit(run_workday)
+        wd_future = pool.submit(run_workday_all, workday)
         for res in pool.map(fetch_company, others):
             raw.extend(res)
         raw.extend(wd_future.result())
