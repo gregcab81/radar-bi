@@ -13,7 +13,7 @@ Legenda: l'elenco completo delle aziende e' `COMPANIES` in `build_site.py` (260)
 La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, vale questa.
 
 ### A. Da configurare (nessun feed)
-- **Aspettano dati dall'utente:** Heidelberg Materials (chiamata con la chiave Typesense di `api.my-job-shop.com`), Verallia (chiamata Aura), Ferrarelle (chiamata dell'elenco), LVMH, Google (curl da incognito), Autogrill/Avolta, Air France-KLM, Immobiliare.it, RCS, Fiamm, Gruppo CAP.
+- **Aspettano dati dall'utente:** Heidelberg Materials (chiamata con la chiave Typesense di `api.my-job-shop.com`), Verallia (chiamata Aura), Ferrarelle (chiamata dell'elenco), LVMH, Google (curl da incognito), Autogrill/Avolta, Air France-KLM, Immobiliare.it (16/12: `www.immobiliare.it/info/lavora-con-noi/2422/` risponde 403 con una pagina "Please enable JS": verifica anti-bot, non aggirata), RCS, Fiamm, Gruppo CAP.
 - **Bloccata dal sito (403), non aggirata:** Saint-Gobain.
 - **Ignorate per ora:** Eataly (chiude la connessione), Intersport (reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol.
 - **Indirizzi ricevuti il 16/12:**

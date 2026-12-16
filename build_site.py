@@ -2701,6 +2701,7 @@ main{padding-bottom:12px}
 .pill.ral-red{background:#3a1515;color:#f87171}
 .stsel{width:100%;font-size:12px;padding:5px;border:1px solid #232b3d;border-radius:6px;background:#151a26;color:#9aa3b8}
 .stsel.on{background:#10301f;border-color:#2e8b57;color:#4ade80}
+.stsel option{background:#151a26}
 .hide{border:0;background:none;cursor:pointer;font-size:14px;color:#5d6781}
 .hide:hover{color:#f87171}
 .card.trkd{background:#0f1520;box-shadow:inset 3px 0 0 #2e8b57}
@@ -2742,6 +2743,8 @@ details a{display:block;padding:3px 0;color:#9fb4e0}
 const JOBS = __DATA__;
 const LINKS = __LINKS__;
 const ST = ["Candidatura inviata", "Colloquio HR", "Colloquio tecnico", "Offerta", "Rifiutato", "Ritirato"];
+const STC = {"Candidatura inviata": "#60a5fa", "Colloquio HR": "#a78bfa", "Colloquio tecnico": "#22d3ee", "Offerta": "#4ade80", "Rifiutato": "#f87171", "Ritirato": "#94a3b8"};
+const stStyle = x => STC[x] ? 'color:' + STC[x] + ';border-color:' + STC[x] + ';background:' + STC[x] + '22' : '';
 const LS = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} }};
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 let STATE = {};
@@ -2887,7 +2890,7 @@ function drawDash(){
   const wk = new Date(Date.now() - 7 * 864e5), lim = wk.getFullYear() + "-" + String(wk.getMonth() + 1).padStart(2, "0") + "-" + String(wk.getDate()).padStart(2, "0");
   const recent = es.filter(e => (e.hist[0] || {}).d >= lim).length;
   el.innerHTML = '<span class="k' + (F.stato === "tracked" ? ' on' : '') + '" data-s="tracked"><b>' + es.length + '</b>candidature</span>' +
-    ST.map(x => { const n = es.filter(e => e.st === x).length; return '<span class="k' + (n ? '' : ' z') + (F.stato === x ? ' on' : '') + '" data-s="' + esc(x) + '"><b>' + n + '</b>' + esc(x.replace("Candidatura inviata", "Inviate")) + '</span>'; }).join("") +
+    ST.map(x => { const n = es.filter(e => e.st === x).length; return '<span class="k' + (n ? '' : ' z') + (F.stato === x ? ' on' : '') + '" data-s="' + esc(x) + '" style="border-left:3px solid ' + STC[x] + '"><b' + (n ? ' style="color:' + STC[x] + '"' : '') + '>' + n + '</b>' + esc(x.replace("Candidatura inviata", "Inviate")) + '</span>'; }).join("") +
     '<span>' + recent + ' negli ultimi 7 giorni</span>';
 }
 document.getElementById("dash").onclick = e => { const k = e.target.closest(".k"); if (!k) return; F.stato = F.stato === k.dataset.s ? "" : k.dataset.s; drawDropdowns(); render(); };
@@ -2916,7 +2919,7 @@ function render(){
       '<div class="cell">' + (j.level ? '<span class="pill lvl">' + esc(j.level) + '</span>' : '') + '</div>' +
       '<div class="cell">' + (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="' + esc(j.ral_note || 'Retribuzione indicata nell\'annuncio') + '">' + esc(j.ral) + '</span>' : '') + '</div>' +
       '<div class="cell">' + (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') + '</div>' +
-      '<div><select class="stsel' + (e.st ? ' on' : '') + '"><option value="">Stato...</option>' + ST.map(x => '<option' + (x === e.st ? ' selected' : '') + '>' + esc(x) + '</option>').join("") + '</select></div>' +
+      '<div><select class="stsel' + (e.st ? ' on' : '') + '" style="' + stStyle(e.st) + '"><option value="">Stato...</option>' + ST.map(x => '<option style="color:' + STC[x] + '"' + (x === e.st ? ' selected' : '') + '>' + esc(x) + '</option>').join("") + '</select></div>' +
       '<button type="button" class="hide" title="' + (e.h ? 'Ripristina' : 'Nascondi') + '">' + (e.h ? '&#8617;' : '&#10005;') + '</button>' +
       '</div>' + trk(e, j) + places + '</div>';
   }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
