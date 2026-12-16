@@ -191,3 +191,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 
 - 16/12: candidature su una sola riga: tolto il campo Note e la seconda riga; nuova colonna "Candidatura" (data dell'ultimo stato, modificabile; storico nel tooltip). Per azzerare: Stato -> "Stato...". Visibile dopo il prossimo run.
 - 16/12: scrollbar nascoste (orizzontale e verticale); si scorre con rotella/trackpad/touch.
+- 16/12 sera: tolte 5 aziende ignorate; easyJet loc_col=2; link Accuracy /<id>; KLM bloccata (Akamai).

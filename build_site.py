@@ -221,11 +221,9 @@ COMPANIES = [
     {"name": "EssilorLuxottica Italia", "domain": "essilorluxottica.com", "country": "IT", "ats": "sfxml", "token": "career5.successfactors.eu", "sf_company": "LUXGRP", "sf_limit": 40_000_000, "sf_timeout": 120, "remote_required": False},
     {"name": "Henkel Italia", "country": "IT", "ats": "cornerstone", "token": "henkel.csod.com", "remote_required": False},
     {"name": "Moncler", "domain": "monclergroup.com", "country": "IT", "ats": "jibe", "token": "jobs.monclergroup.com", "remote_required": False},
-    {"name": "Herno", "country": "IT", "ats": "altro", "token": None},
     {"name": "Safilo", "domain": "safilogroup.com", "country": "IT", "ats": "safilo", "token": "www.safilogroup.com", "remote_required": False},
     {"name": "Stellantis (uffici Milano)", "domain": "stellantis.com", "country": "IT", "ats": "mcloud", "token": "careers.stellantis.com", "mc_company": "companies/16115603-6c1b-4c45-b544-238a4e6c51b3", "remote_required": False},
     {"name": "Iveco Group", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Hitachi Rail Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Saint-Gobain Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Eni", "domain": "eni.com", "country": "IT", "ats": "oracle", "token": "fa-evkm-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1004", "remote_required": False},
     {"name": "MSC", "domain": "msc.com", "country": "CH", "ats": "cornerstone", "token": "msc.csod.com", "cs_site": 4, "remote_required": False},
@@ -239,16 +237,13 @@ COMPANIES = [
     {"name": "Lilly Italia", "domain": "lilly.com", "country": "US", "ats": "phenom", "token": "careers.lilly.com", "refnum": "LILLUS", "ph_path": "us/en", "ph_lang": "en_us", "remote_required": False},
     {"name": "Gruppo CAP", "country": "IT", "ats": "altro", "token": None},
     {"name": "Fiamm Energy", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Sol Group", "country": "IT", "ats": "altro", "token": None},
     {"name": "LVMH Italia", "country": "IT", "ats": "lvmh", "token": "www.lvmh.com", "remote_required": False},
     {"name": "Bulgari (uffici Milano)", "domain": "bulgari.com", "country": "IT", "ats": "lumesse", "token": "bulgari.recruitmentplatform.com", "lm_api": "https://emea3.recruitmentplatform.com", "lm_user": "PCAFK026203F3VBQB798N7V11:guest:FO", "remote_required": False},
     {"name": "Star (Gruppo Agrolimen)", "domain": "thegbfoodseurope.com", "country": "IT", "ats": "gbfoods", "token": "www.thegbfoodseurope.com", "card_url": "https://www.thegbfoodseurope.com/it/career/", "remote_required": False},
     {"name": "Ferrarelle", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Eataly", "country": "IT", "ats": "altro", "token": None},
     {"name": "Verallia Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Amer Sports Italia", "domain": "amersports.com", "country": "IT", "ats": "talentadore", "token": "amersports.careers.talentadore.com", "ta_id": "mwRcjSn", "remote_required": False},
     {"name": "Golden Goose", "domain": "goldengoose.com", "country": "IT", "ats": "oracle", "token": "iaagmj.fa.ocs.oraclecloud.com", "site": "CX_1", "remote_required": False},
-    {"name": "Intersport Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Mandarin Oriental Milano", "country": "IT", "ats": "clinch", "token": "careers.mandarinoriental.com", "ts_params": "block_uid=ccad05094d5ed93412227001bdbd9cd4&block_index=0&page_row_uid=2dac75080d433ed10f13864992a47079&page_row_index=1&page_version_uid=77943a944e6eba8b4888c252680ba2a6", "remote_required": False},
     {"name": "Belmond Italia", "country": "IT", "ats": "jobs_json", "token": "careers.belmond.com", "json_url": "https://storage.googleapis.com/bapi-prd-careers-public/data/jobs.json", "remote_required": False},
     {"name": "Starhotels", "country": "IT", "ats": "altro", "token": None},
@@ -337,7 +332,7 @@ COMPANIES = [
     {"name": "Fyul", "domain": "fyul.com", "country": "IT", "ats": "teamtailor", "token": "careers.fyul.com", "remote_required": False},
     {"name": "Tecnica Group", "domain": "tecnicagroup.com", "country": "IT", "ats": "teamtailor", "token": "tecnicagroup.teamtailor.com", "remote_required": False},
     {"name": "Juventus FC", "domain": "juventus.com", "country": "IT", "ats": "teamtailor", "token": "careers.juventus.com", "remote_required": False},
-    {"name": "easyJet", "domain": "easyjet.com", "country": "UK", "ats": "taleo", "token": "easyjet.taleo.net", "section": "2", "portal": "101430233", "remote_required": False},
+    {"name": "easyJet", "domain": "easyjet.com", "country": "UK", "ats": "taleo", "token": "easyjet.taleo.net", "section": "2", "portal": "101430233", "loc_col": 2, "remote_required": False},
     {"name": "Qatar Airways", "domain": "qatarairways.com", "country": "QA", "ats": "avature", "token": "careers.qatarairways.com", "av_path": "/global", "av_offset": "folderOffset", "av_page": 6, "av_loc_text": True, "no_geo_filter": True, "remote_required": False},
     {"name": "Disney", "domain": "disney.com", "country": "US", "ats": "phenom", "token": "join.disneycareers.com", "refnum": "TWNTWDUS", "remote_required": False},
     {"name": "Netflix", "domain": "netflix.com", "country": "US", "ats": "eightfold", "token": "explore.jobs.netflix.net", "ef_domain": "netflix.com", "ef_api": "apply", "remote_required": False},
@@ -1146,7 +1141,7 @@ def fetch_clinch(company):
 def fetch_bcdirect(company):
     """Accuracy (Best Consultant, bc.direct): API pubblica `https://<bc_api>/api/jobOffers/public/paginated/<bc_firm>?page=N&limit=50`
     (JSON: docs[] con title, htmlBody, _created, offices[{display, countryId}]). Il link dell'annuncio e' la pagina carriere con
-    `?jobOffer=<id>` (formato non verificato: la pagina e' una app JavaScript)."""
+    `/<id>` (formato confermato dall'utente il 16/12)."""
     api, firm, front = company["bc_api"], company["bc_firm"], company["token"]
     out, page_no = [], 1
     while page_no <= 20:
@@ -1158,7 +1153,7 @@ def fetch_bcdirect(company):
             offices = d.get("offices") or []
             loc = " | ".join(dict.fromkeys(
                 ", ".join(x for x in (str(o.get("display") or ""), str(o.get("countryId") or "")) if x) for o in offices if isinstance(o, dict)))
-            out.append(norm(company, title, loc, f"https://{front}/recruitment/career/{firm}?jobOffer={d.get('_id')}",
+            out.append(norm(company, title, loc, f"https://{front}/recruitment/career/{firm}/{d.get('_id')}",
                             str(d.get("_created") or "")[:10], False, req_id=str(d.get("_id")), text=strip_html(str(d.get("htmlBody") or ""))))
         if not data.get("hasNextPage"):
             break
@@ -1386,10 +1381,11 @@ def fetch_taleo(company):
                     continue
                 seen.add(jid)
                 cols = r.get("column") or []
+                lc = company.get("loc_col", 1)  # indice della colonna sede (easyJet: 2, c'e' anche il reparto)
                 title = html.unescape(str(cols[0] if cols else "")).strip()
-                loc = re.sub(r'^\[|\]$|"', "", str(cols[1] if len(cols) > 1 else "")).strip()
+                loc = re.sub(r'^\[|\]$|"', "", str(cols[lc] if len(cols) > lc else "")).strip()
                 date = ""
-                for c in cols[2:]:
+                for c in cols[lc + 1:]:
                     try:
                         date = datetime.datetime.strptime(str(c).strip(), company.get("date_fmt", "%b %d, %Y")).date().isoformat()
                         break

@@ -9,6 +9,14 @@ Stati: **FUNZIONA** = attivo nel sito; **PRONTO** = l'ATS ha già un collegament
 Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SENZA INDIRIZZO 3; secondo elenco (95 righe, 10/12): vedi la sezione dedicata. Classici con feed vuoto: Reckitt, Alstom, ATM Milano; EssilorLuxottica in timeout.
 
 ## SITUAZIONE AGGIORNATA (16/12, run delle 02:54 UTC) - da tenere aggiornata a ogni verifica o run
+
+**Aggiornamento 16/12 (sera):**
+- Tolte dall'elenco su richiesta: Eataly, Intersport, Herno, Hitachi Rail, Sol Group. Restano Iveco (solo LinkedIn, non leggibile da me), Casavo e Open Fiber (nessuna posizione aperta).
+- easyJet (Taleo): la richiesta funziona senza cookie; sistemata la colonna sede (`loc_col: 2`). Da confermare nel prossimo run (nei test locali 1 BI: Lead Data Engineer).
+- Accuracy: formato link confermato `/recruitment/career/<firm>/<id>` (aggiornato).
+- KLM (careers.klm.com/api/v1/jobs): senza cookie la connessione viene chiusa/scade (protezione Akamai), non la aggiro. Air France-KLM resta senza feed.
+- Heidelberg, Verallia, Ferrarelle, RCS, Coesia: indirizzi ricevuti ma l'ambiente non ha potuto abilitare i loro host (aggiunta rifiutata dal servizio); da riprovare.
+- A2A: restano le 3 business unit note, va bene cosi'.
 Legenda: l'elenco completo delle aziende e' `COMPANIES` in `build_site.py` (260). "0 BI" = il feed funziona ma nessun titolo passa il filtro (non e' un errore).
 La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, vale questa.
 
