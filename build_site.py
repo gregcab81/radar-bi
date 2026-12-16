@@ -421,6 +421,14 @@ ISO_COUNTRIES = EUROPE | set(
     "SA SC SD SG SL SN SO SR SV SY TH TJ TM TN TR TT TW TZ UG US UY UZ VE VN ZA ZM ZW".split())
 
 
+IT_COUNTRY = {"UK": "Regno Unito", "DE": "Germania", "FR": "Francia", "IT": "Italia", "ES": "Spagna", "PT": "Portogallo", "NL": "Paesi Bassi",
+              "BE": "Belgio", "AT": "Austria", "CH": "Svizzera", "PL": "Polonia", "CZ": "Repubblica Ceca", "HU": "Ungheria", "RO": "Romania",
+              "SE": "Svezia", "NO": "Norvegia", "DK": "Danimarca", "FI": "Finlandia", "IE": "Irlanda", "GR": "Grecia", "TR": "Turchia",
+              "US": "Stati Uniti", "CA": "Canada", "MX": "Messico", "BR": "Brasile", "AR": "Argentina", "CN": "Cina", "JP": "Giappone",
+              "KR": "Corea del Sud", "IN": "India", "MY": "Malesia", "SG": "Singapore", "TH": "Thailandia", "AU": "Australia", "ZA": "Sudafrica",
+              "EG": "Egitto", "AE": "Emirati Arabi Uniti", "SA": "Arabia Saudita", "RU": "Russia", "UA": "Ucraina"}
+
+
 def guess_country(location, fallback="", iso=False):
     """Paese dalla localita'. iso=True: accetta anche il codice a due lettere finale (", US", ", GB")."""
     if re.search(r"\b(?:prague|praha)\b", location or "", re.IGNORECASE):   # sedi di Praga con codice paese errato (es. "Prague, GB")
@@ -435,6 +443,9 @@ def guess_country(location, fallback="", iso=False):
                 return "UK" if code == "GB" else code
     for code, pat in COUNTRY_HINTS:
         if re.search(pat, location or "", re.IGNORECASE):
+            return code
+    for code, name in IT_COUNTRY.items():   # nomi italiani dei paesi (es. "Milton Keynes, Regno Unito")
+        if re.search(rf"\b{re.escape(name)}\b", location or "", re.IGNORECASE):
             return code
     return fallback
 
@@ -1402,6 +1413,16 @@ def fetch_teamtailor(company):
     return out
 
 
+def taleo_loc_it(raw):
+    """'United Kingdom-England-Milton Keynes' -> 'Milton Keynes, Regno Unito' (Paese-Regione-Citta' -> Citta', Paese in italiano)."""
+    parts = [p.strip() for p in raw.split("-") if p.strip()]
+    if len(parts) < 2:
+        return raw
+    country, city = parts[0], parts[-1]
+    code = guess_country(country)
+    return f"{city}, {IT_COUNTRY.get(code, re.sub(r'\s*\(.*?\)', '', country))}"
+
+
 def fetch_taleo(company):
     """Taleo (careersection): ricerca REST `/careersection/rest/jobboard/searchjobs` (POST), dettaglio `jobdetail.ftl?job=<id>`.
     Parametri: token = host, `section` (es. 2), `portal` (numero, si trova nella pagina `jobsearch.ftl`)."""
@@ -1461,7 +1482,7 @@ def fetch_taleo(company):
                         # la sede sta nei dati della pagina (campi separati da "!|!", ripetuti due volte): "Paese-Regione-Citta'" (almeno 2 trattini: cosi' non prende il nome della societa')
                         lm = re.search(r"!\|!([A-Z][^!|<>\n%]{1,60}-[^!|<>\n%]{1,60}-[^!|<>\n%]{1,60}(?:-[^!|<>\n%]{1,40})?)!\|!\1!\|!", raw_page)
                         if lm:
-                            loc = html.unescape(lm.group(1))
+                            loc = taleo_loc_it(html.unescape(lm.group(1)))
                 except Exception as exc:
                     DETAIL_ERRORS.append(f"{company['name']}: {exc}")
                     text = ""
