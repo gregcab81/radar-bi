@@ -273,7 +273,7 @@ COMPANIES = [
     {"name": "Aeroitalia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Open Fiber", "country": "IT", "ats": "altro", "token": None},
     {"name": "jethr", "country": "IT", "ats": "sitemap_jobs", "token": "www.jethr.com", "sitemap": "", "index_html": ["https://www.jethr.com/join"], "job_re": r"/join/(?P<title>(?P<id>[^/?#]+))$", "remote_required": False},
-    {"name": "accuracy", "country": "IT", "ats": "altro", "token": None},
+    {"name": "accuracy", "country": "IT", "ats": "bcdirect", "token": "app-accuracy.bc.direct", "bc_api": "api-accuracy.bc.direct", "bc_firm": "5ee62d016b800f0fc8e70d1c", "remote_required": False},
     {"name": "Auxiell", "country": "IT", "ats": "altro", "token": None},
     {"name": "caffeina", "country": "IT", "ats": "sitemap_jobs", "token": "caffeina.com", "sitemap": "", "index_html": ["https://caffeina.com/jobs"], "job_re": r"/jobs/(?P<title>(?P<id>[^/?#]+))$", "remote_required": False},
     {"name": "Vinted", "domain": "vinted.com", "country": "LT", "ats": "gh_careers", "token": "careers.vinted.com", "remote_required": False},
@@ -1143,6 +1143,29 @@ def fetch_clinch(company):
         text = strip_html(str((node or {}).get("description") or "")) if node else strip_html(page)
         out.append(norm(company, title, loc, link, date, False, req_id=link.rsplit("/", 1)[1], text=text))
     print(f"[clinch] {company['name']}: {len(seen)} annunci visti, {len(out)} con titolo BI", file=sys.stderr)
+    return out
+
+
+def fetch_bcdirect(company):
+    """Accuracy (Best Consultant, bc.direct): API pubblica `https://<bc_api>/api/jobOffers/public/paginated/<bc_firm>?page=N&limit=50`
+    (JSON: docs[] con title, htmlBody, _created, offices[{display, countryId}]). Il link dell'annuncio e' la pagina carriere con
+    `?jobOffer=<id>` (formato non verificato: la pagina e' una app JavaScript)."""
+    api, firm, front = company["bc_api"], company["bc_firm"], company["token"]
+    out, page_no = [], 1
+    while page_no <= 20:
+        data = get_json(f"https://{api}/api/jobOffers/public/paginated/{firm}?page={page_no}&limit=50", ua="bi-job-board/1.0")
+        for d in data.get("docs") or []:
+            title = html.unescape(str(d.get("title") or "")).strip()
+            if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+                continue
+            offices = d.get("offices") or []
+            loc = " | ".join(dict.fromkeys(
+                ", ".join(x for x in (str(o.get("display") or ""), str(o.get("countryId") or "")) if x) for o in offices if isinstance(o, dict)))
+            out.append(norm(company, title, loc, f"https://{front}/recruitment/career/{firm}?jobOffer={d.get('_id')}",
+                            str(d.get("_created") or "")[:10], False, req_id=str(d.get("_id")), text=strip_html(str(d.get("htmlBody") or ""))))
+        if not data.get("hasNextPage"):
+            break
+        page_no += 1
     return out
 
 
@@ -2300,6 +2323,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "bcdirect":
+            return fetch_bcdirect(company)
 
         if company["ats"] == "clinch":
             return fetch_clinch(company)
