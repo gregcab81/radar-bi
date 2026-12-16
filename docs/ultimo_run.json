@@ -1,21 +1,23 @@
 {
- "eseguito_utc": "2026-12-16 11:43",
- "annunci_totali": 329,
+ "eseguito_utc": "2026-12-16 11:45",
+ "annunci_totali": 330,
  "annunci_con_power_bi": 91,
- "annunci_con_ral": 57,
+ "annunci_con_ral": 58,
  "cambi_bce": {
   "data": "2026-12-15",
   "valute": 29
  },
- "annunci_senza_paese": 54,
+ "annunci_senza_paese": 55,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
+  "Remote": 7,
   "n.d.": 168,
   "Hybrid": 108,
-  "Onsite": 47,
-  "Remote": 6
+  "Onsite": 47
  },
- "modalita_fonte": {},
+ "modalita_fonte": {
+  "testo": 1
+ },
  "ibridi_con_giorni": 7,
  "per_azienda": {
   "LEGO": {
@@ -972,7 +974,7 @@
   },
   "jethr": {
    "grezzi": 1,
-   "dopo_filtro": 0,
+   "dopo_filtro": 1,
    "fuori_europa": 0
   },
   "caffeina": {
@@ -1395,15 +1397,7 @@
    "riusato": true
   }
  },
- "scartati": {
-  "jethr": {
-   "titoli_bi_scartati": [
-    "Data Scientist - GTM Analytics"
-   ],
-   "altri_titoli_esempi": [],
-   "altri_totale": 0
-  }
- },
+ "scartati": {},
  "avvisi": [
   "Modalita' prova: scaricate solo Amadori, Sapio Group, caffeina, jethr; le altre aziende riusano i dati del run precedente",
   "caffeina: sitemap con 50 indirizzi, 11 sono annunci, nessuno con titolo BI"
