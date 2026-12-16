@@ -250,7 +250,7 @@ COMPANIES = [
     {"name": "Amer Sports Italia", "domain": "amersports.com", "country": "IT", "ats": "talentadore", "token": "amersports.careers.talentadore.com", "ta_id": "mwRcjSn", "remote_required": False},
     {"name": "Golden Goose", "domain": "goldengoose.com", "country": "IT", "ats": "oracle", "token": "iaagmj.fa.ocs.oraclecloud.com", "site": "CX_1", "remote_required": False},
     {"name": "Intersport Italia", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Mandarin Oriental Milano", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Mandarin Oriental Milano", "country": "IT", "ats": "clinch", "token": "careers.mandarinoriental.com", "ts_params": "block_uid=ccad05094d5ed93412227001bdbd9cd4&block_index=0&page_row_uid=2dac75080d433ed10f13864992a47079&page_row_index=1&page_version_uid=77943a944e6eba8b4888c252680ba2a6", "remote_required": False},
     {"name": "Belmond Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Starhotels", "country": "IT", "ats": "altro", "token": None},
     {"name": "Neos", "domain": "neosair.com", "country": "IT", "ats": "sitemap_jobs", "token": "neosair.intervieweb.it", "sitemap": "", "index_html": ["https://neosair.intervieweb.it/neosair/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/(?:it|en)/$", "remote_required": False},
@@ -1101,6 +1101,48 @@ def fetch_avature(company):
         node = _jsonld_job(page) if page else None
         text = strip_html(str((node or {}).get("description") or "")) if node else strip_html(page)
         out.append(norm(company, title, loc, link, date, False, req_id=jid, text=text))
+    return out
+
+
+def fetch_clinch(company):
+    """Siti Clinch (Mandarin Oriental): la ricerca `https://<host>/jobs/search?block_uid=...&page=N&query=...` con intestazione
+    `Accept: text/vnd.turbo-stream.html` restituisce l'elenco in HTML; gli identificativi `block_uid`, `page_row_uid`... sono quelli
+    pubblici della pagina (`ts_params` in COMPANIES, senza cookie). Link `/jobs/<titolo>-<sede>`; si apre la pagina (JSON-LD) solo
+    per i titoli BI."""
+    host = company["token"]
+    seen, cands = set(), []
+    for query in company.get("queries", ("business intelligence", "power bi", "data", "analytics", "reporting")):
+        for page_no in range(1, company.get("max_pages", 6) + 1):
+            url = (f"https://{host}/jobs/search?{company['ts_params']}&page={page_no}&location_uids=&sort=&query="
+                   + urllib.parse.quote_plus(query))
+            req = urllib.request.Request(url, headers={"User-Agent": "bi-job-board/1.0", "Accept": "text/vnd.turbo-stream.html"})
+            with open_with_retry(req) as resp:
+                page = resp.read(3_000_000).decode("utf-8", errors="replace")
+            links = [html.unescape(x) for x in dict.fromkeys(re.findall(rf'href="(https://{re.escape(host)}/jobs/[^"/?#]+)"', page))]
+            new = [x for x in links if x not in seen]
+            seen.update(new)
+            for link in new:
+                slug = link.rsplit("/", 1)[1].replace("-", " ")
+                if TITLE_RE.search(slug) and not EXCLUDE_RE.search(slug):
+                    cands.append(link)
+            if not new:
+                break
+            time.sleep(0.5)
+    out = []
+    for link in dict.fromkeys(cands):
+        try:
+            page = get_text(link, ua="bi-job-board/1.0", limit=600_000)
+        except Exception as exc:
+            DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            continue
+        time.sleep(SF_PAGE_PAUSE)
+        node = _jsonld_job(page)
+        title = html.unescape(strip_html(str((node or {}).get("title") or ""))) or link.rsplit("/", 1)[1].replace("-", " ")
+        loc = _jsonld_place(node) if node else ""
+        date = str((node or {}).get("datePosted") or "")[:10]
+        text = strip_html(str((node or {}).get("description") or "")) if node else strip_html(page)
+        out.append(norm(company, title, loc, link, date, False, req_id=link.rsplit("/", 1)[1], text=text))
+    print(f"[clinch] {company['name']}: {len(seen)} annunci visti, {len(out)} con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2258,6 +2300,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "clinch":
+            return fetch_clinch(company)
 
         if company["ats"] == "arca24":
             return fetch_arca24(company)

@@ -18,7 +18,8 @@ La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, v
 - **Ignorate per ora:** Eataly (chiude la connessione), Intersport (reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol.
 - **Indirizzi ricevuti il 16/12:**
   - Funzionano, provati in un run il 16/12 (connettore nuovo `arca24` per Amadori e Sapio, `sitemap_jobs` per Caffeina e Jet HR): Amadori (33 annunci in elenco, 0 BI), Gruppo Sapio (12, 0 BI), Caffeina (11, 0 BI), Jet HR (1 BI tenuto: "Data Scientist - GTM Analytics", RAL €45–65k, sede non indicata).
-  - Pagina JavaScript, serve la chiamata Fetch/XHR dell'elenco: Mandarin Oriental (`careers.mandarinoriental.com/jobs/search`), Belmond (`careers.belmond.com/jobs`, "Loading jobs..."), Starhotels (nessun elenco nella pagina), Accuracy (`app-accuracy.bc.direct`, app JS).
+  - Mandarin Oriental: connettore nuovo `clinch` (ricerca `/jobs/search?block_uid=...&query=...` con `Accept: text/vnd.turbo-stream.html`, senza cookie). Prova locale 16/12: 85 annunci visti con le parole BI/data/analytics/reporting, 0 con titolo BI. Da confermare in un run.
+  - Pagina JavaScript, serve la chiamata Fetch/XHR dell'elenco: Belmond (`careers.belmond.com/jobs`, "Loading jobs..."), Starhotels (nessun elenco nella pagina), Accuracy (`app-accuracy.bc.direct`, app JS).
   - Bluserena: Zoho Recruit (`bluserena.zohorecruit.eu/jobs/Careers`), pagina da 2 MB con i dati incorporati: da implementare un connettore.
   - Aeroitalia: 403 con verifica Cloudflare, blocco anti-bot non aggirato.
   - Ancora senza indirizzo: Auxiell, Conad/Coop Lombardia.
