@@ -8,7 +8,7 @@ Stati: **FUNZIONA** = attivo nel sito; **PRONTO** = l'ATS ha già un collegament
 
 Conteggio (primo elenco): FUNZIONA 26, DA VERIFICARE 20 circa, NON GESTITO 9, SENZA INDIRIZZO 3; secondo elenco (95 righe, 10/12): vedi la sezione dedicata. Classici con feed vuoto: Reckitt, Alstom, ATM Milano; EssilorLuxottica in timeout.
 
-## SITUAZIONE AGGIORNATA (15/12 sera) - da tenere aggiornata a ogni verifica o run
+## SITUAZIONE AGGIORNATA (16/12, run delle 02:54 UTC) - da tenere aggiornata a ogni verifica o run
 Legenda: l'elenco completo delle aziende e' `COMPANIES` in `build_site.py` (260). "0 BI" = il feed funziona ma nessun titolo passa il filtro (non e' un errore).
 La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, vale questa.
 
@@ -18,27 +18,21 @@ La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, v
 - **Ignorate per ora:** Eataly (chiude la connessione), Intersport (reCAPTCHA), Herno, Iveco, Hitachi Rail, Casavo, Open Fiber, Sol.
 - **Senza indirizzo carriere (hotel/ristorazione/startup):** Mandarin Oriental, Belmond, Starhotels, Bluserena, Aeroitalia, jethr, accuracy, Auxiell, caffeina, Conad/Coop, Sapio, Amadori.
 
-### B. Configurate ma da risolvere / da verificare nel prossimo run
-| Azienda | Situazione (16/12) | Cosa serve |
+### B. Configurate ma da risolvere
+Run del 16/12 02:54 UTC: 260 aziende, 226 con feed, 34 senza feed; 79 con annunci tenuti, 116 con feed ok ma 0 annunci BI, 31 in errore (30 Workday 429 + A2A 403).
+| Azienda | Situazione | Cosa serve |
 |---|---|---|
-| Hilti | `careers.hilti.group` risponde 403 con pagina di verifica Cloudflare ("Just a moment"); il vecchio Avature chiede login | niente: e' un blocco anti-bot, non lo aggiro (serve un'API pubblica o un altro indirizzo) |
-| Autostrade per l'Italia | sito SuccessFactors solo JavaScript (`career55.sapsf.eu/career?company=autostrade`), feed XML vuoto, nessuna sitemap | una chiamata Fetch/XHR dell'elenco annunci (oppure forse non ha annunci aperti) |
-| SAME Deutz-Fahr | `apply.workable.com/sdfgroup/` e' l'account giusto; la mia prova dell'API ha dato 429 (limite per IP). Il connettore c'era gia': 0 grezzi = nessun titolo BI o lettura da ripetere | verifica al prossimo run |
-| A2A | 403 (WAF) | niente da fare senza aggirare il blocco |
-| Mercedes-Benz Italia, easyJet | Taleo: HTTP 400 | richiesta reale copiata dal browser (header e body, senza cookie) |
-| EssilorLuxottica Italia | feed XML da 28 MB: limite 40 MB e timeout 120 s (corretto nel codice) | verifica al prossimo run |
-| Moncler, Swissport Italia | 404 transitorio del 15/12; oggi API ok (237 e 387 annunci) | solo un run completo |
-| Mondadori | Oracle risponde 200: 0 grezzi, causa non capita | verifica al prossimo run |
-| Coesia | link agli annunci 404 | un annuncio reale preso dal sito coesia.com |
-| Siemens | sede "Multiple Locations" corretta nel codice | verifica al prossimo run |
+| Hilti | `careers.hilti.group` risponde 403 (verifica Cloudflare): blocco anti-bot | niente, non lo aggiro (serve un'API pubblica o un altro indirizzo) |
+| Autostrade per l'Italia | sito SuccessFactors solo JavaScript, feed XML vuoto, nessuna sitemap | chiamata Fetch/XHR dell'elenco (o forse non ha annunci) |
+| A2A | 403 (WAF) | niente senza aggirare il blocco |
+| Mercedes-Benz Italia, Qatar Airways, easyJet | Taleo: HTTP 400 / 0 grezzi | richiesta reale copiata dal browser (header e body, senza cookie) |
+| Mondadori | Oracle risponde 200 ma 0 grezzi, causa non capita | indagare |
+| Coesia | link agli annunci 404 (segmento `FO/<codice>` sbagliato) | un annuncio reale da coesia.com |
 | Bulgari | link 200 ma pagina JavaScript | solo un'occhiata a mano |
-| Neos | sitemap letta (15 annunci), 0 titoli BI | niente |
+| SAME Deutz-Fahr | account Workable `sdfgroup` giusto; 1 annuncio letto, 0 BI | niente |
+| Neos | sitemap letta, 0 titoli BI | niente |
 
-**Riconfigurate il 16/12 con gli indirizzi dell'utente (da confermare nel prossimo run completo):**
-- Italgas (`carriere.italgas.it`), Humanitas (`jobs.humanitas.it`), Esselunga (`esselungajob.it`), Reckitt (`careers.reckitt.com`), ATM Milano (`carriere.atm.it`), Wizz Air (`careers.wizzair.com`): erano in `sfxml` (feed vuoto), ora `successfactors` (sitemap + pagine). Prova locale: Humanitas 1 titolo BI (Digital Analytics & Automation Specialist, Rozzano), Reckitt 12 (quasi tutti Hyderabad, fuori Europa), Italgas/ATM/Wizz/Esselunga 0 BI.
-- Alstom (`jobsearch.alstom.com`): nuovo connettore `sf_rss`, perche' il suo `sitemap.xml` e' un feed RSS (1763 annunci con testo e sede); 12 titoli BI, tra cui "Reporting & Budget Controller Manager" a Valmadrera (IT).
-- Bauli: ora legge l'elenco di `www.bauligroup.com/job-opportunities` (link `inrecruiting.intervieweb.it/bauli/jobs/...`); 16 annunci, 0 BI.
-- Club Med: ora `sitemap_jobs` sulle ricerche di `www.clubmedjobs.com` (Radancy, parole business intelligence/data/analytics/reporting, 12 pagine); nessun BI vero (un falso positivo "BI-LINGUAL", corretto in `TITLE_RE` con `\bBI\b(?!-)`).
+**Risolte il 15-16/12 (confermate dal run del 16/12):** Italgas (27 letti), Humanitas (153 letti, 1 BI), Esselunga (46), Reckitt (469 letti, 1 dopo filtro), ATM (35), Wizz Air (60) ora via sitemap; Alstom con il nuovo `sf_rss` (12 grezzi, 6 dopo filtro); EssilorLuxottica (4021 letti, 5 dopo filtro: timeout risolto); Moncler (38) e Swissport (13) tornati ok; Club Med (letto, 0 BI); Bauli (letto, 0 BI); Siemens (5 dopo filtro); Eni, Siad, Star, Ferrero (5), Vinted (5) funzionano. RAL: corrette zł/PLN e intervalli "9–22k" (si vedono dal prossimo run).
 
 ### C. Workday in 429 (limite per IP, run del 15/12)
 LEGO, Mars, Microsoft, Philips, Candy Hoover, Pfizer, Novartis, Bayer, J&J, Fastweb+Vodafone, Bracco, Sandoz, Iliad, Sky, HP, Medtronic, MSD, Richemont, Swarovski, Thales, Prysmian, Gilead, Leonardo, Nike, Biogen, Viatris, Davines (+ Becton Dickinson in parte). Connettore ok: si ricontrolla col run delle 06:00 UTC del 16/12. Non lanciare run ravvicinati.
