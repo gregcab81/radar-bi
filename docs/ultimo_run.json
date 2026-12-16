@@ -1,19 +1,19 @@
 {
- "eseguito_utc": "2026-12-16 11:45",
- "annunci_totali": 330,
- "annunci_con_power_bi": 91,
- "annunci_con_ral": 58,
+ "eseguito_utc": "2026-12-16 14:42",
+ "annunci_totali": 345,
+ "annunci_con_power_bi": 95,
+ "annunci_con_ral": 59,
  "cambi_bce": {
   "data": "2026-12-15",
   "valute": 29
  },
- "annunci_senza_paese": 55,
+ "annunci_senza_paese": 64,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
-  "Remote": 7,
-  "n.d.": 168,
-  "Hybrid": 108,
-  "Onsite": 47
+  "n.d.": 182,
+  "Hybrid": 109,
+  "Onsite": 47,
+  "Remote": 7
  },
  "modalita_fonte": {
   "testo": 1
@@ -143,8 +143,7 @@
   "A2A": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0,
-   "riusato": true
+   "fuori_europa": 0
   },
   "Mondadori": {
    "grezzi": 0,
@@ -771,10 +770,9 @@
    "riusato": true
   },
   "Mercedes-Benz Italia": {
-   "grezzi": 0,
-   "dopo_filtro": 0,
-   "fuori_europa": 0,
-   "riusato": true
+   "grezzi": 9,
+   "dopo_filtro": 8,
+   "fuori_europa": 0
   },
   "Reckitt Italia": {
    "grezzi": 469,
@@ -872,6 +870,11 @@
    "fuori_europa": 14,
    "riusato": true
   },
+  "LVMH Italia": {
+   "grezzi": 16,
+   "dopo_filtro": 7,
+   "fuori_europa": 9
+  },
   "Bulgari (uffici Milano)": {
    "grezzi": 99,
    "dopo_filtro": 1,
@@ -896,6 +899,16 @@
    "fuori_europa": 0,
    "riusato": true
   },
+  "Mandarin Oriental Milano": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
+  "Belmond Italia": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
   "Neos": {
    "grezzi": 0,
    "dopo_filtro": 0,
@@ -903,10 +916,9 @@
    "riusato": true
   },
   "Lufthansa Group Italia": {
-   "grezzi": 203,
+   "grezzi": 211,
    "dopo_filtro": 7,
-   "fuori_europa": 0,
-   "riusato": true
+   "fuori_europa": 0
   },
   "Emirates Italia": {
    "grezzi": 86,
@@ -929,7 +941,8 @@
   "Sapio Group": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Bending Spoons": {
    "grezzi": 88,
@@ -958,7 +971,8 @@
   "Amadori": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Dainese": {
    "grezzi": 7,
@@ -972,15 +986,27 @@
    "fuori_europa": 0,
    "riusato": true
   },
+  "Bluserena Hotels & Resorts": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
+   "fuori_europa": 0
+  },
   "jethr": {
    "grezzi": 1,
    "dopo_filtro": 1,
+   "fuori_europa": 0,
+   "riusato": true
+  },
+  "accuracy": {
+   "grezzi": 0,
+   "dopo_filtro": 0,
    "fuori_europa": 0
   },
   "caffeina": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Vinted": {
    "grezzi": 106,
@@ -1399,8 +1425,7 @@
  },
  "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo Amadori, Sapio Group, caffeina, jethr; le altre aziende riusano i dati del run precedente",
-  "caffeina: sitemap con 50 indirizzi, 11 sono annunci, nessuno con titolo BI"
+  "Modalita' prova: scaricate solo A2A, Mercedes-Benz Italia, LVMH Italia, Mandarin Oriental Milano, Belmond Italia, Lufthansa Group Italia, Bluserena Hotels & Resorts, accuracy; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
  "errori_dettaglio": [],
