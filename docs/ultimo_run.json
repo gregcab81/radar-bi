@@ -1,7 +1,7 @@
 {
- "eseguito_utc": "2026-12-16 15:17",
- "annunci_totali": 345,
- "annunci_con_power_bi": 95,
+ "eseguito_utc": "2026-12-16 15:59",
+ "annunci_totali": 346,
+ "annunci_con_power_bi": 96,
  "annunci_con_ral": 59,
  "cambi_bce": {
   "data": "2026-12-16",
@@ -10,7 +10,7 @@
  "annunci_senza_paese": 63,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
-  "n.d.": 182,
+  "n.d.": 183,
   "Hybrid": 109,
   "Onsite": 47,
   "Remote": 7
@@ -69,8 +69,7 @@
   "Lactalis Italia": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0,
-   "riusato": true
+   "fuori_europa": 0
   },
   "Zegna Group": {
    "grezzi": 0,
@@ -876,6 +875,11 @@
    "fuori_europa": 9,
    "riusato": true
   },
+  "Coesia": {
+   "grezzi": 107,
+   "dopo_filtro": 2,
+   "fuori_europa": 0
+  },
   "Bulgari (uffici Milano)": {
    "grezzi": 99,
    "dopo_filtro": 1,
@@ -999,7 +1003,8 @@
   "accuracy": {
    "grezzi": 0,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "caffeina": {
    "grezzi": 0,
@@ -1012,6 +1017,11 @@
    "dopo_filtro": 5,
    "fuori_europa": 0,
    "riusato": true
+  },
+  "Air France-KLM Italia": {
+   "grezzi": 1,
+   "dopo_filtro": 1,
+   "fuori_europa": 0
   },
   "Lindt & Sprüngli": {
    "grezzi": 0,
@@ -1382,7 +1392,8 @@
   "easyJet": {
    "grezzi": 1,
    "dopo_filtro": 1,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Qatar Airways": {
    "grezzi": 0,
@@ -1423,7 +1434,7 @@
  },
  "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo easyJet, accuracy; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo Coesia, Lactalis Italia, Air France-KLM Italia; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
  "errori_dettaglio": [],
