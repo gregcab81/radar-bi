@@ -23,7 +23,7 @@ La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, v
   - Starhotels: la chiamata dell'elenco non si trova; resta senza feed.
   - Accuracy: connettore nuovo `bcdirect` (API pubblica `api-accuracy.bc.direct`, 46 annunci, 0 con titolo BI: studio di consulenza, i titoli tipo Analyst/Associate non passano il filtro). Il link dell'annuncio (`...?jobOffer=<id>`) non e' verificato perche' il sito e' una app JavaScript. Da confermare in un run.
   - Bluserena: connettore nuovo `zoho` (la pagina `bluserena.zohorecruit.eu/jobs/Careers` ha l'elenco completo in JSON incorporato). Prova locale: 69 annunci, 0 con titolo BI. Da confermare in un run.
-  - Aeroitalia: 403 con verifica Cloudflare, blocco anti-bot non aggirato.
+  - Aeroitalia: eliminata dalla lista su richiesta dell'utente (16/12): 403 con verifica Cloudflare, blocco anti-bot non aggirato.
   - Eliminate dalla lista su richiesta dell'utente (16/12): Auxiell, Conad/Coop Lombardia.
 
 ### B. Configurate ma da risolvere

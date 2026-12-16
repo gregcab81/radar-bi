@@ -184,3 +184,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - 16/12: connettore `bcdirect` (Accuracy): GET `https://<bc_api>/api/jobOffers/public/paginated/<bc_firm>?page=N&limit=50`, sede da `offices[].display/countryId`; link annuncio non verificato.
 - 16/12: connettore `zoho` (Bluserena: JSON `Posting_Title`... in un campo nascosto della pagina `/jobs/Careers`, link `/jobs/Careers/<id>`). Auxiell e Conad/Coop Lombardia eliminate da `COMPANIES` su richiesta esplicita dell'utente.
 - 16/12: connettore `jobs_json` (Belmond: lista JSON pubblica con title/url/created_at/location, senza testo).
+- 16/12: Aeroitalia eliminata da `COMPANIES` su richiesta esplicita dell'utente (blocco Cloudflare).

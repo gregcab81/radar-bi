@@ -269,7 +269,6 @@ COMPANIES = [
     {"name": "Dainese", "domain": "dainese.com", "country": "IT", "ats": "cardlist", "token": "www.dainese.com", "card_url": "https://www.dainese.com/ch/it/careers/", "remote_required": False},
     {"name": "BasicNet (Kappa)", "domain": "basicnet.com", "country": "IT", "ats": "strapi_basic", "token": "careers.basic.net", "sb_api": "https://hr-recruitment-strapi.azurewebsites.net", "remote_required": False},
     {"name": "Bluserena Hotels & Resorts", "country": "IT", "ats": "zoho", "token": "bluserena.zohorecruit.eu", "remote_required": False},
-    {"name": "Aeroitalia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Open Fiber", "country": "IT", "ats": "altro", "token": None},
     {"name": "jethr", "country": "IT", "ats": "sitemap_jobs", "token": "www.jethr.com", "sitemap": "", "index_html": ["https://www.jethr.com/join"], "job_re": r"/join/(?P<title>(?P<id>[^/?#]+))$", "remote_required": False},
     {"name": "accuracy", "country": "IT", "ats": "bcdirect", "token": "app-accuracy.bc.direct", "bc_api": "api-accuracy.bc.direct", "bc_firm": "5ee62d016b800f0fc8e70d1c", "remote_required": False},
