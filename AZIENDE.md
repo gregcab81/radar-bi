@@ -25,12 +25,14 @@ Run del 16/12 02:54 UTC: 260 aziende, 226 con feed, 34 senza feed; 79 con annunc
 | Hilti | `careers.hilti.group` risponde 403 (verifica Cloudflare): blocco anti-bot | niente, non lo aggiro (serve un'API pubblica o un altro indirizzo) |
 | Autostrade per l'Italia | sito SuccessFactors solo JavaScript, feed XML vuoto, nessuna sitemap | chiamata Fetch/XHR dell'elenco (o forse non ha annunci) |
 | A2A | 403 (WAF) | niente senza aggirare il blocco |
-| Mercedes-Benz Italia, Qatar Airways, easyJet | Taleo: HTTP 400 / 0 grezzi | richiesta reale copiata dal browser (header e body, senza cookie) |
-| Mondadori | Oracle risponde 200 ma 0 grezzi, causa non capita | indagare |
+| Mercedes-Benz Italia | Taleo: mancava il numero `portal` (101430233, preso dalla pagina): ora la ricerca risponde (195 annunci globali, diversi titoli BI). Limite: la sede non e' nei dati della lista, quindi gli annunci non hanno paese e passano il filtro Europa (i titoli in cinese sono scartati) | verificare nel prossimo run; sede dal dettaglio da implementare |
+| easyJet | Taleo: HTTP 400 | richiesta reale copiata dal browser (header e body, senza cookie) |
 | Coesia | link agli annunci 404 (segmento `FO/<codice>` sbagliato) | un annuncio reale da coesia.com |
 | Bulgari | link 200 ma pagina JavaScript | solo un'occhiata a mano |
 | SAME Deutz-Fahr | account Workable `sdfgroup` giusto; 1 annuncio letto, 0 BI | niente |
 | Neos | sitemap letta, 0 titoli BI | niente |
+
+**Verificate il 16/12, nessun problema (0 BI reale):** Mondadori (Oracle ok, solo 16 annunci in tutto), Qatar Airways (43 risultati, nessun titolo BI) e le sitemap di Leroy Merlin, Zegna, Mediaset, Lactalis, Decathlon, SEA, Saipem, San Donato, ENAV, Fileni, Zignago, Veronesi, SAVE, Mutti, Rana, Trenord, Cremonini, Bauli, Neos (annunci riconosciuti, nessun titolo BI). Enel: 130 annunci letti tutti.
 
 **Risolte il 15-16/12 (confermate dal run del 16/12):** Italgas (27 letti), Humanitas (153 letti, 1 BI), Esselunga (46), Reckitt (469 letti, 1 dopo filtro), ATM (35), Wizz Air (60) ora via sitemap; Alstom con il nuovo `sf_rss` (12 grezzi, 6 dopo filtro); EssilorLuxottica (4021 letti, 5 dopo filtro: timeout risolto); Moncler (38) e Swissport (13) tornati ok; Club Med (letto, 0 BI); Bauli (letto, 0 BI); Siemens (5 dopo filtro); Eni, Siad, Star, Ferrero (5), Vinted (5) funzionano. RAL: corrette zł/PLN e intervalli "9–22k" (si vedono dal prossimo run).
 

@@ -214,7 +214,7 @@ COMPANIES = [
     {"name": "Bauli", "domain": "bauli.it", "country": "IT", "ats": "sitemap_jobs", "token": "inrecruiting.intervieweb.it", "sitemap": "", "index_html": ["https://www.bauligroup.com/job-opportunities"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/it/$", "remote_required": False},
     {"name": "Aviapartner Italia", "domain": "aviapartner.aero", "country": "BE", "ats": "recruitee", "token": "jobs.aviapartner.aero", "remote_required": False},
     {"name": "Beretta Holding", "domain": "berettaholding.com", "country": "IT", "ats": "adp", "token": "workforcenow.adp.com", "adp_cid": "b657ab8e-abed-48cd-a667-fb76db90b5b6", "adp_ccid": "708147819_3012", "remote_required": False},
-    {"name": "Mercedes-Benz Italia", "domain": "mercedes-benz.it", "country": "DE", "ats": "taleo", "token": "tas-daimler.taleo.net", "section": "ex", "remote_required": False},
+    {"name": "Mercedes-Benz Italia", "domain": "mercedes-benz.it", "country": "DE", "ats": "taleo", "token": "tas-daimler.taleo.net", "section": "ex", "portal": "101430233", "remote_required": False},
     {"name": "Reckitt Italia", "domain": "reckitt.com", "country": "IT", "ats": "successfactors", "token": "careers.reckitt.com", "remote_required": False},
     {"name": "Alstom Italia", "domain": "alstom.com", "country": "IT", "ats": "sf_rss", "token": "jobsearch.alstom.com", "sf_limit": 25_000_000, "sf_timeout": 90, "remote_required": False},
     {"name": "ATM Milano", "domain": "atm.it", "country": "IT", "ats": "successfactors", "token": "carriere.atm.it", "remote_required": False},
