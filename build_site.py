@@ -461,13 +461,13 @@ _CUR = rf"(?:€|£|(?<![A-Za-z])(?:CA|US|AU|SG|NZ)\$|\$|(?<![A-Za-z])(?:{_CODES
 _SEP = "[.,'\u2019\u02bc`\u202f\u00a0 ]"   # separatori delle migliaia: . , ' ’ spazio (anche non separabile)
 _NUM = rf"\d{{1,3}}(?:{_SEP}\d{{3}})+(?:[.,]\d{{1,2}}(?!\d))?|\d{{1,3}}(?:\.\d)?\s?[kK]\b|\d{{5,6}}(?:[.,]\d{{1,2}}(?!\d))?"
 RANGE_RE = re.compile(
-    rf"({_CUR})?\s*({_NUM}|\d{{1,3}}(?=\s*(?:{_CUR})?\s*[-–—]\s*(?:{_CUR})?\s*\d{{1,3}}(?:\.\d)?\s?[kK]\b))\s*({_CUR})?(?:\s*[-–—]\s*|\s+(?:to|and|a|e)\s+)({_CUR})?\s*({_NUM})\s*({_CUR})?",
+    rf"({_CUR})?\s*({_NUM}|\d{{1,3}}(?=\s*(?:{_CUR})?\s*[-–—]\s*(?:{_CUR})?\s*\d{{1,3}}(?:\.\d)?\s?[kK]\b))\s*({_CUR})?(?:\s*[-–—]\s*|\s+(?:to|and|a|e|et|à|und|bis|y)\s+)({_CUR})?\s*({_NUM})\s*({_CUR})?",
     re.IGNORECASE)
-SALARY_WORD_RE = re.compile(r"(RAL|salary|salario|stipendio|retribuzione|compensation|pay range|gross annual)", re.IGNORECASE)
+SALARY_WORD_RE = re.compile(r"(RAL|salary|salario|stipendio|retribuzione|compensation|pay range|gross annual|salaire|r[ée]mun[ée]ration|gehalt|verg[üu]tung)", re.IGNORECASE)
 SINGLE_RAL_RE = re.compile(rf"\bRAL\b\D{{0,20}}({_CUR})?\s*({_NUM})", re.IGNORECASE)
 # importo unico dichiarato come "Indicative Starting Salary: 55.000€", "Minimum Gross Annual Salary: € 60.000", "Minimum annual salary: €36.000,00"
 SINGLE_SAL_RE = re.compile(
-    rf"\b(?:salary|compensation|retribuzione|stipendio|compenso|RAL|pay)\b[^\d€£$]{{0,90}}?({_CUR})?\s*({_NUM})\s*({_CUR})?",
+    rf"\b(?:salary|salaire|compensation|retribuzione|stipendio|compenso|RAL|pay)\b[^\d€£$]{{0,90}}?({_CUR})?\s*({_NUM})\s*({_CUR})?",
     re.IGNORECASE)
 CUR_SYMBOL = {"EUR": "€", "GBP": "£", "USD": "$", "CHF": "CHF "}
 
@@ -1367,7 +1367,13 @@ def fetch_talentsoft_rss(company):
         if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
             continue
         jid = (re.search(r"idOffre=(\d+)", link) or [None, link])[1]
-        out.append(norm(company, title, loc, link, "", False, req_id=str(jid), text=strip_html(tag("description"))))
+        try:
+            text = strip_html(get_text(link, ua="bi-job-board/1.0", limit=600_000))   # lo stipendio ("Rémunération") sta solo nella pagina di dettaglio
+        except Exception as exc:
+            DETAIL_ERRORS.append(f"{company['name']}: {exc}")
+            text = strip_html(tag("description"))
+        time.sleep(SF_PAGE_PAUSE)
+        out.append(norm(company, title, loc, link, "", False, req_id=str(jid), text=text))
     print(f"[talentsoft_rss] {company['name']}: {len(out)} con titolo BI", file=sys.stderr)
     return out
 
@@ -3197,7 +3203,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 15 if job["ats"] == "smartrecruiters" else 14  # v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 16 if job["ats"] == "smartrecruiters" else 15  # v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
