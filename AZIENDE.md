@@ -21,9 +21,10 @@ La tabella piu' sotto e' lo storico del 10/12: dove diverge da questa sezione, v
   - Mandarin Oriental: connettore nuovo `clinch` (ricerca `/jobs/search?block_uid=...&query=...` con `Accept: text/vnd.turbo-stream.html`, senza cookie). Prova locale 16/12: 85 annunci visti con le parole BI/data/analytics/reporting, 0 con titolo BI. Da confermare in un run.
   - Pagina JavaScript, serve la chiamata Fetch/XHR dell'elenco: Belmond (`careers.belmond.com/jobs`, "Loading jobs..."), Starhotels (nessun elenco nella pagina), Accuracy (ora configurata, vedi sotto).
   - Accuracy: connettore nuovo `bcdirect` (API pubblica `api-accuracy.bc.direct`, 46 annunci, 0 con titolo BI: studio di consulenza, i titoli tipo Analyst/Associate non passano il filtro). Il link dell'annuncio (`...?jobOffer=<id>`) non e' verificato perche' il sito e' una app JavaScript. Da confermare in un run.
-  - Bluserena: Zoho Recruit (`bluserena.zohorecruit.eu/jobs/Careers`), pagina da 2 MB con i dati incorporati: da implementare un connettore.
+  - Bluserena: connettore nuovo `zoho` (la pagina `bluserena.zohorecruit.eu/jobs/Careers` ha l'elenco completo in JSON incorporato). Prova locale: 69 annunci, 0 con titolo BI. Da confermare in un run.
   - Aeroitalia: 403 con verifica Cloudflare, blocco anti-bot non aggirato.
-  - Ancora senza indirizzo: Auxiell, Conad/Coop Lombardia.
+  - Eliminate dalla lista su richiesta dell'utente (16/12): Auxiell, Conad/Coop Lombardia.
+  - Starhotels: la chiamata dell'elenco non si trova (nessuna Fetch/XHR vista dall'utente); resta senza feed.
 
 ### B. Configurate ma da risolvere
 Run del 16/12 02:54 UTC: 260 aziende, 226 con feed, 34 senza feed; 79 con annunci tenuti, 116 con feed ok ma 0 annunci BI, 31 in errore (30 Workday 429 + A2A 403).

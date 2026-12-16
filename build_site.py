@@ -245,7 +245,6 @@ COMPANIES = [
     {"name": "Star (Gruppo Agrolimen)", "domain": "thegbfoodseurope.com", "country": "IT", "ats": "gbfoods", "token": "www.thegbfoodseurope.com", "card_url": "https://www.thegbfoodseurope.com/it/career/", "remote_required": False},
     {"name": "Ferrarelle", "country": "IT", "ats": "altro", "token": None},
     {"name": "Eataly", "country": "IT", "ats": "altro", "token": None},
-    {"name": "Conad / Coop Lombardia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Verallia Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Amer Sports Italia", "domain": "amersports.com", "country": "IT", "ats": "talentadore", "token": "amersports.careers.talentadore.com", "ta_id": "mwRcjSn", "remote_required": False},
     {"name": "Golden Goose", "domain": "goldengoose.com", "country": "IT", "ats": "oracle", "token": "iaagmj.fa.ocs.oraclecloud.com", "site": "CX_1", "remote_required": False},
@@ -269,12 +268,11 @@ COMPANIES = [
     {"name": "Amadori", "country": "IT", "ats": "arca24", "token": "selezione.amadori.it", "remote_required": False},
     {"name": "Dainese", "domain": "dainese.com", "country": "IT", "ats": "cardlist", "token": "www.dainese.com", "card_url": "https://www.dainese.com/ch/it/careers/", "remote_required": False},
     {"name": "BasicNet (Kappa)", "domain": "basicnet.com", "country": "IT", "ats": "strapi_basic", "token": "careers.basic.net", "sb_api": "https://hr-recruitment-strapi.azurewebsites.net", "remote_required": False},
-    {"name": "Bluserena Hotels & Resorts", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Bluserena Hotels & Resorts", "country": "IT", "ats": "zoho", "token": "bluserena.zohorecruit.eu", "remote_required": False},
     {"name": "Aeroitalia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Open Fiber", "country": "IT", "ats": "altro", "token": None},
     {"name": "jethr", "country": "IT", "ats": "sitemap_jobs", "token": "www.jethr.com", "sitemap": "", "index_html": ["https://www.jethr.com/join"], "job_re": r"/join/(?P<title>(?P<id>[^/?#]+))$", "remote_required": False},
     {"name": "accuracy", "country": "IT", "ats": "bcdirect", "token": "app-accuracy.bc.direct", "bc_api": "api-accuracy.bc.direct", "bc_firm": "5ee62d016b800f0fc8e70d1c", "remote_required": False},
-    {"name": "Auxiell", "country": "IT", "ats": "altro", "token": None},
     {"name": "caffeina", "country": "IT", "ats": "sitemap_jobs", "token": "caffeina.com", "sitemap": "", "index_html": ["https://caffeina.com/jobs"], "job_re": r"/jobs/(?P<title>(?P<id>[^/?#]+))$", "remote_required": False},
     {"name": "Vinted", "domain": "vinted.com", "country": "LT", "ats": "gh_careers", "token": "careers.vinted.com", "remote_required": False},
     {"name": "Air France-KLM Italia", "country": "IT", "ats": "altro", "token": None},
@@ -1166,6 +1164,29 @@ def fetch_bcdirect(company):
         if not data.get("hasNextPage"):
             break
         page_no += 1
+    return out
+
+
+def fetch_zoho(company):
+    """Zoho Recruit (Bluserena): la pagina `https://<host>/jobs/Careers` contiene l'elenco completo in JSON dentro un campo
+    nascosto (`Posting_Title`, `City`, `State`, `Country`, `Date_Opened`, `Job_Description` HTML). Link: `/jobs/Careers/<id>`.
+    token = host."""
+    host = company["token"]
+    page = get_text(f"https://{host}/jobs/Careers", ua="bi-job-board/1.0", limit=6_000_000, timeout=60)
+    m = re.search(r'value="(\[\{&#34;[^"]*Posting_Title[^"]*)"', page)
+    if not m:
+        WARNINGS.append(f"{company['name']}: elenco JSON non trovato nella pagina Zoho Recruit")
+        return []
+    rows = json.loads(html.unescape(m.group(1)))
+    out = []
+    for d in rows:
+        title = str(d.get("Posting_Title") or d.get("Job_Opening_Name") or "").strip()
+        if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)):
+            continue
+        loc = ", ".join(x for x in (str(d.get("City") or ""), str(d.get("State") or ""), str(d.get("Country") or "")) if x and x != "None")
+        out.append(norm(company, title, loc, f"https://{host}/jobs/Careers/{d.get('id')}", str(d.get("Date_Opened") or "")[:10], False,
+                        req_id=str(d.get("id")), text=strip_html(str(d.get("Job_Description") or ""))))
+    print(f"[zoho] {company['name']}: {len(rows)} annunci, {len(out)} con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2323,6 +2344,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "zoho":
+            return fetch_zoho(company)
 
         if company["ats"] == "bcdirect":
             return fetch_bcdirect(company)
