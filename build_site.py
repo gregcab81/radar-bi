@@ -250,7 +250,7 @@ COMPANIES = [
     {"name": "Golden Goose", "domain": "goldengoose.com", "country": "IT", "ats": "oracle", "token": "iaagmj.fa.ocs.oraclecloud.com", "site": "CX_1", "remote_required": False},
     {"name": "Intersport Italia", "country": "IT", "ats": "altro", "token": None},
     {"name": "Mandarin Oriental Milano", "country": "IT", "ats": "clinch", "token": "careers.mandarinoriental.com", "ts_params": "block_uid=ccad05094d5ed93412227001bdbd9cd4&block_index=0&page_row_uid=2dac75080d433ed10f13864992a47079&page_row_index=1&page_version_uid=77943a944e6eba8b4888c252680ba2a6", "remote_required": False},
-    {"name": "Belmond Italia", "country": "IT", "ats": "altro", "token": None},
+    {"name": "Belmond Italia", "country": "IT", "ats": "jobs_json", "token": "careers.belmond.com", "json_url": "https://storage.googleapis.com/bapi-prd-careers-public/data/jobs.json", "remote_required": False},
     {"name": "Starhotels", "country": "IT", "ats": "altro", "token": None},
     {"name": "Neos", "domain": "neosair.com", "country": "IT", "ats": "sitemap_jobs", "token": "neosair.intervieweb.it", "sitemap": "", "index_html": ["https://neosair.intervieweb.it/neosair/it/career"], "job_re": r"/jobs/(?P<title>.+)-(?P<id>\d+)/(?:it|en)/$", "remote_required": False},
     {"name": "Lufthansa Group Italia", "domain": "lufthansagroup.com", "country": "DE", "ats": "lufthansa", "token": "apply.lufthansagroup.careers", "remote_required": False},
@@ -1187,6 +1187,24 @@ def fetch_zoho(company):
         out.append(norm(company, title, loc, f"https://{host}/jobs/Careers/{d.get('id')}", str(d.get("Date_Opened") or "")[:10], False,
                         req_id=str(d.get("id")), text=strip_html(str(d.get("Job_Description") or ""))))
     print(f"[zoho] {company['name']}: {len(rows)} annunci, {len(out)} con titolo BI", file=sys.stderr)
+    return out
+
+
+def fetch_jobs_json(company):
+    """Elenco JSON pubblico di tutti gli annunci (Belmond: `storage.googleapis.com/bapi-prd-careers-public/data/jobs.json`, lista di
+    {title, url, created_at, department, location{city,country,workplace_type}}). `json_url` in COMPANIES; senza testo (si usa il titolo)."""
+    data = get_json(company["json_url"], ua="bi-job-board/1.0")
+    rows = data if isinstance(data, list) else (data.get("jobs") or [])
+    out = []
+    for d in rows:
+        title = str(d.get("title") or "").strip()
+        if not (TITLE_RE.search(title) and not EXCLUDE_RE.search(title)) or d.get("state", "published") != "published":
+            continue
+        lo = d.get("location") or {}
+        loc = ", ".join(x for x in (str(lo.get("city") or ""), str(lo.get("country") or "")) if x)
+        out.append(norm(company, title, loc, str(d.get("url") or ""), str(d.get("created_at") or "")[:10], False,
+                        req_id=str(d.get("id") or d.get("shortcode") or ""), text="", mode=parse_mode(str(lo.get("workplace_type") or "").replace("_", " "))))
+    print(f"[jobs-json] {company['name']}: {len(rows)} annunci, {len(out)} con titolo BI", file=sys.stderr)
     return out
 
 
@@ -2344,6 +2362,9 @@ def fetch_company(company):
 
         if company["ats"] == "avature":
             return fetch_avature(company)
+
+        if company["ats"] == "jobs_json":
+            return fetch_jobs_json(company)
 
         if company["ats"] == "zoho":
             return fetch_zoho(company)
