@@ -2634,6 +2634,8 @@ def fetch_text(job):
             info = data.get("jobPostingInfo") or {}
             job["detail_mode"] = parse_mode(info.get("remoteType"))
             job["detail_country"] = ((info.get("country") or {}).get("descriptor") or "")
+            locs = [str(info.get("location") or "")] + [str(x) for x in (info.get("additionalLocations") or [])]
+            job["detail_locs"] = [x.strip() for x in locs if x and x.strip()]   # tutte le sedi ("India - Chennai", ...), per gli annunci "3 Locations"
             return strip_html(info.get("jobDescription"))
         if job["ats"] == "workable":
             return strip_html(" ".join(str(data.get(k) or "") for k in ("description", "requirements", "benefits")))
@@ -3205,6 +3207,19 @@ def main():
         if j["countries"] or j["ats"] != "workday" or not j["detail_url"] or j.get("geo_eu"):
             continue
         gkey = "geo:" + j["places"][0]["url"]
+        hit4 = cache.get("geo4:" + j["places"][0]["url"])
+        if not hit4:
+            body = fetch_text(j)
+            if body and j.get("detail_locs"):
+                hit4 = cache["geo4:" + j["places"][0]["url"]] = {"v": "geo4", "locs": j["detail_locs"]}
+                j["text"] = body
+        if hit4:   # elenco completo delle sedi: l'annuncio resta se almeno una e' in Europa (in_scope)
+            codes = [guess_country(x) for x in hit4["locs"]]
+            if any(codes):
+                j["places"][0]["loc"] = " | ".join(hit4["locs"])
+                j["places"][0]["country"] = next((c for c in codes if c in EUROPE), next((c for c in codes if c), ""))
+                j["countries"] = sorted({c for c in codes if c})
+                continue
         hit = cache.get(gkey)
         if not hit:
             body = fetch_text(j)
@@ -3328,7 +3343,7 @@ def main():
         first = seen.setdefault(j["places"][0]["url"], today.isoformat())
         j["isNew"] = (today - datetime.date.fromisoformat(first)).days < NEW_DAYS
         for k in ("text", "detail_url", "ats_id", "remote", "remote_required", "url", "location", "country", "ats", "req_id",
-                  "mode_raw", "detail_mode", "mode_src", "geo_eu", "ftc"):
+                  "mode_raw", "detail_mode", "mode_src", "geo_eu", "ftc", "detail_locs"):
             j.pop(k, None)
     jobs.sort(key=lambda j: j["updated"], reverse=True)
     jobs.sort(key=lambda j: not j["powerbi"])
