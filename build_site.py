@@ -531,7 +531,10 @@ def extract_ral(text):
             monthly = True      # in Polonia "9-22k zl gross" e' al mese (annuo sarebbe sopra 60k)
         if (1000 if monthly else 15000) <= lo <= hi <= 600000 and hi <= lo * 3:
             sym = _cur_symbol(cur)
-            return f"{sym}{round(lo / 1000)}–{round(hi / 1000)}k" + ("/m" if monthly else "")
+            if monthly:   # importi mensili: un decimale (2,1-2,7k), altrimenti x12 dopo l'arrotondamento sbaglia di migliaia
+                f1 = lambda v: re.sub(r"\.0$", "", f"{v / 1000:.1f}")
+                return f"{sym}{f1(lo)}–{f1(hi)}k/m"
+            return f"{sym}{round(lo / 1000)}–{round(hi / 1000)}k"
     for m in SINGLE_SAL_RE.finditer(text or ""):
         cur = m.group(1) or m.group(3)
         if not cur:
@@ -580,23 +583,23 @@ _SYMBOL_CODE = {"£": "GBP", "$": "USD", "CHF ": "CHF"}
 def ral_to_eur(ral):
     """Converte una RAL come 'PLN19–35k' o 'PLN2–3k/m' in euro annui con il cambio del giorno.
     Restituisce (testo, nota). Gli importi in euro restano com'erano; senza tasso la RAL resta in valuta originale."""
-    m = re.match(r"^(\D*?)(\d+)(?:–(\d+))?k(/m)?$", ral or "")
+    m = re.match(r"^(\D*?)(\d+(?:\.\d)?)(?:–(\d+(?:\.\d)?))?k(/m)?$", ral or "")
     if not m:
         return ral, ""
-    sym, lo, hi, monthly = m.group(1), int(m.group(2)), m.group(3), bool(m.group(4))
+    sym, lo, hi, monthly = m.group(1), float(m.group(2)), m.group(3), bool(m.group(4))
     code = _SYMBOL_CODE.get(sym) or sym.strip().upper()
     if code in ("€", "EUR", "") and not monthly:
         return ral, ""
     rate = 1.0 if code in ("€", "EUR", "") else FX_RATES.get(code)
     if not rate:
         return ral, ""
-    lo_e, hi_e = lo / rate, (int(hi) if hi else lo) / rate
+    lo_e, hi_e = lo / rate, (float(hi) if hi else lo) / rate
     note_mult = ""
     # importo mensile (dichiarato, o implicito: in euro sarebbe troppo basso per essere annuo)
     if monthly or hi_e < 15:
         lo_e, hi_e, note_mult = lo_e * 12, hi_e * 12, " al mese x 12"
     rng = f"{round(lo_e)}–{round(hi_e)}k" if hi else f"{round(lo_e)}k"
-    orig = f"{lo}–{hi}k" if hi else f"{lo}k"
+    orig = f"{lo:g}–{float(hi):g}k" if hi else f"{lo:g}k"
     note = f"{orig} {code}{note_mult} = circa €{rng} annui"
     if code not in ("€", "EUR", ""):
         note += f" (cambio BCE del {FX_DATE})" if FX_DATE else " (cambio BCE)"
@@ -3307,7 +3310,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 17 if job["ats"] == "smartrecruiters" else 16  # v16: Cornerstone (Henkel, MSC) legge il testo dalla pagina; v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 18 if job["ats"] == "smartrecruiters" else 17  # v17: RAL mensili con un decimale; v16: Cornerstone (Henkel, MSC) legge il testo dalla pagina; v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
