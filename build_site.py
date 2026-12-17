@@ -1257,7 +1257,8 @@ def fetch_lvmh(company):
                 date = datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).date().isoformat() if str(ts).isdigit() else ""
                 text = strip_html(" ".join(str(h.get(k) or "") for k in ("description", "profile", "jobResponsabilities", "additionalInformation") if h.get(k) not in (None, "None")))
                 out.append(norm(company, f"{title} ({h.get('maison')})" if h.get("maison") else title, loc, f"https://{company['token']}/en/join-us/our-job-offers/{oid}", date, False,
-                                req_id=oid, text=text))   # pagina di dettaglio (la `link` dell'API porta al modulo di candidatura)
+                                req_id=oid, text=text))
+                out[-1]["alias"] = str(h.get("link") or "")   # vecchio indirizzo (modulo di candidatura): migra le candidature gia' registrate   # pagina di dettaglio (la `link` dell'API porta al modulo di candidatura)
             if page_no + 1 >= (res.get("nbPages") or 0):
                 break
             time.sleep(0.5)
@@ -2192,6 +2193,8 @@ def fetch_company(company):
                     wm = f.get("WorkMode")
                     out.append(norm(company, title, loc, (company["lm_link"].format(id=jid, title=urllib.parse.quote(title)) if company.get("lm_link") else f"https://{token}/FO/{company['lm_user'].split(':')[0]}/details.html?jobId={jid}"), date, bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid,
                                     text=body, mode=parse_mode(wm[0] if isinstance(wm, list) and wm else None)))
+                    if company.get("lm_link"):   # vecchio indirizzo (404): migra le candidature gia' registrate
+                        out[-1]["alias"] = f"https://{token}/FO/{company['lm_user'].split(':')[0]}/details.html?jobId={jid}"
                 first += len(rows)
                 if len(rows) < 100:
                     break
@@ -2838,6 +2841,17 @@ const today = () => { const d = new Date(); return d.getFullYear() + "-" + Strin
 let STATE = {};
 try { STATE = JSON.parse(LS.get("radarbi_state") || "{}"); } catch (e) { STATE = {}; }
 JOBS.forEach(j => { j._k = j.company + "|" + j.places[0].url; });
+(function(){ // annunci il cui indirizzo e' cambiato (j.alias = vecchio indirizzo): le candidature passano alla nuova chiave, senza doppioni "non piu' online"
+  let moved = false;
+  JOBS.forEach(j => {
+    if (!j.alias) return;
+    const ok = j.company + "|" + j.alias, e = STATE[ok];
+    if (!e || ok === j._k) return;
+    if (!STATE[j._k] || !STATE[j._k].st) { STATE[j._k] = e; e.t = Date.now(); const c = Object.assign({}, j); delete c.gone; if (e.st) e.snap = c; }
+    delete STATE[ok]; moved = true;
+  });
+  if (moved) LS.set("radarbi_state", JSON.stringify(STATE));
+})();
 (function(){ // annunci seguiti che non sono piu' nel feed: si riprendono dalla copia salvata
   const have = new Set(JOBS.map(j => j._k));
   Object.keys(STATE).forEach(k => { const e = STATE[k]; if (e && e.st && e.snap && !have.has(k)) JOBS.push(Object.assign({}, e.snap, {_k: k, gone: true})); });
