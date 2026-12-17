@@ -1,0 +1,7 @@
+# prova 17/12: aziende con modifiche non ancora verificate (filtro stage, paesi, sedi multiple Workday, RAL mensili)
+Salesforce
+MSD
+Pfizer
+Alstom Italia
+Henkel Italia
+Lufthansa Group Italia
