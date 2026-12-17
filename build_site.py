@@ -1844,7 +1844,8 @@ def fetch_company(company):
                     posted = str(r.get("postingEffectiveDate") or r.get("postingDate") or "")[:10]
                     out.append(norm(company, r.get("displayJobTitle") or r.get("title"), loc,
                                     f"https://{host}/ux/ats/careersite/{sid}/home/requisition/{jid}?c={corp}",
-                                    posted if re.match(r"\d{4}-\d\d-\d\d", posted) else "", bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid))
+                                    posted if re.match(r"\d{4}-\d\d-\d\d", posted) else "", bool(REMOTE_RE.search(loc)), req_id=jid, ats_id=jid,
+                                    detail_url=f"https://{host}/ux/ats/careersite/{sid}/home/requisition/{jid}?c={corp}"))
                 if len(rows) < 25 or page_no * 25 >= (dd.get("totalCount") or 10**9):
                     break
             return out
@@ -2612,6 +2613,17 @@ def fetch_text(job):
                     if exc.code == 429:
                         _WD_FAILS[host] = _WD_FAILS.get(host, 0) + 1
                     raise
+        elif job["ats"] == "cornerstone":
+            # la pagina dell'annuncio contiene la descrizione completa nei dati iniziali, con i caratteri speciali scritti come \uXXXX
+            raw = get_text(job["detail_url"], ua="bi-job-board/1.0", limit=600_000)
+            parts = []
+            for m in re.finditer(r'"((?:[^"\\]|\\.){200,}?)"', raw):   # stringhe JSON lunghe che contengono l'HTML della descrizione
+                if "job-detail" in m.group(1) or "\\u003c" in m.group(1):
+                    try:
+                        parts.append(json.loads('"' + m.group(1) + '"'))
+                    except ValueError:
+                        parts.append(re.sub(r"\\u([0-9a-fA-F]{4})", lambda x: chr(int(x.group(1), 16)), m.group(1)))
+            return strip_html(" ".join(parts))
         elif job["ats"] == "phenom":
             # pagina dell'annuncio: il testo e' nel codice della pagina (JSON dei dati), qui basta per Power BI e RAL
             raw = get_text(job["detail_url"], ua=BROWSER_UA, limit=600_000)
@@ -3279,7 +3291,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 16 if job["ats"] == "smartrecruiters" else 15  # v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 17 if job["ats"] == "smartrecruiters" else 16  # v16: Cornerstone (Henkel, MSC) legge il testo dalla pagina; v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)
