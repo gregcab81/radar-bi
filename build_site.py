@@ -398,7 +398,7 @@ COUNTRY_HINTS = [
     ("RW", r"rwanda"), ("CD", r"congo"), ("MZ", r"mozambique"), ("KE", r"kenya"), ("TZ", r"tanzania"),
     ("UG", r"uganda"), ("MA", r"morocco"), ("DZ", r"algeria"), ("TN", r"tunisia"), ("BI", r"burundi"),
     ("JM", r"jamaica"), ("PA", r"panama"), ("HT", r"haiti"), ("DO", r"dominican"), ("CU", r"\bcuba\b"),
-    ("PY", r"paraguay"), ("CO", r"colombia"), ("AR", r"argentina"), ("CL", r"\bchile\b"), ("PE", r"\bperu\b"),
+    ("PY", r"paraguay"), ("CO", r"colombia|bogot[aá]"), ("AR", r"argentina"), ("CL", r"\bchile\b"), ("PE", r"\bperu\b"),
     ("VN", r"vietnam|viet nam"), ("KH", r"cambodia"), ("MY", r"malaysia"), ("ID", r"indonesia"),
     ("TH", r"thailand"), ("KR", r"korea"), ("NZ", r"new zealand"), ("LK", r"sri lanka"), ("TR", r"turkey|t.rkiye"),
     ("RU", r"russia"), ("KZ", r"kazakhstan"),
@@ -429,18 +429,29 @@ IT_COUNTRY = {"UK": "Regno Unito", "DE": "Germania", "FR": "Francia", "IT": "Ita
               "EG": "Egitto", "AE": "Emirati Arabi Uniti", "SA": "Arabia Saudita", "RU": "Russia", "UA": "Ucraina"}
 
 
+# Codici ISO a tre lettere come prefisso della sede ("COL - Cundinamarca - Bogota", MSD): -> codice a due lettere del sito
+ISO3 = dict(zip("COL ARG CHL PER MEX BRA USA CAN CHN JPN KOR IND AUS MYS THA SGP PHL IDN VNM TWN HKG ZAF EGY ISR ARE SAU TUR RUS ITA FRA DEU ESP GBR NLD BEL CHE AUT POL CZE HUN ROU IRL PRT SWE NOR DNK FIN GRC SVK SVN HRV BGR LTU LVA EST UKR SRB LUX NZL ECU URY CRI PAN DOM GTM".split(),
+                "CO AR CL PE MX BR US CA CN JP KR IN AU MY TH SG PH ID VN TW HK ZA EG IL AE SA TR RU IT FR DE ES UK NL BE CH AT PL CZ HU RO IE PT SE NO DK FI GR SK SI HR BG LT LV EE UA RS LU NZ EC UY CR PA DO GT".split()))
+
+
 def guess_country(location, fallback="", iso=False):
     """Paese dalla localita'. iso=True: accetta anche il codice a due lettere finale (", US", ", GB")."""
     if re.search(r"\b(?:prague|praha)\b", location or "", re.IGNORECASE):   # sedi di Praga con codice paese errato (es. "Prague, GB")
         return "CZ"
+    if iso and ";" in (location or ""):   # piu' sedi nella stessa stringa ("Basel, CH; Stamford, US"): vale una sede europea, se c'e'
+        codes = [c for c in (guess_country(p, iso=True) for p in location.split(";")) if c]
+        return next((c for c in codes if c in EUROPE), codes[-1] if codes else fallback)
     if iso:
         bare = (location or "").strip().upper()
         if re.fullmatch(r"[A-Z]{2}", bare) and bare in ISO_COUNTRIES:   # sede che e' solo il codice paese (es. "SG")
             return "UK" if bare == "GB" else bare
-        for code in reversed(re.findall(r",\s*([A-Za-z]{2})\s*(?=,|$)", location or "")):
+        for code in reversed(re.findall(r",\s*([A-Za-z]{2})\s*(?=,|;|$)", location or "")):
             code = code.upper()
             if code in ISO_COUNTRIES:
                 return "UK" if code == "GB" else code
+    m3 = re.match(r"\s*([A-Z]{3})\s+-\s", location or "")
+    if m3 and m3.group(1) in ISO3:
+        return ISO3[m3.group(1)]
     for code, pat in COUNTRY_HINTS:
         if re.search(pat, location or "", re.IGNORECASE):
             return code
@@ -2681,7 +2692,7 @@ def group_jobs(jobs):
         key = (j["company"], j["req_id"] or j["title"].lower())
         g = groups.get(key)
         place = {"loc": j["location"], "url": j["url"],
-                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold", "amazon", "kundenheimat", "ferrero", "lufthansa")))}
+                 "country": guess_country(j["location"], iso=(j["ats"] in ("smartrecruiters", "successfactors", "oracle", "eightfold", "amazon", "kundenheimat", "ferrero", "lufthansa", "sf_rss", "cornerstone")))}
         if g is None:
             j = dict(j)
             j["places"] = [place]
