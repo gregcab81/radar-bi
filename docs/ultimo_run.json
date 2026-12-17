@@ -1,22 +1,22 @@
 {
- "eseguito_utc": "2026-12-17 08:45",
- "annunci_totali": 353,
- "annunci_con_power_bi": 97,
- "annunci_con_ral": 63,
+ "eseguito_utc": "2026-12-17 13:06",
+ "annunci_totali": 344,
+ "annunci_con_power_bi": 103,
+ "annunci_con_ral": 68,
  "cambi_bce": {
   "data": "2026-12-16",
   "valute": 29
  },
- "annunci_senza_paese": 57,
+ "annunci_senza_paese": 48,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
-  "n.d.": 181,
-  "Hybrid": 119,
-  "Remote": 8,
+  "Hybrid": 123,
+  "Remote": 9,
+  "n.d.": 167,
   "Onsite": 45
  },
  "modalita_fonte": {
-  "testo": 6
+  "testo": 5
  },
  "ibridi_con_giorni": 7,
  "per_azienda": {
@@ -59,7 +59,8 @@
   "Abbott": {
    "grezzi": 34,
    "dopo_filtro": 2,
-   "fuori_europa": 28
+   "fuori_europa": 28,
+   "riusato": true
   },
   "Leroy Merlin": {
    "grezzi": 0,
@@ -800,10 +801,9 @@
    "riusato": true
   },
   "Henkel Italia": {
-   "grezzi": 1036,
-   "dopo_filtro": 16,
-   "fuori_europa": 5,
-   "riusato": true
+   "grezzi": 1051,
+   "dopo_filtro": 7,
+   "fuori_europa": 14
   },
   "Moncler": {
    "grezzi": 39,
@@ -830,10 +830,9 @@
    "riusato": true
   },
   "MSC": {
-   "grezzi": 147,
+   "grezzi": 149,
    "dopo_filtro": 0,
-   "fuori_europa": 0,
-   "riusato": true
+   "fuori_europa": 0
   },
   "Edison": {
    "grezzi": 97,
@@ -874,12 +873,14 @@
   "LVMH Italia": {
    "grezzi": 15,
    "dopo_filtro": 6,
-   "fuori_europa": 9
+   "fuori_europa": 9,
+   "riusato": true
   },
   "Coesia": {
    "grezzi": 108,
    "dopo_filtro": 2,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Bulgari (uffici Milano)": {
    "grezzi": 101,
@@ -1016,7 +1017,8 @@
   "Vinted": {
    "grezzi": 109,
    "dopo_filtro": 5,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Air France-KLM Italia": {
    "grezzi": 1,
@@ -1433,9 +1435,41 @@
    "riusato": true
   }
  },
- "scartati": {},
+ "scartati": {
+  "MSC": {
+   "titoli_bi_scartati": [],
+   "altri_titoli_esempi": [
+    "Bunker Area Specialist",
+    "Specialist, Liner Network Operations (Export Trade)/Spécialiste, operations du réseau maritime",
+    "Representative, Terminal Operations - East Coast/Représentant, Opérations du terminal - Côte Est",
+    "Representative, Cash Application, Master Data Management - 18 mos/Représentant, Données - 18 mois",
+    "Import Customer Service Officer",
+    "Export Documentation Specialist",
+    "Coordinator Operational Claims Handling (m/w/d/o)",
+    "​​Empfangsmitarbeiter (m/w/d/o)​",
+    "Werkstudent Intermodal (m/w/d/o)",
+    "​​Coordinator Accounts Payable (m/w/d/o)",
+    "​​Sachbearbeiter (m/w/d/o) Seefracht Export​",
+    "Team Lead Import Operations - Team Customer Service oder Dedicated Customers & Ports (m/w/d/o)",
+    "Specialist Financial Accounting (m/w/d/o)",
+    "Coordinator Coffee Desk (m/w/d/o)",
+    "Sachbearbeiter (m/w/d/o) Export/Import Vollcontainer",
+    "​​Sachbearbeiter Seefracht Dokumentation​ (m/w/d/o)",
+    "Team Lead Import Operations – Team Maritime Customs oder Invoicing (m/w/d/o)",
+    "Specialist Sales - Value Added Solutions (m/w/d/o)",
+    "​​Coordinator Financial Accounting​ (m/w/d/o)",
+    "Cost Control Coordinator – Invoices, Provisions & Closing",
+    "​​​Coordinator Water Clerk​​ (m/w/d/o)",
+    "Logistics Coordinator Equipment",
+    "Sachbearbeiter Kundenservice Seefracht / Coordinator Customer Service (m/w/d/o)",
+    "AUSZUBILDENDE KAUFLEUTE FÜR BÜROMANAGEMENT (m/w/d/o) - mit Schwerpunkt Buchaltung",
+    "Team Lead Intermodal (m/w/d/o) Import Customer Service"
+   ],
+   "altri_totale": 149
+  }
+ },
  "avvisi": [
-  "Modalita' prova: scaricate solo Abbott, Vinted, LVMH Italia, Coesia; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo Henkel Italia, MSC; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
  "errori_dettaglio": [],
