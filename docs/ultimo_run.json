@@ -1,5 +1,5 @@
 {
- "eseguito_utc": "2026-12-17 16:26",
+ "eseguito_utc": "2026-12-17 17:01",
  "annunci_totali": 342,
  "annunci_con_power_bi": 102,
  "annunci_con_ral": 69,
@@ -10,15 +10,12 @@
  "annunci_senza_paese": 40,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
-  "n.d.": 164,
   "Hybrid": 124,
+  "n.d.": 164,
   "Remote": 9,
   "Onsite": 45
  },
- "modalita_fonte": {
-  "testo": 7,
-  "ATS": 6
- },
+ "modalita_fonte": {},
  "ibridi_con_giorni": 7,
  "per_azienda": {
   "LEGO": {
@@ -252,7 +249,8 @@
   "Pfizer": {
    "grezzi": 321,
    "dopo_filtro": 1,
-   "fuori_europa": 4
+   "fuori_europa": 4,
+   "riusato": true
   },
   "Bayer": {
    "grezzi": 0,
@@ -299,7 +297,8 @@
   "Salesforce": {
    "grezzi": 400,
    "dopo_filtro": 4,
-   "fuori_europa": 5
+   "fuori_europa": 5,
+   "riusato": true
   },
   "HP": {
    "grezzi": 0,
@@ -332,9 +331,9 @@
    "riusato": true
   },
   "MSD": {
-   "grezzi": 379,
+   "grezzi": 0,
    "dopo_filtro": 3,
-   "fuori_europa": 13
+   "fuori_europa": 0
   },
   "Gilead": {
    "grezzi": 0,
@@ -783,7 +782,8 @@
   "Alstom Italia": {
    "grezzi": 12,
    "dopo_filtro": 5,
-   "fuori_europa": 7
+   "fuori_europa": 7,
+   "riusato": true
   },
   "ATM Milano": {
    "grezzi": 35,
@@ -800,7 +800,8 @@
   "Henkel Italia": {
    "grezzi": 1047,
    "dopo_filtro": 7,
-   "fuori_europa": 14
+   "fuori_europa": 14,
+   "riusato": true
   },
   "Moncler": {
    "grezzi": 39,
@@ -925,7 +926,8 @@
   "Lufthansa Group Italia": {
    "grezzi": 191,
    "dopo_filtro": 7,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Emirates Italia": {
    "grezzi": 91,
@@ -1434,26 +1436,12 @@
  },
  "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo Salesforce, MSD, Pfizer, Alstom Italia, Henkel Italia, Lufthansa Group Italia; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo MSD; le altre aziende riusano i dati del run precedente",
+  "Feed in errore (1 aziende): tenuti 3 annunci del run precedente"
  ],
- "errori_feed": {},
- "errori_dettaglio": [
-  "Pfizer: HTTP Error 429: Too Many Requests",
-  "Pfizer: HTTP Error 429: Too Many Requests",
-  "MSD: HTTP Error 429: Too Many Requests",
-  "MSD: HTTP Error 429: Too Many Requests",
-  "MSD: HTTP Error 429: Too Many Requests",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)",
-  "MSD: dettaglio saltato (troppi 429 consecutivi)"
- ],
- "errori_dettaglio_totali": 16
+ "errori_feed": {
+  "MSD": "HTTP Error 429: Too Many Requests"
+ },
+ "errori_dettaglio": [],
+ "errori_dettaglio_totali": 0
 }
