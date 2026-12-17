@@ -342,7 +342,7 @@ TITLE_RE = re.compile(
 )
 # Esclude consulenza, stage, freelance.
 EXCLUDE_RE = re.compile(
-    r"(consult|consulenza|advisory|freelance|contractor|intern\b|stage\b|tirocin|working student|werkstudent"
+    r"(consult|consulenza|advisory|freelance|contractor|interns?\b|stages?\b|tirocin|stagist[ai]|working student|werkstudent"
     r"|junior|\bjr\b|entry.level|graduate|trainee|apprentice|stagista|internship|stagiaire|praktikum|praktikant"
     r"|fixed[\s-]?term|\bftc\b|tempo determinato|contratto a termine|\bcdd\b|befristet|maternity (?:cover|leave)|\bmat(?:ernity)? cover\b|\btemporary\b|\btemp\b)",
     re.IGNORECASE,
