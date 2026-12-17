@@ -3264,6 +3264,17 @@ def main():
         if code:
             j["places"][0]["country"] = code
             j["countries"] = sorted({p["country"] for p in j["places"] if p["country"]})
+    # Workday senza paese e dettaglio non letto (429): l'indirizzo dell'annuncio contiene la sede principale
+    # (".../job/USA---New-Jersey---Rahway/..."), che basta per scartare gli annunci fuori Europa.
+    for j in jobs:
+        if j["countries"] or j["ats"] != "workday":
+            continue
+        wm = re.search(r"/job/([^/]+)/", j["places"][0]["url"])
+        if wm:
+            code = guess_country(" - ".join(p.replace("-", " ") for p in wm.group(1).split("---")))
+            if code:
+                j["places"][0]["country"] = code
+                j["countries"] = [code]
     # Annunci rimasti senza paese: lo si ricava dal titolo (caratteri cinesi...) o dal testo del dettaglio ("Location(s) * Beijing ... China",
     # "Morristown, NJ"); il risultato e' in cache ("geo2:") e poi si rifa' il filtro geografico.
     for j in jobs:
