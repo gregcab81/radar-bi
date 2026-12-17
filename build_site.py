@@ -3033,6 +3033,22 @@ function render(){
     (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) && (!nw.checked || j.isNew) && statoOk(j) &&
     (!F.fit || (F.fit === "keep" ? (!j.fit || j.fit.v !== "S") : F.fit === "none" ? !j.fit : (j.fit && j.fit.v === F.fit))) &&
     (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
+  // ordine: 1) nuovi senza stato, 2) candidature in corso (stato piu' avanzato in alto; a parita', data piu' vecchia in alto),
+  // 3) tutti gli altri, 4) in fondo rifiutate e ritirate
+  const rk = j => { const e = STATE[j._k] || {}; if (!e.st) return j.isNew ? 0 : 2; return e.st === "Rifiutato" || e.st === "Ritirato" ? 3 : 1; };
+  const dk = j => { const e = STATE[j._k] || {}; return (e.hist && e.hist.length ? e.hist[e.hist.length - 1].d : "") || "9999"; };
+  const order = new Map(rows.map((j, i) => [j, i]));
+  rows.sort((a, b) => {
+    const ra = rk(a), rb = rk(b);
+    if (ra !== rb) return ra - rb;
+    if (ra === 1 || ra === 3) {
+      const sa = ST.indexOf((STATE[a._k] || {}).st), sb = ST.indexOf((STATE[b._k] || {}).st);
+      if (sa !== sb) return ra === 3 ? sa - sb : sb - sa;
+      const da = dk(a), db = dk(b);
+      if (da !== db) return da < db ? -1 : 1;
+    }
+    return order.get(a) - order.get(b);
+  });
   list.innerHTML = rows.length ? rows.map(j => {
     const first = j.places[0], many = j.places.length > 1;
     const modeTxt = j.mode ? MODE[j.mode] + (j.mode === "Hybrid" && j.remote_days ? " · " + (j.days_derived ? "~" : "") + j.remote_days + " gg" : "") : "";
