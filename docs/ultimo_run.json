@@ -1,22 +1,23 @@
 {
- "eseguito_utc": "2026-12-17 13:06",
- "annunci_totali": 344,
- "annunci_con_power_bi": 103,
- "annunci_con_ral": 68,
+ "eseguito_utc": "2026-12-17 16:26",
+ "annunci_totali": 342,
+ "annunci_con_power_bi": 102,
+ "annunci_con_ral": 69,
  "cambi_bce": {
-  "data": "2026-12-16",
+  "data": "2026-12-17",
   "valute": 29
  },
- "annunci_senza_paese": 48,
+ "annunci_senza_paese": 40,
  "scartati_tempo_determinato": [],
  "modalita_lavoro": {
-  "Hybrid": 123,
+  "n.d.": 164,
+  "Hybrid": 124,
   "Remote": 9,
-  "n.d.": 167,
   "Onsite": 45
  },
  "modalita_fonte": {
-  "testo": 5
+  "testo": 7,
+  "ATS": 6
  },
  "ibridi_con_giorni": 7,
  "per_azienda": {
@@ -249,10 +250,9 @@
    "riusato": true
   },
   "Pfizer": {
-   "grezzi": 319,
+   "grezzi": 321,
    "dopo_filtro": 1,
-   "fuori_europa": 4,
-   "riusato": true
+   "fuori_europa": 4
   },
   "Bayer": {
    "grezzi": 0,
@@ -299,8 +299,7 @@
   "Salesforce": {
    "grezzi": 400,
    "dopo_filtro": 4,
-   "fuori_europa": 5,
-   "riusato": true
+   "fuori_europa": 5
   },
   "HP": {
    "grezzi": 0,
@@ -333,10 +332,9 @@
    "riusato": true
   },
   "MSD": {
-   "grezzi": 358,
-   "dopo_filtro": 4,
-   "fuori_europa": 6,
-   "riusato": true
+   "grezzi": 379,
+   "dopo_filtro": 3,
+   "fuori_europa": 13
   },
   "Gilead": {
    "grezzi": 0,
@@ -784,9 +782,8 @@
   },
   "Alstom Italia": {
    "grezzi": 12,
-   "dopo_filtro": 6,
-   "fuori_europa": 6,
-   "riusato": true
+   "dopo_filtro": 5,
+   "fuori_europa": 7
   },
   "ATM Milano": {
    "grezzi": 35,
@@ -801,7 +798,7 @@
    "riusato": true
   },
   "Henkel Italia": {
-   "grezzi": 1051,
+   "grezzi": 1047,
    "dopo_filtro": 7,
    "fuori_europa": 14
   },
@@ -832,7 +829,8 @@
   "MSC": {
    "grezzi": 149,
    "dopo_filtro": 0,
-   "fuori_europa": 0
+   "fuori_europa": 0,
+   "riusato": true
   },
   "Edison": {
    "grezzi": 97,
@@ -925,10 +923,9 @@
    "riusato": true
   },
   "Lufthansa Group Italia": {
-   "grezzi": 211,
+   "grezzi": 191,
    "dopo_filtro": 7,
-   "fuori_europa": 0,
-   "riusato": true
+   "fuori_europa": 0
   },
   "Emirates Italia": {
    "grezzi": 91,
@@ -1435,43 +1432,28 @@
    "riusato": true
   }
  },
- "scartati": {
-  "MSC": {
-   "titoli_bi_scartati": [],
-   "altri_titoli_esempi": [
-    "Bunker Area Specialist",
-    "Specialist, Liner Network Operations (Export Trade)/Spécialiste, operations du réseau maritime",
-    "Representative, Terminal Operations - East Coast/Représentant, Opérations du terminal - Côte Est",
-    "Representative, Cash Application, Master Data Management - 18 mos/Représentant, Données - 18 mois",
-    "Import Customer Service Officer",
-    "Export Documentation Specialist",
-    "Coordinator Operational Claims Handling (m/w/d/o)",
-    "​​Empfangsmitarbeiter (m/w/d/o)​",
-    "Werkstudent Intermodal (m/w/d/o)",
-    "​​Coordinator Accounts Payable (m/w/d/o)",
-    "​​Sachbearbeiter (m/w/d/o) Seefracht Export​",
-    "Team Lead Import Operations - Team Customer Service oder Dedicated Customers & Ports (m/w/d/o)",
-    "Specialist Financial Accounting (m/w/d/o)",
-    "Coordinator Coffee Desk (m/w/d/o)",
-    "Sachbearbeiter (m/w/d/o) Export/Import Vollcontainer",
-    "​​Sachbearbeiter Seefracht Dokumentation​ (m/w/d/o)",
-    "Team Lead Import Operations – Team Maritime Customs oder Invoicing (m/w/d/o)",
-    "Specialist Sales - Value Added Solutions (m/w/d/o)",
-    "​​Coordinator Financial Accounting​ (m/w/d/o)",
-    "Cost Control Coordinator – Invoices, Provisions & Closing",
-    "​​​Coordinator Water Clerk​​ (m/w/d/o)",
-    "Logistics Coordinator Equipment",
-    "Sachbearbeiter Kundenservice Seefracht / Coordinator Customer Service (m/w/d/o)",
-    "AUSZUBILDENDE KAUFLEUTE FÜR BÜROMANAGEMENT (m/w/d/o) - mit Schwerpunkt Buchaltung",
-    "Team Lead Intermodal (m/w/d/o) Import Customer Service"
-   ],
-   "altri_totale": 149
-  }
- },
+ "scartati": {},
  "avvisi": [
-  "Modalita' prova: scaricate solo Henkel Italia, MSC; le altre aziende riusano i dati del run precedente"
+  "Modalita' prova: scaricate solo Salesforce, MSD, Pfizer, Alstom Italia, Henkel Italia, Lufthansa Group Italia; le altre aziende riusano i dati del run precedente"
  ],
  "errori_feed": {},
- "errori_dettaglio": [],
- "errori_dettaglio_totali": 0
+ "errori_dettaglio": [
+  "Pfizer: HTTP Error 429: Too Many Requests",
+  "Pfizer: HTTP Error 429: Too Many Requests",
+  "MSD: HTTP Error 429: Too Many Requests",
+  "MSD: HTTP Error 429: Too Many Requests",
+  "MSD: HTTP Error 429: Too Many Requests",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)",
+  "MSD: dettaglio saltato (troppi 429 consecutivi)"
+ ],
+ "errori_dettaglio_totali": 16
 }
