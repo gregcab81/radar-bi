@@ -2850,6 +2850,15 @@ JOBS.forEach(j => { j._k = j.company + "|" + j.places[0].url; });
     if (!STATE[j._k] || !STATE[j._k].st) { STATE[j._k] = e; e.t = Date.now(); const c = Object.assign({}, j); delete c.gone; if (e.st) e.snap = c; }
     delete STATE[ok]; moved = true;
   });
+  // annunci ripubblicati con un nuovo id (stessa azienda e stesso titolo, es. Vinted): la candidatura passa sul nuovo annuncio
+  const norm = x => (x || "").toLowerCase().replace(/\s+/g, " ").trim(), live = new Set(JOBS.map(j => j._k));
+  Object.keys(STATE).forEach(k => {
+    const e = STATE[k];
+    if (!e || !e.st || !e.snap || live.has(k)) return;
+    const j = JOBS.find(x => x.company === e.snap.company && norm(x.title) === norm(e.snap.title) && !(STATE[x._k] && STATE[x._k].st));
+    if (!j) return;
+    STATE[j._k] = e; e.t = Date.now(); const c = Object.assign({}, j); delete c.gone; e.snap = c; delete STATE[k]; moved = true;
+  });
   if (moved) LS.set("radarbi_state", JSON.stringify(STATE));
 })();
 (function(){ // annunci seguiti che non sono piu' nel feed: si riprendono dalla copia salvata
