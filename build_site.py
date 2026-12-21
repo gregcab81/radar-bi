@@ -545,6 +545,8 @@ def extract_ral(text):
             continue
         if 15000 <= v <= 600000 and not MONTHLY_RE.search((text or "")[m.start():m.end() + 40]):
             return f"{_cur_symbol(cur)}{round(v / 1000)}k"
+        if 1000 <= v <= 20000 and MONTHLY_RE.search((text or "")[m.end():m.end() + 25]):   # "Starting salary from: 3 800 EUR brutto / Month" (Dell Slovacchia)
+            return f"{_cur_symbol(cur)}{re.sub(r'[.]0$', '', f'{v / 1000:.1f}')}k/m"
     m = SINGLE_RAL_RE.search(text or "")
     if m:
         try:
@@ -2744,6 +2746,8 @@ def infer_country(title, text):
             return "US"
     if re.search(r"\b[A-Z][a-z]{2,}(?: [A-Z][a-z]+)*, (?:%s)\b(?!\w)" % US_STATES, t):
         return "US"
+    if re.search(r"\b401\s?\(k\)|(?:salary|pay) range:?\s*\$\s?\d{2,3},\d{3}", t, re.IGNORECASE):   # benefit/stipendio tipici USA (Kraft Heinz: "Location(s) Chicago/Aon Center")
+        return "US"
     return ""
 
 
@@ -3281,7 +3285,7 @@ def main():
     for j in jobs:
         if j["countries"]:
             continue
-        gkey = "geo3:" + j["places"][0]["url"]
+        gkey = "geo5:" + j["places"][0]["url"]
         hit = cache.get(gkey)
         if not hit:
             code = infer_country(j["title"], "")
@@ -3322,7 +3326,7 @@ def main():
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
-        ver = 18 if job["ats"] == "smartrecruiters" else 17  # v17: RAL mensili con un decimale; v16: Cornerstone (Henkel, MSC) legge il testo dalla pagina; v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
+        ver = 19 if job["ats"] == "smartrecruiters" else 18  # v18: RAL mensile singola ("3 800 EUR / Month"); v17: RAL mensili con un decimale; v16: Cornerstone (Henkel, MSC) legge il testo dalla pagina; v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
         body = fetch_text(job)

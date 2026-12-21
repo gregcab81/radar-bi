@@ -216,3 +216,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 - 17/12 17:01: run light su MSD NON verificato: MSD in 429 gia' sulla prima ricerca, anche dopo il secondo passaggio (2 serie di 4 tentativi, 10 minuti in tutto); annunci MSD del run precedente tenuti. Probabile causa: MSD scaricato 2 volte in 15 minuti (16:26 e 16:41): non rilanciare Workday a ridosso. Il paese dall'indirizzo si vedra' al prossimo run in cui MSD risponde.
 
 - Favicon: PNG 64x64 (barre blu, generata con stdlib) incorporata come data-URI nel <head> del template in build_site.py (nessun file in docs/).
+- 21/12: Kraft Heinz (Eightfold, sede vuota nel feed) -> `infer_country` riconosce gli USA da "401(k)" / "salary range: $NNN,NNN" (cache `geo5:`); RAL mensile singola ("Starting salary from: 3 800 EUR brutto / Month", Dell Slovacchia) -> "€3.8k/m" (ver 18/19).
