@@ -2767,6 +2767,7 @@ def career_search_links():
 HTML_TEMPLATE = r"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar BI - ruoli Business Intelligence nelle grandi aziende</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAt0lEQVR42u3bwQ3CMBAEQFdCLSmFnqgh71RBU0gICogSYYOl425O2r933t7WOu+ybK/Iab++6IWngfx78a8gspXvQsha/iOE7OVPEaqUP0QoDVCt/A4BAIDCANEfOXJdCAAAAAAAAAAAAAAAAJie6/roDgAAAAAAAAAAAAAAAAAAiAJwuz+HAgAAAAAAAAAAAAAAAAAAogCM/BXMAjD8UxRAdQCbAYsRuyHLMdtB61Eb4tzFq8zn39vMMpEtFyNyAAAAAElFTkSuQmCC">
 <style>
 *{box-sizing:border-box}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0b0e14;color:#d7dbe6}
