@@ -217,3 +217,4 @@ Lo script `build_site.py` genera `docs/index.html`, pubblicato con GitHub Pages.
 
 - Favicon: PNG 64x64 (barre blu, generata con stdlib) incorporata come data-URI nel <head> del template in build_site.py (nessun file in docs/).
 - 21/12: Kraft Heinz (Eightfold, sede vuota nel feed) -> `infer_country` riconosce gli USA da "401(k)" / "salary range: $NNN,NNN" (cache `geo5:`); RAL mensile singola ("Starting salary from: 3 800 EUR brutto / Month", Dell Slovacchia) -> "€3.8k/m" (ver 18/19).
+- ATTENZIONE: non pushare su main mentre un run e' in corso: il passo finale `git push` del workflow viene rifiutato (fetch first) e tutti i dati del run vanno persi (successo il 21/12: run pianificato e run light falliti per questo motivo).
