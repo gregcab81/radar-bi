@@ -1734,7 +1734,43 @@ def workday_europe_ids(data):
     return ids if countries else []
 
 
+T_START = time.time()
+RUN_DEADLINE_FETCH = 140 * 60    # oltre: le aziende non ancora scaricate si saltano (restano gli annunci del run precedente)
+RUN_DEADLINE_DETAIL = 170 * 60   # oltre: i dettagli non ancora letti si rimandano al run dopo
+PHASES = []
+
+
+def elapsed():
+    return time.time() - T_START
+
+
+def plog(msg):
+    """Riga di log con il tempo trascorso dall'inizio del run ([t+MM:SS]); flush subito, cosi' si vede dove si ferma."""
+    e = int(elapsed())
+    print(f"[t+{e // 60:02d}:{e % 60:02d}] {msg}", file=sys.stderr, flush=True)
+
+
+def phase(name):
+    PHASES.append((name, round(elapsed())))
+    plog(f"FASE {name}")
+
+
 def fetch_company(company):
+    """Scarica una azienda con log del tempo impiegato e tetto di durata del run."""
+    if elapsed() > RUN_DEADLINE_FETCH:
+        ERRORS[company["name"]] = "saltata: tempo massimo del run superato"
+        plog(f"{company['name']}: saltata (tempo massimo del run)")
+        return []
+    t0 = time.time()
+    out = _fetch_company_impl(company)
+    dt = time.time() - t0
+    err = ERRORS.get(company["name"])
+    if dt > 60 or err:
+        plog(f"{company['name']}: {len(out)} annunci in {dt:.0f}s" + (f" [errore: {err}]" if err else ""))
+    return out
+
+
+def _fetch_company_impl(company):
     """Restituisce la lista di annunci normalizzati di una singola azienda."""
     token = company["token"]
     try:
@@ -3170,6 +3206,7 @@ def run_workday_all(workday):
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    phase("avvio")
     load_fx()
     # seen.json: {indirizzo: data di prima comparsa}. Il vecchio formato (lista) vale "gia' visto da prima" (2000-01-01).
     raw_seen = json.loads(SEEN_FILE.read_text()) if SEEN_FILE.exists() else {}
@@ -3209,6 +3246,7 @@ def main():
         for res in pool.map(fetch_company, others):
             raw.extend(res)
         raw.extend(wd_future.result())
+    phase(f"download completato ({len(raw)} annunci grezzi)")
 
     if "--debug" in sys.argv:
         print(f"[debug] annunci grezzi ricevuti: {len(raw)}", file=sys.stderr)
@@ -3323,13 +3361,15 @@ def main():
 
     # Power BI e RAL nel corpo: solo sugli annunci che hanno passato i filtri su titolo e paese.
     # La cache salva {"v": 3, "pbi", "ral", "mode", "days", "derived", "src"}; le voci di versione diversa vengono rifatte.
+    phase("filtri e sedi completati")
+
     def check(job):
         key = job["places"][0]["url"]
         hit = cache.get(key)
         ver = 19 if job["ats"] == "smartrecruiters" else 18  # v18: RAL mensile singola ("3 800 EUR / Month"); v17: RAL mensili con un decimale; v16: Cornerstone (Henkel, MSC) legge il testo dalla pagina; v15: salaire/"et"/"à" (francese), Mercedes sede dal dettaglio; v14: zl/PLN mensile, "9-22k" con la k solo sul secondo numero; v13: contratto a termine (ftc); v12: Sanofi Salary Range, SR solo minimo; v11: sitemap_jobs senza testo non in cache; v10: phenom legge la descrizione dal JSON (script scartati dal v6); v9: importo unico dopo RAL/retribuzione/salary, "euro"; v8: CA$ e 68.6K; v7: RAL con importo unico ("Minimum annual salary: ...")
         if isinstance(hit, dict) and hit.get("v") == ver:
             return key, hit, True
-        body = fetch_text(job)
+        body = "" if elapsed() > RUN_DEADLINE_DETAIL else fetch_text(job)   # oltre il tetto: dettaglio rimandato al prossimo run
         text = job["title"] + " " + body
         # se il dettaglio non si e' potuto leggere non si memorizza: sara' ritentato al prossimo run
         ok = bool(body) or not (job["detail_url"] or job["ats"] in ("successfactors", "listing", "sitemap_jobs"))
@@ -3403,8 +3443,11 @@ def main():
     kept = {}
     for j in jobs:
         kept[j["company"]] = kept.get(j["company"], 0) + 1
+    phase("dettagli completati")
     report = {
         "eseguito_utc": now,
+        "durata_min": round(elapsed() / 60),
+        "fasi_secondi": dict(PHASES),
         "annunci_totali": len(jobs),
         "annunci_con_power_bi": sum(j["powerbi"] for j in jobs),
         "annunci_con_ral": sum(1 for j in jobs if j["ral"]),
