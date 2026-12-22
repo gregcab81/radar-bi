@@ -1,2 +1,3 @@
-# run light per pubblicare la favicon
-Lactalis
+# run light: verifica fix Kraft Heinz (USA) e Dell (RAL mensile)
+Kraft Heinz
+Dell Technologies
