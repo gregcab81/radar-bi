@@ -25,5 +25,6 @@ jobs:
           git add docs
           if ! git diff --cached --quiet; then
             git commit -m "Aggiorna annunci BI"
+            git pull --rebase
             git push
           fi
