@@ -3177,7 +3177,64 @@ def trial_companies():
     return names or None
 
 
+JOBS_FILE = OUT_DIR / "jobs.json"   # dati degli annunci separati dalla pagina: {"updated": ..., "jobs": [...]}
+
+
+def apply_verdicts(jobs):
+    """Applica il giudizio di idoneita' (docs/verdetti.json, scritto dalla sessione pianificata) agli annunci."""
+    try:
+        verdicts = json.loads(VERDICTS_FILE.read_text(encoding="utf-8")) if VERDICTS_FILE.exists() else {}
+    except Exception:
+        verdicts = {}
+    for j in jobs:
+        j.pop("fit", None)
+        v = verdicts.get(j["places"][0]["url"])
+        if isinstance(v, dict) and v.get("v") in ("C", "R", "S"):
+            j["fit"] = {"v": v["v"], "c": str(v.get("c", ""))[:40]}
+
+
+def render_page(jobs, updated):
+    data_js = json.dumps(jobs, ensure_ascii=False).replace("</", "<\\/")
+    links_js = json.dumps(career_search_links(), ensure_ascii=False).replace("</", "<\\/")
+    page = (HTML_TEMPLATE
+            .replace("__DATA__", data_js)
+            .replace("__LINKS__", links_js)
+            .replace("__UPDATED__", updated)
+            .replace("__COUNT__", str(len(jobs))))
+    OUT_HTML.write_text(page, encoding="utf-8")
+    print(f"OK: {len(jobs)} annunci ({sum(j['powerbi'] for j in jobs)} con Power BI) -> {OUT_HTML}")
+
+
+def write_jobs_and_page(jobs, updated):
+    apply_verdicts(jobs)
+    JOBS_FILE.write_text(json.dumps({"updated": updated, "jobs": jobs}, ensure_ascii=False), encoding="utf-8")
+    render_page(jobs, updated)
+
+
+def render_only():
+    """`--solo-pagina`: rigenera index.html dai dati gia' scaricati (docs/jobs.json), senza nessuna richiesta di rete.
+    Serve quando cambia solo la pagina (grafica, ordinamenti) o i giudizi di idoneita'."""
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if JOBS_FILE.exists():
+        d = json.loads(JOBS_FILE.read_text(encoding="utf-8"))
+        jobs, updated = d["jobs"], d["updated"]
+    else:   # prima volta: i dati si leggono dalla vecchia pagina con i dati incorporati
+        jobs = previous_jobs()
+        if jobs is None:
+            raise SystemExit("Nessun dato: ne' docs/jobs.json ne' una pagina precedente da cui ricavarli")
+        try:
+            updated = json.loads(REPORT_FILE.read_text(encoding="utf-8")).get("eseguito_utc", "")
+        except Exception:
+            updated = ""
+    write_jobs_and_page(jobs, updated)
+
+
 def previous_jobs():
+    try:
+        if JOBS_FILE.exists():
+            return json.loads(JOBS_FILE.read_text(encoding="utf-8"))["jobs"]
+    except Exception:
+        pass
     try:
         m = re.search(r"const JOBS = (\[.*?\]);\n", OUT_HTML.read_text(encoding="utf-8"), re.S)
         return json.loads(m.group(1))
@@ -3479,26 +3536,13 @@ def main():
         "errori_dettaglio_totali": len(DETAIL_ERRORS),
     }
     REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    try:
-        verdicts = json.loads(VERDICTS_FILE.read_text(encoding="utf-8")) if VERDICTS_FILE.exists() else {}
-    except Exception:
-        verdicts = {}
-    for j in jobs:
-        v = verdicts.get(j["places"][0]["url"])
-        if isinstance(v, dict) and v.get("v") in ("C", "R", "S"):
-            j["fit"] = {"v": v["v"], "c": str(v.get("c", ""))[:40]}
-    data_js = json.dumps(jobs, ensure_ascii=False).replace("</", "<\\/")
-    links_js = json.dumps(career_search_links(), ensure_ascii=False).replace("</", "<\\/")
-    page = (HTML_TEMPLATE
-            .replace("__DATA__", data_js)
-            .replace("__LINKS__", links_js)
-            .replace("__UPDATED__", now)
-            .replace("__COUNT__", str(len(jobs))))
-    OUT_HTML.write_text(page, encoding="utf-8")
-    print(f"OK: {len(jobs)} annunci ({sum(j['powerbi'] for j in jobs)} con Power BI) -> {OUT_HTML}")
+    write_jobs_and_page(jobs, now)
     if not active:
         print("Nota: nessun token ATS impostato in COMPANIES; compila 'token' per attivare i feed.")
 
 
 if __name__ == "__main__":
-    main()
+    if "--solo-pagina" in sys.argv:
+        render_only()
+    else:
+        main()
