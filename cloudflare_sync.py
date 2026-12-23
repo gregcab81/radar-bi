@@ -3,8 +3,8 @@
 
 Variabili d'ambiente (secret di GitHub): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_DATABASE_ID.
 Se mancano non fa nulla; un errore non blocca il workflow (esce con 0 e stampa il motivo).
-Tabelle: `annunci` (una riga per annuncio, chiave = indirizzo del primo posto) e `candidature` (create, vuote: la
-sincronizzazione delle candidature arrivera' dopo, dietro login)."""
+Tabelle scritte qui: `annunci` (una riga per annuncio, chiave = indirizzo del primo posto) e `meta` (elenco aziende senza feed,
+data di aggiornamento). Le candidature (`stato`) le scrive solo il sito."""
 import datetime
 import json
 import os
@@ -21,12 +21,11 @@ ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
 DB = os.environ.get("CLOUDFLARE_DATABASE_ID", "")
 URL = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/d1/database/{DB}/query"
 
-SCHEMA = [
+SCHEMA = [   # stesse definizioni di database/schema.sql (le crea anche il workflow del sito)
     """CREATE TABLE IF NOT EXISTS annunci (
          k TEXT PRIMARY KEY, azienda TEXT, titolo TEXT, paesi TEXT, power_bi INTEGER, ral TEXT, livello TEXT,
          modalita TEXT, aggiornato_il TEXT, nuovo INTEGER, scomparso INTEGER, dati TEXT, sync TEXT)""",
-    """CREATE TABLE IF NOT EXISTS candidature (
-         k TEXT PRIMARY KEY, stato TEXT, nascosto INTEGER DEFAULT 0, storico TEXT, snap TEXT, aggiornato TEXT)""",
+    "CREATE TABLE IF NOT EXISTS meta (chiave TEXT PRIMARY KEY, valore TEXT NOT NULL)",
 ]
 
 
@@ -61,7 +60,8 @@ def main():
     if not JOBS_FILE.exists():
         print("[d1] docs/jobs.json non trovato: sincronizzazione saltata")
         return
-    jobs = json.loads(JOBS_FILE.read_text(encoding="utf-8"))["jobs"]
+    doc = json.loads(JOBS_FILE.read_text(encoding="utf-8"))
+    jobs = doc["jobs"]
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     for sql in SCHEMA:
         query(sql)
@@ -76,6 +76,8 @@ def main():
                     j.get("updated") or "", 1 if j.get("isNew") else 0, 1 if j.get("gone") else 0,
                     json.dumps(j, ensure_ascii=False), stamp])
         done += 1
+    for chiave, valore in (("aggiornato", doc.get("updated", "")), ("links", json.dumps(doc.get("links", []), ensure_ascii=False).replace("</", "<\\/"))):
+        query("INSERT INTO meta (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore", [chiave, valore])
     removed = query("DELETE FROM annunci WHERE sync <> ?", [stamp])
     n = (removed.get("result") or [{}])[0].get("meta", {}).get("changes", "?")
     print(f"[d1] {done} annunci caricati, {n} rimossi (non piu' presenti)")

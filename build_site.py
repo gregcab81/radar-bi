@@ -3207,8 +3207,80 @@ def render_page(jobs, updated):
 
 def write_jobs_and_page(jobs, updated):
     apply_verdicts(jobs)
-    JOBS_FILE.write_text(json.dumps({"updated": updated, "jobs": jobs}, ensure_ascii=False), encoding="utf-8")
+    JOBS_FILE.write_text(json.dumps({"updated": updated, "jobs": jobs, "links": career_search_links()}, ensure_ascii=False), encoding="utf-8")
     render_page(jobs, updated)
+
+
+def genera_sito():
+    """`--sito`: ricava dal template le tre parti del sito Cloudflare in sito/pagine/ (index.html, stile.css, app.txt).
+    La pagina non contiene i dati: li legge da /api/dati; le candidature stanno su D1 (/api/stato) invece che nel gist.
+    Va rilanciato (e il risultato committato) dopo ogni modifica al template."""
+    t = HTML_TEMPLATE
+    m_css = re.search(r"<style>(.*?)</style>", t, re.S)
+    m_js = re.search(r"<script>\n(.*?)</script>", t, re.S)
+    css, js = m_css.group(1), m_js.group(1)
+    html = t.replace(m_css.group(0), '<link rel="stylesheet" href="/stile.css">')
+    html = html.replace(m_js.group(0), '<script src="/app.js" defer></script>')
+    html = html.replace("__COUNT__", '<span id="count"></span>').replace("__UPDATED__", '<span id="updated"></span>')
+    esci = ('<form method="post" action="/esci" class="esci"><button class="tool" data-tip="Esci" aria-label="Esci" '
+            'type="submit">Esci</button></form>\n</div>\n<main>')
+    assert html.count("</div>\n<main>") == 1
+    html = html.replace("</div>\n<main>", esci)
+
+    def sub(old, new):
+        nonlocal js
+        assert js.count(old) == 1, old[:60]
+        js = js.replace(old, new)
+    sub("const JOBS = __DATA__;\nconst LINKS = __LINKS__;",
+        'const D = await (await fetch("/api/dati")).json();\nconst JOBS = D.jobs, LINKS = D.links;\n'
+        'document.getElementById("count").textContent = JOBS.length; document.getElementById("updated").textContent = D.updated;')
+    a, b = js.index("const GH = "), js.index("function addGone(){")
+    nuovo_sync = """const setSt = t => { document.getElementById("syncst").textContent = t; };
+async function sync(){   // candidature su D1: si uniscono quelle del server e del browser (vince la modifica piu' recente), poi si rimanda il nuovo
+  try {
+    setSt("sync...");
+    const r = await fetch("/api/stato");
+    if (r.status === 401) { location.reload(); return; }
+    if (!r.ok) throw new Error("lettura " + r.status);
+    const remote = await r.json();
+    const changedLocal = mergeState(remote);
+    LS.set("radarbi_state", JSON.stringify(STATE));
+    const diff = {};
+    Object.keys(STATE).forEach(k => { const x = STATE[k], y = remote[k]; if (x && (x.st || x.h || (x.hist && x.hist.length)) && (!y || (x.t || 0) > (y.t || 0))) diff[k] = x; });
+    if (Object.keys(diff).length) {
+      const w = await fetch("/api/stato", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(diff)});
+      if (!w.ok) throw new Error("scrittura " + w.status);
+    }
+    setSt("sincronizzato " + new Date().toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}));
+    if (changedLocal) { addGone(); render(); }
+  } catch (e) { setSt("sync non riuscita: " + e.message); }
+}
+"""
+    js = js[:a] + nuovo_sync + js[b:]
+    sub("""document.getElementById("sync").onclick = () => {
+  if (LS.get("radarbi_gh")) { if (confirm("Disattivare la sincronizzazione su questo dispositivo? I dati restano nel browser.")) { LS.del("radarbi_gh"); LS.del("radarbi_gist"); setSt(""); } return; }
+  const t = prompt("Per sincronizzare tra dispositivi incolla un token GitHub classic con il solo permesso 'gist'. I dati vanno in un gist segreto del tuo account.");
+  if (t && t.trim()) { LS.set("radarbi_gh", t.trim()); sync(); }
+};""", 'document.getElementById("sync").onclick = sync;')
+    # niente gestori inline (la pagina ha script-src 'self'): bandiere e logo si sistemano con un ascoltatore unico
+    sub(""" onerror="this.outerHTML=\\'<span class=&quot;tag&quot;>\\'+this.alt+\\'</span>\\'">';""", ">';")
+    sub(""" onerror="this.style.visibility=\\'hidden\\'">'""", ">'")
+    js = "(async () => {\n" + js.rstrip() + """
+document.addEventListener("error", ev => {
+  const x = ev.target; if (!x || x.tagName !== "IMG") return;
+  if (x.classList.contains("flag")) { const s = document.createElement("span"); s.className = "tag"; s.textContent = x.alt; x.replaceWith(s); }
+  else if (x.classList.contains("logo")) x.style.visibility = "hidden";
+}, true);
+fitTable();
+})();
+"""
+    css += "\n.esci{display:inline;margin:0}.esci .tool{width:auto;padding:0 10px;font-size:12px}\n"
+    d = ROOT / "sito" / "pagine"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(html, encoding="utf-8")
+    (d / "stile.css").write_text(css, encoding="utf-8")
+    (d / "app.txt").write_text(js, encoding="utf-8")
+    print(f"OK: sito/pagine ({len(html)} + {len(css)} + {len(js)} byte)")
 
 
 def render_only():
@@ -3542,7 +3614,9 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--solo-pagina" in sys.argv:
+    if "--sito" in sys.argv:
+        genera_sito()
+    elif "--solo-pagina" in sys.argv:
         render_only()
     else:
         main()

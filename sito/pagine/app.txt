@@ -1,0 +1,254 @@
+(async () => {
+const D = await (await fetch("/api/dati")).json();
+const JOBS = D.jobs, LINKS = D.links;
+document.getElementById("count").textContent = JOBS.length; document.getElementById("updated").textContent = D.updated;
+const ST = ["Candidatura inviata", "Colloquio HR", "Colloquio tecnico", "Offerta", "Rifiutato", "Ritirato"];
+const STC = {"Candidatura inviata": "#60a5fa", "Colloquio HR": "#a78bfa", "Colloquio tecnico": "#22d3ee", "Offerta": "#4ade80", "Rifiutato": "#f87171", "Ritirato": "#94a3b8"};
+const stStyle = x => STC[x] ? 'color:' + STC[x] + ';border-color:' + STC[x] + ';background:' + STC[x] + '22' : '';
+const LS = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} }};
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+let STATE = {};
+try { STATE = JSON.parse(LS.get("radarbi_state") || "{}"); } catch (e) { STATE = {}; }
+JOBS.forEach(j => { j._k = j.company + "|" + j.places[0].url; });
+(function(){ // annunci il cui indirizzo e' cambiato (j.alias = vecchio indirizzo): le candidature passano alla nuova chiave, senza doppioni "non piu' online"
+  let moved = false;
+  JOBS.forEach(j => {
+    if (!j.alias) return;
+    const ok = j.company + "|" + j.alias, e = STATE[ok];
+    if (!e || ok === j._k) return;
+    if (!STATE[j._k] || !STATE[j._k].st) { STATE[j._k] = e; e.t = Date.now(); const c = Object.assign({}, j); delete c.gone; if (e.st) e.snap = c; }
+    delete STATE[ok]; moved = true;
+  });
+  // annunci ripubblicati con un nuovo id (stessa azienda e stesso titolo, es. Vinted): la candidatura passa sul nuovo annuncio
+  const norm = x => (x || "").toLowerCase().replace(/\s+/g, " ").trim(), live = new Set(JOBS.map(j => j._k));
+  Object.keys(STATE).forEach(k => {
+    const e = STATE[k];
+    if (!e || !e.st || !e.snap || live.has(k)) return;
+    const j = JOBS.find(x => x.company === e.snap.company && norm(x.title) === norm(e.snap.title) && !(STATE[x._k] && STATE[x._k].st));
+    if (!j) return;
+    STATE[j._k] = e; e.t = Date.now(); const c = Object.assign({}, j); delete c.gone; e.snap = c; delete STATE[k]; moved = true;
+  });
+  if (moved) LS.set("radarbi_state", JSON.stringify(STATE));
+})();
+(function(){ // annunci seguiti che non sono piu' nel feed: si riprendono dalla copia salvata
+  const have = new Set(JOBS.map(j => j._k));
+  Object.keys(STATE).forEach(k => { const e = STATE[k]; if (e && e.st && e.snap && !have.has(k)) JOBS.push(Object.assign({}, e.snap, {_k: k, gone: true})); });
+})();
+const entry = k => STATE[k] || (STATE[k] = {h: 0, st: "", hist: [], note: "", t: 0});
+let syncTimer = null;
+function saveState(job){
+  const e = job && STATE[job._k];
+  if (e) { e.t = Date.now(); if (e.st && job) { const c = Object.assign({}, job); delete c.gone; e.snap = c; } }
+  LS.set("radarbi_state", JSON.stringify(STATE));
+  clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500);
+}
+function mergeState(remote){
+  let changed = false;
+  Object.keys(remote || {}).forEach(k => { const r = remote[k]; if (r && (!STATE[k] || (r.t || 0) > (STATE[k].t || 0))) { STATE[k] = r; changed = true; } });
+  return changed;
+}
+const setSt = t => { document.getElementById("syncst").textContent = t; };
+async function sync(){   // candidature su D1: si uniscono quelle del server e del browser (vince la modifica piu' recente), poi si rimanda il nuovo
+  try {
+    setSt("sync...");
+    const r = await fetch("/api/stato");
+    if (r.status === 401) { location.reload(); return; }
+    if (!r.ok) throw new Error("lettura " + r.status);
+    const remote = await r.json();
+    const changedLocal = mergeState(remote);
+    LS.set("radarbi_state", JSON.stringify(STATE));
+    const diff = {};
+    Object.keys(STATE).forEach(k => { const x = STATE[k], y = remote[k]; if (x && (x.st || x.h || (x.hist && x.hist.length)) && (!y || (x.t || 0) > (y.t || 0))) diff[k] = x; });
+    if (Object.keys(diff).length) {
+      const w = await fetch("/api/stato", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(diff)});
+      if (!w.ok) throw new Error("scrittura " + w.status);
+    }
+    setSt("sincronizzato " + new Date().toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}));
+    if (changedLocal) { addGone(); render(); }
+  } catch (e) { setSt("sync non riuscita: " + e.message); }
+}
+function addGone(){
+  const have = new Set(JOBS.map(j => j._k));
+  Object.keys(STATE).forEach(k => { const e = STATE[k]; if (e && e.st && e.snap && !have.has(k)) JOBS.push(Object.assign({}, e.snap, {_k: k, gone: true})); });
+}
+// una sola barra di scorrimento: la tabella occupa lo spazio fino al fondo della finestra (sotto resta la riga delle aziende senza feed)
+function fitTable(){
+  const sc = document.querySelector(".scroll"); if(!sc) return;
+  const de = document.documentElement, dt = document.querySelector("main details");
+  de.style.overflowY = ""; sc.style.maxHeight = "";
+  const top = sc.getBoundingClientRect().top + window.scrollY;
+  const below = de.scrollHeight - (top + sc.offsetHeight);
+  const h = window.innerHeight - top - below - 2;
+  if(h > 240){ sc.style.maxHeight = h + "px"; if(!(dt && dt.open)) de.style.overflowY = "hidden"; }
+}
+window.addEventListener("resize", fitTable); window.addEventListener("load", fitTable);
+document.addEventListener("toggle", fitTable, true);
+const q = document.getElementById("q"), p = document.getElementById("p"), nw = document.getElementById("nw"), list = document.getElementById("list");
+const F = {country: "", company: "", level: "", mode: "", ral: "", fit: "", stato: ""};
+const regionNames = (() => { try { return new Intl.DisplayNames(["it"], {type: "region"}); } catch (e) { return null; } })();
+function countryName(code){ try { return regionNames ? regionNames.of(code === "UK" ? "GB" : code) : code; } catch (e) { return code; } }
+function flag(code){
+  const k = (code === "UK" ? "gb" : code).toLowerCase();
+  return '<img class="flag" src="https://flagcdn.com/w20/' + esc(k) + '.png" width="20" height="15" alt="' + esc(code) + '" title="' + esc(countryName(code)) + '">';
+}
+function logo(j){
+  return j.domain
+    ? '<img class="logo" src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(j.domain) + '&sz=64" alt="">'
+    : '<span class="logo"></span>';
+}
+function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+const PBI = '<svg class="pbi" viewBox="0 0 16 16" width="14" height="14" role="img" aria-label="Power BI"><rect x="1" y="9" width="3.6" height="6" rx=".8" fill="#E8B800"/><rect x="6.2" y="5" width="3.6" height="10" rx=".8" fill="#F2C811"/><rect x="11.4" y="1" width="3.6" height="14" rx=".8" fill="#F2C811"/></svg>';
+const MODE = {Remote: "Remoto", Hybrid: "Ibrido", Onsite: "In sede"};
+const RALTXT = {green: "RAL alta (oltre 75k)", yellow: "RAL media", red: "RAL bassa (sotto 60k)"};
+const count = f => JOBS.filter(f).length;
+const DEFS = [
+  {key: "country", label: "Paese", opts: [...new Set(JOBS.flatMap(j => j.countries))].sort((a, b) => countryName(a).localeCompare(countryName(b), "it"))
+      .map(c => ({v: c, html: flag(c) + " " + esc(countryName(c)), n: count(j => j.countries.includes(c))}))},
+  {key: "company", label: "Azienda", opts: [...new Set(JOBS.map(j => j.company))].sort((a, b) => a.localeCompare(b, "it"))
+      .map(c => ({v: c, html: esc(c), n: count(j => j.company === c)}))},
+  {key: "level", label: "Livello", opts: ["Head", "Director", "Lead", "Manager", "Senior"].filter(l => count(j => j.level === l))
+      .map(l => ({v: l, html: esc(l), n: count(j => j.level === l)})).concat([{v: "_none", html: "Senza livello", n: count(j => !j.level)}])},
+  {key: "mode", label: "Modalità", opts: ["Remote", "Hybrid", "Onsite"].filter(m => count(j => j.mode === m))
+      .map(m => ({v: m, html: esc(MODE[m]), n: count(j => j.mode === m)})).concat([{v: "_none", html: "Non indicata", n: count(j => !j.mode)}])},
+  {key: "ral", label: "RAL", opts: [{v: "any", html: "Con RAL", n: count(j => j.ral)}, {v: "green", html: '<span class="pill ral-green">' + RALTXT.green + '</span>', n: count(j => j.ral_c === "green")},
+      {v: "yellow", html: '<span class="pill ral-yellow">' + RALTXT.yellow + '</span>', n: count(j => j.ral_c === "yellow")},
+      {v: "red", html: '<span class="pill ral-red">' + RALTXT.red + '</span>', n: count(j => j.ral_c === "red")}, {v: "none", html: "Senza RAL", n: count(j => !j.ral)}]}
+];
+const FIT = {C: ["candidabile", "fit-c"], R: ["con riserve", "fit-r"], S: ["scarto", "fit-s"]};
+if (JOBS.some(j => j.fit)) DEFS.push({key: "fit", label: "Idoneità", opts: [{v: "keep", html: "Nascondi gli scarti", n: count(j => !j.fit || j.fit.v !== "S")}, {v: "C", html: "Candidabile", n: count(j => j.fit && j.fit.v === "C")},
+  {v: "R", html: "Con riserve", n: count(j => j.fit && j.fit.v === "R")}, {v: "S", html: "Scarto", n: count(j => j.fit && j.fit.v === "S")}, {v: "none", html: "Non ancora valutati", n: count(j => !j.fit)}]});
+DEFS.push({key: "stato", label: "Stato", opts: [{v: "tracked", html: "Con candidatura (tutte)", n: 0}].concat(ST.map(x => ({v: x, html: esc(x), n: 0})), [{v: "hidden", html: "Nascosti", n: 0}])});
+const dds = document.getElementById("dds");
+function drawDropdowns(){
+  dds.innerHTML = DEFS.map(d => {
+    const cur = d.opts.find(o => o.v === F[d.key]);
+    return '<div class="dd" data-k="' + d.key + '"><button type="button" class="ddb' + (cur ? " on" : "") + '">' + esc(d.label) + ': ' +
+      (cur ? cur.html : "tutti") + ' &#9662;</button><div class="ddp" hidden><button type="button" class="opt' + (F[d.key] ? "" : " sel") + '" data-v="">Tutti</button>' +
+      d.opts.map(o => '<button type="button" class="opt' + (o.v === F[d.key] ? " sel" : "") + '" data-v="' + esc(o.v) + '">' + o.html + '<span class="n">' + o.n + '</span></button>').join("") +
+      '</div></div>';
+  }).join("") + (Object.values(F).some(Boolean) ? '<button type="button" class="reset" id="reset">azzera filtri</button>' : "");
+}
+dds.onclick = e => {
+  e.stopPropagation();
+  if (e.target.closest("#reset")) { Object.keys(F).forEach(k => F[k] = ""); drawDropdowns(); render(); return; }
+  const o = e.target.closest(".opt");
+  if (o) { F[o.closest(".dd").dataset.k] = o.dataset.v; drawDropdowns(); render(); return; }
+  const b = e.target.closest(".ddb");
+  if (b) { const panel = b.nextElementSibling, open = panel.hidden; document.querySelectorAll(".ddp").forEach(x => x.hidden = true); panel.hidden = !open; }
+};
+document.addEventListener("click", () => document.querySelectorAll(".ddp").forEach(x => x.hidden = true));
+document.getElementById("head").innerHTML = ["", "Azienda", "Annuncio", "Paese", "BI", "Sede", "Data", "Livello", "RAL", "Modalit\u00e0", "Stato", "Candidatura", ""].map(h => "<div>" + h + "</div>").join("");
+function statoOk(j){
+  const e = STATE[j._k] || {}, f = F.stato;
+  if (!f) return !e.h;
+  if (f === "hidden") return !!e.h;
+  if (f === "tracked") return !!e.st;
+  return e.st === f;
+}
+function drawDash(){
+  const el = document.getElementById("dash"), es = Object.values(STATE).filter(e => e && e.st);
+  if (!es.length) { el.innerHTML = ""; return; }
+  const wk = new Date(Date.now() - 7 * 864e5), lim = wk.getFullYear() + "-" + String(wk.getMonth() + 1).padStart(2, "0") + "-" + String(wk.getDate()).padStart(2, "0");
+  const recent = es.filter(e => (e.hist[0] || {}).d >= lim).length;
+  el.innerHTML = '<span class="k' + (F.stato === "tracked" ? ' on' : '') + '" data-s="tracked"><b>' + es.length + '</b>candidature</span>' +
+    ST.map(x => { const n = es.filter(e => e.st === x).length; return '<span class="k' + (n ? '' : ' z') + (F.stato === x ? ' on' : '') + '" data-s="' + esc(x) + '" style="border-left:3px solid ' + STC[x] + '"><b' + (n ? ' style="color:' + STC[x] + '"' : '') + '>' + n + '</b>' + esc(x.replace("Candidatura inviata", "Inviate")) + '</span>'; }).join("") +
+    '<span>' + recent + ' negli ultimi 7 giorni</span>';
+}
+document.getElementById("dash").onclick = e => { const k = e.target.closest(".k"); if (!k) return; F.stato = F.stato === k.dataset.s ? "" : k.dataset.s; drawDropdowns(); render(); };
+function render(){
+  drawDash();
+  const t = q.value.toLowerCase();
+  const rows = JOBS.filter(j => (!F.country || j.countries.includes(F.country)) && (!F.company || j.company === F.company) &&
+    (!F.level || (F.level === "_none" ? !j.level : j.level === F.level)) && (!F.mode || (F.mode === "_none" ? !j.mode : j.mode === F.mode)) &&
+    (!F.ral || (F.ral === "any" ? j.ral : F.ral === "none" ? !j.ral : j.ral_c === F.ral)) && (!p.checked || j.powerbi) && (!nw.checked || j.isNew) && statoOk(j) &&
+    (!F.fit || (F.fit === "keep" ? (!j.fit || j.fit.v !== "S") : F.fit === "none" ? !j.fit : (j.fit && j.fit.v === F.fit))) &&
+    (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
+  // ordine: 1) nuovi senza stato, 2) candidature in corso (stato piu' avanzato in alto; a parita', data piu' vecchia in alto),
+  // 3) tutti gli altri, 4) in fondo rifiutate e ritirate. Nei gruppi 1) e 3): Power BI prima, poi paese (Italia, poi alfabetico)
+  const rk = j => { const e = STATE[j._k] || {}; if (!e.st) return j.isNew ? 0 : 2; return e.st === "Rifiutato" || e.st === "Ritirato" ? 3 : 1; };
+  const dk = j => { const e = STATE[j._k] || {}; return (e.hist && e.hist.length ? e.hist[e.hist.length - 1].d : "") || "9999"; };
+  const cname = new Map();
+  const ck = j => {   // chiave paese: "0" Italia, "1 nome" alfabetico (il primo in ordine se piu' paesi), "2" nessun paese
+    if (j.countries.includes("IT")) return "0";
+    if (!j.countries.length) return "2";
+    return "1 " + j.countries.map(c => { if (!cname.has(c)) cname.set(c, countryName(c).toLowerCase()); return cname.get(c); }).sort((x, y) => x.localeCompare(y, "it"))[0];
+  };
+  const order = new Map(rows.map((j, i) => [j, i]));
+  rows.sort((a, b) => {
+    const ra = rk(a), rb = rk(b);
+    if (ra !== rb) return ra - rb;
+    if (ra === 1 || ra === 3) {
+      const sa = ST.indexOf((STATE[a._k] || {}).st), sb = ST.indexOf((STATE[b._k] || {}).st);
+      if (sa !== sb) return ra === 3 ? sa - sb : sb - sa;
+      const da = dk(a), db = dk(b);
+      if (da !== db) return da < db ? -1 : 1;
+    } else {   // senza candidatura (nuovi e altri): prima chi cita Power BI, poi paese (Italia per prima, poi in ordine alfabetico, senza paese in fondo)
+      if (!!a.powerbi !== !!b.powerbi) return a.powerbi ? -1 : 1;
+      const ca = ck(a), cb = ck(b);
+      if (ca !== cb) return ca < cb ? -1 : 1;
+    }
+    return order.get(a) - order.get(b);
+  });
+  list.innerHTML = rows.length ? rows.map(j => {
+    const first = j.places[0], many = j.places.length > 1;
+    const modeTxt = j.mode ? MODE[j.mode] + (j.mode === "Hybrid" && j.remote_days ? " · " + (j.days_derived ? "~" : "") + j.remote_days + " gg" : "") : "";
+    const where = many ? '<button class="sedi" type="button">' + j.places.length + ' sedi &#9662;</button>' : esc(first.loc || 'località n.d.');
+    const places = many
+      ? '<div class="places" hidden>' + j.places.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.loc || 'sede n.d.') + '</a>').join(" &middot; ") + '</div>'
+      : "";
+    const e = STATE[j._k] || {};
+    return '<div class="card' + (e.st ? ' trkd' : '') + (e.h ? ' hid' : '') + (j.gone ? ' gone' : '') + '" data-k="' + esc(j._k) + '"><div class="cols">' + logo(j) +
+      '<div class="co" title="' + esc(j.company) + '">' + esc(j.company) + '</div>' +
+      '<div class="t"><a href="' + esc(first.url) + '" target="_blank" rel="noopener" title="' + esc(j.title) + '">' + esc(j.title) + '</a>' + (j.isNew ? '<span class="tag new">nuovo</span>' : '') + (j.fit && FIT[j.fit.v] ? '<span class="tag ' + FIT[j.fit.v][1] + '" title="Giudizio automatico: ' + FIT[j.fit.v][0] + (j.fit.c ? ' (' + esc(j.fit.c) + ')' : '') + '">' + FIT[j.fit.v][0] + '</span>' : '') + '</div>' +
+      '<div class="flags">' + j.countries.map(flag).join("") + '</div>' +
+      '<div class="bi">' + (j.powerbi ? '<span title="Power BI citato nell\'annuncio">' + PBI + '</span>' : '') + '</div>' +
+      '<div class="loc" title="' + esc(first.loc) + '">' + where + '</div><div class="dt">' + esc(j.updated) + '</div>' +
+      '<div class="cell">' + (j.level ? '<span class="pill lvl">' + esc(j.level) + '</span>' : '') + '</div>' +
+      '<div class="cell">' + (j.ral ? '<span class="pill ral-' + esc(j.ral_c) + '" title="' + esc(j.ral_note || 'Retribuzione indicata nell\'annuncio') + '">' + esc(j.ral) + '</span>' : '') + '</div>' +
+      '<div class="cell">' + (j.mode ? '<span class="pill mode" title="' + (j.days_derived ? 'Giorni da remoto ricavati dai giorni in ufficio' : 'Modalità di lavoro') + '">' + esc(modeTxt) + '</span>' : '') + '</div>' +
+      '<div><select class="stsel' + (e.st ? ' on' : '') + '" style="' + stStyle(e.st) + '"><option value="">Stato...</option>' + ST.map(x => '<option style="color:' + STC[x] + '"' + (x === e.st ? ' selected' : '') + '>' + esc(x) + '</option>').join("") + '</select></div>' +
+      '<div class="cell">' + (e.st && e.hist.length ? '<input type="date" class="hd" data-i="' + (e.hist.length - 1) + '" value="' + esc(e.hist[e.hist.length - 1].d) + '" title="Data: ' + esc(e.st) + (e.hist.length > 1 ? ' | Storico: ' + esc(e.hist.map(h => h.s + ' ' + h.d).join(', ')) : '') + (j.gone ? ' | annuncio non piu\' online' : '') + '">' : '') + '</div>' +
+      '<button type="button" class="hide" title="' + (e.h ? 'Ripristina' : 'Nascondi') + '">' + (e.h ? '&#8617;' : '&#10005;') + '</button>' +
+      '</div>' + places + '</div>';
+  }).join("") : '<div class="empty">Nessun annuncio con questi filtri.</div>';
+  fitTable();
+}
+const jobOf = el => { const k = el.closest(".card").dataset.k; return JOBS.find(j => j._k === k); };
+list.onchange = e => {
+  const j = jobOf(e.target), en = entry(j._k);
+  if (e.target.classList.contains("stsel")) {
+    const v = e.target.value;
+    if (v) { en.st = v; en.hist.push({s: v, d: today()}); } else { en.st = ""; en.hist = []; }
+    saveState(j); render();
+  } else if (e.target.classList.contains("hd")) { en.hist[+e.target.dataset.i].d = e.target.value; saveState(j); }
+};
+list.onclick = e => {
+  const hb = e.target.closest(".hide");
+  if (hb) { const j = jobOf(hb), en = entry(j._k); en.h = en.h ? 0 : 1; saveState(j); render(); return; }
+  const xb = e.target.closest(".x");
+  if (xb) { const j = jobOf(xb), en = entry(j._k); en.hist.splice(+xb.dataset.i, 1); en.st = en.hist.length ? en.hist[en.hist.length - 1].s : ""; saveState(j); render(); return; }
+  const b = e.target.closest(".sedi");
+  if (b) { const pl = b.closest(".card").querySelector(".places"); pl.hidden = !pl.hidden; }
+};
+q.oninput = render; p.onchange = render; nw.onchange = render; drawDropdowns(); render();
+document.getElementById("sync").onclick = sync;
+document.getElementById("exp").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(STATE, null, 1)], {type: "application/json"}));
+  a.download = "radar-bi-candidature-" + today() + ".json"; a.click();
+};
+document.getElementById("imp").onclick = () => document.getElementById("impf").click();
+document.getElementById("impf").onchange = ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  f.text().then(t => { try { mergeState(JSON.parse(t)); saveState(); addGone(); render(); setSt("importato"); } catch (e) { setSt("file non valido"); } });
+};
+sync();
+document.getElementById("links").innerHTML = LINKS.map(l =>
+  '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + ' - ricerca carriere</a>').join("");
+document.addEventListener("error", ev => {
+  const x = ev.target; if (!x || x.tagName !== "IMG") return;
+  if (x.classList.contains("flag")) { const s = document.createElement("span"); s.className = "tag"; s.textContent = x.alt; x.replaceWith(s); }
+  else if (x.classList.contains("logo")) x.style.visibility = "hidden";
+}, true);
+fitTable();
+})();

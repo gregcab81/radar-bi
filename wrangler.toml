@@ -1,0 +1,18 @@
+# Configurazione Cloudflare. Il Database ID non e' una chiave segreta: nel workflow "DATABASE-ID" viene
+# sostituito con il secret CLOUDFLARE_DATABASE_ID prima della pubblicazione.
+name = "radar-bi"
+main = "sito/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# Le pagine entrano nel Worker come testo (cosi' stanno dietro la password).
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.css", "**/*.txt"]
+fallthrough = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "radar-bi"
+database_id = "DATABASE-ID"

@@ -1,0 +1,46 @@
+# Pubblica il sito su Cloudflare quando cambia, oppure a mano dalla scheda Actions.
+name: Sito
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [sito/**, database/schema.sql, wrangler.toml, .github/workflows/sito.yml]
+
+permissions:
+  contents: read
+
+concurrency: database
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_DATABASE_ID: ${{ secrets.CLOUDFLARE_DATABASE_ID }}
+      SITO_PASSWORD: ${{ secrets.SITO_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Controlla i segreti
+        run: |
+          if [ "${#SITO_PASSWORD}" -lt 12 ]; then
+            echo "::error::Il segreto SITO_PASSWORD manca o ha meno di 12 caratteri."
+            exit 1
+          fi
+          if [ -z "$CLOUDFLARE_DATABASE_ID" ]; then
+            echo "::error::Il segreto CLOUDFLARE_DATABASE_ID manca."
+            exit 1
+          fi
+      - name: Imposta l'ID del database
+        run: sed -i "s/DATABASE-ID/$CLOUDFLARE_DATABASE_ID/" wrangler.toml
+      - name: Crea le tabelle che mancano
+        run: npx --yes wrangler@4 d1 execute radar-bi --remote --yes --file database/schema.sql
+      - name: Pubblica il sito
+        run: npx --yes wrangler@4 deploy
+      - name: Imposta la password
+        run: printf '%s' "$SITO_PASSWORD" | npx --yes wrangler@4 secret put PASSWORD
