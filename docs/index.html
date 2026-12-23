@@ -272,9 +272,15 @@ function render(){
     (!F.fit || (F.fit === "keep" ? (!j.fit || j.fit.v !== "S") : F.fit === "none" ? !j.fit : (j.fit && j.fit.v === F.fit))) &&
     (!t || [j.title, j.company, j.places.map(x => x.loc).join(" ")].join(" ").toLowerCase().includes(t)));
   // ordine: 1) nuovi senza stato, 2) candidature in corso (stato piu' avanzato in alto; a parita', data piu' vecchia in alto),
-  // 3) tutti gli altri, 4) in fondo rifiutate e ritirate
+  // 3) tutti gli altri, 4) in fondo rifiutate e ritirate. Nei gruppi 1) e 3): Power BI prima, poi paese (Italia, poi alfabetico)
   const rk = j => { const e = STATE[j._k] || {}; if (!e.st) return j.isNew ? 0 : 2; return e.st === "Rifiutato" || e.st === "Ritirato" ? 3 : 1; };
   const dk = j => { const e = STATE[j._k] || {}; return (e.hist && e.hist.length ? e.hist[e.hist.length - 1].d : "") || "9999"; };
+  const cname = new Map();
+  const ck = j => {   // chiave paese: "0" Italia, "1 nome" alfabetico (il primo in ordine se piu' paesi), "2" nessun paese
+    if (j.countries.includes("IT")) return "0";
+    if (!j.countries.length) return "2";
+    return "1 " + j.countries.map(c => { if (!cname.has(c)) cname.set(c, countryName(c).toLowerCase()); return cname.get(c); }).sort((x, y) => x.localeCompare(y, "it"))[0];
+  };
   const order = new Map(rows.map((j, i) => [j, i]));
   rows.sort((a, b) => {
     const ra = rk(a), rb = rk(b);
@@ -284,6 +290,10 @@ function render(){
       if (sa !== sb) return ra === 3 ? sa - sb : sb - sa;
       const da = dk(a), db = dk(b);
       if (da !== db) return da < db ? -1 : 1;
+    } else {   // senza candidatura (nuovi e altri): prima chi cita Power BI, poi paese (Italia per prima, poi in ordine alfabetico, senza paese in fondo)
+      if (!!a.powerbi !== !!b.powerbi) return a.powerbi ? -1 : 1;
+      const ca = ck(a), cb = ck(b);
+      if (ca !== cb) return ca < cb ? -1 : 1;
     }
     return order.get(a) - order.get(b);
   });
