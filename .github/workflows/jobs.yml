@@ -2,7 +2,7 @@ name: build-bi-jobs
 
 on:
   schedule:
-    - cron: "0 6 * * *"   # ogni giorno alle 06:00 UTC
+    - cron: "23 2 * * *"   # 02:23 UTC (03:23 in Italia): minuto fuori dall'ora piena, dove GitHub accumula i ritardi
   workflow_dispatch:
 
 permissions:

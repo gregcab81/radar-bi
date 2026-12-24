@@ -8,7 +8,7 @@ siti carriera (Workday, Greenhouse, Lever, Taleo, Oracle e altri), e li mostra i
 | Parte | Dove | Cosa fa |
 | --- | --- | --- |
 | Raccolta | `build_site.py` (solo libreria standard) | Scarica gli annunci, li filtra e scrive `docs/jobs.json` e `docs/ultimo_run.json` |
-| Pianificazione | `.github/workflows/jobs.yml` | Ogni giorno alle 06:00 UTC (GitHub lo avvia con ore di ritardo): esegue la raccolta, committa `docs/`, poi carica gli annunci su D1 con `cloudflare_sync.py` |
+| Pianificazione | `.github/workflows/jobs.yml` | Ogni giorno alle 02:23 UTC (GitHub puo' avviarlo con ritardo): esegue la raccolta, committa `docs/`, poi carica gli annunci su D1 con `cloudflare_sync.py` |
 | Database | Cloudflare D1 `radar-bi` | Annunci, candidature (`stato`), accessi |
 | Sito e API | Cloudflare Worker (`sito/`, `wrangler.toml`) | Pagina protetta da password, `/api/dati`, `/api/stato` |
 | Pubblicazione del sito | `.github/workflows/sito.yml` | A ogni modifica di `sito/**` crea le tabelle, pubblica il Worker, imposta la password |

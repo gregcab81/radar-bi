@@ -56,7 +56,7 @@ Lo script `build_site.py` scrive i dati in `docs/` (`jobs.json`, ...); il sito e
   mostra `~`. Il report ha `modalita_lavoro`, `modalita_fonte` (ATS / località / testo) e `ibridi_con_giorni`.
 - `docs/pbi_cache.json` salva per annuncio `{"v": 3, pbi, ral, mode, days, derived, src}`; le voci di
   versione diversa vengono ricalcolate.
-- `.github/workflows/jobs.yml` esegue lo script ogni giorno alle 06:00 UTC
+- `.github/workflows/jobs.yml` esegue lo script ogni giorno alle 02:23 UTC (dal 24/12; prima 06:00)
   e committa `docs/` se cambia qualcosa.
 
 ## Tracciamento aziende
@@ -225,3 +225,4 @@ Lo script `build_site.py` scrive i dati in `docs/` (`jobs.json`, ...); il sito e
 - 23/12: **migrazione su Cloudflare (sito privato con password, come FOMS)**. Repo pubblico (Actions gratis e illimitate). `wrangler.toml` + `sito/worker.js` (pagine e API `/api/dati`, `/api/stato`), `sito/accesso.js` (password, sessioni 90 gg su D1), `database/schema.sql`, `.github/workflows/sito.yml` (secret: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_DATABASE_ID, SITO_PASSWORD). Le pagine in `sito/pagine/` (index.html, stile.css, app.txt) sono i sorgenti: si modificano a mano (nessuna generazione). Gli annunci arrivano da D1 (li scrive `cloudflare_sync.py` a fine run); le candidature stanno nella tabella `stato` (sostituiscono il gist). Il sito GitHub Pages resta acceso finche' il nuovo non e' provato.
 - 23/12 (pulizia): rimossi GitHub Pages (`docs/index.html`, workflow `pagina.yml`, modalita' `--solo-pagina`, template HTML in build_site.py), il sync con gist/token GitHub, `probe_ats.py` e i CSV `aziende_target.csv`/`ats_probe_results.csv` (restano nella cronologia git). `docs/jobs.json` e' il file dati; `previous_jobs()` (modalita' prova) lo legge da li'.
 - 24/12: tolto docs/index.html; GitHub Pages da spegnere a mano (Settings > Pages > Unpublish): il sito e' solo su Cloudflare.
+- 24/12: cron spostato da 06:00 a 02:23 UTC: i run pianificati partivano tra le 11:27 e le 14:43 UTC (ritardi di 5-8 ore di GitHub sull'ora piena). Se anche cosi' parte tardi, piano B: Cron Trigger di un Worker Cloudflare che chiama workflow_dispatch (serve un token GitHub fine-grained solo Actions:write su questo repo).
